@@ -1848,21 +1848,6 @@ fn sort_key(it: &Item, col: usize, queued: bool) -> (f64, String) {
     }
 }
 
-/// Silk icons standing in for IDM's XP-era category icons.
-/// A theme's icon set may replace them (`crate::themeicons`).
-fn category_icon(c: Category) -> IconKey {
-    let (need, silk) = match c {
-        Category::Compressed => ("cat-compressed", "page_white_zip"),
-        Category::Documents => ("cat-documents", "page_white"),
-        Category::Music => ("cat-music", "music"),
-        Category::Programs => ("cat-programs", "application_xp"),
-        Category::Video => ("cat-video", "film"),
-        Category::General => ("cat-documents", "page_white"),
-        Category::Custom(_) => ("cat-folder", "folder"),
-    };
-    IconKey::Themed(need, silk)
-}
-
 impl App {
     /// For a run without a window (#157): downloads go to `downloads` when given (a server's
     /// share), and nothing waits for an answer from someone at the computer.
@@ -2298,33 +2283,18 @@ impl App {
                 Cmd::AddUrl,
             )
         };
-        let (title, why) = (crate::i18n::t(title), crate::i18n::t(why));
-        let title_font = winui::tahoma_bold();
-        let tw = winui::text_width_font(p, title_font.clone(), title);
-        let ww = winui::text_width(p, why);
-        let aw = winui::text_width(p, crate::i18n::t(action));
-        // The block: icon 40, title, reason, link; in the middle, or under the header when
-        // the list is short.
-        let block_h = 40.0 + 14.0 + 16.0 + 8.0 + 13.0 + 14.0 + 13.0;
-        let top = (body.center().y - block_h / 2.0).max(body.top() + 16.0);
-        let cx = body.center().x;
-        // A download glyph in the muted ink (outlined, as the toolbar's icons are).
-        let ink = egui::Stroke::new(1.5, winui::MUTED());
-        let c = winui::rect(egui::Rect::from_center_size(
-            pos2(cx, top + 20.0),
-            egui::vec2(1.0, 1.0),
-        ))
-        .center();
-        p.circle_stroke(c, 19.0, ink);
-        p.line_segment([c + egui::vec2(0.0, -10.0), c + egui::vec2(0.0, 9.0)], ink);
-        p.line_segment([c + egui::vec2(-7.0, 2.0), c + egui::vec2(0.0, 9.0)], ink);
-        p.line_segment([c + egui::vec2(7.0, 2.0), c + egui::vec2(0.0, 9.0)], ink);
-        let y = top + 40.0 + 14.0 + 12.0;
-        winui::text_font(p, title_font, cx - tw / 2.0, y, title, winui::TEXT());
-        let y = y + 8.0 + 13.0;
-        winui::text(p, cx - ww / 2.0, y, why, winui::MUTED());
-        let y = y + 14.0 + 13.0;
-        winui::link(ui, p, cx - aw / 2.0, y, action, "empty-action").then_some(cmd)
+        // The shared block (#2008), in the list's rows (`body` is English).
+        winui::empty_state(
+            ui,
+            p,
+            winui::rect(body),
+            crate::icons::EmptyIcon::Downloads,
+            title,
+            why,
+            Some(action),
+            "empty-action",
+        )
+        .then_some(cmd)
     }
 
     /// The strip under the list: how many downloads are shown and selected, how many run and
@@ -2828,8 +2798,12 @@ impl App {
             return;
         }
         if ask && self.queue_pick.is_none() {
-            let names = self.queues.iter().map(|q| q.name.clone()).collect();
-            self.queue_pick = Some((ids, dialogs::QueuePick::new(names)));
+            let queues = self
+                .queues
+                .iter()
+                .map(|q| (q.name.clone(), q.sync))
+                .collect();
+            self.queue_pick = Some((ids, dialogs::QueuePick::new(queues)));
         } else {
             self.queues[0].items.extend(ids);
         }
@@ -3095,7 +3069,15 @@ impl App {
             "batch-clipboard" => self.run(Cmd::BatchClipboard, None, ctx),
             "find" => self.run(Cmd::Find, None, ctx),
             "columns" => self.run(Cmd::ColumnsDialog, None, ctx),
-            "scheduler" => self.run(Cmd::Scheduler, None, ctx),
+            // scheduler:files opens it on its main queue's Files in the queue.
+            "scheduler" => {
+                self.run(Cmd::Scheduler, None, ctx);
+                if tab == "files"
+                    && let Some(s) = &mut self.scheduler
+                {
+                    s.show_queue(0, true);
+                }
+            }
             "about" => self.run(Cmd::About, None, ctx),
             // Update now's end-to-end tests (feature `test-update`, never in a release): Update
             // now pressed in the window `/show updates` opened (against MDM_UPDATE_FEED).
@@ -3170,6 +3152,31 @@ impl App {
                     }
                 });
                 self.setup_weighed = true;
+            }
+            // Off-screen test copies: the drop-down `combo-open:<its id>` opens its list on its
+            // next draw (#2008's shots of the lists' icons; nothing is clicked).
+            "combo-open" if crate::offscreen() => {
+                winui::open_combo_for_shot(tab);
+                ctx.request_repaint();
+            }
+            // Off-screen test copies: Download later's queue selection panel for the first
+            // download, as Download Later opens it when Options asks for it (#2008's shots).
+            "queue-pick" if crate::offscreen() && first.is_some() => {
+                self.queue_later(first.into_iter().collect(), true);
+            }
+            // Off-screen test copies: Downloads complete's summary of the list's finished and
+            // failed downloads, as a batch's group shows it (#2008's shots of its failed lines).
+            "group-done" if crate::offscreen() => {
+                let of = |s: Status| -> Vec<u64> {
+                    self.items
+                        .iter()
+                        .filter(|i| i.status == s)
+                        .map(|i| i.id)
+                        .collect()
+                };
+                let (finished, failed) = (of(Status::Complete), of(Status::Error));
+                self.summaries
+                    .push(dialogs::GroupDone::new(0, &finished, &failed, &self.items));
             }
             "menu" if first.is_some() && !tab.starts_with(|c: char| c.is_ascii_digit()) => {
                 if let Some(id) = first {
@@ -3443,9 +3450,12 @@ impl App {
                 }
             }
             // Link grabber with a page's links, looked up (the docs' screenshots, #37).
+            // grabber:empty opens it with nothing in it, as when the clipboard held no links.
             "grabber" => {
                 self.show_import(Vec::new(), String::new());
-                if let Some(g) = &mut self.grabber {
+                if tab != "empty"
+                    && let Some(g) = &mut self.grabber
+                {
                     g.sample();
                 }
             }
@@ -9184,7 +9194,7 @@ impl App {
                                 label: c.label(),
                                 expander: None,
                                 selected: v == cur,
-                                icon: category_icon(c),
+                                icon: c.icon(),
                                 badge: None,
                                 count: None,
                             },
