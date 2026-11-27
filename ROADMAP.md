@@ -569,6 +569,16 @@ Bug fixes from the first days of 0.5.0, a Safari extension, and more file types.
 
 Everything below ships together, in version 0.6.0, the next release.
 
+- ✅ A checksum the server announces that doesn't match no longer fails the download: the file is
+  kept, with a warning in the list, its log, Properties and Download complete; a checksum you
+  enter, or one the site publishes, still must match. A `Content-MD5` beside a body the server
+  says it transformed (PikPak's storage, a compressed answer) isn't checked
+  ([#2064](https://github.com/anefzaoui/misterdownloadmanager/issues/2064); thanks to
+  [@asasass](https://github.com/asasass))
+- ✅ Website FAQ: why installing yt-dlp or another helper times out where GitHub can't be reached, and what to do
+  (a proxy in Options → Proxy / Socks, or Helpers → Use another program)
+  ([#1926](https://github.com/anefzaoui/misterdownloadmanager/issues/1926); thanks to
+  [@HandSome507](https://github.com/HandSome507))
 - ✅ Site rules give a site a proxy: **No proxy** (straight to the site) or one of its own
   (`host:port`, `socks5://…`) with its login, kept with MDM's other passwords; a download's own
   proxy first, then the first rule that names the site and sets one, then Options. Video and
@@ -695,6 +705,8 @@ Everything below ships together, in version 0.6.0, the next release.
   the trackers and the DHT asked again
 - ✅ Torrents: a paused torrent no longer keeps its files locked, and a finished one lets other
   programs open, move or rename them (on Windows, held read-only while it is shared)
+- ✅ Torrents: files you didn't tick are no longer created on disk; big torrents keep fewer
+  files open (a budget for the whole of MDM, the least recently used file closed first)
 - ✅ Tests: the check that a torrent picks up when the network comes back no longer fails now and
   then (seen on a Windows runner): it took the torrent's first check of its files for the
   download, as both count up the same number, and cut the network before the peer was ever
@@ -2270,6 +2282,10 @@ Everything below ships together, in version 0.6.0, the next release.
 - ✅ Tests: the download checks on 32-bit Windows no longer stop halfway now and then: the
   largest test downloads (up to 1 GiB) are compared with what they should hold a piece at a
   time, instead of both whole in memory at once, which a 32-bit test program couldn't always fit
+- ✅ Torrents: turning DHT off in Torrent settings now really keeps it off, also when MDM is
+  started for a magnet link or a .torrent file, and for the command line's `torrent-info` and
+  `torrent-get`; the other Torrent settings switches and the network adapter apply from the
+  first moment too
 - ✅ A screen reader says a download's size with one space before the unit ("1.00 MB"): the
   Size column's padding for its looks ("1.00  MB", as IDM writes it) was read aloud, extra
   space and all, both in the size cell and in the status of a download with no known total
@@ -2280,6 +2296,12 @@ Everything below ships together, in version 0.6.0, the next release.
   decides; it now holds the re-add half-way, the torrent out of the session, until its numbers
   were read there, which a fast computer hardly ever did
   ([#2002](https://github.com/anefzaoui/misterdownloadmanager/issues/2002))
+- ✅ GOVERNANCE.md says how MDM is run (who decides, how changes are reviewed and released, AI-assisted
+  development, what happens if the maintainer can't continue), and CODE_OF_CONDUCT.md adopts the
+  Contributor Covenant 2.1
+- ✅ All of MDM's Trendshift placements, not just the first: #1 Rust repository of the day and
+  of the week, #3 repository of the week and #4 of the day among all languages; four badges in the
+  README, and on the website's proof of delivery and press page, with the site's own stamp
 
 ## Being worked on
 
