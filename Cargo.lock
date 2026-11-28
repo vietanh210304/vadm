@@ -1137,8 +1137,10 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
 dependencies = [
  "iana-time-zone",
+ "js-sys",
  "num-traits",
  "serde",
+ "wasm-bindgen",
  "windows-link",
 ]
 
@@ -3969,9 +3971,9 @@ dependencies = [
 
 [[package]]
 name = "lzma-rust2"
-version = "0.23.0"
+version = "0.26.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f1c46f3fcd2e888afdb01a07efc071cb21300e07c68d32c3e8b01b5c8cb1fcaa"
+checksum = "4c7861572250348d13073a9035c6a83f3e583ec9a76a65ce92f338fe1107d8f5"
 dependencies = [
  "sha2",
 ]
@@ -4032,7 +4034,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-app"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "arboard",
  "base64 0.23.1",
@@ -4099,7 +4101,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-cli"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "anyhow",
  "clap",
@@ -4117,7 +4119,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-cnl"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "aes",
  "axum",
@@ -4130,7 +4132,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-crash"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "async-trait",
  "breakpad-symbols",
@@ -4156,7 +4158,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-debrid"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "bytes",
  "chrono",
@@ -4176,7 +4178,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-engine"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "base64 0.23.1",
  "bytes",
@@ -4229,7 +4231,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-extract"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "crc32fast",
  "flate2",
@@ -4243,14 +4245,14 @@ dependencies = [
 
 [[package]]
 name = "mdm-filedialog"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "rfd",
 ]
 
 [[package]]
 name = "mdm-geo"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "lzma-rust2",
  "png 0.18.1",
@@ -4259,7 +4261,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-ipc"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "craft-atomic",
  "dirs 7.0.0",
@@ -4272,7 +4274,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-labserver"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -4303,7 +4305,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-mcp"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "mdm-ipc",
  "rmcp",
@@ -4317,7 +4319,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-nmhost"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "chrono",
  "mdm-ipc",
@@ -4328,7 +4330,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-remote"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -4349,7 +4351,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-tools"
-version = "0.6.1"
+version = "0.6.2"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",
@@ -4366,6 +4368,7 @@ dependencies = [
  "rustix 1.1.6",
  "serde",
  "serde_json",
+ "sevenz-rust2",
  "sha2",
  "socket2",
  "tar",
@@ -6993,6 +6996,18 @@ dependencies = [
  "itoa",
  "ryu",
  "serde",
+]
+
+[[package]]
+name = "sevenz-rust2"
+version = "0.27.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "2e668242e054ba8b7360918104c30c6685bdedf847909a784cf267d002f40a6a"
+dependencies = [
+ "crc32fast",
+ "js-sys",
+ "lzma-rust2",
+ "wasm-bindgen",
 ]
 
 [[package]]

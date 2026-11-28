@@ -472,6 +472,19 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.2] - 2026-11-28
+
+### Added & Changed (Synced Non-Torrent Updates from PR #2)
+
+- **Google Drive shared folders:** List and download all files from shared Google Drive folders in Link grabber while preserving folder hierarchy.
+- **HLS video streaming & resume improvements:** Resume only matching stream segments and save non-MP4 audio streams cleanly as MPEG-TS (`.ts`).
+- **Site rules per-site proxy & explicit direct mode:** Set a dedicated proxy or `No proxy` per site in **Options → Connection → Site rules...**, and keep `yt-dlp` / `gallery-dl` direct when `No proxy/socks` is explicitly chosen.
+- **Per-site HTTPS certificate exceptions:** Allow pinning trusted certificate exceptions by SHA-256 fingerprint per site in **Options → Sites Logins**.
+- **Checksum warning instead of hard failure:** When a server's announced checksum disagrees with the finished file, keep the file with a warning status instead of failing the download (user-provided and published hub checksums remain strictly enforced).
+- **Antivirus-safe UI & Mesa `llvmpipe` fallback:** Prevent main window freezes while antivirus scanners inspect opened files on Windows, and offer Mesa `llvmpipe` software rendering before WARP on systems without a GPU driver.
+- **Download progress dialog & UI polish:** Add a **Show minimized** option for the download progress dialog, expand built-in **Categories** (`APK`, `ISO`, ...), add drop-down item icons, inline status marks and empty-list states, keep `.ef2` explicit filenames on import, rest bot-refused hosts together, read Windows browser registry 32-bit view first, and update `egui` + `craft-libs`.
+
+
 ## [0.6.1] - 2026-11-27
 
 ### Fixed

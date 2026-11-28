@@ -1682,21 +1682,6 @@ pub(crate) fn mark_hook(url: &url::Url, referrer: Option<&str>) -> mdm_engine::F
     })
 }
 
-/// Whether `s` names a .torrent file on this computer (a path, as a file association or a drop
-/// hands it over), not one on the web: by its form, without asking the disk on the window's
-/// thread (#1292). Add torrent reads it beside the window, and says so when it isn't there.
-fn torrent_file_path(s: &str) -> bool {
-    let s = s.trim().trim_matches('"');
-    if !s.to_ascii_lowercase().ends_with(".torrent") {
-        return false;
-    }
-    // `C:\x.torrent` reads as an address whose scheme is the drive letter.
-    match url::Url::parse(s) {
-        Ok(u) => u.scheme().len() == 1,
-        Err(_) => true,
-    }
-}
-
 /// The Google Drive file whose player the browser's video button was clicked over (#34, #758):
 /// the page itself when it is a Drive file's (`video_page`), or, when the button sent the player's
 /// own stream (on Google's hosts), the file identified by `driveid` / `docid` or the page it came from

@@ -306,7 +306,7 @@ async fn a_servers_wrong_checksum_completes_with_a_warning() {
     assert_eq!(snap.checksum_warning, Some(mdm_engine::verify::Algo::Md5));
     assert_eq!(content_len(&out.path, 31), Some(1 << 20), "the file whole");
     assert_eq!(out.path, dir.path().join("served.bin"));
-    assert!(!dir.path().join("served.bin.mdm.part").exists());
+    assert!(!dir.path().join("served.bin.vadm.part").exists());
     assert!(
         said(&snap, "the server's MD5 checksum didn't match"),
         "{:?}",
@@ -345,7 +345,7 @@ async fn a_users_checksum_still_must_match() {
         matches!(err, mdm_engine::Error::ChecksumMismatch("SHA-256")),
         "{err}"
     );
-    assert!(dir.path().join("typed.bin.mdm.part").exists(), "kept");
+    assert!(dir.path().join("typed.bin.vadm.part").exists(), "kept");
     assert!(!dir.path().join("typed.bin").exists());
     // A published one (a hub's digest) binds as the user's does.
     let published = Options {

@@ -237,7 +237,6 @@ impl Category {
             Category::Programs => ("cat-programs", "application_xp"),
             Category::Video => ("cat-video", "film"),
             Category::General => ("cat-documents", "page_white"),
-            Category::Torrents => ("cat-torrents", "folder_link"),
             Category::Custom(_) => ("cat-folder", "folder"),
         };
         crate::chrome::IconKey::Themed(need, silk)

@@ -1429,8 +1429,8 @@ impl OptionsDialog {
         winui::text_in_window(ui, &p, o.x + 31.0, o.y + 178.0, &line, LIGHT_TEXT());
         let types = cat.types_text();
         // A list of file types (`EXE MSI APK...`) reads left to right in every language, cut
-        // with its "..." at its end; General's and Torrents' sentence follows the interface.
-        if matches!(cat, Category::General | Category::Torrents) {
+        // with its "..." at its end; General's sentence follows the interface.
+        if cat == Category::General {
             readonly(ui, r(o, 31.0, 185.0, 362.0, 23.0), &types);
         } else {
             readonly_ltr(ui, r(o, 31.0, 185.0, 362.0, 23.0), &types);
