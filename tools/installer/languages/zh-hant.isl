@@ -290,6 +290,7 @@ ShutdownBlockReasonInstallingApp=正在安裝 %1。
 ShutdownBlockReasonUninstallingApp=正在解除安裝 %1。
 
 [CustomMessages]
+CreateDesktopIcon=建立桌面捷徑(&D)
 TaskBrowser=設定瀏覽器整合(&B) (Chrome、Edge、Brave、Firefox)
 TaskStartup=當 &Windows 啟動時啟動 VADM
 TaskGroupOther=其他：
