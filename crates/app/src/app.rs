@@ -587,6 +587,11 @@ enum Cmd {
     BatchClipboard,
     /// Tasks → Download video from a page… (yt-dlp, M9).
     VideoPage,
+    /// Right-click → Send to → a paired MDM (#2141), by its id (8 hex digits, as a number):
+    /// the list may change between the menu and the click.
+    SendTo(u32),
+    /// Right-click → Send to → Pair a device... (#2141): Options → Remote → Send to devices.
+    SendToDevices,
     /// Right-click → Refresh download address: open the source page, edit the address.
     RefreshAddress,
     /// Right-click → Verify checksum… (beyond IDM).
@@ -1431,6 +1436,14 @@ pub struct App {
     global_cap: Option<u64>,
     /// The remote control (#141): paired phones and computers on the local network.
     pub remote: Option<mdm_remote::Remote>,
+    /// Send to device (#2141): the sends going on; the downloads handed over as files once they
+    /// finish here (download, the paired MDM's id); what to say about those that ended.
+    send_jobs: Vec<mdm_remote::Job>,
+    send_after: Vec<(u64, String)>,
+    send_notes: Vec<String>,
+    /// The command line's pairing (`pair-with`), and what the last one said.
+    cli_pairing: Option<mdm_remote::Pending<Result<mdm_remote::Peer, mdm_remote::client::Error>>>,
+    cli_paired: Option<String>,
     /// Click'n'Load (#37): what pages post waits here, for its site's answer and Link grabber.
     cnl: crate::cnl::Cnl,
     /// Free space where downloads go, and when it was last looked up (`free_space`).
@@ -2196,6 +2209,11 @@ impl App {
             gallery_dlg: None,
             global_cap: None,
             remote: None,
+            send_jobs: Vec::new(),
+            send_after: Vec::new(),
+            send_notes: Vec::new(),
+            cli_pairing: None,
+            cli_paired: None,
             cnl,
             free_space: Default::default(),
             on_disk: Default::default(),
@@ -3269,6 +3287,16 @@ impl App {
                     self.selection.set(id);
                 }
                 self.open_popup(Popup::Item(first), Pos2::new(240.0, 150.0));
+                // menu:sendto: with its Send to submenu open (#2141).
+                if tab == "sendto"
+                    && let Some(i) = self
+                        .item_entries(first)
+                        .iter()
+                        .position(|e| matches!(e, MenuEntry::Sub(name, ..) if *name == "Send to"))
+                {
+                    let id = format!("popup-{}", self.popup_serial);
+                    chrome::open_sub_at(ctx, &id, i);
+                }
             }
             // category:Music / category-delete:Music — the Categories right-click menu's
             // Properties and Delete for a category by name (#93; the docs' shots and checks);
@@ -3574,7 +3602,7 @@ impl App {
                     "archives" => 10,
                     "sounds" => 8,
                     "regional" => 9,
-                    "remote" | "pair" => 11,
+                    "remote" | "pair" | "sendto" => 11,
                     // Downloads → Customize "Download progress" dialog → Edit... (#1041).
                     "progress" => 3,
                     _ => 0,
@@ -3599,6 +3627,10 @@ impl App {
                 // Remote → Pair a device... (the docs' screenshots, #141).
                 if tab == "pair" {
                     self.options = self.options.take().map(|o| o.with_pairing());
+                }
+                // Remote → Send to devices... (#2141).
+                if tab == "sendto" {
+                    self.options = self.options.take().map(|o| o.with_send_to());
                 }
             }
             _ => {}
@@ -6573,6 +6605,9 @@ impl App {
                     code: Some("remote-off".into()),
                 });
             }
+            if let Some(r) = &cmd.received {
+                return self.received(r.clone());
+            }
             if cmd.url.is_some() {
                 return self.remote_add(cmd.clone());
             }
@@ -6596,6 +6631,11 @@ impl App {
                 error: "the automation API is off (vadm-cli api on)".into(),
                 code: Some(ipc::api::API_OFF.into()),
             });
+        }
+        if !cmd.remote
+            && let Some(ask) = &cmd.send_to
+        {
+            return self.send_to_answer(ask.clone());
         }
         if let Some(action @ ("start_queue" | "stop_queue")) = cmd.action.as_deref() {
             let at = match cmd.queue.as_deref() {
@@ -6826,7 +6866,7 @@ impl App {
         };
         let code = remote.start_pairing();
         line(&PairAnswer {
-            qr: crate::remote::qr_text(&format!("{first}#pair={code}")),
+            qr: crate::remote::qr_text(&remote.pair_link(first, &code)),
             code,
             minutes: (mdm_remote::pairing::VALID.as_secs() / 60) as u32,
             urls,
@@ -6944,7 +6984,324 @@ impl App {
             None => self.start(id, false),
         }
         self.dirty = true;
-        line(&AddAnswer { id: Some(id) })
+        line(&AddAnswer {
+            id: Some(id),
+            pending: false,
+        })
+    }
+
+    /// Right-click → Send to's entries (#2141): each paired MDM, and Pair a device... at the end.
+    fn send_to_entries(&self) -> Vec<MenuEntry<Cmd>> {
+        use MenuEntry::{Item as I, Sep};
+        let peers = self.remote.as_ref().map(|r| r.peers()).unwrap_or_default();
+        let mut out: Vec<MenuEntry<Cmd>> = peers
+            .iter()
+            .filter_map(|p| {
+                let id = u32::from_str_radix(&p.id, 16).ok()?;
+                Some(I(
+                    crate::chrome::label(&p.name.replace('&', "&&")),
+                    Cmd::SendTo(id),
+                    true,
+                    false,
+                ))
+            })
+            .collect();
+        if !out.is_empty() {
+            out.push(Sep);
+        }
+        // i18n: right-click → Send to: opens the window that pairs MDM with a phone or another computer to send downloads to
+        out.push(I(
+            "Pair a device...",
+            Cmd::SendToDevices,
+            self.remote.is_some(),
+            false,
+        ));
+        out
+    }
+
+    /// Send download `id` to `peer` (#2141): a finished one as its file; one that isn't, as its
+    /// address with what its request needs (Referer, cookies, User-Agent, name). A video or
+    /// gallery is downloaded here first and handed over as a file.
+    fn send_item(&mut self, id: u64, peer: &mdm_remote::Peer) {
+        let Some(remote) = self.remote.clone() else {
+            return;
+        };
+        let Some(item) = self.item(id) else { return };
+        let what = if item.status == Status::Complete && item.live.is_none() {
+            mdm_remote::What::File {
+                path: item.dest.clone(),
+                name: item.file_name.clone(),
+                origin: file_origin(item),
+            }
+        } else if item.video.is_some()
+            || item.gallery.is_some()
+            || peer.edition.refuses(item.url.as_str()).is_some()
+        {
+            self.send_after_finish(id, &peer.id);
+            return;
+        } else {
+            mdm_remote::What::Address(send_of(item))
+        };
+        if let Some(job) = remote.send(&peer.id, what) {
+            self.send_jobs.push(job);
+        }
+    }
+
+    /// The command line's Send to device (#2141, `devices`, `pair-with`, `send`, `unpair`):
+    /// answered at once with the devices; pairing and sending go on in the background.
+    fn send_to_answer(&mut self, ask: ipc::SendTo) -> String {
+        use ipc::api::{DeviceInfo, DevicesAnswer, ErrorAnswer, line};
+        let Some(remote) = self.remote.clone() else {
+            return line(&ErrorAnswer {
+                error: "no data folder".into(),
+                code: Some("no-remote".into()),
+            });
+        };
+        let find = |device: &str| {
+            remote
+                .peers()
+                .into_iter()
+                .find(|p| p.id == device || p.name.eq_ignore_ascii_case(device))
+        };
+        let unknown = || {
+            line(&ErrorAnswer {
+                error: "no such paired device".into(),
+                code: Some("unknown-device".into()),
+            })
+        };
+        match ask {
+            ipc::SendTo::Devices => {}
+            ipc::SendTo::Pair { address, code } => {
+                self.cli_paired = Some("pairing".into());
+                self.cli_pairing = Some(remote.pair_with(&address, &code, None));
+            }
+            ipc::SendTo::Send { device, ids, url } => {
+                let Some(peer) = find(&device) else {
+                    return unknown();
+                };
+                for id in ids {
+                    self.send_item(id, &peer);
+                }
+                if let Some(url) = url {
+                    let send = mdm_remote::client::Send {
+                        url,
+                        ..Default::default()
+                    };
+                    if let Some(job) = remote.send(&peer.id, mdm_remote::What::Address(send)) {
+                        self.send_jobs.push(job);
+                    }
+                }
+            }
+            ipc::SendTo::Forget { device } => {
+                let Some(peer) = find(&device) else {
+                    return unknown();
+                };
+                remote.forget_peer(&peer.id);
+            }
+        }
+        let got = self
+            .cli_pairing
+            .as_ref()
+            .and_then(|slot| slot.lock().unwrap().take());
+        if let Some(got) = got {
+            self.cli_pairing = None;
+            self.cli_paired = Some(match got {
+                Ok(_) => "paired".into(),
+                Err(e) => format!("{e:?}"),
+            });
+        }
+        let edition = |e: mdm_remote::Edition| {
+            match e {
+                mdm_remote::Edition::Full => "full",
+                mdm_remote::Edition::Play => "play",
+                mdm_remote::Edition::Unknown => "unknown",
+            }
+            .to_owned()
+        };
+        line(&DevicesAnswer {
+            paired: remote
+                .peers()
+                .into_iter()
+                .map(|p| DeviceInfo {
+                    id: p.id,
+                    name: p.name,
+                    url: p.url,
+                    edition: edition(p.edition),
+                })
+                .collect(),
+            found: remote
+                .found()
+                .into_iter()
+                .map(|f| DeviceInfo {
+                    id: f.id,
+                    name: f.name,
+                    url: f.urls.into_iter().next().unwrap_or_default(),
+                    edition: edition(f.edition),
+                })
+                .collect(),
+            pairing: self.cli_paired.clone(),
+            sending: self.send_jobs.len() + self.send_after.len(),
+        })
+    }
+
+    /// Download `id` here, then hand its file to `peer` (#2141): started now when it waits.
+    fn send_after_finish(&mut self, id: u64, peer: &str) {
+        if !self.send_after.iter().any(|(i, p)| *i == id && p == peer) {
+            self.send_after.push((id, peer.to_owned()));
+        }
+        if self
+            .item(id)
+            .is_some_and(|i| i.live.is_none() && i.status != Status::Complete && i.can_start())
+        {
+            self.start(id, false);
+        }
+    }
+
+    /// Sends that ended (said in one message once the message window is free), and downloads
+    /// finished here whose files go now (#2141).
+    fn poll_sends(&mut self) {
+        use mdm_remote::client::Error;
+        for job in std::mem::take(&mut self.send_jobs) {
+            let got = job.result.lock().unwrap().take();
+            let Some(got) = got else {
+                self.send_jobs.push(job);
+                continue;
+            };
+            let name = match &job.what {
+                mdm_remote::What::Address(s) => s
+                    .name
+                    .clone()
+                    .filter(|n| !n.is_empty())
+                    .unwrap_or_else(|| s.url.clone()),
+                mdm_remote::What::File { name, .. } => name.clone(),
+            };
+            let device = crate::i18n::isolate(&job.peer_name);
+            let name = crate::i18n::isolate(&name);
+            let line = match got {
+                Ok(_) => crate::i18n::fmt(
+                    // i18n: Send to device: a download was sent; {name} = its file name or address, {device} = the paired phone's or computer's name
+                    crate::i18n::t("{name} was sent to {device}."),
+                    &[("name", &name), ("device", &device)],
+                ),
+                // Its edition said no to the address (it changed since): the file goes instead.
+                Err(Error::Refuses(_)) => {
+                    if let mdm_remote::What::Address(s) = &job.what
+                        && let Some(id) = self
+                            .items
+                            .iter()
+                            .find(|i| i.url.as_str() == s.url)
+                            .map(|i| i.id)
+                    {
+                        self.send_after_finish(id, &job.peer);
+                    }
+                    continue;
+                }
+                Err(e) => crate::i18n::fmt(
+                    // i18n: Send to device: a download could not be sent; {name} = its file name or address, {device} = the paired device's name, {why} = the reason
+                    crate::i18n::t("{name} could not be sent to {device}: {why}"),
+                    &[
+                        ("name", &name),
+                        ("device", &device),
+                        ("why", &send_error(&e)),
+                    ],
+                ),
+            };
+            self.send_notes.push(line);
+        }
+        // Finished here: their files go; failed here: said.
+        for (id, peer) in std::mem::take(&mut self.send_after) {
+            let state = self.item(id).map(|i| {
+                (
+                    i.status,
+                    i.live.is_some(),
+                    i.dest.clone(),
+                    i.file_name.clone(),
+                    file_origin(i),
+                )
+            });
+            match state {
+                Some((Status::Complete, false, path, name, origin)) => {
+                    let job = self
+                        .remote
+                        .as_ref()
+                        .and_then(|r| r.send(&peer, mdm_remote::What::File { path, name, origin }));
+                    if let Some(job) = job {
+                        self.send_jobs.push(job);
+                    }
+                }
+                Some((Status::Error, false, _, name, _)) => {
+                    self.send_notes.push(crate::i18n::fmt(
+                        // i18n: Send to device: the download failed here, so its file can't be sent; {name} = its file name
+                        crate::i18n::t("{name} failed here, so it was not sent."),
+                        &[("name", &crate::i18n::isolate(&name))],
+                    ));
+                }
+                Some(_) => self.send_after.push((id, peer)),
+                None => {}
+            }
+        }
+        if self.headless {
+            for n in std::mem::take(&mut self.send_notes) {
+                tracing::info!("send to device: {n}");
+            }
+        }
+        if !self.send_notes.is_empty() && self.notice.is_none() {
+            let text = std::mem::take(&mut self.send_notes).join("\n");
+            // i18n: title of the message saying what Send to device did
+            self.notice = Some((crate::i18n::mark("Send to device"), text));
+        }
+        if !self.send_jobs.is_empty() || !self.send_after.is_empty() {
+            self.ui_ctx
+                .request_repaint_after(Duration::from_millis(500));
+        }
+    }
+
+    /// A file a paired MDM hands over (#2141): the folder a file of its name goes in (its
+    /// category's), then, checked and placed there, a finished download of the list.
+    fn received(&mut self, r: ipc::Received) -> String {
+        use ipc::api::{AddAnswer, line};
+        match r {
+            ipc::Received::Where { name } => {
+                let name = mdm_engine::naming::sanitize(&name);
+                let dir = self.settings.save_dir(Category::of(&name), &self.downloads);
+                line(&serde_json::json!({ "dir": dir }))
+            }
+            ipc::Received::Placed { path, size, from } => {
+                let name = path
+                    .file_name()
+                    .map(|n| n.to_string_lossy().into_owned())
+                    .unwrap_or_default();
+                let Ok(url) = url::Url::from_file_path(&path) else {
+                    return line(&AddAnswer::default());
+                };
+                let id = self.push_item(
+                    url,
+                    path,
+                    Category::of(&name),
+                    String::new(),
+                    Some(size),
+                    None,
+                    ipc::Command::default(),
+                    // i18n: where a download came from (its Properties): a file a paired phone or computer handed over
+                    crate::i18n::mark("from a paired device"),
+                );
+                if let Some(i) = self.items.iter_mut().find(|i| i.id == id) {
+                    i.status = Status::Complete;
+                    i.downloaded = size;
+                    i.finished = Some(model::now_stamp());
+                    i.note(crate::i18n::fmt(
+                        // i18n: a download's event log: its file was handed over by a paired phone or computer; {device} = its name
+                        crate::i18n::t("Received from {device}"),
+                        &[("device", &crate::i18n::isolate(&from))],
+                    ));
+                }
+                self.dirty = true;
+                line(&AddAnswer {
+                    id: Some(id),
+                    pending: false,
+                })
+            }
+        }
     }
 
     /// The automation API's actions on downloads by id: pause one running, start one stopped,
@@ -7745,6 +8102,24 @@ impl App {
                 if self.tell_friend.is_none() {
                     self.tell_friend = Some(crate::help::TellFriend::new());
                 }
+            }
+            Cmd::SendTo(id) => {
+                let ids: Vec<u64> = self.chosen(target).iter().map(|i| i.id).collect();
+                let peer = self.remote.as_ref().and_then(|r| {
+                    r.peers()
+                        .into_iter()
+                        .find(|p| u32::from_str_radix(&p.id, 16).ok() == Some(id))
+                });
+                if let Some(peer) = peer {
+                    for id in ids {
+                        self.send_item(id, &peer);
+                    }
+                }
+            }
+            Cmd::SendToDevices => {
+                self.run(Cmd::Options, None, ctx);
+                self.options = self.options.take().map(|o| o.with_send_to());
+                self.raise_options = true;
             }
             Cmd::Batch => {
                 if self.batch.is_none() {
@@ -9331,6 +9706,9 @@ impl App {
                 targets,
             ),
             I("Delete from queue", Cmd::RemoveFromQueue, in_queue, false),
+            Sep,
+            // i18n: right-click menu: the submenu of the paired MDMs (a phone, another computer) a download can be sent to
+            Sub("Send to", any, self.send_to_entries()),
             Sep,
             Sub(
                 "On Double click",
@@ -12328,11 +12706,16 @@ impl App {
                 }
             }
         }
+        let peers = self.remote.as_ref().map(|r| r.peers()).unwrap_or_default();
         if let Some(v) = &mut self.video_dlg {
+            // Send to (#2141): the paired MDMs.
+            v.peers = peers.iter().map(|p| p.name.clone()).collect();
             match v.show(ctx, &self.rt) {
                 Outcome::Open => {}
                 Outcome::Closed => self.video_dlg = None,
                 Outcome::Done(out) => {
+                    let send_to = v.send_to.take().and_then(|i| peers.get(i).cloned());
+                    let first_new = self.next_id;
                     // Options' "Change folder for this category on last selected", which
                     // Download File Info follows through its box (#475): Music's for a
                     // sound-only choice (#611).
@@ -12369,6 +12752,14 @@ impl App {
                             self.add_video_checked(*add, false);
                         }
                         crate::videodlg::VideoOut::Many(add) => self.add_playlist(*add),
+                    }
+                    // Sent to a paired MDM (#2141): downloaded here, each file then handed over.
+                    if let Some(peer) = send_to {
+                        for id in first_new..self.next_id {
+                            if self.item(id).is_some() {
+                                self.send_after_finish(id, &peer.id);
+                            }
+                        }
                     }
                 }
             }
@@ -12451,8 +12842,14 @@ impl App {
         // Each Download File Info window open (#1741), in the order they opened: each answers
         // for its own address.
         let mut still_open = Vec::new();
+        let peers = self.remote.as_ref().map(|r| r.peers()).unwrap_or_default();
         for mut fi in std::mem::take(&mut self.file_infos) {
             self.start_early(&mut fi);
+            // Send to (#2141): each paired MDM, and whether it takes this one as a file only.
+            fi.peers = peers
+                .iter()
+                .map(|p| (p.name.clone(), p.edition.refuses(fi.url.as_str()).is_some()))
+                .collect();
             // The downloads waiting for a window (a browser selection's arrive one by one, more
             // than may be open at once): Cancel asks whether they are cancelled too (#394).
             fi.waiting = self.file_info_waiting.len();
@@ -12497,7 +12894,33 @@ impl App {
                 self.after_stop.push((id, None));
                 fi.early = None;
             }
+            let send_to = fi.send_to.take().and_then(|i| peers.get(i).cloned());
+            let first_new = self.next_id;
+            let early = fi.early;
+            let done = matches!(out, Outcome::Done(_));
             match out {
+                // Send to (#2141): the address goes to the paired MDM instead of this one.
+                Outcome::Closed if send_to.is_some() => {
+                    if let Some(id) = fi.early {
+                        self.stop(id);
+                        self.after_stop.push((id, None));
+                    }
+                    if let (Some(peer), Some(remote)) = (&send_to, &self.remote) {
+                        let send = mdm_remote::client::Send {
+                            url: fi.url.to_string(),
+                            referer: fi.context.referer.clone(),
+                            cookies: fi.context.cookies.clone().filter(|c| !c.is_empty()),
+                            user_agent: fi.context.user_agent.clone(),
+                            name: fi
+                                .dest()
+                                .file_name()
+                                .map(|n| n.to_string_lossy().into_owned()),
+                        };
+                        if let Some(job) = remote.send(&peer.id, mdm_remote::What::Address(send)) {
+                            self.send_jobs.push(job);
+                        }
+                    }
+                }
                 Outcome::Open => still_open.push(fi),
                 Outcome::Closed => {
                     if fi.cancel_all {
@@ -12524,6 +12947,20 @@ impl App {
                     Some(id) => self.adopt_early(&fi, id, start),
                     None => self.add(&mut fi, start),
                 },
+            }
+            // Send to a paired MDM that takes it as a file only (#2141): downloaded here, then
+            // handed over.
+            if let Some(peer) = send_to
+                && done
+            {
+                let added: Vec<u64> = early
+                    .into_iter()
+                    .chain(first_new..self.next_id)
+                    .filter(|id| self.item(*id).is_some())
+                    .collect();
+                for id in added {
+                    self.send_after_finish(id, &peer.id);
+                }
             }
         }
         // Any opened meanwhile come after them.
@@ -12961,6 +13398,7 @@ impl App {
         self.apply_video_places();
         self.apply_gone_looks(ctx);
         self.poll(ctx);
+        self.poll_sends();
         // What failed in any window, told here (dialogs::tell).
         if let Some((title, text)) = dialogs::told().pop() {
             self.notice = Some((title, text));
@@ -13430,6 +13868,57 @@ fn copied_address(text: String) -> Option<(String, url::Url)> {
     };
     let url = url::Url::parse(&text).ok()?;
     Some((text, url))
+}
+
+/// The address a finished download's file came from, for the receiver's Mark of the Web
+/// (#2141): its file's own address (a video's stream), else its address; a web or FTP one only.
+fn file_origin(item: &Item) -> Option<String> {
+    let url = item.file_url.as_ref().unwrap_or(&item.url);
+    matches!(url.scheme(), "http" | "https" | "ftp" | "ftps").then(|| url.to_string())
+}
+
+/// A download as an address for another MDM (#2141): what its request needs goes with it, to
+/// that paired MDM only.
+fn send_of(item: &Item) -> mdm_remote::client::Send {
+    let ctx = &item.context;
+    mdm_remote::client::Send {
+        url: item.url.to_string(),
+        referer: item.referer.clone().or_else(|| ctx.referer.clone()),
+        cookies: ctx.cookies.clone().filter(|c| !c.is_empty()),
+        user_agent: item
+            .own
+            .user_agent
+            .clone()
+            .or_else(|| ctx.user_agent.clone()),
+        name: Some(item.file_name.clone()).filter(|n| !n.is_empty()),
+    }
+}
+
+/// Why a send didn't go, in the interface's language (#2141).
+fn send_error(e: &mdm_remote::client::Error) -> String {
+    use mdm_remote::client::Error;
+    let t = |s: &'static str| crate::i18n::t(s).to_owned();
+    match e {
+        // i18n: Send to device: why it was not sent: the address isn't on the local network
+        Error::NotLocal => t("it is not on the local network."),
+        // i18n: Send to device: why it was not sent: the paired device didn't answer
+        Error::Unreachable => {
+            t("it does not answer. Check that MDM runs there, on the same network.")
+        }
+        // i18n: Send to device: why it was not sent: the device's certificate is not the one it had when paired (another device may be pretending to be it)
+        Error::CertChanged => {
+            t("its certificate changed since it was paired. Pair it again if you trust it.")
+        }
+        // i18n: Send to device: why it was not sent: the device unpaired this computer
+        Error::Unpaired => t("it unpaired this computer. Pair it again to send to it."),
+        // i18n: Send to device: why it was not sent: not enough free space on the device
+        Error::NoSpace => t("there is not enough free space on it."),
+        // i18n: Send to device: why it was not sent: the file arrived damaged (its checksum differs)
+        Error::Damaged => t("the file arrived damaged. Send it again."),
+        // i18n: Send to device: why it was not sent: the pairing code was refused
+        Error::WrongCode { .. } | Error::NoCode | Error::TooSoon => t("the code was refused."),
+        Error::File(e) | Error::Refuses(e) | Error::Refused(e) => e.clone(),
+    }
 }
 
 #[cfg(test)]

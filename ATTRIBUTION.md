@@ -60,6 +60,13 @@ OpenGL, llvmpipe (#476). It is **not** shipped with MDM: it is downloaded only w
 | mesa-dist-win, the Windows build of the two above | pal1000 and contributors | MIT, <https://github.com/pal1000/mesa-dist-win/blob/master/LICENSE> | the same |
 | [sevenz-rust2](https://crates.io/crates/sevenz-rust2) 0.27, built into MDM | its authors, <https://github.com/hasenbanck/sevenz-rust2> (a fork of sevenz-rust) | Apache-2.0 | unpacking that build's `.7z` archive (its LZMA, LZMA2 and BCJ2 only) |
 
+## Send to device (mdm-remote)
+
+Finding the other MDMs on the local network (DNS-SD over multicast DNS) uses
+[mdns-sd](https://crates.io/crates/mdns-sd) 0.21 by Han Xu and its contributors (Apache-2.0 OR
+MIT), with [if-addrs](https://crates.io/crates/if-addrs) (MIT OR BSD-3-Clause),
+[socket-pktinfo](https://crates.io/crates/socket-pktinfo) (MIT) and
+[flume](https://crates.io/crates/flume) (Apache-2.0 OR MIT).
 System resources used at run time and **not** bundled: Windows fonts (Segoe UI, Tahoma,
 Arial) and each system's own file-type icons (the Windows shell's, macOS Finder's, the Linux
 desktop's icon theme).
