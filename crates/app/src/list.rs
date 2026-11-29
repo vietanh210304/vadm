@@ -44,10 +44,11 @@ themed! {
 }
 
 /// Columns, by their fixed data slot in [`Row::cells`]: IDM's eight, then the user's additions:
-/// "Added" (2026-10-30: when the download was added; sorts in order of addition) and "Save To"
-/// (#1827: the folder it's saved in). A saved layout is indexed by slot, so a new column must not
-/// take a slot an older build already meant something else by.
-pub const COLS: usize = 10;
+/// "Added" (2026-10-30: when the download was added; sorts in order of addition), "Save To"
+/// (#1827: the folder it's saved in), and "Download duration" (#2116: active downloading time).
+/// A saved layout is indexed by slot, so a new column must not take a slot an older build
+/// already meant something else by.
+pub const COLS: usize = 11;
 pub const TITLES: [&str; COLS] = [
     "File Name",
     // i18n: column title: one letter for Queue (the column is narrow)
@@ -65,6 +66,8 @@ pub const TITLES: [&str; COLS] = [
     "Added",
     // i18n: column title: the folder the download is saved in
     "Save To",
+    // i18n: column title: how long the download was active from start to finish
+    "Download duration",
 ];
 /// The "Status" column's data slot.
 pub const STATUS: usize = 3;
@@ -111,9 +114,12 @@ pub fn finishing_texts(code: &str, full: &str) -> Vec<String> {
 }
 /// The "Added" column's data slot.
 pub const ADDED: usize = 8;
-/// The "Save To" column's data slot: the folder the download is saved in. Last slot, shown by
-/// default after Description.
+/// The "Save To" column's data slot: the folder the download is saved in. Shown by default after
+/// Description.
 pub const SAVE_TO: usize = 9;
+/// The "Download duration" column's data slot (#2116): active time spent downloading (`MM:SS` or
+/// `HH:MM:SS`). Last slot, hidden by default after Time left.
+pub const DURATION: usize = 10;
 
 /// IDM's default column widths (and ours for Added: room for a 12-hour clock's
 /// `Oct 28 9:05:01 AM 2026`). Status is wider than IDM's 65 px (#736): one word and a percentage
@@ -123,10 +129,15 @@ pub const SAVE_TO: usize = 9;
 /// ([`status_width`]). Linux draws with fontconfig's interface font, often DejaVu Sans, wider
 /// than Windows' Segoe UI.
 pub const DEFAULT_WIDTHS: [f32; COLS] = [
-    150.0, 20.0, 75.0, 148.0, 75.0, 95.0, 65.0, 200.0, 145.0, 220.0,
+    150.0, 20.0, 75.0, 148.0, 75.0, 95.0, 65.0, 200.0, 145.0, 220.0, 150.0,
 ];
-/// Default display order: IDM's columns, Added after Last Try Date, and Save To last.
-const DEFAULT_ORDER: [usize; COLS] = [0, 1, 2, 3, 4, 5, 6, ADDED, 7, SAVE_TO];
+/// Default display order: IDM's columns (Download duration after Time left), Added after Last Try
+/// Date, and Save To last.
+const DEFAULT_ORDER: [usize; COLS] = [0, 1, 2, 3, 4, DURATION, 5, 6, ADDED, 7, SAVE_TO];
+/// Default visibility by data slot: every column shown except Download duration (#2116).
+const DEFAULT_VISIBLE: [bool; COLS] = [
+    true, true, true, true, true, true, true, true, true, true, false,
+];
 
 const MIN_WIDTH: f32 = 16.0;
 /// How far from a separator a press grabs it for resizing.
@@ -236,7 +247,7 @@ impl Default for ListState {
         ListState {
             order: DEFAULT_ORDER.to_vec(),
             widths: DEFAULT_WIDTHS,
-            visible: [true; COLS],
+            visible: DEFAULT_VISIBLE,
             sort: None,
             scroll: 0.0,
             hscroll: 0.0,
@@ -283,7 +294,7 @@ impl ListState {
         self.focused = on;
     }
 
-    /// Columns as they first were: order, widths, every one shown.
+    /// Columns as they first were: default order, widths and visibility.
     pub fn reset_columns(&mut self) {
         let fresh = ListState::default();
         self.order = fresh.order;
@@ -306,33 +317,45 @@ impl ListState {
     /// Restore a saved layout. One saved before "Added" existed gets it after Last Try Date. A
     /// layout that doesn't name every column exactly once is ignored.
     pub fn apply(&mut self, mut l: Layout) {
-        if l.widths.len() > COLS || l.order.iter().any(|&c| c > SAVE_TO) {
-            // Layouts saved when Source/Peers/Share ratio/Upload speed existed had Save To at 13.
-            let old_save = l.order.contains(&13);
-            l.order.retain(|&c| c <= 8 || c == 13);
+        if l.widths.len() > COLS || l.order.iter().any(|&c| c >= COLS) {
+            // Layouts saved when Source/Peers/Share ratio/Upload speed existed had Save To at 13
+            // (and Download duration at 14 if saved from upstream).
+            let save_wv = l
+                .order
+                .contains(&13)
+                .then(|| (l.widths.get(13).copied(), l.visible.get(13).copied()));
+            let dur_wv = l
+                .order
+                .contains(&14)
+                .then(|| (l.widths.get(14).copied(), l.visible.get(14).copied()));
+            l.order.retain(|&c| c <= 8 || c == 13 || c == 14);
             for c in &mut l.order {
                 if *c == 13 {
                     *c = SAVE_TO;
+                } else if *c == 14 {
+                    *c = DURATION;
                 }
             }
-            if old_save {
-                if let Some(&w) = l.widths.get(13) {
-                    l.widths[SAVE_TO] = w;
-                }
-                if let Some(&v) = l.visible.get(13) {
-                    l.visible[SAVE_TO] = v;
-                }
-            } else {
-                l.widths.truncate(SAVE_TO);
-                l.visible.truncate(SAVE_TO);
+            l.widths.truncate(SAVE_TO);
+            l.visible.truncate(SAVE_TO);
+            if let Some((w, v)) = save_wv {
+                l.widths.push(w.unwrap_or(DEFAULT_WIDTHS[SAVE_TO]));
+                l.visible.push(v.unwrap_or(DEFAULT_VISIBLE[SAVE_TO]));
+            } else if dur_wv.is_some() {
+                l.widths.push(DEFAULT_WIDTHS[SAVE_TO]);
+                l.visible.push(DEFAULT_VISIBLE[SAVE_TO]);
             }
-            l.widths.truncate(COLS);
-            l.visible.truncate(COLS);
+            if let Some((w, v)) = dur_wv {
+                l.widths.push(w.unwrap_or(DEFAULT_WIDTHS[DURATION]));
+                l.visible.push(v.unwrap_or(DEFAULT_VISIBLE[DURATION]));
+            }
             l.sort = l.sort.and_then(|(c, d)| {
                 if c <= 8 {
                     Some((c, d))
                 } else if c == 13 {
                     Some((SAVE_TO, d))
+                } else if c == 14 {
+                    Some((DURATION, d))
                 } else {
                     None
                 }
@@ -350,6 +373,16 @@ impl ListState {
         if !l.order.contains(&SAVE_TO) {
             l.order.push(SAVE_TO);
         }
+        // A layout from before "Download duration" (#2116) gets it after Time left, hidden by
+        // default, at its default width without altering any saved column.
+        if !l.order.contains(&DURATION) {
+            let at = l
+                .order
+                .iter()
+                .position(|c| *c == 4)
+                .map_or(l.order.len(), |p| p + 1);
+            l.order.insert(at, DURATION);
+        }
         let mut seen = l.order.clone();
         seen.sort_unstable();
         if seen != (0..COLS).collect::<Vec<_>>() {
@@ -358,7 +391,7 @@ impl ListState {
         self.order = l.order;
         for (c, default) in DEFAULT_WIDTHS.iter().enumerate() {
             self.widths[c] = l.widths.get(c).copied().unwrap_or(*default).max(MIN_WIDTH);
-            self.visible[c] = l.visible.get(c).copied().unwrap_or(true);
+            self.visible[c] = l.visible.get(c).copied().unwrap_or(DEFAULT_VISIBLE[c]);
         }
         // Status at IDM's 65 px, as every list was saved before it widened (#736), was never
         // made wider or narrower: the new default, fitted to the font when the list is drawn. A
@@ -1468,8 +1501,8 @@ fn widen_cjk_headers(
 fn cell_text(col: usize, s: &str) -> String {
     match col {
         0 | 7 => crate::i18n::isolate(s),
-        // Dates read left to right.
-        6 | ADDED => crate::i18n::ltr(s),
+        // Dates and compact durations (02:35) read left to right.
+        6 | ADDED | DURATION => crate::i18n::ltr(s),
         _ => s.to_owned(),
     }
 }
@@ -1826,6 +1859,11 @@ mod tests {
             format!("{LRI}Oct 29 2026 20:00:00{PDI}")
         );
         assert_eq!(cell_text(6, "Oct 29"), format!("{LRI}Oct 29{PDI}"));
+        assert_eq!(cell_text(DURATION, "02:35"), format!("{LRI}02:35{PDI}"));
+        assert_eq!(
+            cell_text(DURATION, "01:12:35"),
+            format!("{LRI}01:12:35{PDI}")
+        );
         // Interface text (a status) is laid out in the interface's direction as it is.
         assert_eq!(cell_text(3, "Complete"), "Complete");
         // A cut keeps the "..." inside the isolate: the closing mark goes, the dots follow the
@@ -1946,6 +1984,7 @@ mod tests {
         assert_eq!(TITLES[7], "Description");
         assert_eq!(TITLES[ADDED], "Added");
         assert_eq!(TITLES[SAVE_TO], "Save To");
+        assert_eq!(TITLES[DURATION], "Download duration");
     }
 
     #[test]
@@ -1978,15 +2017,58 @@ mod tests {
     fn a_layout_saved_before_save_to_gets_it_last_and_shown() {
         let mut st = ListState::default();
         st.apply(Layout {
-            order: DEFAULT_ORDER[..COLS - 1].to_vec(),
-            widths: DEFAULT_WIDTHS[..COLS - 1].to_vec(),
-            visible: vec![true; COLS - 1],
+            order: vec![0, 1, 2, 3, 4, 5, 6, ADDED, 7],
+            widths: DEFAULT_WIDTHS[..SAVE_TO].to_vec(),
+            visible: vec![true; SAVE_TO],
             sort: None,
             status_fits: None,
         });
         assert_eq!(st.order.last(), Some(&SAVE_TO));
         assert!(st.visible[SAVE_TO]);
         assert_eq!(st.widths[SAVE_TO], DEFAULT_WIDTHS[SAVE_TO]);
+        assert!(!st.visible[DURATION], "Download duration starts hidden");
+    }
+
+    #[test]
+    fn a_layout_saved_before_duration_preserves_user_config_and_hides_duration() {
+        let mut vis = vec![true; DURATION];
+        vis[6] = false;
+        vis[SAVE_TO] = false;
+        let mut widths = DEFAULT_WIDTHS[..DURATION].to_vec();
+        widths[0] = 240.0;
+        widths[4] = 88.0;
+        let custom_order = vec![0, 2, 1, 3, 5, 4, 6, ADDED, 7, SAVE_TO];
+        let mut st = ListState::default();
+        st.apply(Layout {
+            order: custom_order,
+            widths,
+            visible: vis,
+            sort: Some((2, false)),
+            status_fits: Some(false),
+        });
+        assert_eq!(
+            st.order,
+            [0, 2, 1, 3, 5, 4, DURATION, 6, ADDED, 7, SAVE_TO]
+        );
+        assert_eq!(st.widths[0], 240.0);
+        assert_eq!(st.widths[4], 88.0);
+        assert_eq!(st.widths[DURATION], DEFAULT_WIDTHS[DURATION]);
+        assert!(!st.visible[6], "user's hidden columns stay hidden");
+        assert!(!st.visible[SAVE_TO], "user's hidden columns stay hidden");
+        assert!(
+            !st.visible[DURATION],
+            "Download duration is hidden by default"
+        );
+        assert_eq!(st.sort, Some((2, false)), "user's sort stays");
+
+        // Once the user turns Download duration on, saving and reloading keeps it shown.
+        st.visible[DURATION] = true;
+        let saved = st.layout();
+        let mut reloaded = ListState::default();
+        reloaded.apply(saved);
+        assert!(reloaded.visible[DURATION]);
+        reloaded.reset_columns();
+        assert!(!reloaded.visible[DURATION]);
     }
 
     #[test]
@@ -2000,11 +2082,12 @@ mod tests {
         };
         let mut st = ListState::default();
         st.apply(old);
-        // Added after Last Try Date, Save To last.
-        assert_eq!(st.order, [0, 2, 1, 3, 4, 5, 6, ADDED, 7, SAVE_TO]);
+        // Download duration after Time left (hidden), Added after Last Try Date, Save To last.
+        assert_eq!(st.order, [0, 2, 1, 3, 4, DURATION, 5, 6, ADDED, 7, SAVE_TO]);
         assert_eq!(st.widths[0], 200.0, "the saved widths stay");
         assert_eq!(st.widths[ADDED], DEFAULT_WIDTHS[ADDED]);
         assert!(st.visible[ADDED]);
+        assert!(!st.visible[DURATION]);
         assert_eq!(st.sort, Some((2, false)));
     }
 
@@ -2015,7 +2098,7 @@ mod tests {
         let saved = |status: f32| Layout {
             order: DEFAULT_ORDER.to_vec(),
             widths: vec![
-                150.0, 20.0, 75.0, status, 75.0, 95.0, 65.0, 200.0, 145.0, 220.0,
+                150.0, 20.0, 75.0, status, 75.0, 95.0, 65.0, 200.0, 145.0, 220.0, 150.0,
             ],
             visible: vec![true; COLS],
             sort: None,
@@ -2099,6 +2182,7 @@ mod tests {
         assert_eq!(st.order, DEFAULT_ORDER.to_vec());
         assert_eq!(st.widths[0], 160.0);
         assert_eq!(st.widths[SAVE_TO], 250.0);
+        assert!(!st.visible[DURATION]);
         assert_eq!(st.sort, Some((SAVE_TO, true)));
         // A layout that names one column twice (and so misses another) is ignored whole.
         let bad = Layout {
