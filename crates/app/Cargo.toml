@@ -47,6 +47,8 @@ mdm-geo.workspace = true
 mdm-ipc.workspace = true
 # The remote control (#141): a paired phone adds and controls downloads over the local network.
 mdm-remote.workspace = true
+# The aria2-compatible RPC server (#2171): aria2's programs hand downloads to MDM.
+mdm-aria2.workspace = true
 mdm-tools.workspace = true
 open.workspace = true
 reqwest.workspace = true
@@ -174,6 +176,10 @@ tracing-subscriber.workspace = true
 mdm-labserver.workspace = true
 # help.rs link tests.
 regex = "1.13.1"
+# The aria2 RPC's test (tests/aria2_rpc.rs): JSON over HTTP, and a WebSocket client.
+futures.workspace = true
+reqwest = { workspace = true, features = ["json"] }
+tokio-tungstenite = "0.29"
 
 [lints]
 workspace = true
