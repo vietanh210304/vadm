@@ -478,6 +478,14 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.4] - 2026-11-30
+
+### Added & Fixed (Synced Non-Torrent Updates from Upstream)
+
+- **aria2-compatible JSON-RPC API (`#2171`):** Programs speaking aria2's RPC (such as AriaNg, browser add-ons, or automation scripts) can now add, pause, resume, remove, and monitor downloads in VADM over `/jsonrpc` (HTTP POST, Base64 GET, and WebSocket notifications). Configurable under **Options → Remote → aria2 RPC...** (off by default, port `6800`, secret token required; `MDM_ARIA2_*` in headless mode).
+- **TikTok 403 video cookie fix (`#2218`):** Unquote `yt-dlp`'s quoted cookie values (characters such as `/`, `+`, `=`) before sending requests so servers like TikTok no longer reject video streams with `403 Forbidden` at 0 bytes.
+
+
 ## [0.6.3] - 2026-11-30
 
 ### Added & Changed (Synced Non-Torrent Updates from PR #3 & Upstream)
