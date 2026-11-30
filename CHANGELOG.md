@@ -478,6 +478,18 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.3] - 2026-11-30
+
+### Added & Changed (Synced Non-Torrent Updates from PR #3 & Upstream)
+
+- **Send to device:** Pair another VADM desktop or phone on the local network and hand off downloads cleanly (including completed files and active addresses), right from right-click → **Send to**, **Download File Info**, **Download video**, or `vadm-cli`.
+- **Video audio track language & audio cover thumbnail:** Choose a video's audio language in **Download video**, the floating video button menu, and **Options → Regional → Videos' sound**, and embed video thumbnails as cover art in downloaded M4A, MP3, Opus, and FLAC audio files.
+- **Download duration column:** Added an optional **Download duration** column to the download list showing active downloading time (`MM:SS` / `HH:MM:SS`, hidden by default).
+- **Redirect hop cookies & certificate details:** Preserve cookies across HTTP redirect hops (`hopsTo`, `sentTo`), move MP4 faststart index once after chapter muxing, and display detailed Issuer, CN, SAN, and Validity fields (with the failing field highlighted) in **Security Alert**.
+- **Browser add-on improvements:** Floating **Download video** button now supports adaptive dark/light theme matching, dedicated placement outside the video player (with saved coordinates separated from click handling), smoother pointer dragging, plus expanded support for lightboxes, TikTok, Instagram, closed shadow roots, and written frames.
+- **Desktop & headless polish:** Added `--categories` / `MDM_CATEGORIES` support in headless mode, recovered cleanly from Windows D3D12 device loss, deferred welcome setup until window visibility, closed open menus on minimize/hide, and updated multi-language translations across app and docs.
+
+
 ## [0.6.2] - 2026-11-28
 
 ### Added & Changed (Synced Non-Torrent Updates from PR #2)

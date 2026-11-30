@@ -550,14 +550,6 @@ fn tokens_keep_to_their_kind() {
             post("api/queue", &peer, q.clone()).await.unwrap().status(),
             403
         );
-        let t = c
-            .post(format!("{}api/torrent", mdm1.base))
-            .bearer_auth(&peer)
-            .body("d4:infoe")
-            .send()
-            .await
-            .unwrap();
-        assert_eq!(t.status(), 403);
         // A browser: list, act, queue, add (an address alone); never about or a file.
         assert_eq!(get("api/list", &browser).await.unwrap().status(), 200);
         assert_eq!(get("api/about", &browser).await.unwrap().status(), 403);

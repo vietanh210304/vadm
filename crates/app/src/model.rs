@@ -1142,17 +1142,6 @@ impl Live {
             active_at_us: Some(awake_us()),
         }
     }
-
-    /// A completed torrent started to seed: runs in the session without counting as download time.
-    pub fn seeding(dl: Job, downloaded: u64) -> Self {
-        Live {
-            dl: std::sync::Arc::new(dl),
-            seen: 0,
-            addressed: false,
-            speed: Speed::new(Instant::now(), downloaded),
-            active_at_us: None,
-        }
-    }
 }
 
 /// Add whole milliseconds since `*active_at_us` to `*total`, keeping sub-ms remainder.

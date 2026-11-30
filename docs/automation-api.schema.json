@@ -879,7 +879,7 @@
               "type": "null"
             }
           ],
-          "description": "Send to device (#2141, `misterdownloadmanager-cli devices`, `pair-with`, `send`,\n`unpair`; automation API): the MDMs this one sends to, pairing with one, sending\ndownloads to one, unpairing ([`api::DevicesAnswer`])."
+          "description": "Send to device (#2141, `vadm-cli devices`, `pair-with`, `send`,\n`unpair`; automation API): the MDMs this one sends to, pairing with one, sending\ndownloads to one, unpairing ([`api::DevicesAnswer`])."
         },
         "show": {
           "default": null,

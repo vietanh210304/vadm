@@ -6984,10 +6984,7 @@ impl App {
             None => self.start(id, false),
         }
         self.dirty = true;
-        line(&AddAnswer {
-            id: Some(id),
-            pending: false,
-        })
+        line(&AddAnswer { id: Some(id) })
     }
 
     /// Right-click → Send to's entries (#2141): each paired MDM, and Pair a device... at the end.
@@ -7296,10 +7293,7 @@ impl App {
                     ));
                 }
                 self.dirty = true;
-                line(&AddAnswer {
-                    id: Some(id),
-                    pending: false,
-                })
+                line(&AddAnswer { id: Some(id) })
             }
         }
     }
@@ -18719,51 +18713,5 @@ mod duration_column_tests {
         );
         app.stop(1);
         until(&mut app, |i| i.live.is_none());
-    }
-
-    /// #2116: a completed torrent started again to seed does not increase its download duration.
-    #[test]
-    fn seeding_a_completed_torrent_does_not_increase_duration() {
-        let rt = runtime();
-        let dir = tempfile::tempdir().unwrap();
-        let mut item = Item::new(
-            1,
-            "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=seed"
-                .parse()
-                .unwrap(),
-            dir.path().join("seed"),
-            Category::Torrents,
-        );
-        item.size = Some(1024);
-        item.downloaded = 1024;
-        item.status = Status::Complete;
-        item.active_ms = Some(42_000);
-        item.torrent = Some(crate::torrents::TorrentSpec {
-            hash: "0123456789abcdef0123456789abcdef01234567".into(),
-            files: None,
-            folder: dir.path().join("seed"),
-            create_subfolder: true,
-            ownership: None,
-            uploaded: 0,
-            seeded_secs: 0,
-            peers: 0,
-            up_speed: 0.0,
-            upload_limit: None,
-            in_order: false,
-            ends_first: true,
-            public_list: 0,
-        });
-        let mut app = app_with(rt, vec![item]);
-        let ctx = egui::Context::default();
-        // Exercise the real start_torrent path on an already-complete torrent.
-        app.start_torrent(1, false);
-        assert!(get(&app, 1).live.is_some());
-        std::thread::sleep(Duration::from_millis(40));
-        app.poll(&ctx);
-        app.item(1).unwrap().freeze_active(model::awake_us());
-        assert_eq!(get(&app, 1).active_ms(), Some(42_000));
-        app.stop(1);
-        until(&mut app, |i| i.live.is_none());
-        assert_eq!(get(&app, 1).active_ms(), Some(42_000));
     }
 }
