@@ -1551,7 +1551,7 @@ pub fn own_net() -> mdm_engine::Options {
 mod tests {
     use std::path::Path;
 
-    /// #1776: `the_public_tracker_list` removed.
+    // #1776: `the_public_tracker_list` removed.
 
     /// #1966: a settings file from before has only the bool (shown normally, never minimized);
     /// the choice of three is saved as it was made.
