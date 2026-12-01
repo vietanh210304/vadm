@@ -9933,3 +9933,23 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/સેકન્ડ
+#. text in the download list (sizes, speeds, status)
+#. a video download's status once every byte is in, during the video tool's last steps
+#, machine
+	Finishing…	પૂર્ણ થઈ રહ્યું છે…
+#. text in the download list (sizes, speeds, status)
+#. a video download's status while the video tool reads its page, before any byte comes
+#, machine
+	Getting the video…	વિડિઓ મેળવી રહ્યું છે…
+#. text in the download list (sizes, speeds, status)
+#. status while MDM downloads and checks the video tool (yt-dlp), once, on its first use
+#, machine
+	Installing the video tool…	વિડિઓ ટૂલ ઇન્સ્ટોલ કરી રહ્યું છે…
+#. text in the download list (sizes, speeds, status)
+#. a video download's status while its picture and sound are joined into one file
+#, machine
+	Merging…	મર્જ કરી રહ્યું છે…
+#. text in the Download video window
+#. the Download video window: the site's page came cut short or the connection dropped while yt-dlp read it (asked twice already)
+#, machine
+	The site stopped sending the page partway through. Check the connection and look the page up again in a moment.	સાઇટે પેજને અધવચ્ચેથી મોકલવાનું બંધ કરી દીધું. કનેક્શન તપાસો અને થોડીવારમાં ફરીથી પેજ જુઓ.

@@ -478,6 +478,15 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.5] - 2026-12-01
+
+### Added & Fixed (Synced Non-Torrent Updates from Upstream)
+
+- **Reuse Download video look-up & stage tracking (`#2201`, `#2215`):** A download chosen from the **Download video** window now reuses that window's `yt-dlp` look-up (`InfoSlot` / `Preloaded`) on its first run instead of reading the video page a second time, and video progress exposes explicit download stages (`GettingVideo`, `Downloading`, `Merging`, `Finishing`).
+- **Plain `yt-dlp` errors & cut-short look-up retry (`#2205`, `#2215`):** Video look-ups interrupted partway through (`IncompleteRead` or connection resets) are automatically retried once and explain connection interruptions cleanly; sign-in prompts are detected across additional `yt-dlp` phrasings, and raw tool errors strip command-line-only advice (`--cookies`, issue tracker URLs).
+- **CI scope guard (`#2268`):** Added `tools/contributors.py` to CI `paths-ignore` and `tools/security/tests/test_ci_paths.py` so website-only helper changes do not trigger desktop builds.
+
+
 ## [0.6.4] - 2026-11-30
 
 ### Added & Fixed (Synced Non-Torrent Updates from Upstream)

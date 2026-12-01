@@ -9938,3 +9938,7 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/තත්
+#. text in the Download video window
+#. the Download video window: the site's page came cut short or the connection dropped while yt-dlp read it (asked twice already)
+#, machine
+	The site stopped sending the page partway through. Check the connection and look the page up again in a moment.	අඩවිය පිටුවේ කොටසක් යැවීම නතර කළේය. සම්බන්ධතාවය පරීක්ෂා කර මොහොතකින් නැවත පිටුව සොයන්න.
