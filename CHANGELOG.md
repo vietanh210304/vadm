@@ -478,6 +478,14 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.6] - 2026-12-02
+
+### Fixed (Synced Non-Torrent Updates from Upstream)
+
+- **Preserve `Referer` header across HTTP redirects (`#2159`):** A custom or browser-supplied `Referer` header stays intact across same-host and cross-host HTTP redirects instead of being overwritten with the redirecting URL.
+- **macOS system regional settings (`#2239`):** **Options → Regional** reads macOS's native date order, 12/24-hour clock format, and first day of the week via Core Foundation when set to follow the system.
+
+
 ## [0.6.5] - 2026-12-01
 
 ### Added & Fixed (Synced Non-Torrent Updates from Upstream)
