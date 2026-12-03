@@ -678,10 +678,10 @@
     }
   },
   "popup_act_resume": {
-    "message": "恢复"
+    "message": "续传"
   },
   "popup_act_resume_named": {
-    "message": "恢复 $file$",
+    "message": "续传 $file$",
     "placeholders": {
       "file": {
         "content": "$1",
@@ -840,7 +840,7 @@
     "message": "视频上的下载按钮"
   },
   "popup_video_reset_sub": {
-    "message": "您移动它的位置，以及其菜单的筛选器，在每个网站上"
+    "message": "每个网站上您把它移到的位置，以及其菜单的筛选器"
   },
   "popup_video_reset": {
     "message": "重置"
