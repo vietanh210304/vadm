@@ -329,6 +329,10 @@ pub struct Settings {
     /// closing quits). On by default, for existing lists too, in every copy. Only where a tray
     /// shows MDM's icon.
     pub close_to_tray: bool,
+    /// General (macOS): "Hide the Dock icon when closing the main window": hidden to the menu
+    /// bar, MDM leaves the Dock too, while the menu bar shows its icon. Off by default (#1125:
+    /// the Dock icon is the way back when the menu bar's icon is hidden or off).
+    pub hide_dock_on_close: bool,
     /// General: "Show downloads when the notification area icon is clicked" (#1365): a click on
     /// the icon shows the downloads panel (traypanel.rs), a double click the window; unticked,
     /// the click shows the window again or hides it there, as before. Ticked for a new list; a
@@ -687,6 +691,7 @@ impl Default for Settings {
             minimize_to_tray: true,
             tray_panel: true,
             close_to_tray: true,
+            hide_dock_on_close: false,
             keep_private_downloads: true,
             private_notice_shown: false,
             show_hide_hotkey: String::new(),
@@ -1558,6 +1563,20 @@ mod tests {
     use std::path::Path;
 
     // #1776: `the_public_tracker_list` removed.
+
+    #[test]
+    fn older_preferences_keep_the_dock_visible() {
+        use super::Settings;
+        let old: Settings = serde_json::from_str("{}").unwrap();
+        assert!(!old.hide_dock_on_close);
+        let custom: Settings = serde_json::from_value(serde_json::json!({
+            "hide_dock_on_close": true
+        }))
+        .unwrap();
+        assert!(custom.hide_dock_on_close);
+        let saved = serde_json::to_value(&custom).unwrap();
+        assert_eq!(custom, serde_json::from_value(saved).unwrap());
+    }
 
     /// #1966: a settings file from before has only the bool (shown normally, never minimized);
     /// the choice of three is saved as it was made.

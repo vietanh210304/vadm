@@ -8402,7 +8402,7 @@ unit	{n} MB	{n} ميغابايت
 #. unit after a number in the download list (sizes, speeds, status)
 #. {n} = a number (keep the braces as they are)
 unit	{n} MB/sec	{n} ميغابايت/ثانية
-#. text in the Download video window
-#. the Download video window: the site's page came cut short or the connection dropped while yt-dlp read it (asked twice already)
-#, machine
 	The site stopped sending the page partway through. Check the connection and look the page up again in a moment.	توقف الموقع عن إرسال جزء الصفحة في المنتصف. تحقق من الاتصال وابحث عن الصفحة مرة أخرى بعد قليل.
+#. General checkbox on macOS: closing the main window also hides its Dock icon; downloads continue in the menu bar
+#, machine
+	Hide the Dock icon when closing the main window	إخفاء أيقونة Dock عند إغلاق النافذة الرئيسية
