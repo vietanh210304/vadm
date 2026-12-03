@@ -1899,7 +1899,7 @@
 #. text in the Download video window
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Downloading and verifying ffmpeg (about 80 MB)...	ffmpeg (लगभग 80 MB) डाउनलोड र प्रमाणित गर्दै...
+	Downloading and verifying ffmpeg (about 7 MB)...	ffmpeg (लगभग 7 MB) डाउनलोड र प्रमाणित गर्दै...
 #. text in gallerydlg.rs
 #. the trailing ... means it is still going on: keep it
 #, machine
@@ -5954,7 +5954,7 @@
 	The archive was moved to the Trash	सङ्ग्रहलाई ट्र्यासमा सारियो
 #. text in the Download video window
 #, machine
-	The best qualities, MP3, Opus and FLAC need ffmpeg (about 80 MB).	उत्तम गुणस्तर, MP3, Opus र FLAC का लागि ffmpeg (लगभग 80 MB) चाहिन्छ।
+	The best qualities, MP3, Opus and FLAC need ffmpeg (about 7 MB).	उत्तम गुणस्तर, MP3, Opus र FLAC का लागि ffmpeg (लगभग 7 MB) चाहिन्छ।
 #. text in the Download video window
 #. in Download video, on macOS and Linux (no button: the system installs it)
 #, machine
