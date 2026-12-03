@@ -478,6 +478,13 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.7] - 2026-12-03
+
+### Changed (Synced Non-Torrent Updates from Upstream)
+
+- **Slim VADM Windows `ffmpeg` build (`#2316`, `#2347`):** On Windows, VADM now builds and ships its own slim `ffmpeg` (only the codecs, containers, and filters used for video/audio merging, MP3/Opus/FLAC conversion, exact cuts, subtitles, chapters, and covers) — about **7 MB** to download instead of 77 MB (~18 MB on disk instead of 175 MB), with support for x64, ARM64, and 32-bit Windows, signed in `ffmpeg-builds.txt` alongside BtbN fallback builds.
+
+
 ## [0.6.6] - 2026-12-02
 
 ### Fixed (Synced Non-Torrent Updates from Upstream)
