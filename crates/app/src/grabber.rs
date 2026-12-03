@@ -24,7 +24,8 @@ use std::sync::{Arc, Mutex};
 use egui::{Pos2, Rect, Ui, pos2, vec2};
 use url::Url;
 
-use crate::dialogs::{Outcome, window};
+use crate::chrome::{MenuEntry, MenuKind, PopupResult};
+use crate::dialogs::Outcome;
 use crate::model::Category;
 use crate::transfer::Imported;
 use crate::winui::{self, ButtonKind, LIGHT_BG, LIGHT_TEXT, fill_l as fill, r, text};
@@ -251,7 +252,7 @@ pub struct Picked {
 }
 
 /// What a row of the list is.
-#[derive(Clone, Copy, PartialEq, Debug)]
+#[derive(Clone, Copy, PartialEq, Eq, Hash, Debug)]
 enum Row {
     Pkg(usize),
     Link(usize),
@@ -298,16 +299,33 @@ pub struct Grabber {
     origins: std::collections::HashMap<Origin, usize>,
     /// `model::categories_changed` when the links' categories were worked out.
     categories: u64,
+    /// The rows picked with Ctrl / Shift (#715), and the row a Shift-click counts from; the
+    /// focused row alone when none is.
+    marked: std::collections::HashSet<Row>,
+    anchor: Option<Row>,
+    /// The picked rows' right-click menu (Check, Uncheck), open at this point.
+    menu: Option<Pos2>,
+    /// The window's client as the user sized it (#714): what it opens with next time.
+    pub size: [f32; 2],
 }
 
+/// The window's least client on a desktop: the size it was laid out for (#714 lets it grow).
+pub const LEAST: [f32; 2] = [640.0, BUTTONS_Y + 30.0];
+
 impl Grabber {
+    /// `size`: the window's client as last left (`None`: its least, [`LEAST`]).
     pub fn new(
         downloads: PathBuf,
         dirs: Vec<(String, String)>,
         hide_pages: bool,
         delete_default: bool,
+        size: Option<[f32; 2]>,
     ) -> Self {
         Grabber {
+            marked: Default::default(),
+            anchor: None,
+            menu: None,
+            size: size.unwrap_or(LEAST),
             packages: Vec::new(),
             links: Vec::new(),
             source: String::new(),
@@ -832,14 +850,24 @@ impl Grabber {
         if self.links.iter().any(|l| l.state == LinkState::Checking) {
             ctx.request_repaint_after(std::time::Duration::from_millis(250));
         }
-        let out = window(
+        // Sized by the user (#714): the list takes what the window gains.
+        let start = self.size;
+        let out = crate::dialogs::sizable_window(
             ctx,
             "grabber",
             "Link grabber",
-            [640.0, BUTTONS_Y + 30.0],
+            LEAST,
+            start,
             true,
             LIGHT_BG(),
-            |ui, o| self.body(ui, o),
+            |ui, o, size| {
+                // Maximized, it is still left at the size it was given (as Windows restores
+                // it).
+                if ui.ctx().input(|i| i.viewport().maximized) != Some(true) {
+                    self.size = size;
+                }
+                self.body(ui, o, size[0], (size[1] - LEAST[1]).max(0.0))
+            },
         );
         match out {
             Outcome::Open => Outcome::Open,
@@ -848,7 +876,11 @@ impl Grabber {
         }
     }
 
-    fn body(&mut self, ui: &mut Ui, o: Pos2) -> Outcome<bool> {
+    /// The window's layout, `w` points wide (as the user sized it, #714)
+    /// and `dh` taller than its least: the list takes what it gains; the rows under it move down
+    /// with the window's bottom, and their right ends with its right edge.
+    fn body(&mut self, ui: &mut Ui, o: Pos2, w: f32, dh: f32) -> Outcome<bool> {
+        let w = w.max(LEAST[0]);
         let p = ui.painter().clone();
         // Ctrl+V: the addresses in the pasted text, as Import finds them in a file.
         let pasted: Option<String> = ui.input(|i| {
@@ -876,14 +908,16 @@ impl Grabber {
             o.y + 20.0,
             &line,
             LIGHT_TEXT(),
-            o.x + 629.0,
+            o.x + w - 11.0,
             "grabber-source",
         );
         self.list(
             ui,
-            Rect::from_min_size(o + vec2(11.0, 30.0), vec2(618.0, 236.0)),
+            Rect::from_min_size(o + vec2(11.0, 30.0), vec2(w - 22.0, 236.0 + dh)),
         );
 
+        // Everything under the list, as far down as the list grew.
+        let o = o + vec2(0.0, dh);
         // Under the list: Hide web pages and, under it, Hide images located on this web page;
         // the count; Check all / Uncheck all.
         let mut hide = self.hide_pages;
@@ -914,11 +948,23 @@ impl Grabber {
         );
         // After the first check box's caption, however long it is in this language.
         let after = 11.0 + 18.0 + winui::text_width(&p, crate::i18n::t("Hide web pages")) + 24.0;
-        text(&p, o.x + after, o.y + 288.0, &count, LIGHT_TEXT());
+        let buttons_w = winui::button_width(&p, "Check all", 73.0)
+            + winui::button_width(&p, "Uncheck all", 73.0)
+            + 8.0;
+        winui::fit(
+            ui,
+            &p,
+            o.x + after,
+            o.y + 288.0,
+            &count,
+            LIGHT_TEXT(),
+            o.x + w - 11.0 - buttons_w - 8.0,
+            "grabber-count",
+        );
         let picks = winui::buttons_light_right(
             ui,
             o,
-            629.0,
+            w - 11.0,
             296.0,
             &[
                 // i18n: Link grabber button (IDM's): tick every link
@@ -937,7 +983,7 @@ impl Grabber {
             self.links.iter_mut().for_each(|l| l.on = false);
         }
 
-        self.package_box(ui, o);
+        self.package_box(ui, o, w);
 
         let any = ticked > 0;
         let kind = |default: bool| match (any, default) {
@@ -945,19 +991,14 @@ impl Grabber {
             (true, true) => ButtonKind::Default,
             (true, false) => ButtonKind::Normal,
         };
-        let row = winui::buttons_light_right(
-            ui,
-            o,
-            629.0,
-            BUTTONS_Y,
-            &[
-                // i18n: Link grabber button: add the ticked links to the download queue without starting them (IDM's OK)
-                (crate::i18n::mark("Add to queue"), kind(false)),
-                // i18n: Link grabber button: download the ticked links now
-                (crate::i18n::mark("Start"), kind(true)),
-                (crate::i18n::mark("Cancel"), ButtonKind::Normal),
-            ],
-        );
+        let buttons = [
+            // i18n: Link grabber button: add the ticked links to the download queue without starting them (IDM's OK)
+            (crate::i18n::mark("Add to queue"), kind(false)),
+            // i18n: Link grabber button: download the ticked links now
+            (crate::i18n::mark("Start"), kind(true)),
+            (crate::i18n::mark("Cancel"), ButtonKind::Normal),
+        ];
+        let row = winui::buttons_light_right(ui, o, w - 11.0, BUTTONS_Y, &buttons);
         let (later, start, cancel) = (row[0].clicked(), row[1].clicked(), row[2].clicked());
         if cancel || winui::escape_pressed(ui) {
             Outcome::Closed
@@ -1045,6 +1086,17 @@ impl Grabber {
         }
         let view = self.view();
         let rows = &view.rows;
+        // The picked rows (#715) that still show (a package closed, web pages hidden: theirs
+        // go); none, the focused row.
+        if !self.marked.is_empty() {
+            let here: std::collections::HashSet<Row> = rows.iter().copied().collect();
+            self.marked.retain(|r| here.contains(r));
+        }
+        if self.marked.is_empty()
+            && let Some(s) = self.rows.selected.filter(|s| *s < rows.len())
+        {
+            self.marked.insert(rows[s]);
+        }
         // i18n: what a screen reader calls Link grabber's list
         self.rows.name = crate::i18n::t("Links");
         let mut toggle_link = None;
@@ -1063,6 +1115,18 @@ impl Grabber {
                 &mut st,
                 |ui, clip, k, row, look| {
                     let top = row.top();
+                    // Painted as selected exactly when picked: Ctrl / Shift picks too, and not
+                    // the focused row a Ctrl-click dropped.
+                    let picked = this.marked.contains(&rows[k]);
+                    if picked && !look.selected {
+                        clip.rect_filled(winui::rect(row), 0.0, winui::ROW_SELECTED());
+                        look.ink = winui::SELECTION_TEXT();
+                        look.selected = true;
+                    } else if look.selected && !picked {
+                        clip.rect_filled(winui::rect(row), 0.0, winui::FIELD());
+                        look.ink = winui::TEXT();
+                        look.selected = false;
+                    }
                     match rows[k] {
                         Row::Pkg(n) => {
                             let pk = &packages[n];
@@ -1223,7 +1287,98 @@ impl Grabber {
         };
         let (ev, st) = ev;
         self.rows = st;
-        if let Some(k) = ev.space.or(ev.double_clicked) {
+        // Ctrl-click adds or drops a row, Shift-click (and Shift with the arrows) picks a run,
+        // Ctrl+A picks them all (#715), as in the download list.
+        // As the click had them, even in a slow frame (#1734).
+        let mods = crate::list::click_modifiers(ui);
+        if let Some(k) = ev.clicked.or(ev.picked.filter(|_| ev.context.is_none())) {
+            let at = rows[k];
+            if mods.shift {
+                let a = self
+                    .anchor
+                    .and_then(|a| rows.iter().position(|r| *r == a))
+                    .unwrap_or(k);
+                self.marked = rows[a.min(k)..=a.max(k)].iter().copied().collect();
+            } else if mods.command && ev.clicked.is_some() {
+                if !self.marked.remove(&at) {
+                    self.marked.insert(at);
+                }
+                self.anchor = Some(at);
+            } else {
+                self.marked = [at].into();
+                self.anchor = Some(at);
+            }
+        }
+        if ev.focused && ui.input_mut(|i| i.consume_key(egui::Modifiers::COMMAND, egui::Key::A)) {
+            self.marked = rows.iter().copied().collect();
+        }
+        // A right-click on a row that isn't picked picks it alone; the menu acts on the picked.
+        if let Some((k, at)) = ev.context {
+            if !self.marked.contains(&rows[k]) {
+                self.marked = [rows[k]].into();
+                self.anchor = Some(rows[k]);
+            }
+            self.menu = Some(at);
+        }
+        // The same menu from the keys (the Menu key, Shift+F10), under the focused row.
+        if ev.focused
+            && self.menu.is_none()
+            && let Some(s) = self.rows.selected.filter(|s| *s < rows.len())
+            && ui.input_mut(|i| {
+                i.consume_key(egui::Modifiers::SHIFT, egui::Key::F10)
+                    || i.consume_key(egui::Modifiers::NONE, egui::Key::Menu)
+            })
+        {
+            let top = body.top() + s.saturating_sub(self.rows.first) as f32 * ROW;
+            let under = winui::rect(Rect::from_min_size(
+                pos2(body.left() + 40.0, top),
+                vec2(1.0, ROW),
+            ));
+            self.menu = Some(if winui::rtl() {
+                under.right_bottom()
+            } else {
+                under.left_bottom()
+            });
+        }
+        // Tick (true) or untick every picked row: Space on one of them, or the menu.
+        let mut group = None;
+        if let Some(at) = self.menu {
+            let any = !self.marked.is_empty();
+            // i18n: Link grabber, right-click menu of the highlighted rows: tick them (their links will be downloaded)
+            let check = crate::i18n::mark("&Check");
+            // i18n: Link grabber, right-click menu of the highlighted rows: untick them (their links will be left out)
+            let uncheck = crate::i18n::mark("&Uncheck");
+            let entries = [
+                MenuEntry::Item(check, true, any, false),
+                MenuEntry::Item(uncheck, false, any, false),
+            ];
+            match crate::chrome::popup(
+                ui.ctx(),
+                MenuKind::Context,
+                "grabber-menu",
+                at,
+                &entries,
+                &|_| None,
+            ) {
+                PopupResult::Open | PopupResult::Neighbor(_) => {}
+                PopupResult::Chosen(on) => {
+                    group = Some(on);
+                    self.menu = None;
+                }
+                PopupResult::Dismissed => self.menu = None,
+            }
+        }
+        let space_on_picked = ev
+            .space
+            .is_some_and(|k| self.marked.len() > 1 && self.marked.contains(&rows[k]));
+        if space_on_picked {
+            // All ticked: untick them; else tick them all (as a package's box does its links).
+            let all = self.marked.iter().all(|r| match *r {
+                Row::Pkg(n) => view.packages[n].on == view.packages[n].links,
+                Row::Link(i) => self.links[i].on,
+            });
+            group = Some(!all);
+        } else if let Some(k) = ev.space.or(ev.double_clicked) {
             match rows[k] {
                 Row::Pkg(n) if ev.double_clicked == Some(k) => flip = Some(n),
                 Row::Pkg(n) => toggle_pkg = Some(n),
@@ -1264,10 +1419,38 @@ impl Grabber {
         if let Some(i) = toggle_link {
             self.links[i].on = !self.links[i].on;
         }
+        if let Some(on) = group {
+            self.tick_marked(on);
+        }
     }
 
-    /// The selected package's name, folder, password and what happens to its archives.
-    fn package_box(&mut self, ui: &mut Ui, o: Pos2) {
+    /// Ticks (`on`) or unticks the picked rows (#715): a package's links that show, as its own
+    /// box does, and each link.
+    fn tick_marked(&mut self, on: bool) {
+        let packages: std::collections::HashSet<usize> = self
+            .marked
+            .iter()
+            .filter_map(|r| match *r {
+                Row::Pkg(n) => Some(n),
+                Row::Link(_) => None,
+            })
+            .collect();
+        let (pages, images) = (self.hide_pages, self.hide_images);
+        for (i, l) in self.links.iter_mut().enumerate() {
+            let in_package = packages.contains(&l.pkg) && !l.hidden(pages, images);
+            if in_package || self.marked.contains(&Row::Link(i)) {
+                l.on = on;
+            }
+        }
+    }
+
+    /// The selected package's name, folder, password and what happens to its archives, in a
+    /// window `w` points wide (#714: its boxes take what it has beyond its least).
+    fn package_box(&mut self, ui: &mut Ui, o: Pos2, w: f32) {
+        // The fields' right edge (the box's, less its padding).
+        let right = w - 19.0;
+        // What the desktop's window has beyond its least: the password's half of it.
+        let dw = (w - LEAST[0]).max(0.0);
         let p = ui.painter().clone();
         // A package has a row when some of its links show.
         let shown = self.shown();
@@ -1281,7 +1464,7 @@ impl Grabber {
         let cw = winui::text_width(&p, caption);
         winui::group_box(
             &p,
-            r(o, 11.0, 330.0, 618.0, 106.0),
+            r(o, 11.0, 330.0, w - 22.0, 106.0),
             Some((o.x + 18.0, o.x + 22.0 + cw)),
         );
         text(&p, o.x + 20.0, o.y + 334.0, caption, LIGHT_TEXT());
@@ -1338,8 +1521,8 @@ impl Grabber {
         };
         // Row 1: the name, then the password.
         label(ui, 21.0, 360.0, name_label, bx - 4.0);
-        let pw_x = 340.0;
-        let pbx = (pw_x + wide(pw_label) + 8.0).min(470.0);
+        let pw_x = 340.0 + dw / 2.0;
+        let pbx = (pw_x + wide(pw_label) + 8.0).min(470.0 + dw / 2.0);
         let named = winui::edit_light(
             ui,
             r(o, bx, 345.0, pw_x - 12.0 - bx, 23.0),
@@ -1348,7 +1531,7 @@ impl Grabber {
             false,
         );
         label(ui, pw_x, 360.0, pw_label, pbx - 4.0);
-        let pw = winui::password_light(ui, r(o, pbx, 345.0, 621.0 - pbx, 23.0), password, enabled);
+        let pw = winui::password_light(ui, r(o, pbx, 345.0, right - pbx, 23.0), password, enabled);
         // i18n: what a screen reader calls Link grabber's password box
         let pw_name = crate::i18n::t("Archive password");
         ui.ctx().accesskit_node_builder(pw.id, |n| {
@@ -1363,7 +1546,7 @@ impl Grabber {
         let bw = winui::button_width(&p, "Browse", 73.0);
         let typed = winui::edit_light(
             ui,
-            r(o, bx, 376.0, 621.0 - bw - 8.0 - bx, 23.0),
+            r(o, bx, 376.0, right - bw - 8.0 - bx, 23.0),
             folder,
             enabled,
             false,
@@ -1381,13 +1564,13 @@ impl Grabber {
                 o.y + 391.0,
                 each,
                 winui::MUTED(),
-                o.x + 621.0 - bw - 12.0,
+                o.x + right - bw - 12.0,
                 "grabber-each",
             );
         }
         let browse = winui::button_light(
             ui,
-            r(o, 621.0 - bw, 377.0, bw, 21.0),
+            r(o, right - bw, 377.0, bw, 21.0),
             "Browse",
             if enabled {
                 ButtonKind::Normal
@@ -1739,7 +1922,61 @@ mod tests {
     }
 
     fn grabber() -> Grabber {
-        Grabber::new(PathBuf::from("D:\\dl"), Vec::new(), true, false)
+        Grabber::new(PathBuf::from("D:\\dl"), Vec::new(), true, false, None)
+    }
+
+    /// #715: the highlighted rows are ticked or unticked together, the rest left as they are; a
+    /// highlighted package's row takes its links, as its own box does.
+    #[test]
+    fn highlighted_rows_are_ticked_together() {
+        let mut g = grabber();
+        g.add(
+            vec![
+                link("https://dl.example.com/holiday.part1.rar", None),
+                link("https://dl.example.com/holiday.part2.rar", None),
+                link("https://files.example.org/a.bin", None),
+                link("https://files.example.org/b.bin", None),
+                link("https://files.example.org/c.bin", None),
+            ],
+            String::new(),
+            |_| false,
+        );
+        assert!(g.links.iter().all(|l| l.on));
+        let at = |g: &Grabber, name: &str| g.links.iter().position(|l| l.name == name).unwrap();
+        let (a, c) = (at(&g, "a.bin"), at(&g, "c.bin"));
+        g.marked = [Row::Link(a), Row::Link(c)].into();
+        g.tick_marked(false);
+        let on: Vec<&str> = g
+            .links
+            .iter()
+            .filter(|l| l.on)
+            .map(|l| l.name.as_str())
+            .collect();
+        assert_eq!(on, ["holiday.part1.rar", "holiday.part2.rar", "b.bin"]);
+
+        // The volumes' package, highlighted with one of the unticked links.
+        let volumes = g.links[at(&g, "holiday.part1.rar")].pkg;
+        assert_ne!(
+            volumes, g.links[a].pkg,
+            "the volumes are a package of their own"
+        );
+        g.marked = [Row::Pkg(volumes), Row::Link(a)].into();
+        g.tick_marked(false);
+        let on: Vec<&str> = g
+            .links
+            .iter()
+            .filter(|l| l.on)
+            .map(|l| l.name.as_str())
+            .collect();
+        assert_eq!(on, ["b.bin"]);
+        g.tick_marked(true);
+        let off: Vec<&str> = g
+            .links
+            .iter()
+            .filter(|l| !l.on)
+            .map(|l| l.name.as_str())
+            .collect();
+        assert_eq!(off, ["c.bin"], "only the highlighted rows changed");
     }
 
     #[test]
