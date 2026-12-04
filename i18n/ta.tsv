@@ -617,6 +617,10 @@
 #. window title: the addresses whose downloads stay with the browser
 #, machine
 	Addresses left to the browser	உலாவியில் விடப்பட்ட முகவரிகள்
+#. text in categories.rs
+#. hint under the category window's Sites box; keep a.com *.a.com as they are
+#, machine
+	Addresses separated by spaces, for example a.com *.a.com; empty takes files from every site	முகவரிகள் இடைவெளியால் பிரிக்கப்படுகின்றன, உதாரணமாக a.com *.a.com; காலியாக விட்டால் அனைத்து தளங்களிலிருந்தும் கோப்புகளை எடுக்கிறது.
 #. text in extension.rs
 #. a check of Test browser integration (Options → General)
 #, machine
@@ -5480,6 +5484,10 @@
 #. Allowed certificates window: explanation
 #, machine
 	Sites whose security certificate you chose to trust. Each entry is pinned to that certificate's SHA-256 fingerprint.	நீங்கள் நம்பத் தேர்ந்தெடுத்த பாதுகாப்புச் சான்றிதழ்களைக் கொண்ட தளங்கள். ஒவ்வொரு உள்ளீடும் அந்தச் சான்றிதழின் SHA-256 கைரேகையுடன் இணைக்கப்பட்டுள்ளது.
+#. text in categories.rs
+#. label in the category window: the web sites a category takes files from
+#, machine
+	Sites:	தளங்கள்:
 #. text in the Link grabber window; text in a download's progress window; text in the Scheduler window; text in the Add torrent window
 #. column title: the file's size
 #. column title: file size

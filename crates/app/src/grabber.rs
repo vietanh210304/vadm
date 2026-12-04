@@ -217,6 +217,12 @@ impl Link {
     }
 }
 
+/// A link's category: by its name and its site (#385: the page it was found on, else its own
+/// address's host).
+fn category_of(name: &str, url: &Url, referer: Option<&str>) -> Category {
+    let host = crate::model::site_host(None, referer, url.as_str());
+    Category::of_site(name, host.as_deref())
+}
 type Check = Arc<Mutex<Option<Result<mdm_engine::ProbeInfo, LinkState>>>>;
 
 /// A page's links (a folder's, a package's files) as they were read.
@@ -439,12 +445,13 @@ impl Grabber {
             let folder = is_listing(&url);
             let listed = d.size.is_some() || folder;
             let unticked = d.unticked;
+            let category = category_of(&name, &url, d.referer.as_deref());
             self.links.push(Link {
                 size: d.size,
                 found: d,
                 url,
                 pkg,
-                category: Category::of(&name),
+                category,
                 name,
                 state: if listed {
                     LinkState::Online
@@ -606,7 +613,7 @@ impl Grabber {
         }
         self.categories = now;
         for l in &mut self.links {
-            l.category = Category::of(&l.name);
+            l.category = category_of(&l.name, &l.url, l.found.referer.as_deref());
         }
         let all: Vec<usize> = (0..self.packages.len()).collect();
         self.settle(&all);
@@ -779,7 +786,7 @@ impl Grabber {
                     l.size = info.size;
                     let named = mdm_engine::naming::sanitize(&info.file_name);
                     if l.found.name.is_none() && !named.is_empty() && named != l.name {
-                        l.category = Category::of(&named);
+                        l.category = category_of(&named, &l.url, l.found.referer.as_deref());
                         l.name = named;
                         moved.push(l.pkg);
                     }

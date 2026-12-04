@@ -612,6 +612,10 @@
 #. window title: the addresses whose downloads stay with the browser
 #, machine
 	Addresses left to the browser	Браузерга калдырылган адреслар
+#. text in categories.rs
+#. hint under the category window's Sites box; keep a.com *.a.com as they are
+#, machine
+	Addresses separated by spaces, for example a.com *.a.com; empty takes files from every site	Адреслар бушлыклар белән аерылган, мәсәлән a.com *.a.com; буш булса, файллар һәр сайттан ала
 #. text in extension.rs
 #. a check of Test browser integration (Options → General)
 #, machine
@@ -5470,6 +5474,10 @@
 #. Allowed certificates window: explanation
 #, machine
 	Sites whose security certificate you chose to trust. Each entry is pinned to that certificate's SHA-256 fingerprint.	Сезнең куркынычсызлык сертификатына ышанган сайтлар. Һәр язма шул сертификатның SHA-256 бармак эзенә беркетелгән.
+#. text in categories.rs
+#. label in the category window: the web sites a category takes files from
+#, machine
+	Sites:	Сайтлар:
 #. text in the Link grabber window; text in a download's progress window; text in the Scheduler window; text in the Add torrent window
 #. column title: the file's size
 #. column title: file size
