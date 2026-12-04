@@ -4319,10 +4319,8 @@ impl App {
             item.rename_on_complete = confirmed;
         }
         if item.downloaded > 0
-            || item.torrent.is_some()
             || item.gallery.is_some()
             || item.zip.is_some()
-            || item.remote.is_some()
             || item.owns_resume_state()
         {
             return;
@@ -14280,7 +14278,7 @@ impl App {
     /// (a start reads its own resume state, as Resume's does).
     pub(crate) fn resume_interrupted(&mut self, ids: &[u64]) {
         for &id in ids {
-            if let Some(it) = self.items.iter().find(|i| i.id == id && i.can_start()) {
+            if self.items.iter().any(|i| i.id == id && i.can_start()) {
                 tracing::info!("download {id}: running when the app last ended, resumed");
                 // A desktop's progress windows aren't opened again (a start nobody asked for).
                 self.start(id, false);
@@ -19373,6 +19371,18 @@ mod stop_and_keep_tests {
         assert_eq!(row.size, Some(kept));
     }
 
+    #[test]
+    fn auto_open_torrent_matches_extension_case_insensitively() {
+        assert!(crate::settings::Settings::default().auto_open_torrent);
+        assert!(is_torrent_file(std::path::Path::new(
+            "ubuntu-24.04.torrent"
+        )));
+        assert!(is_torrent_file(std::path::Path::new("distro.TORRENT")));
+        assert!(!is_torrent_file(std::path::Path::new("archive.zip")));
+        assert!(!is_torrent_file(std::path::Path::new("torrent")));
+    }
+}
+
 /// Where Preview's leftovers of downloads taken off the list are kept (#1682), beside the list.
 /// None in tests: they never read or write the user's.
 fn preview_leftovers_file() -> Option<PathBuf> {
@@ -19419,7 +19429,6 @@ fn preview_file(i: &Item) -> PathBuf {
 fn previewable_file(i: &Item) -> Option<PathBuf> {
     if i.status == Status::Complete
         || i.video.is_some()
-        || i.remote.is_some()
         || i.downloaded == 0
         || !Category::playable(&i.file_name)
     {
@@ -19427,17 +19436,6 @@ fn previewable_file(i: &Item) -> Option<PathBuf> {
     }
     let file = preview_file(i);
     Category::playable(file.file_name()?.to_str()?).then_some(file)
-}
-    #[test]
-    fn auto_open_torrent_matches_extension_case_insensitively() {
-        assert!(crate::settings::Settings::default().auto_open_torrent);
-        assert!(is_torrent_file(std::path::Path::new(
-            "ubuntu-24.04.torrent"
-        )));
-        assert!(is_torrent_file(std::path::Path::new("distro.TORRENT")));
-        assert!(!is_torrent_file(std::path::Path::new("archive.zip")));
-        assert!(!is_torrent_file(std::path::Path::new("torrent")));
-    }
 }
 
 #[cfg(test)]

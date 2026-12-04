@@ -9485,17 +9485,9 @@ unit	{n} MB/sec	{n} MB/秒
 #, machine
 	Finishing…	正在完成…
 #. text in the download list (sizes, speeds, status)
-#. a video download's status while the video tool reads its page, before any byte comes
-#, machine
-	Getting the video…	正在获取视频…
-#. text in the download list (sizes, speeds, status)
 #. status while MDM downloads and checks the video tool (yt-dlp), once, on its first use
 #, machine
 	Installing the video tool…	正在安装视频工具…
-#. text in the download list (sizes, speeds, status)
-#. a video download's status while its picture and sound are joined into one file
-#, machine
-	Merging…	正在合并…
 #. text in the Download video window
 #. the Download video window: the site's page came cut short or the connection dropped while yt-dlp read it (asked twice already)
 #, machine
