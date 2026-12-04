@@ -936,6 +936,11 @@
 #. text in extension.rs
 	Connected: downloads from your browser now come here.	Connected: downloads from your browser now come here.
 #. text in a download's progress window
+#. a connection's state: connecting to one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+	Connecting to mirror {host}...	Connecting to mirror {host}...
+#. text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 	Connecting...	Connecting...
 #. text in the Options window
@@ -2403,6 +2408,12 @@
 	Minimize to the notification area	Minimize to the notification area
 #. text in the Options window
 	Minimized, the window waits on the taskbar and doesn't take the focus.	Minimized, the window waits on the taskbar and doesn't take the focus.
+#. text in requestedit.rs
+#. a download's Connection settings: label above the box of its mirrors, other addresses of the same file that parts of it may come from, one a line
+	Mirrors, other addresses of the same file, one a line:	Mirrors, other addresses of the same file, one a line:
+#. text in a download's progress window
+#. legend: pieces not downloaded yet
+	Missing	Missing
 #. text in setup.rs
 #. the first start's setup window, under "Choose a language"
 	Mister Download Manager shows every window in it. View → Language changes it later.	Mister Download Manager shows every window in it. View → Language changes it later.
@@ -2710,6 +2721,9 @@
 	Norway	Norway
 #. text in the Checksum window
 	Not a checksum this can read	Not a checksum this can read
+#. text in requestedit.rs
+#. a download's Connection settings: a line of the Mirrors box isn't a web address; {address} is what was typed; keep https:// as it is
+	Not a web address: {address} (type each mirror whole, from https://)	Not a web address: {address} (type each mirror whole, from https://)
 #. text in errors.rs
 	not enough disk space: {needed} needed, {free} free	not enough disk space: {needed} needed, {free} free
 #. text in the Link grabber window
@@ -3156,6 +3170,11 @@
 #. message or event log entry in the main window
 #. a download's event log: its file was handed over by a paired phone or computer; {device} = its name
 	Received from {device}	Received from {device}
+#. text in a download's progress window
+#. a connection's state: receiving data from one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+	Receiving data from mirror {host}...	Receiving data from mirror {host}...
 #. text in a download's progress window
 #. the trailing ... means it is still going on: keep it
 	Receiving data...	Receiving data...

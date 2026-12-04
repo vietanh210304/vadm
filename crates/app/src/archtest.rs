@@ -1258,6 +1258,7 @@ mod tests {
             finishing: None,
             kept: None,
             checksum_warning: None,
+            mirrors: Vec::new(),
         };
         snap.kept = Some(Arc::new(state));
         item.snap = Some(snap);
