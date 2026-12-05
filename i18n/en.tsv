@@ -1218,6 +1218,8 @@
 	Confirm before deleting downloads	Confirm before deleting downloads
 #. window title in a dialog box
 	Confirm deletion of downloads	Confirm deletion of downloads
+#. text in a dialog box; window title in a dialog box
+	Confirm deletion of missing downloads	Confirm deletion of missing downloads
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Congo	Congo
@@ -1401,6 +1403,9 @@
 	Delete archives after extracting	Delete archives after extracting
 #. window title in a dialog box
 	Delete category	Delete category
+#. message or event log entry in the main window
+#. title of the notice when Delete Missing finds no finished download whose file is gone
+	Delete Missing	Delete Missing
 #. message or event log entry in the main window; text in the Scheduler window
 	Delete queue	Delete queue
 #. text in a dialog box
@@ -1873,6 +1878,9 @@
 #. text in a dialog box
 #. window title: the question asked when the name typed in Download File Info's Save As is a file already there
 	File already exists	File already exists
+#. text in the download list
+#. spoken by a screen reader and shown in tooltips for a completed download whose file is missing on disk
+	File is missing	File is missing
 #. text in the Options window
 #. tooltip of "Mark downloaded files as coming from the internet" on Linux
 	File managers show where the files marked this way came from. Unticked, no download is marked.	File managers show where the files marked this way came from. Unticked, no download is marked.
@@ -3088,6 +3096,9 @@
 	No mail app opened.	No mail app opened.
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	No mail app: the message is copied, paste it in your mail.	No mail app: the message is copied, paste it in your mail.
+#. message or event log entry in the main window
+#. message when Delete Missing finds no finished download whose file is gone
+	No missing downloads found.	No missing downloads found.
 #. message or event log entry in the main window
 #. a video's or gallery's log: MDM looked for a newer yt-dlp (or gallery-dl) and the one it has is the newest; {name} = its name
 #. {name} = a file name (keep the braces as they are)
@@ -5835,6 +5846,10 @@
 #. in a download's log: {n} is a number of files, {folder} where they went
 #. {n} = a number (keep the braces as they are)
 @plural	Extracted {n} file to {folder}|Extracted {n} files to {folder}	Extracted {n} file to {folder}|Extracted {n} files to {folder}
+#. count in a dialog box
+#. confirmation dialog for Delete Missing; {n} = number of missing completed list entries
+#. {n} = a number (keep the braces as they are)
+@plural	Remove {n} missing download from the list? Only the list entry will be removed; no files on disk will be deleted.|Remove {n} missing downloads from the list? Only the list entries will be removed; no files on disk will be deleted.	Remove {n} missing download from the list? Only the list entry will be removed; no files on disk will be deleted.|Remove {n} missing downloads from the list? Only the list entries will be removed; no files on disk will be deleted.
 #. count in archtest.rs
 #. in a download's log: the archive test found files in it that don't read back whole; {n} how many, {files} their names
 #. {n} = a number (keep the braces as they are)
@@ -6883,7 +6898,14 @@ menu	Dark Mode support	Dark Mode support
 #. verb: deletes the queue
 menu	Delete	Delete
 #. menu command in the main window
+#. verb: removes completed downloads whose files are missing from the list
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Delete &Missing	Delete &Missing
+#. menu command in the main window
 menu	Delete from queue	Delete from queue
+#. menu command in the main window
+#. verb: removes completed downloads whose files are missing from the list
+menu	Delete Missing	Delete Missing
 #. menu command in the main window
 #. View → Draw with: a graphics system's name (Microsoft's), usually kept as is
 menu	Direct3D	Direct3D
@@ -7169,6 +7191,9 @@ toolbar	Add URL	Add URL
 toolbar	Delete	Delete
 #. toolbar button in the main window
 toolbar	Delete Completed	Delete Completed
+#. toolbar button in the main window
+#. verb: removes completed downloads whose files are missing from the list
+toolbar	Delete Missing	Delete Missing
 #. toolbar button in the main window
 #. plural noun: opens the Options window (settings)
 toolbar	Options	Options
