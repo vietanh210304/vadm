@@ -1103,7 +1103,7 @@ impl Progress {
         text(
             &p,
             o.x + 118.0,
-            o.y + 113.0,
+            o.y + 114.0,
             crate::i18n::t("KBytes/sec"),
             label,
         );

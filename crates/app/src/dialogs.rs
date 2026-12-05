@@ -2333,14 +2333,14 @@ impl FileInfo {
             nth,
             |ui, o| {
                 let p = ui.painter().clone();
+                let url_rc = r(o, 96.0, 5.0, 366.0, 23.0);
                 winui::text_right(
                     &p,
                     o.x + 88.0,
-                    o.y + 18.0,
+                    winui::label_beside(url_rc),
                     crate::i18n::t("URL"),
                     winui::TEXT(),
                 );
-                let url_rc = r(o, 96.0, 5.0, 366.0, 23.0);
                 let url_box = winui::edit(ui, url_rc, &mut self.url_text, true, false);
                 // An edited address is the one downloaded (it was ignored before).
                 if url_box.changed() {
@@ -2350,15 +2350,15 @@ impl FileInfo {
                     winui::error_frame(&p, url_rc);
                 }
 
+                let cat_rect = r(o, 96.0, 36.0, 174.0, 21.0);
                 // i18n: noun: label before the list of categories
                 winui::text_right(
                     &p,
                     o.x + 88.0,
-                    o.y + 46.0,
+                    winui::label_beside(cat_rect),
                     crate::i18n::t("Category"),
                     winui::TEXT(),
                 );
-                let cat_rect = r(o, 96.0, 36.0, 174.0, 21.0);
                 let shown = self.category.shown();
                 // Its icon, the Categories tree's (#2008).
                 let icon = winui::ItemIcon::Shell(self.category.icon());
@@ -2377,14 +2377,14 @@ impl FileInfo {
                     self.new_category = true;
                 }
 
+                let save_rc = r(o, 96.0, 63.0, 335.0, 21.0);
                 winui::text_right(
                     &p,
                     o.x + 88.0,
-                    o.y + 77.0,
+                    winui::label_beside(save_rc),
                     crate::i18n::t("Save As"),
                     winui::TEXT(),
                 );
-                let save_rc = r(o, 96.0, 63.0, 335.0, 21.0);
                 let save = winui::combo_edit(ui, save_rc, &mut self.save_as);
                 // Opened, the keys are in Save As (its name is what one changes here).
                 if !self.focused {
@@ -2496,17 +2496,18 @@ impl FileInfo {
                 // Greyed as IDM shows it, and still copyable.
                 winui::copyable(ui, folder_rc, "remembered-folder", &folder, false);
 
+                let desc_rc = r(o, 96.0, 148.0, 366.0, 23.0);
                 // i18n: noun: label before a free-text box describing the file
                 winui::text_right(
                     &p,
-                    o.x + 87.0,
-                    o.y + 161.0,
+                    o.x + 88.0,
+                    winui::label_beside(desc_rc),
                     crate::i18n::t("Description"),
                     winui::TEXT(),
                 );
                 winui::edit(
                     ui,
-                    r(o, 96.0, 148.0, 366.0, 23.0),
+                    desc_rc,
                     &mut self.description,
                     true,
                     false,
@@ -2902,6 +2903,113 @@ impl FileInfo {
     fn name_too_long(&self) -> bool {
         let dest = self.dest();
         dest.file_name().is_some() && !mdm_engine::naming::path_fits(&dest)
+    }
+}
+
+/// A label's place: its baseline at `y`, ending at `x` (the desktop's, right-aligned before
+/// its box) or starting there (a phone's, over its box).
+#[cfg(test)]
+#[allow(dead_code)]
+#[derive(Clone, Copy)]
+struct LabelAt {
+    x: f32,
+    y: f32,
+    right: bool,
+}
+
+#[cfg(test)]
+#[allow(dead_code)]
+impl LabelAt {
+    fn draw(self, p: &egui::Painter, o: Pos2, text: &str) {
+        if self.right {
+            winui::text_right(p, o.x + self.x, o.y + self.y, text, winui::TEXT());
+        } else {
+            winui::text(p, o.x + self.x, o.y + self.y, text, winui::TEXT());
+        }
+    }
+}
+
+/// Where Download File Info's parts are, from its client's top left: the desktop's window
+/// (IDM's, client 570 × 234 and wider for a long Preview), or on a phone one column as wide as
+/// the screen (phone.rs). `dy`: the "Download through" row's height, when it shows.
+#[cfg(test)]
+#[allow(dead_code)]
+struct FileInfoLayout {
+    client: [f32; 2],
+    url_label: LabelAt,
+    url: egui::Rect,
+    category_label: LabelAt,
+    category: egui::Rect,
+    new_category: egui::Rect,
+    save_label: LabelAt,
+    save: egui::Rect,
+    browse: egui::Rect,
+    /// The "Remember this path" box (none on a phone).
+    group: Option<egui::Rect>,
+    remember: egui::Vec2,
+    folder: egui::Rect,
+    description_label: LabelAt,
+    description: egui::Rect,
+    through: egui::Vec2,
+    server_label: LabelAt,
+    server: egui::Pos2,
+    /// Where the server's line and the "Download through" caption end.
+    right: f32,
+    /// Download Later, Start Download, Cancel (none: the desktop's row, fitted to the labels).
+    buttons: Option<[egui::Rect; 3]>,
+    icon: egui::Vec2,
+    /// The size's baseline: its centre (the desktop's right column) or its start.
+    size: egui::Pos2,
+    size_centred: bool,
+    /// Preview (none: the desktop's, fitted to its label).
+    preview: Option<egui::Rect>,
+}
+
+#[cfg(test)]
+#[allow(dead_code)]
+impl FileInfoLayout {
+    fn desktop(wide: f32, cx: f32, dy: f32) -> Self {
+        let o = Pos2::ZERO;
+        // A label beside its box shares the box's text baseline (winui::label_beside).
+        let label = |x, beside: egui::Rect| LabelAt {
+            x,
+            y: winui::label_beside(beside),
+            right: true,
+        };
+        let url = r(o, 96.0, 5.0, 366.0, 23.0);
+        let category = r(o, 96.0, 36.0, 174.0, 21.0);
+        let save = r(o, 96.0, 63.0, 335.0, 21.0);
+        let description = r(o, 96.0, 148.0, 366.0, 23.0);
+        FileInfoLayout {
+            client: [570.0 + wide, 234.0 + dy],
+            url_label: label(88.0, url),
+            url,
+            category_label: label(88.0, category),
+            category,
+            new_category: r(o, 276.0, 35.0, 22.0, 21.0),
+            save_label: label(88.0, save),
+            save,
+            browse: r(o, 439.0, 64.0, 22.0, 21.0),
+            group: Some(r(o, 96.0, 97.0, 366.0, 45.0)),
+            remember: vec2(104.0, 90.0),
+            folder: r(o, 104.0, 112.0, 348.0, 23.0),
+            description_label: label(88.0, description),
+            description,
+            through: vec2(96.0, 186.0),
+            // Beside a line of text (whereis::line), on its baseline.
+            server_label: LabelAt {
+                x: 88.0,
+                y: 193.0 + dy,
+                right: true,
+            },
+            server: egui::pos2(96.0, 193.0 + dy),
+            right: 462.0,
+            buttons: None,
+            icon: vec2(500.0 + cx, 45.0),
+            size: egui::pos2(515.0 + cx, 103.0),
+            size_centred: true,
+            preview: None,
+        }
     }
 }
 
@@ -4040,7 +4148,7 @@ impl SpeedSettings {
                 winui::text(
                     &p,
                     o.x + 264.0,
-                    o.y + 131.0,
+                    o.y + 130.0,
                     crate::i18n::t("KBytes/sec"),
                     c,
                 );
@@ -5565,7 +5673,7 @@ impl QueuePick {
                 winui::text_right(
                     &p,
                     o.x + 92.0,
-                    o.y + 26.0,
+                    o.y + 25.0,
                     crate::i18n::t("Add to queue:"),
                     winui::LIGHT_TEXT(),
                 );
@@ -6105,6 +6213,27 @@ pub fn ensure_replace_asked<T>(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// Download File Info's labels sit on their boxes' text baselines (the owner saw Category
+    /// 3 px above its drop-down's text), and end at one x, a gap before their boxes.
+    #[test]
+    fn file_info_labels_line_up_with_their_boxes() {
+        for (wide, cx, dy) in [(0.0, 0.0, 0.0), (120.0, 60.0, 24.0)] {
+            let lay = FileInfoLayout::desktop(wide, cx, dy);
+            for (label, rc) in [
+                (lay.url_label, lay.url),
+                (lay.category_label, lay.category),
+                (lay.save_label, lay.save),
+                (lay.description_label, lay.description),
+            ] {
+                assert_eq!(label.y, winui::baseline_in(rc.top(), rc.height()));
+                assert!(label.right);
+                assert_eq!(label.x, lay.url_label.x);
+                assert_eq!(rc.left() - label.x, 8.0);
+            }
+            assert_eq!(lay.server_label.y, lay.server.y);
+        }
+    }
 
     /// Download File Info's free space: the temporary folder's volume answers, and a folder not
     /// made yet is read through the nearest one above it.
