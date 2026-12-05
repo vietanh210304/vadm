@@ -154,6 +154,11 @@ jobs:
           cargo build --release -p mdm-nmhost
           tools/safari/selftest.sh target/release/vadm-nmhost
 
+      # The daily User-Agent list's gate (#2559): what is published from the look-ups, with
+      # made-up results (no network).
+      - name: The User-Agent list's gate
+        run: python3 -I -m unittest discover -s tools/useragents/tests -v
+
   # A translator's reviewed rows (no "#, machine" line) must survive every pull request: no
   # tool or merge may drop them or hand them back to machine translation.
   translations:

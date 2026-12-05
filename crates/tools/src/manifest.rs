@@ -1435,6 +1435,7 @@ mod tests {
                 ..Default::default()
             }],
             google: None,
+            agent: Default::default(),
         }
     }
 

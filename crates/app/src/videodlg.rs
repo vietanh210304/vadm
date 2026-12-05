@@ -2476,6 +2476,7 @@ pub fn from_browser(c: &mdm_ipc::Command) -> mdm_tools::proc::FromBrowser {
         cookies: c.cookies.clone(),
         jar: c.cookie_jar.clone(),
         google: c.google_account.clone(),
+        agent: Default::default(),
     }
 }
 
