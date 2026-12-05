@@ -81,6 +81,10 @@ pub const LEFT_OUT: &[(&str, Left)] = &[
     // The certificates this computer's person chose to trust anyway (Connection → Certificate):
     // a trust decision made here, never carried to another computer or brought in from one.
     ("allowed_certs", Left::Machine),
+    // The start check's findings on this computer (#2544, startcheck.rs): the folders used here
+    // instead of ones that can't be written, and the windows turned off for problems found here.
+    ("moved_places", Left::Machine),
+    ("start_checks_off", Left::Machine),
 ];
 
 /// Keys whose names look like a secret's and aren't, and why.
@@ -1319,6 +1323,12 @@ mod tests {
                 ..Default::default()
             }],
             cnl_sites: vec![("a.test".into(), true)],
+            start_checks_off: vec!["helpers".into()],
+            moved_places: vec![mdm_ipc::writable::Moved {
+                what: "helpers".into(),
+                original: "/data/tools".into(),
+                used: "/tmp/tools".into(),
+            }],
             ..Default::default()
         };
         s.site_rules.push(mdm_ipc::siterules::SiteRule {
