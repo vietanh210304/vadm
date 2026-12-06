@@ -20,6 +20,7 @@ pub mod socks;
 mod streams;
 pub mod torbox;
 pub mod tree;
+pub mod wetransfer;
 pub mod zip;
 
 pub use faults::Faults;
