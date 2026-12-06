@@ -10559,3 +10559,19 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/soic
+#. the first start's helpers window, where MDM downloads only ffmpeg (Windows 7)
+#, machine
+	ffmpeg is open source. MDM gets its own build with its own downloader and checks it against MDM's signed list before it runs. About 7 MB, once.	Is foinse oscailte é ffmpeg. Faigheann MDM a thógáil féin lena íoslódóir féin agus seiceálann sé é i gcoinne liosta sínithe MDM sula ritheann sé. Timpeall 7 MB, uair amháin.
+#. text in helpers.rs
+#. text in helpers.rs
+#. the first start's helpers window: yt-dlp's row where MDM has no copy of yt-dlp for this system (Windows 7, whose yt-dlp builds no longer start); the person can choose one that runs there
+#, machine
+	Reads a page and lists every quality the site offers. MDM has no copy of it for this system yet: choose one that runs here.	Léann sé leathanach agus liostaíonn sé gach cáilíocht atá ar fáil ar an suíomh. Níl cóip de ag MDM don chóras seo fós: roghnaigh ceann a oibríonn anseo.
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp for the system (Windows 7): how to choose one; {path} = the menu, the window's button and the Helpers button that choose it, as the app names them (Tasks → Download video from a page... → Helpers... → Use another program...)
+#, machine
+	To save videos, choose a yt-dlp that runs here: {path}	Chun físeáin a shábháil, roghnaigh leagan de yt-dlp a oibríonn anseo: {path}
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
+#, machine
+	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	Oibríonn sé le cabhair ó dhá chúntóir saor in aisce. Faigheann MDM ffmpeg duit; is tú féin a roghnaíonn yt-dlp ar an gcóras seo.

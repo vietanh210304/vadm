@@ -10537,3 +10537,19 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/ছেকেণ্ড
+#. the first start's helpers window, where MDM downloads only ffmpeg (Windows 7)
+#, machine
+	ffmpeg is open source. MDM gets its own build with its own downloader and checks it against MDM's signed list before it runs. About 7 MB, once.	ffmpeg হৈছে মুক্ত উৎস। MDM-এ নিজৰ ডাউনলোডাৰেৰে ইয়াৰ নিজা সংস্কৰণ সংগ্ৰহ কৰে আৰু চলাৰ আগতে ইয়াক MDM-ৰ স্বাক্ষৰিত তালিকাৰ সৈতে পৰীক্ষা কৰে। প্ৰায় 7 MB, মাত্ৰ এবাৰ।
+#. text in helpers.rs
+#. text in helpers.rs
+#. the first start's helpers window: yt-dlp's row where MDM has no copy of yt-dlp for this system (Windows 7, whose yt-dlp builds no longer start); the person can choose one that runs there
+#, machine
+	Reads a page and lists every quality the site offers. MDM has no copy of it for this system yet: choose one that runs here.	এখন পৃষ্ঠা পঢ়ে আৰু ছাইটটোৱে আগবঢ়োৱা প্ৰতিটো গুণমান তালিকাভুক্ত কৰে। এই ছিষ্টেমৰ বাবে MDM-ৰ ওচৰত এতিয়াও ইয়াৰ কোনো প্ৰতিলিপি নাই: ইয়াত চলিব পৰা এটা বাছক।
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp for the system (Windows 7): how to choose one; {path} = the menu, the window's button and the Helpers button that choose it, as the app names them (Tasks → Download video from a page... → Helpers... → Use another program...)
+#, machine
+	To save videos, choose a yt-dlp that runs here: {path}	ভিডিঅ'সমূহ সংৰক্ষণ কৰিবলৈ, ইয়াত চলিব পৰা এটা yt-dlp বাছক: {path}
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
+#, machine
+	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	দুটা বিনামূলীয়া সহায়কে ইয়াক কাৰ্যকৰী কৰে। MDM-এ আপোনাৰ বাবে ffmpeg সংগ্ৰহ কৰে; yt-dlp আপুনি নিজে এই ছিষ্টেমত বাছনি কৰিব লাগিব।

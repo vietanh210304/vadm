@@ -10540,3 +10540,19 @@ unit	{n} MB	{n}MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n}MB/초
+#. the first start's helpers window, where MDM downloads only ffmpeg (Windows 7)
+#, machine
+	ffmpeg is open source. MDM gets its own build with its own downloader and checks it against MDM's signed list before it runs. About 7 MB, once.	ffmpeg은 오픈 소스입니다. MDM은 자체 다운로더로 빌드를 가져와 서명된 목록과 비교하여 확인한 후 실행합니다. 크기는 약 7 MB이며 한 번만 받습니다.
+#. text in helpers.rs
+#. text in helpers.rs
+#. the first start's helpers window: yt-dlp's row where MDM has no copy of yt-dlp for this system (Windows 7, whose yt-dlp builds no longer start); the person can choose one that runs there
+#, machine
+	Reads a page and lists every quality the site offers. MDM has no copy of it for this system yet: choose one that runs here.	페이지를 읽고 사이트에서 제공하는 모든 화질을 나열합니다. MDM에 이 시스템용 복사본이 아직 없습니다. 여기서 실행되는 항목을 선택하세요.
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp for the system (Windows 7): how to choose one; {path} = the menu, the window's button and the Helpers button that choose it, as the app names them (Tasks → Download video from a page... → Helpers... → Use another program...)
+#, machine
+	To save videos, choose a yt-dlp that runs here: {path}	동영상을 저장하려면 이 시스템에서 실행 가능한 yt-dlp를 선택하세요: {path}
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
+#, machine
+	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	두 가지 무료 도우미를 통해 작동합니다. MDM이 ffmpeg를 자동으로 다운로드하며, 이 시스템에서는 yt-dlp를 직접 선택해야 합니다.

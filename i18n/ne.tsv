@@ -10537,3 +10537,19 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/सेकेन्ड
+#. the first start's helpers window, where MDM downloads only ffmpeg (Windows 7)
+#, machine
+	ffmpeg is open source. MDM gets its own build with its own downloader and checks it against MDM's signed list before it runs. About 7 MB, once.	ffmpeg खुला स्रोत हो। MDM ले आफ्नै डाउनलोडरमार्फत यसको आफ्नै बिल्ड प्राप्त गर्छ र चल्नुअघि MDM को हस्ताक्षर गरिएको सूचीसँग यसलाई जाँच गर्छ। लगभग 7 MB, एक पटक।
+#. text in helpers.rs
+#. text in helpers.rs
+#. the first start's helpers window: yt-dlp's row where MDM has no copy of yt-dlp for this system (Windows 7, whose yt-dlp builds no longer start); the person can choose one that runs there
+#, machine
+	Reads a page and lists every quality the site offers. MDM has no copy of it for this system yet: choose one that runs here.	पृष्ठ पढ्छ र साइटले प्रस्ताव गर्ने प्रत्येक गुणस्तर सूचीबद्ध गर्दछ। यो प्रणालीका लागि MDM सँग अझै यसको कुनै प्रतिलिपि छैन: यहाँ चल्ने एउटा रोज्नुहोस्।
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp for the system (Windows 7): how to choose one; {path} = the menu, the window's button and the Helpers button that choose it, as the app names them (Tasks → Download video from a page... → Helpers... → Use another program...)
+#, machine
+	To save videos, choose a yt-dlp that runs here: {path}	भिडियोहरू बचत गर्न, यहाँ चल्ने एउटा yt-dlp रोज्नुहोस्: {path}
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
+#, machine
+	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	दुई निःशुल्क सहयोगीले यसलाई काम गर्न मद्दत गर्छन्। MDM ले तपाईंका लागि ffmpeg प्राप्त गर्छ; yt-dlp भने यस प्रणालीमा तपाईंले आफैँ रोज्नुहुन्छ।

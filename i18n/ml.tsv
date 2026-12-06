@@ -10525,3 +10525,19 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/സെക്കൻഡ്
+#. the first start's helpers window, where MDM downloads only ffmpeg (Windows 7)
+#, machine
+	ffmpeg is open source. MDM gets its own build with its own downloader and checks it against MDM's signed list before it runs. About 7 MB, once.	ffmpeg എന്നത് ഒരു ഓപ്പൺ സോഴ്‌സ് സോഫ്റ്റ്‌വെയറാണ്. MDM സ്വന്തം ഡൗൺലോഡർ ഉപയോഗിച്ച് സ്വന്തം പതിപ്പ് ഡൗൺലോഡ് ചെയ്യുകയും പ്രവർത്തിക്കുന്നതിന് മുമ്പ് MDM-ന്റെ ഒപ്പിട്ട ലിസ്റ്റുമായി ഒത്തുനോക്കുകയും ചെയ്യുന്നു. ഏകദേശം 7 MB, ഒരു തവണ മാത്രം.
+#. text in helpers.rs
+#. text in helpers.rs
+#. the first start's helpers window: yt-dlp's row where MDM has no copy of yt-dlp for this system (Windows 7, whose yt-dlp builds no longer start); the person can choose one that runs there
+#, machine
+	Reads a page and lists every quality the site offers. MDM has no copy of it for this system yet: choose one that runs here.	ഒരു പേജ് പരിശോധിച്ച് സൈറ്റ് നൽകുന്ന എല്ലാ ഗുണനിലവാരങ്ങളും ലിസ്റ്റ് ചെയ്യുന്നു. ഈ സിസ്റ്റത്തിനായുള്ള പതിപ്പ് MDM-ൽ ഇതുവരെ ലഭ്യമല്ല: ഇവിടെ പ്രവർത്തിക്കുന്ന ഒന്ന് തിരഞ്ഞെടുക്കുക.
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp for the system (Windows 7): how to choose one; {path} = the menu, the window's button and the Helpers button that choose it, as the app names them (Tasks → Download video from a page... → Helpers... → Use another program...)
+#, machine
+	To save videos, choose a yt-dlp that runs here: {path}	വീഡിയോകൾ സംരക്ഷിക്കാൻ, ഇവിടെ പ്രവർത്തിക്കുന്ന ഒരു yt-dlp തിരഞ്ഞെടുക്കുക: {path}
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
+#, machine
+	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	ഇത് പ്രവർത്തിക്കാൻ രണ്ട് സൗജന്യ സഹായ പ്രോഗ്രാമുകൾ ആവശ്യമാണ്. MDM നിങ്ങൾക്കായി ffmpeg ഡൗൺലോഡ് ചെയ്യും; ഈ സിസ്റ്റത്തിൽ പ്രവർത്തിക്കുന്ന yt-dlp നിങ്ങൾ സ്വയം തിരഞ്ഞെടുക്കണം.

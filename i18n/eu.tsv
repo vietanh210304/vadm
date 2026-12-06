@@ -10559,3 +10559,19 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} MB/s
+#. the first start's helpers window, where MDM downloads only ffmpeg (Windows 7)
+#, machine
+	ffmpeg is open source. MDM gets its own build with its own downloader and checks it against MDM's signed list before it runs. About 7 MB, once.	ffmpeg kode irekikoa da. MDM-k bere konpilazioa lortzen du bere deskargatzailearekin, eta MDM-ren zerrenda sinatuarekin egiaztatzen du exekutatu aurretik. 7 MB inguru, behin bakarrik.
+#. text in helpers.rs
+#. text in helpers.rs
+#. the first start's helpers window: yt-dlp's row where MDM has no copy of yt-dlp for this system (Windows 7, whose yt-dlp builds no longer start); the person can choose one that runs there
+#, machine
+	Reads a page and lists every quality the site offers. MDM has no copy of it for this system yet: choose one that runs here.	Orri bat irakurri eta guneak eskaintzen dituen kalitate guztiak zerrendatzen ditu. MDM-k oraindik ez du sistema honetarako bertsiorik: hautatu hemen funtzionatzen duen bat.
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp for the system (Windows 7): how to choose one; {path} = the menu, the window's button and the Helpers button that choose it, as the app names them (Tasks → Download video from a page... → Helpers... → Use another program...)
+#, machine
+	To save videos, choose a yt-dlp that runs here: {path}	Bideoak gordetzeko, aukeratu hemen exekutatzen den yt-dlp bat: {path}
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
+#, machine
+	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	Doako bi laguntzailerekin dabil. MDMek ffmpeg eskuratuko dizu; yt-dlp, berriz, zuk zeuk hautatu behar duzu sistema honetan.

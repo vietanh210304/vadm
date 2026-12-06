@@ -8742,3 +8742,19 @@ unit	{n} MB	{n} MB
 #. unit after a number in the download list (sizes, speeds, status)
 #. {n} = a number (keep the braces as they are)
 unit	{n} MB/sec	{n} MB/dtk
+#. the first start's helpers window, where MDM downloads only ffmpeg (Windows 7)
+#, machine
+	ffmpeg is open source. MDM gets its own build with its own downloader and checks it against MDM's signed list before it runs. About 7 MB, once.	ffmpeg adalah sumber terbuka. MDM mengambil build-nya sendiri dengan pengunduh bawaan dan memeriksanya terhadap daftar bertanda tangan MDM sebelum dijalankan. Sekitar 7 MB, sekali saja.
+#. text in helpers.rs
+#. text in helpers.rs
+#. the first start's helpers window: yt-dlp's row where MDM has no copy of yt-dlp for this system (Windows 7, whose yt-dlp builds no longer start); the person can choose one that runs there
+#, machine
+	Reads a page and lists every quality the site offers. MDM has no copy of it for this system yet: choose one that runs here.	Membaca halaman dan mencantumkan setiap kualitas yang ditawarkan situs. MDM belum memiliki salinannya untuk sistem ini: pilih salah satu yang dapat berjalan di sini.
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp for the system (Windows 7): how to choose one; {path} = the menu, the window's button and the Helpers button that choose it, as the app names them (Tasks → Download video from a page... → Helpers... → Use another program...)
+#, machine
+	To save videos, choose a yt-dlp that runs here: {path}	Untuk menyimpan video, pilih yt-dlp yang berjalan di sini: {path}
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
+#, machine
+	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	Dua program pembantu gratis membuatnya berfungsi. MDM akan mengunduh ffmpeg untuk Anda; yt-dlp harus Anda pilih sendiri pada sistem ini.

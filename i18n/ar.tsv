@@ -9244,3 +9244,19 @@ unit	{n} MB	{n} ميغابايت
 #. unit after a number in the download list (sizes, speeds, status)
 #. {n} = a number (keep the braces as they are)
 unit	{n} MB/sec	{n} ميغابايت/ثانية
+#. the first start's helpers window, where MDM downloads only ffmpeg (Windows 7)
+#, machine
+	ffmpeg is open source. MDM gets its own build with its own downloader and checks it against MDM's signed list before it runs. About 7 MB, once.	برنامج ffmpeg مفتوح المصدر. يجلب MDM نسخته الخاصة باستخدام أداة التنزيل الخاصة به، ويتحقق منها بمقارنتها بقائمة MDM الموقعة قبل تشغيلها. حوالي 7 ميغابايت، لمرة واحدة.
+#. text in helpers.rs
+#. text in helpers.rs
+#. the first start's helpers window: yt-dlp's row where MDM has no copy of yt-dlp for this system (Windows 7, whose yt-dlp builds no longer start); the person can choose one that runs there
+#, machine
+	Reads a page and lists every quality the site offers. MDM has no copy of it for this system yet: choose one that runs here.	يقرأ الصفحة ويعرض كل جودة يوفرها الموقع. لا يملك MDM نسخة منها لهذا النظام حتى الآن: اختر نسخة تعمل هنا.
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp for the system (Windows 7): how to choose one; {path} = the menu, the window's button and the Helpers button that choose it, as the app names them (Tasks → Download video from a page... → Helpers... → Use another program...)
+#, machine
+	To save videos, choose a yt-dlp that runs here: {path}	لحفظ مقاطع الفيديو، اختر نسخة yt-dlp تعمل هنا: {path}
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
+#, machine
+	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	مساعدان مجانيان يجعلان الأمر يعمل. يجلب MDM برنامج ffmpeg لك؛ أما yt-dlp فتختاره بنفسك على هذا النظام.

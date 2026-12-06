@@ -10541,3 +10541,19 @@ unit	{n} MB	{n} MB
 #. {n} = a number (keep the braces as they are)
 #, machine
 unit	{n} MB/sec	{n} مى/سېك
+#. the first start's helpers window, where MDM downloads only ffmpeg (Windows 7)
+#, machine
+	ffmpeg is open source. MDM gets its own build with its own downloader and checks it against MDM's signed list before it runs. About 7 MB, once.	ffmpeg ئوچۇق كودلۇق. MDM ئۆزىگە خاس چۈشۈرگۈچىسى بار نەشرىنى چۈشۈرۈپ، ئىجرا قىلىشتىن بۇرۇن MDM ئىمزالىغان تىزىملىك بىلەن سېلىشتۇرۇپ تەكشۈرىدۇ. تەخمىنەن 7 MB، پەقەت بىر قېتىم.
+#. text in helpers.rs
+#. text in helpers.rs
+#. the first start's helpers window: yt-dlp's row where MDM has no copy of yt-dlp for this system (Windows 7, whose yt-dlp builds no longer start); the person can choose one that runs there
+#, machine
+	Reads a page and lists every quality the site offers. MDM has no copy of it for this system yet: choose one that runs here.	بەتنى ئوقۇپ، تور بېكەت تەمىنلىگەن ھەر بىر ئېنىقلىق دەرىجىسىنى كۆرسىتىدۇ. MDM دا بۇ سىستېما ئۈچۈن ئۇنىڭ نۇسخىسى تېخى يوق: بۇ يەردە ئىجرا بولىدىغان نۇسخىسىنى تاللاڭ.
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp for the system (Windows 7): how to choose one; {path} = the menu, the window's button and the Helpers button that choose it, as the app names them (Tasks → Download video from a page... → Helpers... → Use another program...)
+#, machine
+	To save videos, choose a yt-dlp that runs here: {path}	سىنلارنى ساقلاش ئۈچۈن، بۇ يەردە ئىجرا بولىدىغان yt-dlp نى تاللاڭ: {path}
+#. text in helpers.rs
+#. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
+#, machine
+	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	ئىككى ھەقسىز قوشۇمچە قورال ئۇنى ئىشلىتىشكە ياردەم بېرىدۇ. MDM سىز ئۈچۈن ffmpeg نى چۈشۈرۈپ بېرىدۇ؛ yt-dlp نى بولسا بۇ سىستېمىدا ئۆزىڭىز تاللايسىز.
