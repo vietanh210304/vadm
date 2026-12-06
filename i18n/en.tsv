@@ -485,6 +485,9 @@
 #. text in errors.rs
 #. an error: a server on this computer redirected the download to the internet, which would not go through the chosen network adapter; {adapter} its name
 	a server on this computer sent the download elsewhere, which would not go through {adapter}	a server on this computer sent the download elsewhere, which would not go through {adapter}
+#. text in the Options window; text in phonesettings.rs
+#. Import settings: why the settings that run a program (the 7-Zip program, yt-dlp's own config) are not ticked when the review opens
+	A setting that runs a program is not ticked: tick it only if you trust where the file comes from.	A setting that runs a program is not ticked: tick it only if you trust where the file comes from.
 #. text in the download list (sizes, speeds, status)
 #. why a video or an image gallery that isn't finished can't be moved or renamed: yt-dlp, ffmpeg or gallery-dl keep their unfinished files in its folder
 	A video or a gallery can be moved once it's finished: until then its helper programs keep their unfinished files in its folder	A video or a gallery can be moved once it's finished: until then its helper programs keep their unfinished files in its folder
@@ -664,6 +667,9 @@
 	All Downloads	All Downloads
 #. message or event log entry in the main window; text in standard windows
 	All files	All files
+#. text in phonesettings.rs
+#. the phone's Import settings: a group's row (under its heading) that ticks all its changes
+	All of this group	All of this group
 #. text in helpers.rs
 	All set: on a page with a video, use Tasks → Download video from a page.	All set: on a page with a video, use Tasks → Download video from a page.
 #. text in the Download video window
@@ -782,8 +788,10 @@
 #. text in settingsnames.rs
 #. Import settings: no smallest size: files of any size are taken over
 	Any size	Any size
-#. button in the Options window
-	Apply	Apply
+#. text in the Options window; text in phonesettings.rs
+#. button: Import settings: makes the changes ticked; {n} is how many are ticked, {total} how many the import has
+#. {n} = a number (keep the braces as they are)
+	Apply {n} of {total}	Apply {n} of {total}
 #. text in the Scheduler window
 	April	April
 #. window title in extracting archives (a download's log, the Archive password window); text in extracting archives (a download's log, the Archive password window); text in the Link grabber window
@@ -2345,6 +2353,9 @@
 	In OpenSnitch, allow {program}: answer Allow when it asks, or change its rule for this program to allow.	In OpenSnitch, allow {program}: answer Allow when it asks, or change its rule for this program to allow.
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	In the categories: the selected category's menu	In the categories: the selected category's menu
+#. text in settingsio.rs
+#. Import settings: an entry of a list setting (a tracker's address) that the list has, shown by its name alone
+	In the list	In the list
 #. text in the Options window
 #. Options → Accounts: the account's sign-in is in the system's keyring (Linux), which is locked now; MDM never unlocks it
 	in the locked keyring	in the locked keyring
@@ -3262,6 +3273,9 @@
 	Not found on this computer: {path}	Not found on this computer: {path}
 #. value in a column's filter list in the download list
 	Not in a queue	Not in a queue
+#. text in settingsio.rs
+#. Import settings: an entry of a list setting (a site rule, a tracker, a category) that the list doesn't have (before the import, or after it)
+	Not in the list	Not in the list
 #. text in helpers.rs
 	Not installed yet	Not installed yet
 #. text in preview.rs
