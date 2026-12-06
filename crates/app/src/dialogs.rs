@@ -1231,15 +1231,15 @@ impl AddUrl {
             winui::BG(),
             |ui, o| {
                 let p = ui.painter().clone();
+                let addr_rc = r(o, 68.0, 11.0, 396.0, 21.0);
                 // i18n: noun: the web address (URL)
                 winui::text(
                     &p,
                     o.x + 12.0,
-                    o.y + 25.0,
+                    winui::label_beside(addr_rc),
                     crate::i18n::t("Address"),
                     winui::TEXT(),
                 );
-                let addr_rc = r(o, 68.0, 11.0, 396.0, 21.0);
                 let addr = winui::combo_edit(ui, addr_rc, &mut self.address);
                 // An error about the address goes once it is edited.
                 if addr.changed() {
@@ -4294,9 +4294,6 @@ impl Offer {
     /// `Done(k)`: button `k` pressed (it stays open: the caller closes it, or keeps it for a
     /// button that acts and waits); `Closed`: Escape, Back or its title bar's close.
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<usize> {
-        if crate::app::phone::active(ctx) {
-            return self.phone(ctx);
-        }
         let w = Self::W;
         let id = self.id.as_str();
         let extra = grow_extra(ctx, id);
@@ -4360,56 +4357,6 @@ impl Offer {
             (Outcome::Open, Some(k)) => Outcome::Done(k),
             (Outcome::Open, None) => Outcome::Open,
             _ => Outcome::Closed,
-        }
-    }
-
-    fn phone(&mut self, ctx: &egui::Context) -> Outcome<usize> {
-        use crate::phonekit::{self as kit, AskOut, Row, Trailing};
-        let t = kit::tones();
-        let n = self.buttons.len();
-        // The footer: the last button, then the first (Android's main action at the end).
-        let footer: Vec<(&str, kit::Style, bool)> = match n {
-            0 => Vec::new(),
-            1 => vec![(crate::i18n::t(self.buttons[0]), kit::Style::Primary, true)],
-            _ => vec![
-                (crate::i18n::t(self.buttons[n - 1]), kit::Style::Tonal, true),
-                (crate::i18n::t(self.buttons[0]), kit::Style::Primary, true),
-            ],
-        };
-        let between = if n > 2 {
-            &self.buttons[1..n - 1]
-        } else {
-            &[][..]
-        };
-        let mut rows: Vec<Row> = between
-            .iter()
-            .map(|b| Row::new(crate::i18n::t(b)))
-            .collect();
-        if let Some(ticked) = self.dont_show {
-            rows.push(
-                Row::new(crate::i18n::t("Don't show this again"))
-                    .trailing(Trailing::Switch(ticked)),
-            );
-        }
-        match kit::ask_sheet(
-            ctx,
-            egui::Id::unique(("offer-phone", self.id.as_str())),
-            crate::i18n::t(self.title),
-            &[(self.text.as_str(), t.on_surface)],
-            &rows,
-            &footer,
-        ) {
-            AskOut::Open => Outcome::Open,
-            AskOut::Closed => Outcome::Closed,
-            AskOut::Row(k) if k < between.len() => Outcome::Done(k + 1),
-            AskOut::Row(_) => {
-                if let Some(ticked) = &mut self.dont_show {
-                    *ticked = !*ticked;
-                }
-                Outcome::Open
-            }
-            AskOut::Button(0) if n > 1 => Outcome::Done(n - 1),
-            AskOut::Button(_) => Outcome::Done(0),
         }
     }
 }
@@ -4639,11 +4586,6 @@ impl WhenDoneCountdown {
             return Outcome::Done(());
         }
         ctx.request_repaint_after(std::time::Duration::from_millis(250));
-        // A phone keeps its queue's "Close the app" (its only one) waiting without a window:
-        // a desktop window isn't drawn there.
-        if crate::app::phone::active(ctx) && matches!(step, WhenDoneStep::Waiting(_)) {
-            return Outcome::Open;
-        }
         let waiting = matches!(step, WhenDoneStep::Waiting(_));
         let [first, second] = self.lines(step);
         // Tahoma −11 averages about 5.5 px a character: as wide as the longer line needs, a
@@ -5038,23 +4980,6 @@ impl ConfirmDeleteMissing {
     }
 
     pub fn show(&mut self, ctx: &egui::Context) -> Outcome<()> {
-        if crate::app::phone::active(ctx) {
-            let mut d = crate::phonekit::Dialog::confirm(
-                crate::i18n::t("Confirm deletion of missing downloads"),
-                &self.prompt(),
-                crate::i18n::t("Remove"),
-                true,
-            );
-            return match crate::phonekit::dialog(
-                ctx,
-                egui::Id::unique("confirm-delete-missing-phone"),
-                &mut d,
-            ) {
-                crate::phonekit::DialogOut::Confirmed => Outcome::Done(()),
-                crate::phonekit::DialogOut::Cancelled => Outcome::Closed,
-                _ => Outcome::Open,
-            };
-        }
         let text = self.prompt();
         let extra = grow_extra(ctx, "confirm-delete-missing");
         let wide = 390.0;

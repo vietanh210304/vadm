@@ -16,6 +16,10 @@ use crate::winui::{
     self, ButtonKind, LIGHT_BG, LIGHT_DISABLED, LIGHT_PAGE, LIGHT_TEXT, fill_l as fill, r, text,
 };
 
+pub(crate) fn no_colon_text(s: &str) -> &str {
+    s.trim_end_matches([':', '\u{ff1a}', ' '])
+}
+
 pub const DUPLICATE: [&str; 4] = [
     crate::i18n::mark("Show a dialog and ask what to do."),
     crate::i18n::mark("Add the duplicate with a numbered file name"),

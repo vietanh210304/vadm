@@ -3285,15 +3285,7 @@ impl App {
                 continue;
             }
             let notice = crate::netcheck::Notice::new(found.cause);
-            if phone::active(ctx) {
-                if self.notice.is_none() {
-                    self.notice = Some((
-                        // i18n: the window's title (#2545): why MDM can't connect to servers, and what to do
-                        crate::i18n::mark("Why MDM can't connect"),
-                        notice.text(),
-                    ));
-                }
-            } else if self.netcheck_notice.is_none() {
+            if self.netcheck_notice.is_none() {
                 self.netcheck_notice = Some(notice);
             }
         }
@@ -6145,8 +6137,6 @@ impl App {
         };
         if item.live.is_some()
             || item.status == Status::Complete
-            || item.torrent.is_some()
-            || item.remote.is_some()
             || item.video.is_some()
             || item.gallery.is_some()
             || item.zip.is_some()
@@ -11225,8 +11215,7 @@ impl App {
         let refreshable = !live
             && !done
             && it.is_some_and(|i| {
-                i.remote.is_none()
-                    && i.video.is_none()
+                i.video.is_none()
                     && i.gallery.is_none()
                     && i.zip.is_none()
             });
@@ -14471,10 +14460,13 @@ impl App {
                     let before = self.settings.clone();
                     self.apply_options(new);
                     // Imported settings (#1891) may change the look, which View sets elsewhere,
-                    // and the speed limiter's or the torrents' sharing, which their own dialogs
-                    // set: what runs follows, as after the phone's pages.
+                    // and the speed limiter, which its own dialog sets: what runs follows.
                     self.follow_look(&before, ctx);
-                    self.follow_running(&before);
+                    if (before.speed_limit_on, before.speed_limit_kb)
+                        != (self.settings.speed_limit_on, self.settings.speed_limit_kb)
+                    {
+                        self.apply_speed_limit();
+                    }
                 }
             }
         }

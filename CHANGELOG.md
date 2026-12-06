@@ -483,6 +483,18 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.9] - 2026-12-06
+
+### Added & Changed (Synced Non-Torrent Updates from Upstream)
+
+- **Settings export, import & selective review (`#1891`, `#2564`, `#2600`, `#2615`):** Export, import, and copy/paste VADM settings as text with secret redaction and an entry-by-entry review dialog (**Options → Export / Import settings**).
+- **Start checks, writable fallbacks & connection diagnostics (`#2544`, `#2554`, `#2545`, `#2551`):** Check runtime prerequisites at startup (with `--self-check` verification in the Windows installer), automatically fall back to writable folders when data/helper/download folders are read-only, and diagnose firewall or security-software blocks with guided fixes.
+- **Delete Missing & dimmed missing downloads (`#2574`, `#2586`):** Dim completed downloads whose files are missing on disk and clean them up in bulk with **Downloads → Delete Missing** and the toolbar button.
+- **Turn off computer waits for every active download (`#2535`, `#2607`):** Completion power/exit countdowns wait until every active download and finishing step completes.
+- **Selectable read-only values & UI layout polish (`#2527`, `#2560`, `#2583`, `#2585`, `#2624`, `#2627`, `#2611`):** Make read-only addresses and status lines selectable/copyable, align drop-downs and labels cleanly, fix non-client frame overdrawn title bars (including Metro caption buttons), keep WCAG AA contrast for derived muted theme text, and follow Windows reduced-motion settings.
+- **Video lookup, DASH manifest reader & engine fixes (`#2246`, `#2559`, `#2618`, `#2605`, `#2530`):** Pass browser-captured subtitles to video downloads, read static DASH (`.mpd`) manifests quickly alongside HLS, stop capped segment requests after mirror drops, retry video look-ups across a rotating User-Agent list, fix background moving/disk I/O waits, and limit worker threads & memory usage when minimized or loading only active language catalogs.
+
+
 ## [0.6.8] - 2026-12-04
 
 ### Added & Changed (Synced Non-Torrent Updates from Upstream)

@@ -14,11 +14,8 @@ pub enum Unit {
     Mb,
     Gb,
     Hours,
-    Minutes,
     /// A percentage, written 125 for 125 %.
     Percent,
-    /// A share ratio in hundredths: 200 is 2.00.
-    Ratio,
     /// How many (connections, levels): the number is the value.
     Count,
     /// A network port: the number as it is, no thousands separator.
@@ -1063,9 +1060,7 @@ fn in_unit(unit: Unit, n: u64) -> String {
         Unit::Mb => measure("{n} MB"),
         Unit::Gb => measure("{n} GB"),
         Unit::Hours => crate::i18n::tn(n, "{n} hour", "{n} hours").replace("{n}", &count),
-        Unit::Minutes => crate::i18n::tn(n, "{n} minute", "{n} minutes").replace("{n}", &count),
         Unit::Percent => crate::i18n::percent(n as f64 / 100.0, 0),
-        Unit::Ratio => crate::i18n::decimal(n as f64 / 100.0, 2),
         Unit::Count => count,
         Unit::Port => n.to_string(),
     }

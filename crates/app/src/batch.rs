@@ -346,17 +346,19 @@ impl Batch {
             true,
         );
         let on = self.auth;
+        let login_rc = r(o, 116.0, 221.0, 117.0, 23.0);
         // i18n: noun: the user name for the server (an input box follows)
-        winui::label(&p, o.x + 85.0, o.y + 236.0, crate::i18n::t("Login"), on);
+        winui::label(&p, o.x + 85.0, winui::label_beside(login_rc), crate::i18n::t("Login"), on);
         winui::edit_light(
             ui,
-            r(o, 116.0, 221.0, 117.0, 23.0),
+            login_rc,
             &mut self.login,
             on,
             false,
         );
-        winui::label(&p, o.x + 290.0, o.y + 236.0, crate::i18n::t("Password"), on);
-        winui::password_light(ui, r(o, 342.0, 221.0, 113.0, 23.0), &mut self.password, on);
+        let pw_rc = r(o, 342.0, 221.0, 113.0, 23.0);
+        winui::label(&p, o.x + 290.0, winui::label_beside(pw_rc), crate::i18n::t("Password"), on);
+        winui::password_light(ui, pw_rc, &mut self.password, on);
 
         // Preview: first, second and last file.
         let name = |i: Option<&url::Url>| {

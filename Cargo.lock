@@ -1909,7 +1909,7 @@ checksum = "d0881ea181b1df73ff77ffaaf9c7544ecc11e82fba9b5f27b262a3c73a332555"
 [[package]]
 name = "ecolor"
 version = "0.37.0"
-source = "git+https://github.com/anefzaoui/egui.git?rev=249819b7e9b37c515f1d13e15a92f1961ed7d886#249819b7e9b37c515f1d13e15a92f1961ed7d886"
+source = "git+https://github.com/anefzaoui/egui.git?rev=a85363f7280e384541454fc2ffc4294f9f76e386#a85363f7280e384541454fc2ffc4294f9f76e386"
 dependencies = [
  "bytemuck",
  "emath",
@@ -1918,7 +1918,7 @@ dependencies = [
 [[package]]
 name = "eframe"
 version = "0.37.0"
-source = "git+https://github.com/anefzaoui/egui.git?rev=249819b7e9b37c515f1d13e15a92f1961ed7d886#249819b7e9b37c515f1d13e15a92f1961ed7d886"
+source = "git+https://github.com/anefzaoui/egui.git?rev=a85363f7280e384541454fc2ffc4294f9f76e386#a85363f7280e384541454fc2ffc4294f9f76e386"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -1954,7 +1954,7 @@ dependencies = [
 [[package]]
 name = "egui"
 version = "0.37.0"
-source = "git+https://github.com/anefzaoui/egui.git?rev=249819b7e9b37c515f1d13e15a92f1961ed7d886#249819b7e9b37c515f1d13e15a92f1961ed7d886"
+source = "git+https://github.com/anefzaoui/egui.git?rev=a85363f7280e384541454fc2ffc4294f9f76e386#a85363f7280e384541454fc2ffc4294f9f76e386"
 dependencies = [
  "accesskit",
  "ahash",
@@ -1973,7 +1973,7 @@ dependencies = [
 [[package]]
 name = "egui-wgpu"
 version = "0.37.0"
-source = "git+https://github.com/anefzaoui/egui.git?rev=249819b7e9b37c515f1d13e15a92f1961ed7d886#249819b7e9b37c515f1d13e15a92f1961ed7d886"
+source = "git+https://github.com/anefzaoui/egui.git?rev=a85363f7280e384541454fc2ffc4294f9f76e386#a85363f7280e384541454fc2ffc4294f9f76e386"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -1992,7 +1992,7 @@ dependencies = [
 [[package]]
 name = "egui-winit"
 version = "0.37.0"
-source = "git+https://github.com/anefzaoui/egui.git?rev=249819b7e9b37c515f1d13e15a92f1961ed7d886#249819b7e9b37c515f1d13e15a92f1961ed7d886"
+source = "git+https://github.com/anefzaoui/egui.git?rev=a85363f7280e384541454fc2ffc4294f9f76e386#a85363f7280e384541454fc2ffc4294f9f76e386"
 dependencies = [
  "accesskit_winit",
  "arboard",
@@ -2017,7 +2017,7 @@ dependencies = [
 [[package]]
 name = "egui_extras"
 version = "0.37.0"
-source = "git+https://github.com/anefzaoui/egui.git?rev=249819b7e9b37c515f1d13e15a92f1961ed7d886#249819b7e9b37c515f1d13e15a92f1961ed7d886"
+source = "git+https://github.com/anefzaoui/egui.git?rev=a85363f7280e384541454fc2ffc4294f9f76e386#a85363f7280e384541454fc2ffc4294f9f76e386"
 dependencies = [
  "ahash",
  "egui",
@@ -2033,7 +2033,7 @@ dependencies = [
 [[package]]
 name = "egui_glow"
 version = "0.37.0"
-source = "git+https://github.com/anefzaoui/egui.git?rev=249819b7e9b37c515f1d13e15a92f1961ed7d886#249819b7e9b37c515f1d13e15a92f1961ed7d886"
+source = "git+https://github.com/anefzaoui/egui.git?rev=a85363f7280e384541454fc2ffc4294f9f76e386#a85363f7280e384541454fc2ffc4294f9f76e386"
 dependencies = [
  "bytemuck",
  "egui",
@@ -2046,7 +2046,7 @@ dependencies = [
 [[package]]
 name = "egui_system_font_provider"
 version = "0.37.0"
-source = "git+https://github.com/anefzaoui/egui.git?rev=249819b7e9b37c515f1d13e15a92f1961ed7d886#249819b7e9b37c515f1d13e15a92f1961ed7d886"
+source = "git+https://github.com/anefzaoui/egui.git?rev=a85363f7280e384541454fc2ffc4294f9f76e386#a85363f7280e384541454fc2ffc4294f9f76e386"
 dependencies = [
  "epaint",
  "fontique",
@@ -2075,7 +2075,7 @@ dependencies = [
 [[package]]
 name = "emath"
 version = "0.37.0"
-source = "git+https://github.com/anefzaoui/egui.git?rev=249819b7e9b37c515f1d13e15a92f1961ed7d886#249819b7e9b37c515f1d13e15a92f1961ed7d886"
+source = "git+https://github.com/anefzaoui/egui.git?rev=a85363f7280e384541454fc2ffc4294f9f76e386#a85363f7280e384541454fc2ffc4294f9f76e386"
 dependencies = [
  "bytemuck",
 ]
@@ -2144,7 +2144,7 @@ dependencies = [
 [[package]]
 name = "epaint"
 version = "0.37.0"
-source = "git+https://github.com/anefzaoui/egui.git?rev=249819b7e9b37c515f1d13e15a92f1961ed7d886#249819b7e9b37c515f1d13e15a92f1961ed7d886"
+source = "git+https://github.com/anefzaoui/egui.git?rev=a85363f7280e384541454fc2ffc4294f9f76e386#a85363f7280e384541454fc2ffc4294f9f76e386"
 dependencies = [
  "ahash",
  "bytemuck",
@@ -2170,7 +2170,7 @@ dependencies = [
 [[package]]
 name = "epaint_default_fonts"
 version = "0.37.0"
-source = "git+https://github.com/anefzaoui/egui.git?rev=249819b7e9b37c515f1d13e15a92f1961ed7d886#249819b7e9b37c515f1d13e15a92f1961ed7d886"
+source = "git+https://github.com/anefzaoui/egui.git?rev=a85363f7280e384541454fc2ffc4294f9f76e386#a85363f7280e384541454fc2ffc4294f9f76e386"
 
 [[package]]
 name = "equivalent"
@@ -4184,7 +4184,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-app"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "arboard",
  "base64 0.23.1",
@@ -4256,7 +4256,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-aria2"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "axum",
  "base64 0.23.1",
@@ -4274,7 +4274,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-cli"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "anyhow",
  "clap",
@@ -4292,7 +4292,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-cnl"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "aes",
  "axum",
@@ -4305,7 +4305,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-crash"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "async-trait",
  "breakpad-symbols",
@@ -4331,7 +4331,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-debrid"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "bytes",
  "chrono",
@@ -4351,7 +4351,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-engine"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "base64 0.23.1",
  "bytes",
@@ -4406,7 +4406,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-extract"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "crc32fast",
  "flate2",
@@ -4420,14 +4420,14 @@ dependencies = [
 
 [[package]]
 name = "mdm-filedialog"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "rfd",
 ]
 
 [[package]]
 name = "mdm-geo"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "lzma-rust2",
  "png 0.18.1",
@@ -4436,7 +4436,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-ipc"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "craft-atomic",
  "dirs 7.0.0",
@@ -4450,7 +4450,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-labserver"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "anyhow",
  "aws-lc-rs",
@@ -4481,7 +4481,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-mcp"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "mdm-ipc",
  "rmcp",
@@ -4495,7 +4495,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-nmhost"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "chrono",
  "mdm-ipc",
@@ -4506,7 +4506,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-remote"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "aws-lc-rs",
  "axum",
@@ -4530,7 +4530,7 @@ dependencies = [
 
 [[package]]
 name = "mdm-tools"
-version = "0.6.8"
+version = "0.6.9"
 dependencies = [
  "aws-lc-rs",
  "base64 0.23.1",

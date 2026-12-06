@@ -141,7 +141,7 @@ fn known_keys() -> std::collections::HashSet<String> {
         ..Default::default()
     };
     s.extra.clear();
-    let mut keys: std::collections::HashSet<String> = crate::secrets::prepared(|| {
+    let keys: std::collections::HashSet<String> = crate::secrets::prepared(|| {
         serde_json::to_value(&s)
             .ok()
             .and_then(|v| v.as_object().map(|o| o.keys().cloned().collect()))
@@ -231,9 +231,6 @@ fn key_like(part: &str) -> bool {
 /// The settings that are addresses, each left out when it carries a sign-in of its own
 /// ([`private_address`]); a list keeps its other entries.
 const ADDRESSES: &[&str] = &[
-    "torrent_extra_trackers",
-    "torrent_blocklist",
-    "torrent_public_trackers_url",
     "dns_doh_url",
     "proxy_script",
 ];
@@ -782,7 +779,6 @@ const RISKY: &[(&str, Risk)] = &[
     ("proxy_user", Risk::Connections),
     ("proxy_script", Risk::Connections),
     ("proxy_remote_dns", Risk::Connections),
-    ("torrent_proxy", Risk::Connections),
     ("dns_mode", Risk::Connections),
     ("dns_provider", Risk::Connections),
     ("dns_servers", Risk::Connections),
@@ -791,8 +787,6 @@ const RISKY: &[(&str, Risk)] = &[
     ("dns_nextdns_id", Risk::Connections),
     ("site_rules", Risk::Connections),
     ("net_adapter", Risk::Connections),
-    ("torrent_blocklist", Risk::Connections),
-    ("torrent_public_trackers_url", Risk::Connections),
     ("video_cookies", Risk::Cookies),
     ("video_cookies_profile", Risk::Cookies),
     ("remote_on", Risk::Listens),
@@ -802,8 +796,6 @@ const RISKY: &[(&str, Risk)] = &[
     ("aria2_port", Risk::Listens),
     ("aria2_network", Risk::Listens),
     ("automation_api", Risk::Listens),
-    ("torrent_incoming", Risk::Listens),
-    ("torrent_upnp", Risk::Listens),
     ("cnl_on", Risk::Sites),
     ("cnl_sites", Risk::Sites),
     ("show_start_dialog", Risk::Asks),
@@ -834,6 +826,7 @@ impl Change {
     }
 
     /// Whether its note warns (a path that isn't here or wasn't looked at, a value not read).
+    #[cfg(test)]
     pub fn warns(&self) -> bool {
         matches!(self.note, Note::Paths { .. } | Note::NotRead)
     }
@@ -2439,10 +2432,9 @@ mod tests {
                 rule("b.test", "B"),
                 rule("c.test", "C"),
             ],
-            torrent_extra_trackers: vec![
-                "udp://one.test:1/announce".into(),
-                "udp://two.test:1/announce".into(),
-                "https://private.test/announce.php?passkey=S3CRET".into(),
+            excluded_addresses: vec![
+                "https://one.test/path".into(),
+                "https://two.test/path".into(),
             ],
             ..Default::default()
         };
@@ -2455,9 +2447,9 @@ mod tests {
                 rule("b.test", "B2"),
                 rule("d.test", "D"),
             ],
-            torrent_extra_trackers: vec![
-                "udp://one.test:1/announce".into(),
-                "udp://three.test:1/announce".into(),
+            excluded_addresses: vec![
+                "https://one.test/path".into(),
+                "https://three.test/path".into(),
             ],
             ..Default::default()
         };
@@ -2509,9 +2501,9 @@ mod tests {
         assert_eq!(sites(&r.picked()), ["a.test=A", "b.test=B2", "d.test=D"]);
         change(&mut r, "site_rules").set(false);
         assert_eq!(r.picked().site_rules, work.site_rules);
-        // A text list: one tracker added; the private one (never carried) stays all along.
-        let trackers = change(&mut r, "torrent_extra_trackers");
-        let entries: Vec<(Entry, &str)> = trackers
+        // A text list: one address added, one removed.
+        let excluded = change(&mut r, "excluded_addresses");
+        let entries: Vec<(Entry, &str)> = excluded
             .items
             .iter()
             .map(|i| (i.entry, i.name.as_str()))
@@ -2519,29 +2511,24 @@ mod tests {
         assert_eq!(
             entries,
             [
-                (Entry::Added, "udp://three.test:1/announce"),
-                (Entry::Removed, "udp://two.test:1/announce"),
+                (Entry::Added, "https://three.test/path"),
+                (Entry::Removed, "https://two.test/path"),
             ]
         );
-        assert_eq!(trackers.items[0].new_text(), "In the list");
-        trackers.items[1].on = false;
+        assert_eq!(excluded.items[0].new_text(), "In the list");
+        excluded.items[1].on = false;
         assert_eq!(
-            r.picked().torrent_extra_trackers,
+            r.picked().excluded_addresses,
             [
-                "udp://one.test:1/announce",
-                "udp://two.test:1/announce",
-                "https://private.test/announce.php?passkey=S3CRET",
-                "udp://three.test:1/announce",
+                "https://one.test/path",
+                "https://two.test/path",
+                "https://three.test/path",
             ]
         );
-        change(&mut r, "torrent_extra_trackers").set(true);
+        change(&mut r, "excluded_addresses").set(true);
         assert_eq!(
-            r.picked().torrent_extra_trackers,
-            [
-                "udp://one.test:1/announce",
-                "https://private.test/announce.php?passkey=S3CRET",
-                "udp://three.test:1/announce",
-            ]
+            r.picked().excluded_addresses,
+            ["https://one.test/path", "https://three.test/path"]
         );
     }
 
@@ -2607,27 +2594,27 @@ mod tests {
     #[test]
     fn apply_counts_the_changes_ticked() {
         let work = Settings {
-            torrent_extra_trackers: vec!["udp://one.test:1/announce".into()],
+            excluded_addresses: vec!["https://one.test/a".into()],
             ..Default::default()
         };
         let home = Settings {
             max_connections: 16,
             speed_limit_kb: 750,
             seven_zip_path: "/opt/7zz".into(),
-            torrent_extra_trackers: vec![
-                "udp://two.test:1/announce".into(),
-                "udp://three.test:1/announce".into(),
+            excluded_addresses: vec![
+                "https://two.test/a".into(),
+                "https://three.test/a".into(),
             ],
             ..Default::default()
         };
         let mut r = import(&work, &export(&home));
         assert_eq!((r.ticked(), r.applied()), (3, 4));
-        let trackers = change(&mut r, "torrent_extra_trackers");
-        assert_eq!(trackers.items.len(), 3);
-        trackers.items[0].on = false;
-        trackers.items[1].on = false;
+        let excluded = change(&mut r, "excluded_addresses");
+        assert_eq!(excluded.items.len(), 3);
+        excluded.items[0].on = false;
+        excluded.items[1].on = false;
         assert_eq!(r.ticked(), 3, "a list partly ticked counts");
-        change(&mut r, "torrent_extra_trackers").items[2].on = false;
+        change(&mut r, "excluded_addresses").items[2].on = false;
         assert_eq!(r.ticked(), 2);
         change(&mut r, "seven_zip_path").set(true);
         assert_eq!(r.ticked(), 3);

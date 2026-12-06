@@ -2187,9 +2187,7 @@ fn font_definitions(code: &str, all: bool) -> egui::FontDefinitions {
     let chosen = ui_font_bytes();
     let custom = chosen.is_some();
     let system = system_ui_font();
-    let system_data = system
-        .clone()
-        .map(|bytes| std::sync::Arc::new(font_data(bytes)));
+    let system_data = system.clone().map(std::sync::Arc::new);
     let chosen_data = chosen.map(|bytes| std::sync::Arc::new(font_data_shared(bytes)));
     let ui = chosen_data.clone().or_else(|| system_data.clone());
     if let Some(data) = &ui {
@@ -2234,24 +2232,23 @@ fn font_definitions(code: &str, all: bool) -> egui::FontDefinitions {
     }
     // A fallback's glyphs sit on the baseline of the family's first font (Japanese next to
     // Latin digits, Georgian in a Tahoma line), not centred in its row.
-    let on_baseline = |bytes: Vec<u8>| {
-        let mut tweak = egui::FontTweak::default();
-        tweak.set_baseline_fallback(true);
-        std::sync::Arc::new(font_data(bytes).tweak(tweak))
+    let on_baseline = |mut data: egui::FontData| {
+        data.tweak.set_baseline_fallback(true);
+        std::sync::Arc::new(data)
     };
     let mut fallbacks: Vec<String> = Vec::new();
-    if let Some(bytes) = system {
+    if let Some(data) = system {
         defs.font_data
-            .insert("segoe-ui-fallback".into(), on_baseline(bytes));
+            .insert("segoe-ui-fallback".into(), on_baseline(data));
         fallbacks.push("segoe-ui-fallback".into());
     }
-    for (key, bytes) in script_fonts(code, all) {
-        defs.font_data.insert(key.clone(), on_baseline(bytes));
+    for (key, data) in script_fonts(code, all) {
+        defs.font_data.insert(key.clone(), on_baseline(data));
         fallbacks.push(key);
     }
-    for (k, bytes) in symbol_fonts().into_iter().enumerate() {
+    for (k, data) in symbol_fonts().into_iter().enumerate() {
         let key = format!("symbols-{k}");
-        defs.font_data.insert(key.clone(), on_baseline(bytes));
+        defs.font_data.insert(key.clone(), on_baseline(data));
         fallbacks.push(key);
     }
     for list in defs.families.values_mut() {
@@ -2371,7 +2368,6 @@ pub fn follow_motion(ctx: &egui::Context) {
     let changed = last.is_none_or(|(_, was)| was != off);
     *last = Some((Instant::now(), off));
     if changed {
-        crate::phonekit::set_reduced_motion(off);
         set_motion(ctx, off);
     }
 }

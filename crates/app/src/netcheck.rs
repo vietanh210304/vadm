@@ -1289,11 +1289,6 @@ impl Notice {
         }
     }
 
-    /// The text whole, for the phone's sheet (crate::dialogs::message).
-    pub fn text(&self) -> String {
-        format!("{}\n\n{}", self.headline, self.steps)
-    }
-
     /// Unblock is offered: Windows Firewall rules block MDM.
     fn can_unblock(&self) -> bool {
         cfg!(windows) && matches!(self.cause, Cause::Rule { .. })
