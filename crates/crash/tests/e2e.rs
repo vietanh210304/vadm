@@ -219,7 +219,7 @@ const LOOPBACK: &[(&str, &str)] = &[("MDM_TEST_CRASH_LOOPBACK", "1")];
 #[test]
 fn a_native_crash_is_reported_over_loopback() {
     let r = report_env("crash", None, LOOPBACK);
-    assert!(r.contains("Description: MDM crashed"), "{r}");
+    assert!(r.contains("Description: VADM crashed"), "{r}");
     assert!(
         signed(&r, "Signature: crash in crashy::crashy_crashes_here"),
         "{r}"

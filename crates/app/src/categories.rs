@@ -258,7 +258,6 @@ impl CategoryDialog {
     }
 }
 
-
 /// File types as the matching reads them: one extension per word, without the "." or "*."
 /// people type (".mp4", "*.mp4"), commas and semicolons as spaces ("mp4, mkv"); a pattern's
 /// own "*" (R0*) stays.

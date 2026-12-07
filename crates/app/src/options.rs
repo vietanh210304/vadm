@@ -753,8 +753,13 @@ impl OptionsDialog {
                 // built-in categories has that place.
                 if self.page != 2 {
                     let p = ui.painter().clone();
-                    let at =
-                        winui::button_row_from_left(&p, &[(TRANSFER, 21.0, 120.0)], 8.0, 261.0, 240.0);
+                    let at = winui::button_row_from_left(
+                        &p,
+                        &[(TRANSFER, 21.0, 120.0)],
+                        8.0,
+                        261.0,
+                        240.0,
+                    );
                     if winui::button_light(
                         ui,
                         r(o, at[0].0, 477.0, at[0].1, 21.0),

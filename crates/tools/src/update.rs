@@ -659,7 +659,6 @@ Connection: close
     fn the_windows_names_are_build_ps1_s() {
         let script = include_str!("../../../tools/installer/build.ps1").replace("\r\n", "\n");
         assert!(script.contains(
-        assert!(script.contains(
             "\nNew-Zip \"VADM-$version-portable$suffix\" $true\nNew-Zip \"VADM-$version-$plain\" $false\n"
         ));
         assert!(script.contains(

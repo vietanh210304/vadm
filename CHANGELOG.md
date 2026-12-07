@@ -483,6 +483,17 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.10] - 2026-12-07
+
+### Added & Changed (Synced Non-Torrent Updates from Upstream)
+
+- **Content-Encoding decompression (`#2643`, `#2704`):** Decode server-sent `Content-Encoding` (`gzip`, `deflate`, `br`, `zstd`) responses to the uncompressed file on completion while keeping inherently compressed files (`.gz`, `.zst`, `.br`) intact.
+- **WeTransfer downloads (`#2706`, `#2745`):** Resolve WeTransfer transfer pages, preview URLs, `we.tl` short links, and the Download button's service-worker URLs directly in the download engine (leaving E2E-encrypted links to the browser).
+- **Extension video button grip & Chromium fix (`#2619`, `#2636`, `#2635`, `#2639`, `#2641`):** Limit the opened-types session rule to Chromium 128+ so pages on Chromium 123–127 no longer turn into downloads, refine the video button's `.grip`/`.go` interaction and chip layout stability, and guard `E2E_WORK` cleanup in extension tests.
+- **Archive extraction, PAC & CLI fixes (`#2754`, `#2757`, `#2633`, `#2644`):** Preserve valid long names (> 230 code units) in `check_tree` and `move_out`, handle single-date/year-range/invalid arguments in PAC `dateRange`, apply `/p` folder to Download File Info dialogs, and exit cleanly on `--version` / `--help` alone (`#2650`).
+- **Platform, TLS, crash monitor & font improvements (`#1380`, `#2640`, `#2713`, `#2649`, `#2710`, `#2651`, `#2657`, `#2659`, `#2660`):** Avoid startup freezes on Linux when reading system root certificates, add 127.0.0.1 loopback transport fallback for crash reporting where AF_UNIX is unavailable, add experimental Windows 7 SP1 build/OpenGL/Mesa/helper/font-fallback support, and align i18n catalogs.
+
+
 ## [0.6.9] - 2026-12-06
 
 ### Added & Changed (Synced Non-Torrent Updates from Upstream)

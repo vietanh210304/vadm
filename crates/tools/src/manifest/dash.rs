@@ -1955,10 +1955,7 @@ mod tests {
         ))
         .unwrap();
         let f = v.formats.iter().find(|f| f.id == "v720").unwrap();
-        assert_eq!(
-            (f.tbr, f.height),
-            (Some(2500.0), Some(720))
-        );
+        assert_eq!((f.tbr, f.height), (Some(2500.0), Some(720)));
         // A negative size, digits apart (`2_500_000`, which Python reads), past 64 bits.
         for attrs in [
             "id=\"v720\" bandwidth=\"2500000\" width=\"-1280\" height=\"720\" codecs=\"avc1.4d401f\"",

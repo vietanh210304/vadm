@@ -2078,10 +2078,7 @@ mod tests {
             sort: Some((2, false)),
             status_fits: Some(false),
         });
-        assert_eq!(
-            st.order,
-            [0, 2, 1, 3, 5, 4, DURATION, 6, ADDED, 7, SAVE_TO]
-        );
+        assert_eq!(st.order, [0, 2, 1, 3, 5, 4, DURATION, 6, ADDED, 7, SAVE_TO]);
         assert_eq!(st.widths[0], 240.0);
         assert_eq!(st.widths[4], 88.0);
         assert_eq!(st.widths[DURATION], DEFAULT_WIDTHS[DURATION]);

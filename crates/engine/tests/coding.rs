@@ -207,7 +207,7 @@ async fn damaged_compressed_data_fails_the_download() {
         .map(|e| e.unwrap().file_name().to_string_lossy().into_owned())
         .collect();
     names.sort();
-    assert_eq!(names, ["Setup.exe.mdm.json", "Setup.exe.mdm.part"]);
+    assert_eq!(names, ["Setup.exe.vadm.json", "Setup.exe.vadm.part"]);
 }
 
 /// A coding MDM doesn't know: saved as it came, and the log says so.

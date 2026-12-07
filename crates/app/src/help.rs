@@ -16,8 +16,7 @@ pub const REPO: &str = "https://github.com/vietanh210304/vadm";
 /// The creator's GitHub Sponsors page: Help → Support VADM, About's last line. The website, the
 /// extension's popup and the repository's Sponsor button (.github/FUNDING.yml) point there too.
 pub const SPONSORS: &str = "https://github.com/sponsors/anefzaoui";
-pub(crate) const LATEST: &str =
-    "https://api.github.com/repos/vietanh210304/vadm/releases/latest";
+pub(crate) const LATEST: &str = "https://api.github.com/repos/vietanh210304/vadm/releases/latest";
 /// The repository on GitHub (`owner/name`): its release pages when GitHub's API refuses for its
 /// rate limit (#1337).
 const REPO_PATH: &str = "vietanh210304/vadm";

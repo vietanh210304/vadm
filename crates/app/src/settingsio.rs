@@ -231,10 +231,7 @@ fn key_like(part: &str) -> bool {
 
 /// The settings that are addresses, each left out when it carries a sign-in of its own
 /// ([`private_address`]); a list keeps its other entries.
-const ADDRESSES: &[&str] = &[
-    "dns_doh_url",
-    "proxy_script",
-];
+const ADDRESSES: &[&str] = &["dns_doh_url", "proxy_script"];
 
 /// The settings that name a proxy: a user name in them goes too ([`without_login`]).
 const PROXY_ADDRESSES: &[&str] = &["proxy_host"];
@@ -2602,10 +2599,7 @@ mod tests {
             max_connections: 16,
             speed_limit_kb: 750,
             seven_zip_path: "/opt/7zz".into(),
-            excluded_addresses: vec![
-                "https://two.test/a".into(),
-                "https://three.test/a".into(),
-            ],
+            excluded_addresses: vec!["https://two.test/a".into(), "https://three.test/a".into()],
             ..Default::default()
         };
         let mut r = import(&work, &export(&home));

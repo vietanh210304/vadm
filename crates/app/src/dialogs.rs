@@ -2540,13 +2540,7 @@ impl FileInfo {
                     crate::i18n::t("Description"),
                     winui::TEXT(),
                 );
-                winui::edit(
-                    ui,
-                    desc_rc,
-                    &mut self.description,
-                    true,
-                    false,
-                );
+                winui::edit(ui, desc_rc, &mut self.description, true, false);
 
                 // Through a debrid account (#44): ticked, the service unlocks the link; unticked,
                 // the address is downloaded directly. Either way it is looked up again.
@@ -2805,12 +2799,7 @@ impl FileInfo {
                     let label = crate::i18n::mark("Send to");
                     // As wide as its label in this language, around the column's centre,
                     // as Preview is.
-                    let w = winui::menu_button_width(
-                        &p,
-                        label,
-                        pw,
-                        562.0 + wide - 470.0,
-                    );
+                    let w = winui::menu_button_width(&p, label, pw, 562.0 + wide - 470.0);
                     let x = (515.0 + cx - w / 2.0).clamp(470.0, 562.0 + wide - w);
                     send_pick = winui::menu_button(
                         ui,

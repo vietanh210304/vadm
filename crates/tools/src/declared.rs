@@ -590,9 +590,16 @@ mod tests {
             page: "https://watchporn.to/video/165234/alison-rey-contagious-love/".into(),
             name: Some("Alison Rey - Contagious Love".into()),
         };
-        let got = settle(looked(&[], PAGE_1080), same_site_embed, looked(&[], EMBED_720)).unwrap();
+        let got = settle(
+            looked(&[], PAGE_1080),
+            same_site_embed,
+            looked(&[], EMBED_720),
+        )
+        .unwrap();
         assert!(got.2.is_none());
-        let Looked::Video(v) = got.0 else { panic!("expected video") };
+        let Looked::Video(v) = got.0 else {
+            panic!("expected video")
+        };
         assert_eq!(max_video_height(&v), 1080);
     }
 

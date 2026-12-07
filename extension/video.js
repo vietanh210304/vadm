@@ -3528,7 +3528,7 @@ button:focus-visible { outline: none; }
     };
     grip.setPointerCapture(e.pointerId);
     e.preventDefault();
-    e.stopPropagation();
+    e.stopPropagation?.();
   });
   // The button under the pointer at `e` (where the pointer is, less where in the button it was
   // taken).
@@ -3603,9 +3603,9 @@ button:focus-visible { outline: none; }
   grip.addEventListener("pointerup", endDrag);
   grip.addEventListener("pointercancel", endDrag);
   grip.addEventListener("lostpointercapture", endDrag);
-  go.addEventListener("pointerdown", () => tipOff());
   // Download button: strictly click / Enter / Space (never drags).
   go.addEventListener("click", (e) => {
+    tipOff();
     if (e.isTrusted && !pill.classList.contains("bare")) download();
   });
 
