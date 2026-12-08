@@ -636,6 +636,9 @@ pub struct Theme {
     pub icon_set: Option<Cow<'static, str>>,
     /// How each kind of control is drawn.
     pub controls: Controls,
+    /// Its window chrome, where its file set any (`[chrome]`); None: the preset its
+    /// `controls.caption` names (`crate::chromespec`).
+    pub chrome: Option<std::sync::Arc<crate::chromespec::Chrome>>,
 }
 
 impl Theme {
@@ -655,6 +658,7 @@ pub static CLASSIC: Theme = Theme {
     icons: IconStyle::Color,
     icon_set: None,
     controls: Controls::CLASSIC,
+    chrome: None,
 };
 
 /// The built-in themes that don't change by themselves, the default first: the classic look
