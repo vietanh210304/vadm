@@ -44,3 +44,7 @@ harness = false
 
 [lints]
 workspace = true
+
+[target.'cfg(windows)'.build-dependencies]
+# Embeds VADM's icon and version info in the program (build.rs).
+winresource = "0.1"
