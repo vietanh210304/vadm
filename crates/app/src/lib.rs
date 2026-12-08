@@ -55,6 +55,7 @@ mod netwatch;
 mod options;
 mod pacfetch;
 mod palette;
+mod pixels;
 mod playlistdlg;
 mod preview;
 mod progress;
