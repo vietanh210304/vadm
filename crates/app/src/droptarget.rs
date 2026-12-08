@@ -18,7 +18,7 @@ const SIZE: f32 = 56.0;
 pub type Dropped = String;
 
 pub enum Event {
-    /// Something to download (an address, or a list file).
+    /// Something to download (an address, or a dropped file's path: a list file, a .url).
     Drop(Dropped),
     /// Double-click: the main window.
     ShowMain,

@@ -1966,6 +1966,60 @@ pub(crate) fn mark_hook(url: &url::Url, referrer: Option<&str>) -> mdm_engine::F
     })
 }
 
+/// The most of a .url file read: Explorer's own are a few lines, so a file grown past this is
+/// not one, and is not read on the window's thread.
+const SHORTCUT_LIMIT: u64 = 64 * 1024;
+
+/// The address a Windows Internet Shortcut (.url) dropped on MDM names (#2684): read from its
+/// `[InternetShortcut]` section, to go the way a dropped link does. `None`: not a .url file,
+/// one that can't be read, or one with no address in it, so the file itself goes on as before.
+fn shortcut_address(s: &str) -> Option<String> {
+    use std::io::Read as _;
+    let path = std::path::Path::new(s.trim().trim_matches('"'));
+    if !path
+        .extension()
+        .is_some_and(|e| e.eq_ignore_ascii_case("url"))
+    {
+        return None;
+    }
+    let mut bytes = Vec::new();
+    std::fs::File::open(path)
+        .ok()?
+        .take(SHORTCUT_LIMIT + 1)
+        .read_to_end(&mut bytes)
+        .ok()?;
+    if bytes.len() as u64 > SHORTCUT_LIMIT {
+        return None;
+    }
+    let url = internet_shortcut_url(&crate::transfer::list_text(&bytes))?;
+    // Only an address VADM downloads (http, https, ftp). Anything else in a shortcut
+    // (a `file://` link, a magnet link, a path on this computer) is ignored, as before (#2684):
+    // a shortcut never stands in for a local list nobody dropped.
+    let downloadable = url::Url::parse(&url).is_ok_and(|u| mdm_engine::supported(&u));
+    downloadable.then_some(url)
+}
+
+/// The `URL=` line of a Windows Internet Shortcut's text: the first one in its
+/// `[InternetShortcut]` section, as Explorer writes it, trimmed; `None` when the section or the
+/// line isn't there. Sections and keys are taken without case, as Windows reads them.
+fn internet_shortcut_url(text: &str) -> Option<String> {
+    let mut section = "";
+    for line in text.lines() {
+        let line = line.trim();
+        if let Some(name) = line.strip_prefix('[').and_then(|l| l.strip_suffix(']')) {
+            section = name.trim();
+        } else if section.eq_ignore_ascii_case("InternetShortcut")
+            && let Some((key, value)) = line.split_once('=')
+            && key.trim().eq_ignore_ascii_case("URL")
+        {
+            let url = value.trim();
+            if !url.is_empty() {
+                return Some(url.to_owned());
+            }
+        }
+    }
+    None
+}
 /// The Google Drive file whose player the browser's video button was clicked over (#34, #758):
 /// the page itself when it is a Drive file's (`video_page`), or, when the button sent the player's
 /// own stream (on Google's hosts), the file identified by `driveid` / `docid` or the page it came from
@@ -13084,10 +13138,16 @@ impl App {
         }
     }
 
-    /// Links or files dropped (on the main window, on the drop target): one address goes the
-    /// usual way (Download File Info); several addresses, or a list file (.txt, .ef2, .htm,
-    /// .csv), show in Import to tick first.
+    /// Links or files dropped (on the main window, on the drop target): one address or a Windows
+    /// Internet Shortcut (.url) naming one goes the usual way (Download File Info); several
+    /// addresses, or a list file (.txt, .ef2, .htm, .csv), show in Import to tick first.
     fn dropped(&mut self, items: Vec<String>, ctx: &egui::Context) {
+        // A .url dragged off the desktop or out of Favorites names its address inside (#2684):
+        // go on as if that address itself had been dropped.
+        let items: Vec<String> = items
+            .into_iter()
+            .map(|s| shortcut_address(&s).unwrap_or(s))
+            .collect();
         let list_file = |s: &str| {
             let p = std::path::Path::new(s);
             p.is_file()
@@ -21826,6 +21886,85 @@ fn previewable_file(i: &Item) -> Option<PathBuf> {
     }
     let file = preview_file(i);
     Category::playable(file.file_name()?.to_str()?).then_some(file)
+}
+
+#[cfg(test)]
+mod internet_shortcut_tests {
+    use super::{internet_shortcut_url, shortcut_address};
+
+    /// #2684: a .url names its address in its own section, as any INI is read.
+    #[test]
+    fn a_shortcut_names_its_address() {
+        let text = "[InternetShortcut]\r\nIDList=\r\nURL=https://dl.example.org/pack.zip\r\nIconIndex=0\r\n";
+        assert_eq!(
+            internet_shortcut_url(text).as_deref(),
+            Some("https://dl.example.org/pack.zip")
+        );
+        assert_eq!(
+            internet_shortcut_url("[INTERNETSHORTCUT]\nurl = https://dl.example.org/a\n")
+                .as_deref(),
+            Some("https://dl.example.org/a")
+        );
+        // A URL= line of another section is that section's, not the shortcut's.
+        assert_eq!(
+            internet_shortcut_url("[InternetShortcut]\nIDList=\n[Other]\nURL=https://x/\n"),
+            None
+        );
+        // Nothing to download, and text that isn't a shortcut at all.
+        assert_eq!(internet_shortcut_url("[InternetShortcut]\nURL= \n"), None);
+        assert_eq!(internet_shortcut_url("https://dl.example.org/a.zip"), None);
+    }
+
+    /// #2684: a dropped .url file is read, in the encodings Explorer writes; any other file, or
+    /// one with no address, is left as the file it is.
+    #[test]
+    fn a_dropped_shortcut_file_is_read_from_its_address() {
+        let dir = tempfile::tempdir().unwrap();
+        let shortcut = dir.path().join("Pack.URL");
+        std::fs::write(
+            &shortcut,
+            "[InternetShortcut]\r\nURL=https://dl.example.org/pack.zip\r\n",
+        )
+        .unwrap();
+        assert_eq!(
+            shortcut_address(&shortcut.to_string_lossy()).as_deref(),
+            Some("https://dl.example.org/pack.zip")
+        );
+        let mut utf16 = vec![0xff, 0xfe];
+        utf16.extend(
+            "[InternetShortcut]\nURL=https://dl.example.org/b.zip\n"
+                .encode_utf16()
+                .flat_map(u16::to_le_bytes),
+        );
+        let unicode = dir.path().join("b.url");
+        std::fs::write(&unicode, utf16).unwrap();
+        assert_eq!(
+            shortcut_address(&unicode.to_string_lossy()).as_deref(),
+            Some("https://dl.example.org/b.zip")
+        );
+        let other = dir.path().join("pack.zip");
+        std::fs::write(&other, "URL=https://dl.example.org/pack.zip\n").unwrap();
+        assert_eq!(shortcut_address(&other.to_string_lossy()), None);
+        let empty = dir.path().join("empty.url");
+        std::fs::write(&empty, "nothing here\n").unwrap();
+        assert_eq!(shortcut_address(&empty.to_string_lossy()), None);
+        assert_eq!(shortcut_address("https://example.org/a.url"), None);
+        // A magnet link, file:// link, or a path on this computer is ignored in VADM.
+        for unsupported in [
+            "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567",
+            "file:///C:/lists/links.txt",
+            r"C:\lists\links.txt",
+            "/tmp/a.torrent",
+        ] {
+            let f = dir.path().join("local.url");
+            std::fs::write(&f, format!("[InternetShortcut]\nURL={unsupported}\n")).unwrap();
+            assert_eq!(
+                shortcut_address(&f.to_string_lossy()),
+                None,
+                "{unsupported}"
+            );
+        }
+    }
 }
 
 #[cfg(test)]
