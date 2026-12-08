@@ -11,7 +11,7 @@ use mdm_tools::declared::Declared;
 use mdm_tools::resolve::{Choice, Looked, SoundLanguage, SubChoice, Video};
 use mdm_tools::video::{ALL_UPLOADERS, InfoSlot, Preloaded, Subs};
 
-use crate::dialogs::{Outcome, window};
+use crate::dialogs::Outcome;
 use crate::model::Category;
 use crate::winui::{self, ButtonKind, r, text};
 
@@ -205,6 +205,9 @@ pub struct VideoDialog {
     /// The file name MDM last gave (the choice's, with the part's words): File name follows the
     /// choice and the part while it still holds it.
     auto_name: String,
+    /// How much taller than its least the user made the window (#2848), set each frame: the
+    /// list of choices (or of a playlist's videos) takes it, the rows under it go lower.
+    grown: f32,
 }
 
 /// How much lower than before Part (#1662) the rows under Subtitles are: its two lines.
@@ -215,12 +218,38 @@ const PART_ROWS: f32 = 52.0;
 /// [`VideoDialog::split_row`]).
 const BUTTONS_Y: f32 = 389.0 + PART_ROWS;
 
+/// The window's least width on the desktop (it opens at it).
+const LEAST_W: f32 = 500.0;
+
+/// The window's width: the desktop's, as wide as the user made it (#2848).
+fn width(ctx: &egui::Context) -> f32 {
+    ctx.data(|d| d.get_temp::<f32>(width_key()))
+        .unwrap_or(LEAST_W)
+        .max(LEAST_W)
+}
+
+/// The box a long error scrolls in, inside the empty list `list` (#2848), its words from `x`
+/// (after the error's mark) to 8 px before the list's edge, the first line's baseline 18 px
+/// under its top: where they were when the list cut them off ([`winui::scroll_paragraph`] keeps
+/// 6 px before the words and puts the first baseline 16 px under the box's top).
+fn error_area(list: egui::Rect, x: f32) -> egui::Rect {
+    egui::Rect::from_min_max(
+        pos2(x - 6.0, list.top() + 2.0),
+        pos2(list.right() - 2.0, list.bottom() - 1.0),
+    )
+}
+
+/// Where the window's width now is kept, for [`width`]: set by each pass of the window.
+fn width_key() -> egui::Id {
+    egui::Id::unique("video-page-width")
+}
+
 /// The desktop's bottom row at the right: Download Now's, Later's and Cancel's (x, width), each
 /// as wide as its label in this language (#172), at [`VideoDialog::buttons_y`].
-fn bottom_buttons(p: &egui::Painter, _ctx: &egui::Context) -> [(f32, f32); 3] {
+fn bottom_buttons(p: &egui::Painter, ctx: &egui::Context) -> [(f32, f32); 3] {
     let [now, later, cancel] = winui::buttons_to_right(
         p,
-        489.0,
+        width(ctx) - 11.0,
         8.0,
         &[("Download Now", 105.0), ("Later", 73.0), ("Cancel", 73.0)],
         160.0,
@@ -328,6 +357,7 @@ impl VideoDialog {
             part_exact: false,
             part_at: None,
             auto_name: String::new(),
+            grown: 0.0,
         }
     }
 
@@ -884,14 +914,21 @@ impl VideoDialog {
             ctx.request_repaint();
         }
         let height = 422.0 + PART_ROWS + self.split_row() + self.sound_row() + COVER_ROW;
-        let out = window(
+        // The user resizes it (#2848): a long list, or an error too long for the list's box,
+        // gets the room it needs; the width goes to the address, the list and the fields.
+        let out = crate::dialogs::sizable_window(
             ctx,
             "video-page",
             "Download video from a page",
-            [500.0, height],
+            [LEAST_W, height],
+            [LEAST_W, height],
             false,
             winui::BG(),
-            |ui, o| self.body(ui, o, rt),
+            |ui, o, size| {
+                ui.ctx().data_mut(|d| d.insert_temp(width_key(), size[0]));
+                self.grown = (size[1] - height).max(0.0);
+                self.body(ui, o, rt)
+            },
         );
         // A playlist's quality chosen, a list or a video looked up: Save to follows (#611).
         self.follow_sound();
@@ -1172,8 +1209,13 @@ impl VideoDialog {
             winui::TEXT(),
         );
         // Look up is as wide as its label in this language (#172); the address ends 8 px before.
-        let (look_x, look_w) =
-            winui::buttons_to_right(&p, 489.0, 8.0, &[("Look up", 90.0)], 160.0)[0];
+        let (look_x, look_w) = winui::buttons_to_right(
+            &p,
+            width(ui.ctx()) - 11.0,
+            8.0,
+            &[("Look up", 90.0)],
+            160.0,
+        )[0];
         let edit = winui::edit(
             ui,
             r(o, 11.0, 28.0, look_x - 8.0 - 11.0, 21.0),
@@ -1310,9 +1352,9 @@ impl VideoDialog {
             .as_ref()
             .filter(|(_, label, _)| !label.is_empty() && installing.is_none())
             .map(|(_, label, _)| {
-                winui::buttons_to_right(&p, 489.0, 8.0, &[(label, 90.0)], 200.0)[0]
+                winui::buttons_to_right(&p, width(ui.ctx()) - 11.0, 8.0, &[(label, 90.0)], 200.0)[0]
             });
-        let status_right = install_at.map_or(489.0, |(x, _)| x - 9.0);
+        let status_right = install_at.map_or(width(ui.ctx()) - 11.0, |(x, _)| x - 9.0);
         // #351: a page whose better videos need ffmpeg says so in place of its title (still in
         // File name): YouTube without a JavaScript runtime leaves nothing but the sound to offer
         // here, and the list alone gives no reason.
@@ -1438,7 +1480,7 @@ impl VideoDialog {
             && self
                 .error
                 .as_ref()
-                .is_some_and(|e| winui::text_width(&p, e) > 478.0);
+                .is_some_and(|e| winui::text_width(&p, e) > (width(ui.ctx()) - 22.0));
         if let Some(e) = self.error.as_ref().filter(|_| !error_in_list) {
             let x = winui::note_mark(
                 ui,
@@ -1447,7 +1489,14 @@ impl VideoDialog {
                 o.y + 86.0,
                 Some(crate::icons::Mark::Fail),
             );
-            let (rect, cut) = winui::text_fit(&p, x, o.y + 86.0, e, winui::ERROR(), o.x + 489.0);
+            let (rect, cut) = winui::text_fit(
+                &p,
+                x,
+                o.y + 86.0,
+                e,
+                winui::ERROR(),
+                o.x + (width(ui.ctx()) - 11.0),
+            );
             if cut {
                 winui::full_on_hover(ui, rect, "video-error", e);
             }
@@ -1469,7 +1518,7 @@ impl VideoDialog {
                     "FLAC keeps the sound exactly, but it can't add quality the site's sound doesn't have: the file is only bigger.",
                 ),
                 winui::MUTED(),
-                o.x + 489.0,
+                o.x + (width(ui.ctx()) - 11.0),
                 "video-flac",
             );
         }
@@ -1477,10 +1526,17 @@ impl VideoDialog {
         // A playlist's or a channel's videos (#69), or the video's choices.
         if let Some(list) = &mut self.list {
             // The status line stops short of an Install button beside it.
-            list.middle(ui, o, installing.is_none().then_some(status_right));
+            list.middle(
+                ui,
+                o,
+                installing.is_none().then_some(status_right),
+                width(ui.ctx()),
+                self.grown,
+            );
         } else {
             // The choices: the shared row list.
-            let list = r(o, 11.0, 94.0, 478.0, 150.0);
+            // Taller by what the user gave the window (#2848).
+            let list = r(o, 11.0, 94.0, width(ui.ctx()) - 22.0, 150.0 + self.grown);
             let mut picked = None;
             let choices = self.video.as_ref().map_or(&[][..], |(_, c)| c.as_slice());
             self.rows.selected = Some(self.chosen).filter(|c| *c < choices.len());
@@ -1532,7 +1588,8 @@ impl VideoDialog {
                 self.quality_explicit = true;
                 self.name_from_choice();
             }
-            // Wrapped in the empty list (#317).
+            // Wrapped in the empty list (#317), whole (#2848): a longer one scrolls there, with
+            // the wheel or its scroll bar, and its right-click menu copies it.
             if let Some(e) = self.error.as_ref().filter(|_| error_in_list) {
                 let clipped = p.with_clip_rect(list);
                 let x = winui::note_mark(
@@ -1542,17 +1599,18 @@ impl VideoDialog {
                     list.top() + 18.0,
                     Some(crate::icons::Mark::Fail),
                 );
-                winui::paragraph(
-                    &clipped,
-                    x,
-                    list.top() + 18.0,
+                winui::scroll_paragraph(
+                    ui,
+                    egui::Id::unique("video-error-scroll"),
+                    error_area(list, x),
                     e,
                     winui::ERROR(),
-                    list.right() - 8.0,
                     16.0,
                 );
             }
         }
+        // The rows under the list, lower by what it grew (#2848).
+        let o = pos2(o.x, o.y + self.grown);
 
         // The labels before the boxes: a column as wide as the longest of them in this
         // language (German's "Speichern unter" is past the English 59 px), up to 150 px, the
@@ -1594,14 +1652,14 @@ impl VideoDialog {
         label(ui, 266.0, labels[0], winui::TEXT());
         winui::edit(
             ui,
-            r(o, bx, 253.0, 459.0 - bx, 21.0),
+            r(o, bx, 253.0, (width(ui.ctx()) - 41.0) - bx, 21.0),
             &mut self.folder,
             true,
             false,
         );
         if winui::button(
             ui,
-            r(o, 467.0, 253.0, 22.0, 21.0),
+            r(o, width(ui.ctx()) - 33.0, 253.0, 22.0, 21.0),
             "...",
             ButtonKind::Normal,
             false,
@@ -1620,9 +1678,13 @@ impl VideoDialog {
         label(ui, 297.0, labels[1], winui::TEXT());
         if let Some(list) = &mut self.list {
             // One quality for every video; their names are their titles (no subtitles).
-            list.quality_row(ui, r(o, bx, 284.0, 489.0 - bx, 21.0), ffmpeg.is_some());
+            list.quality_row(
+                ui,
+                r(o, bx, 284.0, (width(ui.ctx()) - 11.0) - bx, 21.0),
+                ffmpeg.is_some(),
+            );
         } else {
-            let name_rc = r(o, bx, 284.0, 489.0 - bx, 21.0);
+            let name_rc = r(o, bx, 284.0, (width(ui.ctx()) - 11.0) - bx, 21.0);
             let name_resp = winui::edit(ui, name_rc, &mut self.name, true, false);
             // Checked as it is typed: a name too long is red and says why, before Download Now.
             if let Some(problem) = self.name_problem() {
@@ -1814,7 +1876,7 @@ impl VideoDialog {
             // i18n: checkbox in Download video: the chapters a video's page lists (YouTube's, for one) go into the video file, where players show them and skip between them
             "Embed chapters",
             can,
-            Some(o.x + 489.0),
+            Some(o.x + (width(ui.ctx()) - 11.0)),
         );
         let resp = winui::why_disabled(
             resp,
@@ -1848,14 +1910,20 @@ impl VideoDialog {
         let p = ui.painter().clone();
         let beside = winui::checkbox_caption_end(&p, o.x + bx, "Embed chapters") + 16.0;
         let needs = 16.0 + winui::text_width(&p, crate::i18n::t(SPLIT)) + 5.0;
-        self.split_wraps = beside + needs > o.x + 489.0;
+        self.split_wraps = beside + needs > o.x + (width(ui.ctx()) - 11.0);
         let at = if self.split_wraps {
             pos2(o.x + bx, o.y + 350.0 + PART_ROWS + SPLIT_ROW)
         } else {
             pos2(beside, o.y + 350.0 + PART_ROWS)
         };
-        let split_resp =
-            winui::checkbox_until(ui, at, &mut split_on, SPLIT, can_split, Some(o.x + 489.0));
+        let split_resp = winui::checkbox_until(
+            ui,
+            at,
+            &mut split_on,
+            SPLIT,
+            can_split,
+            Some(o.x + (width(ui.ctx()) - 11.0)),
+        );
         let split_resp = winui::why_disabled(
             split_resp,
             !ffmpeg,
@@ -1909,7 +1977,7 @@ impl VideoDialog {
             &mut on,
             ONLY,
             can,
-            Some(o.x + 489.0),
+            Some(o.x + (width(ui.ctx()) - 11.0)),
         );
         let tick = winui::why_disabled(
             tick,
@@ -2015,7 +2083,7 @@ impl VideoDialog {
                     &[("size", &size)],
                 ),
                 winui::MUTED(),
-                o.x + 489.0,
+                o.x + (width(ui.ctx()) - 11.0),
                 "video-part-size",
             );
         }
@@ -2047,7 +2115,7 @@ impl VideoDialog {
             self.part_exact,
             EXACT,
             active,
-            Some(o.x + 489.0),
+            Some(o.x + (width(ui.ctx()) - 11.0)),
         );
         let exact = exact.on_hover_text(crate::i18n::t(
             // i18n: tooltip of "Exact cut, encoded again" in Download video: what it does
@@ -2074,7 +2142,12 @@ impl VideoDialog {
             .map(|l| sound_language_name(&l.code, l.original))
             .collect();
         let shown: Vec<&str> = items.iter().map(String::as_str).collect();
-        let w = winui::combo_fit_width(ui.painter(), &shown, 200.0, 489.0 - bx);
+        let w = winui::combo_fit_width(
+            ui.painter(),
+            &shown,
+            200.0,
+            (width(ui.ctx()) - 11.0) - bx,
+        );
         let pick = self.sound_pick.min(shown.len().saturating_sub(1));
         if let Some(i) = winui::combo_light(
             ui,
@@ -2118,7 +2191,7 @@ impl VideoDialog {
             // i18n: checkbox in Download video: the picture the site shows for the video (its thumbnail) goes into an audio-only download (MP3, M4A, Opus, FLAC) as its cover, which music players show
             "Put the video's thumbnail in the audio file as its cover",
             can,
-            Some(o.x + 489.0),
+            Some(o.x + (width(ui.ctx()) - 11.0)),
         );
         let resp = winui::why_disabled(
             resp,
@@ -2196,7 +2269,7 @@ impl VideoDialog {
             // i18n: checkbox in Download video: subtitles go inside the video file instead of a separate .srt file beside it
             "Put them into the video",
             chosen && ffmpeg && holds,
-            Some(o.x + 489.0),
+            Some(o.x + (width(ui.ctx()) - 11.0)),
         );
         let resp = winui::why_disabled(
             resp,
@@ -3927,6 +4000,98 @@ mod tests {
             Outcome::Open
         ));
         body_frame(ctx, d, rt, frame_input(vec![button(false)]))
+    }
+
+    /// #2848: the window made wider and taller, its rows follow: Cancel is at the new right
+    /// edge, lower by what the list grew, and closes the window there.
+    #[test]
+    fn a_resized_window_moves_its_rows_with_it() {
+        let rt = tokio::runtime::Builder::new_current_thread()
+            .build()
+            .unwrap();
+        let mut d = looked_up(false);
+        let ctx = first_frame(&mut d, rt.handle());
+        let (x_least, _) = bottom_buttons(&ctx.layer_painter(egui::LayerId::background()), &ctx)[2];
+        ctx.data_mut(|data| data.insert_temp(width_key(), 760.0_f32));
+        d.grown = 200.0;
+        let (x, w) = bottom_buttons(&ctx.layer_painter(egui::LayerId::background()), &ctx)[2];
+        assert_eq!(x, x_least + 260.0, "Cancel follows the right edge");
+        let at = pos2(x + w / 2.0, d.buttons_y() + d.grown + 10.5);
+        let input = |events| egui::RawInput {
+            screen_rect: Some(egui::Rect::from_min_size(
+                Pos2::ZERO,
+                egui::vec2(800.0, BUTTONS_Y + 340.0),
+            )),
+            events,
+            ..Default::default()
+        };
+        let button = |pressed| egui::Event::PointerButton {
+            pos: at,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: egui::Modifiers::default(),
+        };
+        body_frame(&ctx, &mut d, rt.handle(), input(Vec::new()));
+        let press = vec![egui::Event::PointerMoved(at), button(true)];
+        assert!(matches!(
+            body_frame(&ctx, &mut d, rt.handle(), input(press)),
+            Outcome::Open
+        ));
+        assert!(matches!(
+            body_frame(&ctx, &mut d, rt.handle(), input(vec![button(false)])),
+            Outcome::Closed
+        ));
+    }
+
+    /// #2848: an error longer than the empty list's box is read whole: the wheel over it scrolls
+    /// it, which a box that only cut it off could not.
+    #[test]
+    fn a_long_error_scrolls_in_the_list() {
+        let rt = tokio::runtime::Builder::new_current_thread()
+            .build()
+            .unwrap();
+        let (video, _) = dirs();
+        let mut d = VideoDialog::blank(video);
+        d.tools = Some((None, None, None));
+        let detail = "no such page on the server ".repeat(40);
+        d.error = Some(format!("The page could not be looked up: {detail}"));
+        let ctx = first_frame(&mut d, rt.handle());
+        let scroll = egui::Id::unique("video-error-scroll");
+        let top = |ctx: &egui::Context| ctx.data(|data| data.get_temp::<f32>(scroll));
+        assert_eq!(top(&ctx), Some(0.0), "the error is in its scrolling box");
+        let list = r(Pos2::ZERO, 11.0, 94.0, LEAST_W - 22.0, 150.0);
+        let over = winui::rect(list).center();
+        body_frame(
+            &ctx,
+            &mut d,
+            rt.handle(),
+            frame_input(vec![egui::Event::PointerMoved(over)]),
+        );
+        let wheel = egui::Event::MouseWheel {
+            unit: egui::MouseWheelUnit::Line,
+            delta: egui::vec2(0.0, -20.0),
+            modifiers: Default::default(),
+            phase: egui::TouchPhase::Move,
+            source: egui::MouseWheelSource::Unknown,
+        };
+        body_frame(&ctx, &mut d, rt.handle(), frame_input(vec![wheel]));
+        assert!(
+            top(&ctx).is_some_and(|t| t > 0.0),
+            "the wheel scrolled it: {:?}",
+            top(&ctx)
+        );
+    }
+
+    /// The scrolling error's words start where the list drew them before (#317): after the
+    /// mark, the first baseline 18 px under the list's top, and stay inside the list.
+    #[test]
+    fn the_error_box_lies_inside_the_list() {
+        let list = egui::Rect::from_min_size(pos2(11.0, 94.0), egui::vec2(478.0, 150.0));
+        let area = error_area(list, 40.0);
+        assert!(list.contains_rect(area));
+        assert_eq!(area.left() + 6.0, 40.0);
+        assert_eq!(area.top() + 16.0, list.top() + 18.0);
+        assert_eq!(area.right() - 6.0, list.right() - 8.0);
     }
 
     /// Cancel and Escape close a real looked-up dialog through its body action path.
