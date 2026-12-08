@@ -10085,3 +10085,135 @@ unit	{n} MB/sec	{n} MB/秒
 #. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
 #, machine
 	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	需要两款免费辅助工具才能正常使用。MDM 会为您获取 ffmpeg；yt-dlp 则需要您在此系统上自行选择。
+#. count in phoneoptions.rs; count in phonesettings.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} hour|{n} hours	{n} 小时
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber → "Only these file types": none chosen, every type is kept
+#, machine
+	All file types	所有文件类型
+#. text in helpers.rs
+#. the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
+#, machine
+	Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once.	两款工具均为开源软件。MDM 会通过内置下载器获取 ffmpeg 以及专为 Windows 7 构建的 yt-dlp（包含 YouTube 所需的 QuickJS），并在运行前对照 MDM 签名列表校验每个文件。仅需下载一次，大小约 30 MB。
+#. text in phoneoptions.rs
+#, machine
+	DNS over HTTPS address	DNS over HTTPS 地址
+#. text in a dialog box
+#, machine
+	Don't show this again	不再显示此信息
+#. text in phoneoptions.rs
+#, machine
+	Download at most	最多下载
+#. text in winupdate.rs
+#. Windows 7: MDM is starting to download Microsoft's update; {kb} = its number
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Downloading Microsoft's {kb}...	正在下载 Microsoft 的 {kb}...
+#. text in winupdate.rs
+#. Windows 7: MDM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
+#, machine
+	Downloading Microsoft's {kb}... {percent}%	正在下载 Microsoft 的 {kb}... {percent}%
+#. text in batchphone.rs; text in galleryphone.rs; text in phoneforms.rs; text in torrentphone.rs; text in videophone.rs
+#. Move/Rename on a phone: the row of the folder the file goes to (a tap picks another)
+#, machine
+	Folder	文件夹
+#. text in helpers.rs
+#. a promise in the helpers window of MDM's Windows 7 version: the helpers are free, open source and checked
+#, machine
+	Free, open source and checked	免费、开源且经过校验
+#. text in winupdate.rs
+#. the title of the confirmation before MDM installs Microsoft's update on Windows 7
+#, machine
+	Install a Windows update	安装 Windows 更新
+#. text in winupdate.rs
+#. button where MDM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
+#, machine
+	Install the Windows update	安装 Windows 更新
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
+#, machine
+	MDM's list of checked yt-dlp builds can't be read ({detail})	无法读取 MDM 已验证的 yt-dlp 内部版本列表 ({detail})
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: MDM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	MDM's list of checked yt-dlp builds could not be downloaded: {error}	无法下载 MDM 已验证的 yt-dlp 内部版本列表：{error}
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts has none for this computer's processor
+#, machine
+	MDM's list of checked yt-dlp builds has none for this computer	MDM 已验证的 yt-dlp 内部版本列表中没有适用于此计算机的版本
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
+#, machine
+	MDM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed	MDM 已验证的 yt-dlp 内部版本列表早于已使用的版本，因此未安装 yt-dlp
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts doesn't carry MDM's own signature
+#, machine
+	MDM's list of checked yt-dlp builds isn't signed by MDM's key, so yt-dlp wasn't installed	MDM 已验证的 yt-dlp 内部版本列表未经 MDM 密钥签名，因此未安装 yt-dlp
+#. text in winupdate.rs
+#. Helpers, yt-dlp's row on Windows 7 (one line): yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	Needs Microsoft's update {kb} first	需要先安装 Microsoft 更新 {kb}
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber: only a folder's files of these types are taken (ISO ZIP); every type when empty
+#, machine
+	Only these file types	仅这些文件类型
+#. text in phoneoptions.rs; text in a download's Properties window
+#. the phone's download Properties page's title
+#, machine
+	Properties	属性
+#. text in helpers.rs
+#. Helpers, Windows 7: no JavaScript runtime yet; MDM's yt-dlp for Windows 7 brings QuickJS (a program's name) with it
+#, machine
+	QuickJS comes with MDM's yt-dlp for Windows 7	QuickJS 随 MDM 的 Windows 7 版 yt-dlp 一同提供
+#. text in phoneoptions.rs
+#, machine
+	Test archives up to	测试压缩包，最大
+#. text in phoneoptions.rs
+#. the phone's Settings → Archives: a switch: each ZIP, 7z or RAR is read back whole and checked when its download completes (the largest tested is the row under it)
+#, machine
+	Test archives when their download completes	下载完成后测试压缩包
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
+#, machine
+	the downloaded yt-dlp isn't the build MDM's list of checked builds names, so it wasn't installed	下载的 yt-dlp 不是 MDM 已验证版本列表中的版本，因此未安装
+#. text in phonesettings.rs
+#. the phone's Settings → Connection → Speed limiter: the most each download may take (its value in KB/s under it)
+#, machine
+	Top speed for each download	每个下载任务的最高速度
+#. text in winupdate.rs
+#. Windows 7: Windows' own installer is installing the update (its window and the administrator prompt are Windows'); {kb} = its number
+#, machine
+	Windows is installing {kb}: follow its window.	Windows 正在安装 {kb}：请按照其窗口中的提示操作。
+#. text in winupdate.rs
+#. Windows 7: Windows' installer says the update doesn't apply to this computer
+#, machine
+	Windows says {kb} isn't for this computer, so it wasn't installed.	Windows 提示 {kb} 不适用于此计算机，因此未安装。
+#. text in winupdate.rs
+#. Windows 7: yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	yt-dlp needs a Windows update first: Microsoft's {kb}, which this Windows 7 doesn't have yet.	yt-dlp 需要先安装 Windows 更新：此 Windows 7 系统尚未安装 Microsoft 的 {kb}。
+#. text in winupdate.rs
+#. the confirmation before MDM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?	yt-dlp 需要适用于 Windows 7 的 Microsoft 更新 {kb}。MDM 将从 Microsoft 下载该更新，验证后打开 Windows 安装程序。Windows 将请求管理员权限，且随后可能需要重新启动计算机。\n\n是否安装？
+#. text in winupdate.rs
+#. Windows 7: the update is installed, and Windows must restart before yt-dlp can start
+#, machine
+	{kb} is installed: restart the computer, then yt-dlp works.	已安装 {kb}：重新启动计算机后，yt-dlp 即可正常运行。
+#. text in winupdate.rs
+#. Windows 7: the update is installed and yt-dlp can start
+#, machine
+	{kb} is installed: yt-dlp works now.	已安装 {kb}：yt-dlp 现已可正常运行。
+#. text in winupdate.rs
+#. Windows 7: the person said No to Windows' administrator prompt or to the installer; nothing was installed
+#, machine
+	{kb} wasn't installed: Windows' prompt was answered No.	未安装 {kb}：在 Windows 提示中选择了“否”。
+#. text in winupdate.rs
+#. Windows 7: the update couldn't be downloaded or installed; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	{kb} wasn't installed: {error}	未安装 {kb}：{error}

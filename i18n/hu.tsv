@@ -10583,3 +10583,135 @@ unit	{n} MB/sec	{n} MB/mp
 #. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
 #, machine
 	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	A működéshez két ingyenes segédprogram szükséges. Az MDM automatikusan letölti az ffmpeg eszközt; a yt-dlp programot ezen a rendszeren Önnek kell kiválasztania.
+#. count in phoneoptions.rs; count in phonesettings.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} hour|{n} hours	{n} óra|{n} óra
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber → "Only these file types": none chosen, every type is kept
+#, machine
+	All file types	Minden fájltípus
+#. text in helpers.rs
+#. the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
+#, machine
+	Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once.	Mindkettő nyílt forráskódú. Az MDM saját letöltőjével szerzi be a Windows 7-hez készült yt-dlp-t (QuickJS-sel a YouTube-hoz) és az ffmpeg eszközt, majd futtatás előtt ellenőrzi az egyes fájlokat az MDM által közzétett és aláírt listán. Körülbelül 30 MB, egyszeri alkalommal.
+#. text in phoneoptions.rs
+#, machine
+	DNS over HTTPS address	DNS over HTTPS-cím
+#. text in a dialog box
+#, machine
+	Don't show this again	Ne jelenjen meg újra
+#. text in phoneoptions.rs
+#, machine
+	Download at most	Legfeljebb ennyit töltsön le
+#. text in winupdate.rs
+#. Windows 7: MDM is starting to download Microsoft's update; {kb} = its number
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Downloading Microsoft's {kb}...	A Microsoft {kb} frissítés letöltése...
+#. text in winupdate.rs
+#. Windows 7: MDM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
+#, machine
+	Downloading Microsoft's {kb}... {percent}%	A Microsoft {kb} frissítés letöltése... {percent}%
+#. text in batchphone.rs; text in galleryphone.rs; text in phoneforms.rs; text in torrentphone.rs; text in videophone.rs
+#. Move/Rename on a phone: the row of the folder the file goes to (a tap picks another)
+#, machine
+	Folder	Mappa
+#. text in helpers.rs
+#. a promise in the helpers window of MDM's Windows 7 version: the helpers are free, open source and checked
+#, machine
+	Free, open source and checked	Ingyenes, nyílt forráskódú és ellenőrzött
+#. text in winupdate.rs
+#. the title of the confirmation before MDM installs Microsoft's update on Windows 7
+#, machine
+	Install a Windows update	Windows-frissítés telepítése
+#. text in winupdate.rs
+#. button where MDM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
+#, machine
+	Install the Windows update	A Windows-frissítés telepítése
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
+#, machine
+	MDM's list of checked yt-dlp builds can't be read ({detail})	Az MDM ellenőrzött yt-dlp buildeket tartalmazó listája nem olvasható ({detail})
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: MDM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	MDM's list of checked yt-dlp builds could not be downloaded: {error}	Nem sikerült letölteni az MDM ellenőrzött yt-dlp buildeket tartalmazó listáját: {error}
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts has none for this computer's processor
+#, machine
+	MDM's list of checked yt-dlp builds has none for this computer	Az MDM ellenőrzött yt-dlp buildeket tartalmazó listája nem tartalmaz ehhez a számítógéphez valót
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
+#, machine
+	MDM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed	Az MDM ellenőrzött yt-dlp buildeket tartalmazó listája régebbi a már használtnál, ezért az yt-dlp nem lett telepítve
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts doesn't carry MDM's own signature
+#, machine
+	MDM's list of checked yt-dlp builds isn't signed by MDM's key, so yt-dlp wasn't installed	Az MDM ellenőrzött yt-dlp buildeket tartalmazó listája nincs aláírva az MDM kulcsával, ezért az yt-dlp nem lett telepítve
+#. text in winupdate.rs
+#. Helpers, yt-dlp's row on Windows 7 (one line): yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	Needs Microsoft's update {kb} first	Előbb a Microsoft {kb} frissítésre van szükség
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber: only a folder's files of these types are taken (ISO ZIP); every type when empty
+#, machine
+	Only these file types	Csak ezek a fájltípusok
+#. text in phoneoptions.rs; text in a download's Properties window
+#. the phone's download Properties page's title
+#, machine
+	Properties	Tulajdonságok
+#. text in helpers.rs
+#. Helpers, Windows 7: no JavaScript runtime yet; MDM's yt-dlp for Windows 7 brings QuickJS (a program's name) with it
+#, machine
+	QuickJS comes with MDM's yt-dlp for Windows 7	A QuickJS az MDM Windows 7-hez készült yt-dlp verziójának része
+#. text in phoneoptions.rs
+#, machine
+	Test archives up to	Archívumok tesztelése eddig
+#. text in phoneoptions.rs
+#. the phone's Settings → Archives: a switch: each ZIP, 7z or RAR is read back whole and checked when its download completes (the largest tested is the row under it)
+#, machine
+	Test archives when their download completes	Archívumok tesztelése a letöltés befejezésekor
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
+#, machine
+	the downloaded yt-dlp isn't the build MDM's list of checked builds names, so it wasn't installed	a letöltött yt-dlp nem szerepel az MDM által ellenőrzött verziók listáján, ezért nem lett telepítve
+#. text in phonesettings.rs
+#. the phone's Settings → Connection → Speed limiter: the most each download may take (its value in KB/s under it)
+#, machine
+	Top speed for each download	Maximális sebesség minden letöltéshez
+#. text in winupdate.rs
+#. Windows 7: Windows' own installer is installing the update (its window and the administrator prompt are Windows'); {kb} = its number
+#, machine
+	Windows is installing {kb}: follow its window.	A Windows telepíti a(z) {kb} frissítést: kövesse a Windows ablakában megjelenő utasításokat.
+#. text in winupdate.rs
+#. Windows 7: Windows' installer says the update doesn't apply to this computer
+#, machine
+	Windows says {kb} isn't for this computer, so it wasn't installed.	A Windows szerint a(z) {kb} nem erre a számítógépre való, ezért nem lett telepítve.
+#. text in winupdate.rs
+#. Windows 7: yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	yt-dlp needs a Windows update first: Microsoft's {kb}, which this Windows 7 doesn't have yet.	A yt-dlp használatához előbb egy Windows-frissítésre van szükség: a Microsoft {kb} azonosítójú frissítésére, amely még nincs telepítve ezen a Windows 7 rendszeren.
+#. text in winupdate.rs
+#. the confirmation before MDM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?	A yt-dlp használatához a Microsoft {kb} Windows 7-frissítésére van szükség. Az MDM letölti a Microsofttól, ellenőrzi, majd megnyitja a Windows saját telepítőjét. A Windows rendszergazdai jogosultságot kérhet, és a művelet után a számítógép újraindítására lehet szükség.\n\nTelepíti?
+#. text in winupdate.rs
+#. Windows 7: the update is installed, and Windows must restart before yt-dlp can start
+#, machine
+	{kb} is installed: restart the computer, then yt-dlp works.	A(z) {kb} telepítve van: indítsa újra a számítógépet, és a yt-dlp működni fog.
+#. text in winupdate.rs
+#. Windows 7: the update is installed and yt-dlp can start
+#, machine
+	{kb} is installed: yt-dlp works now.	A(z) {kb} telepítve van: a yt-dlp már működik.
+#. text in winupdate.rs
+#. Windows 7: the person said No to Windows' administrator prompt or to the installer; nothing was installed
+#, machine
+	{kb} wasn't installed: Windows' prompt was answered No.	A(z) {kb} nem lett telepítve: a Windows kérdésére nemmel válaszoltak.
+#. text in winupdate.rs
+#. Windows 7: the update couldn't be downloaded or installed; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	{kb} wasn't installed: {error}	A(z) {kb} nem lett telepítve: {error}

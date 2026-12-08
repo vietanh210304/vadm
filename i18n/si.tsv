@@ -10542,3 +10542,203 @@ unit	{n} MB/sec	{n} MB/තත්
 #. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
 #, machine
 	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	නොමිලේ ලැබෙන සහායකයන් දෙකක් මඟින් එය ක්‍රියා කරයි. MDM ඔබ වෙනුවෙන් ffmpeg ලබා ගනී; yt-dlp යනු මෙම පද්ධතිය මත ඔබ විසින්ම තෝරාගත යුතු එකකි.
+#. count in phoneoptions.rs; count in phonesettings.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} hour|{n} hours	{n} පැය|{n} පැය
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: tick them (their links will be downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Check	තෝ&රන්න
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: untick them (their links will be left out)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Uncheck	නො&තෝරන්න
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber → "Only these file types": none chosen, every type is kept
+#, machine
+	All file types	සියලුම ගොනු වර්ග
+#. window title in the Options window
+#. window title: Options → Remote → aria2 RPC... (aria2 is a program's name: keep it)
+#, machine
+	aria2 RPC	aria2 RPC සේවාලාභී
+#. button in the Options window
+#. Options → Remote button: opens the settings of the aria2-compatible RPC server (AriaNg, browser add-ons made for aria2)
+#. the trailing ... means it opens a window: keep it
+#, machine
+	aria2 RPC...	aria2 RPC සැකසුම්...
+#. text in helpers.rs
+#. the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
+#, machine
+	Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once.	දෙකම විවෘත මූලාශ්‍ර වේ. MDM විසින් ffmpeg සහ Windows 7 සඳහා සාදන ලද yt-dlp (YouTube සඳහා QuickJS සමඟ) එහිම බාගැනීම් මෙවලමෙන් ලබා ගන්නා අතර, ධාවනය කිරීමට පෙර සෑම ගොනුවක්ම MDM හි අත්සන් කළ ලැයිස්තුව සමඟ පරීක්ෂා කරයි. එක් වරක් පමණක්, 30 MB පමණ වේ.
+#. text in phoneoptions.rs
+#, machine
+	DNS over HTTPS address	HTTPS ලිපිනය හරහා DNS
+#. text in a dialog box
+#, machine
+	Don't show this again	මෙය නැවත නොපෙන්වන්න
+#. text in phoneoptions.rs
+#, machine
+	Download at most	වැඩිම බාගැනීම්
+#. text in winupdate.rs
+#. Windows 7: MDM is starting to download Microsoft's update; {kb} = its number
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Downloading Microsoft's {kb}...	Microsoft වෙතින් {kb} බාගනිමින් පවතී...
+#. text in winupdate.rs
+#. Windows 7: MDM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
+#, machine
+	Downloading Microsoft's {kb}... {percent}%	Microsoft වෙතින් {kb} බාගනිමින් පවතී... {percent}%
+#. text in the download list (sizes, speeds, status)
+#. a video download's status once every byte is in, during the video tool's last steps
+#, machine
+	Finishing…	අවසන් කරමින්…
+#. text in batchphone.rs; text in galleryphone.rs; text in phoneforms.rs; text in torrentphone.rs; text in videophone.rs
+#. Move/Rename on a phone: the row of the folder the file goes to (a tap picks another)
+#, machine
+	Folder	ෆෝල්ඩරය
+#. text in helpers.rs
+#. a promise in the helpers window of MDM's Windows 7 version: the helpers are free, open source and checked
+#, machine
+	Free, open source and checked	නොමිලේ, විවෘත මූලාශ්‍ර සහ පරීක්ෂා කර ඇත
+#. text in the download list (sizes, speeds, status)
+#. a video download's status while the video tool reads its page, before any byte comes
+#, machine
+	Getting the video…	වීඩියෝව ලබා ගනිමින්…
+#. text in the Options window
+#. General checkbox on macOS: closing the main window also hides its Dock icon; downloads continue in the menu bar
+#, machine
+	Hide the Dock icon when closing the main window	ප්‍රධාන කවුළුව වසා දැමීමේදී Dock නිරූපකය සඟවන්න
+#. text in winupdate.rs
+#. the title of the confirmation before MDM installs Microsoft's update on Windows 7
+#, machine
+	Install a Windows update	Windows යාවත්කාලීනයක් ස්ථාපනය කරන්න
+#. text in winupdate.rs
+#. button where MDM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
+#, machine
+	Install the Windows update	Windows යාවත්කාලීනය ස්ථාපනය කරන්න
+#. text in the download list (sizes, speeds, status)
+#. status while MDM downloads and checks the video tool (yt-dlp), once, on its first use
+#, machine
+	Installing the video tool…	වීඩියෝ මෙවලම ස්ථාපනය කරමින්…
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
+#, machine
+	MDM's list of checked yt-dlp builds can't be read ({detail})	පරීක්ෂා කළ yt-dlp බිල්ඩ් ලැයිස්තුව MDM හට කියවිය නොහැක ({detail})
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: MDM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	MDM's list of checked yt-dlp builds could not be downloaded: {error}	MDM හි පරීක්ෂා කරන ලද yt-dlp නිර්මාණ ලැයිස්තුව බාගත කිරීමට නොහැකි විය: {error}
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts has none for this computer's processor
+#, machine
+	MDM's list of checked yt-dlp builds has none for this computer	MDM හි පරීක්ෂා කරන ලද yt-dlp නිර්මාණ ලැයිස්තුවේ මෙම පරිගණකයට ගැළපෙන එකක් නොමැත
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
+#, machine
+	MDM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed	MDM හි පරීක්ෂා කරන ලද yt-dlp නිර්මාණ ලැයිස්තුව දැනටමත් භාවිත කළ එකකට වඩා පැරණි බැවින් yt-dlp ස්ථාපනය නොවිණි
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts doesn't carry MDM's own signature
+#, machine
+	MDM's list of checked yt-dlp builds isn't signed by MDM's key, so yt-dlp wasn't installed	MDM හි පරීක්ෂා කරන ලද yt-dlp නිර්මාණ ලැයිස්තුව MDM හි යතුරෙන් අත්සන් කර නොමැති බැවින් yt-dlp ස්ථාපනය නොවිණි
+#. text in the download list (sizes, speeds, status)
+#. a video download's status while its picture and sound are joined into one file
+#, machine
+	Merging…	ඒකාබද්ධ කරමින්…
+#. text in winupdate.rs
+#. Helpers, yt-dlp's row on Windows 7 (one line): yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	Needs Microsoft's update {kb} first	පළමුව Microsoft හි {kb} යාවත්කාලීනය අවශ්‍යයි
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber: only a folder's files of these types are taken (ISO ZIP); every type when empty
+#, machine
+	Only these file types	මෙම ගොනු වර්ග පමණි
+#. text in phoneoptions.rs; text in a download's Properties window
+#. the phone's download Properties page's title
+#, machine
+	Properties	ගුණාංග
+#. text in helpers.rs
+#. Helpers, Windows 7: no JavaScript runtime yet; MDM's yt-dlp for Windows 7 brings QuickJS (a program's name) with it
+#, machine
+	QuickJS comes with MDM's yt-dlp for Windows 7	Windows 7 සඳහා වන MDM හි yt-dlp සමඟ QuickJS පැමිණේ
+#. text in a dialog box
+#. Certificate warning: Subject Alternative Names (SAN) on the certificate
+#, machine
+	SAN: {san}	SAN (විෂය විකල්ප නම්): {san}
+#. text in phoneoptions.rs
+#, machine
+	Test archives up to	ලේඛනාගාර පරීක්ෂා කරන්න
+#. text in phoneoptions.rs
+#. the phone's Settings → Archives: a switch: each ZIP, 7z or RAR is read back whole and checked when its download completes (the largest tested is the row under it)
+#, machine
+	Test archives when their download completes	බාගැනීම අවසන් වූ විට ලේඛනාගාර පරීක්ෂා කරන්න
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
+#, machine
+	the downloaded yt-dlp isn't the build MDM's list of checked builds names, so it wasn't installed	බාගත් yt-dlp යනු MDM හි පරීක්ෂා කළ නිර්මාණ ලැයිස්තුවේ ඇති එකක් නොවන බැවින් එය ස්ථාපනය නොකෙරිණි
+#. text in a dialog box
+#. why Start Download is greyed in Download File Info (and Save As is red): the name typed, with the temporary files saved beside it while it downloads, is longer than the system allows in that folder
+#, machine
+	The file name is too long for this folder: shorten it	මෙම ෆෝල්ඩරය සඳහා ගොනු නාමය දිග වැඩියි: එය කෙටි කරන්න
+#. text in the Download video window
+#. why Download Now is greyed in Download video (and the File name box is red): the name, with the temporary files saved beside it while it downloads, is longer than the system allows in this folder; {count} = how many characters to remove
+#. {count} = a number (keep the braces as they are)
+#, machine
+	The file name is too long for this folder: shorten it by {count} characters	මෙම ෆෝල්ඩරය සඳහා ගොනු නාමය දිග වැඩියි: එය අක්ෂර {count} කින් කෙටි කරන්න
+#. text in a download's progress window
+#. reason shown on the Rename box when the entered name is too long for the download's folder (the system's limit, counting the temporary files saved beside the file while it downloads)
+#, machine
+	The name is too long for this folder	මෙම ෆෝල්ඩරය සඳහා නම දිග වැඩියි
+#. text in phonesettings.rs
+#. the phone's Settings → Connection → Speed limiter: the most each download may take (its value in KB/s under it)
+#, machine
+	Top speed for each download	සෑම බාගැනීමක් සඳහාම උපරිම වේගය
+#. text in winupdate.rs
+#. Windows 7: Windows' own installer is installing the update (its window and the administrator prompt are Windows'); {kb} = its number
+#, machine
+	Windows is installing {kb}: follow its window.	Windows {kb} ස්ථාපනය කරමින් පවතී: එහි කවුළුවේ උපදෙස් අනුගමනය කරන්න.
+#. text in winupdate.rs
+#. Windows 7: Windows' installer says the update doesn't apply to this computer
+#, machine
+	Windows says {kb} isn't for this computer, so it wasn't installed.	Windows පවසන්නේ {kb} මෙම පරිගණකය සඳහා නොවන බවයි, එබැවින් එය ස්ථාපනය නොකෙරිණි.
+#. text in winupdate.rs
+#. Windows 7: yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	yt-dlp needs a Windows update first: Microsoft's {kb}, which this Windows 7 doesn't have yet.	yt-dlp සඳහා පළමුව Windows යාවත්කාලීනයක් අවශ්‍ය වේ: මෙම Windows 7 හි තවමත් නොමැති Microsoft හි {kb}.
+#. text in winupdate.rs
+#. the confirmation before MDM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?	Windows 7 සඳහා yt-dlp වෙත Microsoft හි {kb} යාවත්කාලීනය අවශ්‍ය වේ. MDM එය Microsoft වෙතින් බාගෙන, පරීක්ෂා කර, ඒ සඳහා Windows හි ස්ථාපකය විවෘත කරයි. Windows පරිපාලක හිමිකම් ඉල්ලා සිටින අතර, පසුව පරිගණකය ප්‍රතිපණගැන්වීමට අවශ්‍ය විය හැක.\n\nඑය ස්ථාපනය කරන්නද?
+#. text in a dialog box
+#. Preview of an unfinished download on a drive (FAT32, exFAT) where it can't be opened under its own name
+#, machine
+	{file} can't be previewed on this drive.	මෙම ධාවකයේ {file} පෙරදසුන් කළ නොහැක.
+#. text in a dialog box
+#. Preview of a download with no data on the disk yet (or already finished)
+#, machine
+	{file} isn't there: nothing of it is on the disk yet.	{file} නොමැත: එහි කිසිවක් තවමත් තැටියේ නැත.
+#. text in winupdate.rs
+#. Windows 7: the update is installed, and Windows must restart before yt-dlp can start
+#, machine
+	{kb} is installed: restart the computer, then yt-dlp works.	{kb} ස්ථාපනය කරන ලදී: පරිගණකය ප්‍රතිපණගන්වන්න, එවිට yt-dlp ක්‍රියා කරයි.
+#. text in winupdate.rs
+#. Windows 7: the update is installed and yt-dlp can start
+#, machine
+	{kb} is installed: yt-dlp works now.	{kb} ස්ථාපනය කරන ලදී: yt-dlp දැන් ක්‍රියා කරයි.
+#. text in winupdate.rs
+#. Windows 7: the person said No to Windows' administrator prompt or to the installer; nothing was installed
+#, machine
+	{kb} wasn't installed: Windows' prompt was answered No.	{kb} ස්ථාපනය නොකෙරිණි: Windows විමසුමට නැත ලෙස පිළිතුරු දුනි.
+#. text in winupdate.rs
+#. Windows 7: the update couldn't be downloaded or installed; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	{kb} wasn't installed: {error}	{kb} ස්ථාපනය නොකෙරිණි: {error}
+#. menu command in the main window
+#. verb: plays a file that is still downloading (it then downloads in order)
+#, machine
+menu	Preview	පෙරදසුන් කරන්න

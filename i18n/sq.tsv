@@ -10575,3 +10575,135 @@ unit	{n} MB/sec	{n} MB/sek
 #. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
 #, machine
 	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	Dy programe ndihmëse falas e bëjnë të funksionojë. MDM shkarkon ffmpeg për ty; yt-dlp është një program që e zgjedh vetë në këtë sistem.
+#. count in phoneoptions.rs; count in phonesettings.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} hour|{n} hours	{n} orë|{n} orë
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber → "Only these file types": none chosen, every type is kept
+#, machine
+	All file types	Të gjitha llojet e skedarëve
+#. text in helpers.rs
+#. the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
+#, machine
+	Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once.	Të dy janë me burim të hapur. MDM merr ffmpeg dhe një yt-dlp të ndërtuar për Windows 7 (me QuickJS për YouTube) me shkarkuesin e vet dhe kontrollon çdo skedar me listën e nënshkruar të MDM-së para se të ekzekutohet. Rreth 30 MB, vetëm një herë.
+#. text in phoneoptions.rs
+#, machine
+	DNS over HTTPS address	Adresa DNS mbi HTTPS
+#. text in a dialog box
+#, machine
+	Don't show this again	Mos e shfaq këtë sërish
+#. text in phoneoptions.rs
+#, machine
+	Download at most	Maksimumi i shkarkimeve
+#. text in winupdate.rs
+#. Windows 7: MDM is starting to download Microsoft's update; {kb} = its number
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Downloading Microsoft's {kb}...	Po shkarkohet përditësimi {kb} i Microsoft...
+#. text in winupdate.rs
+#. Windows 7: MDM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
+#, machine
+	Downloading Microsoft's {kb}... {percent}%	Po shkarkohet përditësimi {kb} i Microsoft... {percent}%
+#. text in batchphone.rs; text in galleryphone.rs; text in phoneforms.rs; text in torrentphone.rs; text in videophone.rs
+#. Move/Rename on a phone: the row of the folder the file goes to (a tap picks another)
+#, machine
+	Folder	Dosja
+#. text in helpers.rs
+#. a promise in the helpers window of MDM's Windows 7 version: the helpers are free, open source and checked
+#, machine
+	Free, open source and checked	Falas, me burim të hapur dhe i kontrolluar
+#. text in winupdate.rs
+#. the title of the confirmation before MDM installs Microsoft's update on Windows 7
+#, machine
+	Install a Windows update	Instalo një përditësim të Windows
+#. text in winupdate.rs
+#. button where MDM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
+#, machine
+	Install the Windows update	Instalo përditësimin e Windows
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
+#, machine
+	MDM's list of checked yt-dlp builds can't be read ({detail})	Lista e ndërtimeve të yt-dlp të kontrolluara nga MDM nuk mund të lexohet ({detail})
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: MDM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	MDM's list of checked yt-dlp builds could not be downloaded: {error}	Lista e ndërtimeve të yt-dlp të kontrolluara nga MDM nuk mund të shkarkohej: {error}
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts has none for this computer's processor
+#, machine
+	MDM's list of checked yt-dlp builds has none for this computer	Lista e ndërtimeve të yt-dlp të kontrolluara nga MDM nuk ka asnjë për këtë kompjuter
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
+#, machine
+	MDM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed	Lista e ndërtimeve të yt-dlp të kontrolluara nga MDM është më e vjetër se një listë e përdorur më parë, prandaj yt-dlp nuk u instalua
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts doesn't carry MDM's own signature
+#, machine
+	MDM's list of checked yt-dlp builds isn't signed by MDM's key, so yt-dlp wasn't installed	Lista e versioneve të kontrolluara të yt-dlp për MDM nuk është e nënshkruar me çelësin e MDM-së, prandaj yt-dlp nuk u instalua
+#. text in winupdate.rs
+#. Helpers, yt-dlp's row on Windows 7 (one line): yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	Needs Microsoft's update {kb} first	Kërkon fillimisht përditësimin {kb} nga Microsoft
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber: only a folder's files of these types are taken (ISO ZIP); every type when empty
+#, machine
+	Only these file types	Vetëm këto lloje skedarësh
+#. text in phoneoptions.rs; text in a download's Properties window
+#. the phone's download Properties page's title
+#, machine
+	Properties	Vetitë
+#. text in helpers.rs
+#. Helpers, Windows 7: no JavaScript runtime yet; MDM's yt-dlp for Windows 7 brings QuickJS (a program's name) with it
+#, machine
+	QuickJS comes with MDM's yt-dlp for Windows 7	QuickJS vjen me yt-dlp-in e MDM-së për Windows 7
+#. text in phoneoptions.rs
+#, machine
+	Test archives up to	Testo arkivat deri në
+#. text in phoneoptions.rs
+#. the phone's Settings → Archives: a switch: each ZIP, 7z or RAR is read back whole and checked when its download completes (the largest tested is the row under it)
+#, machine
+	Test archives when their download completes	Testo arkivat kur të përfundojë shkarkimi i tyre
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
+#, machine
+	the downloaded yt-dlp isn't the build MDM's list of checked builds names, so it wasn't installed	yt-dlp i shkarkuar nuk është versioni i specifikuar në listën e versioneve të kontrolluara të MDM-së, prandaj nuk u instalua
+#. text in phonesettings.rs
+#. the phone's Settings → Connection → Speed limiter: the most each download may take (its value in KB/s under it)
+#, machine
+	Top speed for each download	Shpejtësia maksimale për çdo shkarkim
+#. text in winupdate.rs
+#. Windows 7: Windows' own installer is installing the update (its window and the administrator prompt are Windows'); {kb} = its number
+#, machine
+	Windows is installing {kb}: follow its window.	Windows po instalon {kb}: ndiqni udhëzimet në dritaren e tij.
+#. text in winupdate.rs
+#. Windows 7: Windows' installer says the update doesn't apply to this computer
+#, machine
+	Windows says {kb} isn't for this computer, so it wasn't installed.	Windows njofton se {kb} nuk vlen për këtë kompjuter, prandaj nuk u instalua.
+#. text in winupdate.rs
+#. Windows 7: yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	yt-dlp needs a Windows update first: Microsoft's {kb}, which this Windows 7 doesn't have yet.	yt-dlp kërkon fillimisht një përditësim të Windows: {kb} nga Microsoft, i cili nuk është instaluar ende në këtë Windows 7.
+#. text in winupdate.rs
+#. the confirmation before MDM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?	yt-dlp kërkon përditësimin {kb} të Microsoft për Windows 7. MDM e shkarkon atë nga Microsoft, e verifikon dhe hap instaluesin e vetë Windows-it për të. Windows do të kërkojë të drejta administratori dhe mund të ketë nevojë të rindezë kompjuterin më pas.\n\nTë instalohet?
+#. text in winupdate.rs
+#. Windows 7: the update is installed, and Windows must restart before yt-dlp can start
+#, machine
+	{kb} is installed: restart the computer, then yt-dlp works.	{kb} u instalua: rindizni kompjuterin, më pas yt-dlp do të funksionojë.
+#. text in winupdate.rs
+#. Windows 7: the update is installed and yt-dlp can start
+#, machine
+	{kb} is installed: yt-dlp works now.	{kb} u instalua: yt-dlp funksionon tani.
+#. text in winupdate.rs
+#. Windows 7: the person said No to Windows' administrator prompt or to the installer; nothing was installed
+#, machine
+	{kb} wasn't installed: Windows' prompt was answered No.	{kb} nuk u instalua: kërkesës së Windows iu refuzua leja.
+#. text in winupdate.rs
+#. Windows 7: the update couldn't be downloaded or installed; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	{kb} wasn't installed: {error}	{kb} nuk u instalua: {error}

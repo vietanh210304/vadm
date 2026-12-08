@@ -10515,3 +10515,135 @@ unit	{n} MB/sec	{n} MB/ວິນາທີ
 #. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
 #, machine
 	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	ຕົວຊ່ວຍຟຣີສອງຕົວຊ່ວຍໃຫ້ມັນເຮັດວຽກໄດ້. MDM ຈະດາວໂຫຼດ ffmpeg ໃຫ້ທ່ານ; ສ່ວນ yt-dlp ແມ່ນທ່ານເລືອກເອງໃນລະບົບນີ້.
+#. count in phoneoptions.rs; count in phonesettings.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} hour|{n} hours	{n} ຊົ່ວໂມງ
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber → "Only these file types": none chosen, every type is kept
+#, machine
+	All file types	ທຸກປະເພດໄຟລ໌
+#. text in helpers.rs
+#. the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
+#, machine
+	Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once.	ທັງສອງເປັນໂອເພນຊອດ. MDM ດາວໂຫຼດ ffmpeg ແລະ yt-dlp ທີ່ສ້າງຂຶ້ນສຳລັບ Windows 7 (ພ້ອມ QuickJS ສຳລັບ YouTube) ດ້ວຍຕົວດາວໂຫຼດຂອງຕົນເອງ ແລະ ກວດສອບແຕ່ລະໄຟລ໌ທຽບກັບລາຍການທີ່ເຊັນກຳກັບຂອງ MDM ກ່ອນທີ່ຈະເປີດໃຊ້ງານ. ປະມານ 30 MB, ຄັ້ງດຽວ.
+#. text in phoneoptions.rs
+#, machine
+	DNS over HTTPS address	ທີ່ຢູ່ DNS over HTTPS
+#. text in a dialog box
+#, machine
+	Don't show this again	ບໍ່ສະແດງອັນນີ້ອີກ
+#. text in phoneoptions.rs
+#, machine
+	Download at most	ດາວໂຫຼດສູງສຸດ
+#. text in winupdate.rs
+#. Windows 7: MDM is starting to download Microsoft's update; {kb} = its number
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Downloading Microsoft's {kb}...	ກຳລັງດາວໂຫຼດ {kb} ຂອງ Microsoft...
+#. text in winupdate.rs
+#. Windows 7: MDM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
+#, machine
+	Downloading Microsoft's {kb}... {percent}%	ກຳລັງດາວໂຫຼດ {kb} ຂອງ Microsoft... {percent}%
+#. text in batchphone.rs; text in galleryphone.rs; text in phoneforms.rs; text in torrentphone.rs; text in videophone.rs
+#. Move/Rename on a phone: the row of the folder the file goes to (a tap picks another)
+#, machine
+	Folder	ໂຟນເດີ
+#. text in helpers.rs
+#. a promise in the helpers window of MDM's Windows 7 version: the helpers are free, open source and checked
+#, machine
+	Free, open source and checked	ຟຣີ, ເປັນໂອເພນຊອດ ແລະ ຜ່ານການກວດສອບແລ້ວ
+#. text in winupdate.rs
+#. the title of the confirmation before MDM installs Microsoft's update on Windows 7
+#, machine
+	Install a Windows update	ຕິດຕັ້ງການອັບເດດ Windows
+#. text in winupdate.rs
+#. button where MDM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
+#, machine
+	Install the Windows update	ຕິດຕັ້ງການອັບເດດ Windows
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
+#, machine
+	MDM's list of checked yt-dlp builds can't be read ({detail})	ບໍ່ສາມາດອ່ານລາຍການບິວ yt-dlp ທີ່ກວດສອບແລ້ວຂອງ MDM ໄດ້ ({detail})
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: MDM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	MDM's list of checked yt-dlp builds could not be downloaded: {error}	ບໍ່ສາມາດດາວໂຫຼດລາຍການບິວ yt-dlp ທີ່ກວດສອບແລ້ວຂອງ MDM ໄດ້: {error}
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts has none for this computer's processor
+#, machine
+	MDM's list of checked yt-dlp builds has none for this computer	ລາຍການບິວ yt-dlp ທີ່ກວດສອບແລ້ວຂອງ MDM ບໍ່ມີລຸ້ນສຳລັບຄອມພິວເຕີນີ້
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
+#, machine
+	MDM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed	ລາຍການບິວ yt-dlp ທີ່ກວດສອບແລ້ວຂອງ MDM ເກົ່າກວ່າລຸ້ນທີ່ເຄີຍໃຊ້ແລ້ວ, ສະນັ້ນຈຶ່ງບໍ່ໄດ້ຕິດຕັ້ງ yt-dlp
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts doesn't carry MDM's own signature
+#, machine
+	MDM's list of checked yt-dlp builds isn't signed by MDM's key, so yt-dlp wasn't installed	ລາຍການບິວ yt-dlp ທີ່ກວດສອບແລ້ວຂອງ MDM ບໍ່ມີລາຍເຊັນຈາກຄີຂອງ MDM, ສະນັ້ນຈຶ່ງບໍ່ໄດ້ຕິດຕັ້ງ yt-dlp
+#. text in winupdate.rs
+#. Helpers, yt-dlp's row on Windows 7 (one line): yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	Needs Microsoft's update {kb} first	ຕ້ອງມີການອັບເດດ {kb} ຂອງ Microsoft ກ່ອນ
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber: only a folder's files of these types are taken (ISO ZIP); every type when empty
+#, machine
+	Only these file types	ສະເພາະປະເພດໄຟລ໌ເຫຼົ່ານີ້
+#. text in phoneoptions.rs; text in a download's Properties window
+#. the phone's download Properties page's title
+#, machine
+	Properties	ຄຸນສົມບັດ
+#. text in helpers.rs
+#. Helpers, Windows 7: no JavaScript runtime yet; MDM's yt-dlp for Windows 7 brings QuickJS (a program's name) with it
+#, machine
+	QuickJS comes with MDM's yt-dlp for Windows 7	QuickJS ມາພ້ອມກັບ yt-dlp ຂອງ MDM ສໍາລັບ Windows 7
+#. text in phoneoptions.rs
+#, machine
+	Test archives up to	ທົດສອບໄຟລ໌ເກັບມ້ຽນສູງສຸດ
+#. text in phoneoptions.rs
+#. the phone's Settings → Archives: a switch: each ZIP, 7z or RAR is read back whole and checked when its download completes (the largest tested is the row under it)
+#, machine
+	Test archives when their download completes	ທົດສອບໄຟລ໌ເກັບມ້ຽນເມື່ອການດາວໂຫຼດສຳເລັດ
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
+#, machine
+	the downloaded yt-dlp isn't the build MDM's list of checked builds names, so it wasn't installed	yt-dlp ທີ່ດາວໂຫຼດບໍ່ແມ່ນລຸ້ນທີ່ລະບຸໃນລາຍການລຸ້ນທີ່ກວດສອບແລ້ວຂອງ MDM ຈຶ່ງບໍ່ໄດ້ຕິດຕັ້ງ
+#. text in phonesettings.rs
+#. the phone's Settings → Connection → Speed limiter: the most each download may take (its value in KB/s under it)
+#, machine
+	Top speed for each download	ຄວາມໄວສູງສຸດສຳລັບການດາວໂຫຼດແຕ່ລະຄັ້ງ
+#. text in winupdate.rs
+#. Windows 7: Windows' own installer is installing the update (its window and the administrator prompt are Windows'); {kb} = its number
+#, machine
+	Windows is installing {kb}: follow its window.	Windows ກຳລັງຕິດຕັ້ງ {kb}: ໃຫ້ເຮັດຕາມຄຳແນະນຳໃນໜ້າຕ່າງຂອງມັນ.
+#. text in winupdate.rs
+#. Windows 7: Windows' installer says the update doesn't apply to this computer
+#, machine
+	Windows says {kb} isn't for this computer, so it wasn't installed.	Windows ແຈ້ງວ່າ {kb} ບໍ່ແມ່ນສຳລັບຄອມພິວເຕີເຄື່ອງນີ້, ດັ່ງນັ້ນຈຶ່ງບໍ່ໄດ້ຕິດຕັ້ງ.
+#. text in winupdate.rs
+#. Windows 7: yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	yt-dlp needs a Windows update first: Microsoft's {kb}, which this Windows 7 doesn't have yet.	yt-dlp ຕ້ອງມີການອັບເດດ Windows ກ່ອນ: {kb} ຂອງ Microsoft, ເຊິ່ງ Windows 7 ເຄື່ອງນີ້ຍັງບໍ່ມີເທື່ອ.
+#. text in winupdate.rs
+#. the confirmation before MDM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?	yt-dlp ຕ້ອງການການອັບເດດ {kb} ຂອງ Microsoft ສຳລັບ Windows 7. MDM ຈະດາວໂຫຼດມັນຈາກ Microsoft, ກວດສອບມັນ ແລະ ເປີດໂປຣແກຣມຕິດຕັ້ງຂອງ Windows ເອງ. Windows ຈະຮ້ອງຂໍສິດຜູ້ເບິ່ງແຍງລະບົບ ແລະ ອາດຈະຕ້ອງປິດເປີດຄອມພິວເຕີໃໝ່ພາຍຫຼັງ.\n\nຕ້ອງການຕິດຕັ້ງບໍ?
+#. text in winupdate.rs
+#. Windows 7: the update is installed, and Windows must restart before yt-dlp can start
+#, machine
+	{kb} is installed: restart the computer, then yt-dlp works.	ຕິດຕັ້ງ {kb} ແລ້ວ: ໃຫ້ປິດເປີດຄອມພິວເຕີໃໝ່, ຈາກນັ້ນ yt-dlp ຈະສາມາດເຮັດວຽກໄດ້.
+#. text in winupdate.rs
+#. Windows 7: the update is installed and yt-dlp can start
+#, machine
+	{kb} is installed: yt-dlp works now.	ຕິດຕັ້ງ {kb} ແລ້ວ: yt-dlp ສາມາດເຮັດວຽກໄດ້ແລ້ວ.
+#. text in winupdate.rs
+#. Windows 7: the person said No to Windows' administrator prompt or to the installer; nothing was installed
+#, machine
+	{kb} wasn't installed: Windows' prompt was answered No.	ບໍ່ໄດ້ຕິດຕັ້ງ {kb}: ມີການຕອບວ່າ ບໍ່ ໃນໜ້າຈໍຮ້ອງຂໍຂອງ Windows.
+#. text in winupdate.rs
+#. Windows 7: the update couldn't be downloaded or installed; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	{kb} wasn't installed: {error}	ບໍ່ໄດ້ຕິດຕັ້ງ {kb}: {error}

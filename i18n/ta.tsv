@@ -10566,3 +10566,135 @@ unit	{n} MB/sec	{n} MB/வி
 #. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
 #, machine
 	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	இரண்டு இலவச உதவிக் கருவிகள் இதைச் செயல்பட வைக்கின்றன. ffmpeg-ஐ MDM உங்களுக்காகப் பதிவிறக்கும்; yt-dlp-ஐ இந்த கணினியில் நீங்களே தேர்வு செய்ய வேண்டும்.
+#. count in phoneoptions.rs; count in phonesettings.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} hour|{n} hours	{n} மணிநேரம்|{n} மணிநேரங்கள்
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber → "Only these file types": none chosen, every type is kept
+#, machine
+	All file types	அனைத்து கோப்பு வகைகளும்
+#. text in helpers.rs
+#. the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
+#, machine
+	Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once.	இரண்டும் திறந்த மூல மென்பொருள்கள். MDM தனது சொந்தப் பதிவிறக்கியைக் கொண்டு ffmpeg மற்றும் Windows 7-க்காக உருவாக்கப்பட்ட yt-dlp (YouTube-க்கான QuickJS உடன்) ஆகியவற்றைப் பெறுகிறது, மேலும் அவை இயங்கும் முன் MDM-இன் கையொப்பமிட்ட பட்டியலுக்கு எதிராக ஒவ்வொரு கோப்பையும் சரிபார்க்கிறது. சுமார் 30 MB, ஒரு முறை மட்டும்.
+#. text in phoneoptions.rs
+#, machine
+	DNS over HTTPS address	HTTPS முகவரி வழியாக DNS
+#. text in a dialog box
+#, machine
+	Don't show this again	இதை மீண்டும் காட்டாதே
+#. text in phoneoptions.rs
+#, machine
+	Download at most	அதிகபட்சமாகப் பதிவிறக்கவும்
+#. text in winupdate.rs
+#. Windows 7: MDM is starting to download Microsoft's update; {kb} = its number
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Downloading Microsoft's {kb}...	Microsoft இன் {kb} பதிவிறக்கப்படுகிறது...
+#. text in winupdate.rs
+#. Windows 7: MDM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
+#, machine
+	Downloading Microsoft's {kb}... {percent}%	Microsoft இன் {kb} பதிவிறக்கப்படுகிறது... {percent}%
+#. text in batchphone.rs; text in galleryphone.rs; text in phoneforms.rs; text in torrentphone.rs; text in videophone.rs
+#. Move/Rename on a phone: the row of the folder the file goes to (a tap picks another)
+#, machine
+	Folder	கோப்புறை
+#. text in helpers.rs
+#. a promise in the helpers window of MDM's Windows 7 version: the helpers are free, open source and checked
+#, machine
+	Free, open source and checked	இலவசம், திறந்த மூலமானவை மற்றும் சரிபார்க்கப்பட்டவை
+#. text in winupdate.rs
+#. the title of the confirmation before MDM installs Microsoft's update on Windows 7
+#, machine
+	Install a Windows update	Windows புதுப்பிப்பை நிறுவு
+#. text in winupdate.rs
+#. button where MDM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
+#, machine
+	Install the Windows update	Windows புதுப்பிப்பை நிறுவு
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
+#, machine
+	MDM's list of checked yt-dlp builds can't be read ({detail})	MDM-இன் சரிபார்க்கப்பட்ட yt-dlp பில்டுகளின் பட்டியலைப் படிக்க முடியவில்லை ({detail})
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: MDM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	MDM's list of checked yt-dlp builds could not be downloaded: {error}	MDM-இன் சரிபார்க்கப்பட்ட yt-dlp பில்டுகளின் பட்டியலைப் பதிவிறக்க முடியவில்லை: {error}
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts has none for this computer's processor
+#, machine
+	MDM's list of checked yt-dlp builds has none for this computer	MDM-இன் சரிபார்க்கப்பட்ட yt-dlp பில்டுகளின் பட்டியலில் இந்தக் கணினியின் செயலிக்கானவை எதுவும் இல்லை
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
+#, machine
+	MDM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed	MDM-இன் சரிபார்க்கப்பட்ட yt-dlp பில்டுகளின் பட்டியல் ஏற்கனவே பயன்படுத்தியதை விடப் பழையதாக இருப்பதால் yt-dlp நிறுவப்படவில்லை
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts doesn't carry MDM's own signature
+#, machine
+	MDM's list of checked yt-dlp builds isn't signed by MDM's key, so yt-dlp wasn't installed	MDM-இன் சரிபார்க்கப்பட்ட yt-dlp பில்டுகளின் பட்டியலில் MDM-இன் விசை கையொப்பம் இல்லாததால் yt-dlp நிறுவப்படவில்லை
+#. text in winupdate.rs
+#. Helpers, yt-dlp's row on Windows 7 (one line): yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	Needs Microsoft's update {kb} first	முதலில் Microsoft இன் புதுப்பிப்பு {kb} தேவைப்படுகிறது
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber: only a folder's files of these types are taken (ISO ZIP); every type when empty
+#, machine
+	Only these file types	இந்தக் கோப்பு வகைகள் மட்டும்
+#. text in phoneoptions.rs; text in a download's Properties window
+#. the phone's download Properties page's title
+#, machine
+	Properties	பண்புகள்
+#. text in helpers.rs
+#. Helpers, Windows 7: no JavaScript runtime yet; MDM's yt-dlp for Windows 7 brings QuickJS (a program's name) with it
+#, machine
+	QuickJS comes with MDM's yt-dlp for Windows 7	QuickJS ஆனது Windows 7 க்கான MDM இன் yt-dlp உடன் வருகிறது
+#. text in phoneoptions.rs
+#, machine
+	Test archives up to	காப்பகங்களைச் சரிபார்க்கவும்
+#. text in phoneoptions.rs
+#. the phone's Settings → Archives: a switch: each ZIP, 7z or RAR is read back whole and checked when its download completes (the largest tested is the row under it)
+#, machine
+	Test archives when their download completes	பதிவிறக்கம் முடிந்ததும் காப்பகங்களைச் சரிபார்க்கவும்
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
+#, machine
+	the downloaded yt-dlp isn't the build MDM's list of checked builds names, so it wasn't installed	பதிவிறக்கப்பட்ட yt-dlp, MDM இன் சரிபார்க்கப்பட்ட உருவாக்கப் பட்டியலில் பெயரிடப்பட்ட உருவாக்கம் அல்ல, எனவே நிறுவப்படவில்லை
+#. text in phonesettings.rs
+#. the phone's Settings → Connection → Speed limiter: the most each download may take (its value in KB/s under it)
+#, machine
+	Top speed for each download	ஒவ்வொரு பதிவிறக்கத்திற்கும் அதிகபட்ச வேகம்
+#. text in winupdate.rs
+#. Windows 7: Windows' own installer is installing the update (its window and the administrator prompt are Windows'); {kb} = its number
+#, machine
+	Windows is installing {kb}: follow its window.	Windows {kb}-ஐ நிறுவுகிறது: அதன் சாளரத்தில் உள்ள வழிமுறைகளைப் பின்பற்றவும்.
+#. text in winupdate.rs
+#. Windows 7: Windows' installer says the update doesn't apply to this computer
+#, machine
+	Windows says {kb} isn't for this computer, so it wasn't installed.	{kb} இந்தக் கணினிக்கானது அல்ல என்று Windows தெரிவிக்கிறது, எனவே அது நிறுவப்படவில்லை.
+#. text in winupdate.rs
+#. Windows 7: yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	yt-dlp needs a Windows update first: Microsoft's {kb}, which this Windows 7 doesn't have yet.	yt-dlp க்கு முதலில் ஒரு Windows புதுப்பிப்பு தேவைப்படுகிறது: Microsoft இன் {kb}, இது இந்த Windows 7 இல் இன்னும் இல்லை.
+#. text in winupdate.rs
+#. the confirmation before MDM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?	Windows 7 க்கு yt-dlp இற்கு Microsoft இன் புதுப்பிப்பு {kb} தேவைப்படுகிறது. MDM அதை Microsoft இலிருந்து பதிவிறக்கி, சரிபார்த்து, அதற்கான Windows இன் சொந்த நிறுவியைத் திறக்கிறது. Windows நிர்வாகி உரிமைகளைக் கேட்கும், அத்துடன் அதன் பிறகு கணினியை மறுதொடக்கம் செய்ய வேண்டியிருக்கலாம்.\n\nஇதை நிறுவவா?
+#. text in winupdate.rs
+#. Windows 7: the update is installed, and Windows must restart before yt-dlp can start
+#, machine
+	{kb} is installed: restart the computer, then yt-dlp works.	{kb} நிறுவப்பட்டது: கணினியை மறுதொடக்கம் செய்யவும், பின்னர் yt-dlp செயல்படும்.
+#. text in winupdate.rs
+#. Windows 7: the update is installed and yt-dlp can start
+#, machine
+	{kb} is installed: yt-dlp works now.	{kb} நிறுவப்பட்டது: yt-dlp இப்போது செயல்படுகிறது.
+#. text in winupdate.rs
+#. Windows 7: the person said No to Windows' administrator prompt or to the installer; nothing was installed
+#, machine
+	{kb} wasn't installed: Windows' prompt was answered No.	{kb} நிறுவப்படவில்லை: Windows இன் கேள்விக்கு “இல்லை” என்று பதிலளிக்கப்பட்டது.
+#. text in winupdate.rs
+#. Windows 7: the update couldn't be downloaded or installed; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	{kb} wasn't installed: {error}	{kb} நிறுவப்படவில்லை: {error}

@@ -738,6 +738,9 @@
 #. a country's name (where a download's server is)
 	Bosnia and Herzegovina	Bosnia and Herzegovina
 #. text in helpers.rs
+#. the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
+	Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once.	Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once.
+#. text in helpers.rs
 	Both are open source. VADM gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.	Both are open source. VADM gets them from their official releases with its own downloader and checks each file's signature before it runs. About 100 MB, once.
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -1487,6 +1490,13 @@
 #. the software renderer's window, while it downloads; {done} and {size} = sizes (12.0 MB of 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 	Downloading Mesa's software renderer: {done} of {size}	Downloading Mesa's software renderer: {done} of {size}
+#. text in winupdate.rs
+#. Windows 7: MDM is starting to download Microsoft's update; {kb} = its number
+#. the trailing ... means it is still going on: keep it
+	Downloading Microsoft's {kb}...	Downloading Microsoft's {kb}...
+#. text in winupdate.rs
+#. Windows 7: MDM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
+	Downloading Microsoft's {kb}... {percent}%	Downloading Microsoft's {kb}... {percent}%
 #. text in archtest.rs
 #. in a download's log: after its archive test found damaged files, only their bytes are downloaded again from the same server; {size} like "1.20 MB"
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -1734,9 +1744,6 @@
 #. text in the Scheduler window
 	February	February
 #. text in helpers.rs
-#. the first start's helpers window, where MDM downloads only ffmpeg (Windows 7)
-	ffmpeg is open source. MDM gets its own build with its own downloader and checks it against MDM's signed list before it runs. About 7 MB, once.	ffmpeg is open source. MDM gets its own build with its own downloader and checks it against MDM's signed list before it runs. About 7 MB, once.
-#. text in helpers.rs
 #. helper name and what it does (ffmpeg is a program's name)
 	ffmpeg: joins picture and sound	ffmpeg: joins picture and sound
 #. text in countries.rs
@@ -1879,6 +1886,9 @@
 #. text in helpers.rs
 #. a promise in the helpers window: the helpers are free, official and checked
 	Free, official and checked	Free, official and checked
+#. text in helpers.rs
+#. a promise in the helpers window of MDM's Windows 7 version: the helpers are free, open source and checked
+	Free, open source and checked	Free, open source and checked
 #. text in a dialog box
 #. Download File Info, under the file's size: the free space in the folder it is saved to; {size} a size ("12.3 GB")
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
@@ -2049,7 +2059,7 @@
 #. title of the window that says MDM keeps its helper programs in another folder than its own
 #. title of the window that says MDM can't use its helpers' folder (where it keeps yt-dlp, ffmpeg and its other helper programs)
 	Helpers' folder	Helpers' folder
-#. text in errors.rs; button in gallerydlg.rs; text in helpers.rs; button in the Download video window
+#. text in errors.rs; button in gallerydlg.rs; button in the Download video window
 #. button in Download video: where MDM takes yt-dlp and ffmpeg from
 #. the trailing ... means it opens a window: keep it
 	Helpers...	Helpers...
@@ -2187,6 +2197,9 @@
 #. text in extracting archives (a download's log, the Archive password window)
 #. in the "7-Zip needed" window, under why
 	Install 7-Zip (free), then right-click the download and choose Extract.	Install 7-Zip (free), then right-click the download and choose Extract.
+#. text in winupdate.rs
+#. the title of the confirmation before MDM installs Microsoft's update on Windows 7
+	Install a Windows update	Install a Windows update
 #. text in helpers.rs; text in the Download video window
 #. button: download and install the ffmpeg program
 	Install ffmpeg	Install ffmpeg
@@ -2199,6 +2212,9 @@
 #. text in helpers.rs; text in the Download video window
 #. button in Download video: download and install Node.js, the JavaScript runtime YouTube needs (Node.js is a program's name)
 	Install Node.js	Install Node.js
+#. text in winupdate.rs
+#. button where MDM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
+	Install the Windows update	Install the Windows update
 #. text in unix.rs
 #. Linux, after a missing library's name, on a distribution MDM doesn't know
 	Install what's missing from your distribution's packages.	Install what's missing from your distribution's packages.
@@ -2679,6 +2695,22 @@
 #. text in errors.rs
 #. error installing Mesa's software renderer: the list of builds MDM accepts doesn't carry MDM's own signature
 	MDM's list of checked software renderers isn't signed by MDM's key, so nothing was installed	MDM's list of checked software renderers isn't signed by MDM's key, so nothing was installed
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
+	MDM's list of checked yt-dlp builds can't be read ({detail})	MDM's list of checked yt-dlp builds can't be read ({detail})
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: MDM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+	MDM's list of checked yt-dlp builds could not be downloaded: {error}	MDM's list of checked yt-dlp builds could not be downloaded: {error}
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts has none for this computer's processor
+	MDM's list of checked yt-dlp builds has none for this computer	MDM's list of checked yt-dlp builds has none for this computer
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
+	MDM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed	MDM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts doesn't carry MDM's own signature
+	MDM's list of checked yt-dlp builds isn't signed by MDM's key, so yt-dlp wasn't installed	MDM's list of checked yt-dlp builds isn't signed by MDM's key, so yt-dlp wasn't installed
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 	medium	medium
@@ -2860,6 +2892,9 @@
 #. text in the Link grabber window
 #. Link grabber, a link's status: a Google Drive folder that isn't shared with everyone needs the browser's Google sign-in. The sentence is the cell's hover tip
 	Needs a sign-in	Needs a sign-in
+#. text in winupdate.rs
+#. Helpers, yt-dlp's row on Windows 7 (one line): yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+	Needs Microsoft's update {kb} first	Needs Microsoft's update {kb} first
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Nepal	Nepal
@@ -3577,6 +3612,9 @@
 #. text in the Download video window
 #. choice in Download video's Part: cut where the video has a keyframe, the streams copied as they are (fast; it may start a little before From)
 	Quick cut, at keyframes	Quick cut, at keyframes
+#. text in helpers.rs
+#. Helpers, Windows 7: no JavaScript runtime yet; MDM's yt-dlp for Windows 7 brings QuickJS (a program's name) with it
+	QuickJS comes with MDM's yt-dlp for Windows 7	QuickJS comes with MDM's yt-dlp for Windows 7
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites: a note under the choices
 	Read on this computer only, and sent only to the video's site.	Read on this computer only, and sent only to the video's site.
@@ -3597,9 +3635,6 @@
 	Reading...	Reading...
 #. text in helpers.rs
 	Reads a page and lists every quality the site offers, up to 4K, from YouTube, Vimeo and over a thousand other sites.	Reads a page and lists every quality the site offers, up to 4K, from YouTube, Vimeo and over a thousand other sites.
-#. text in helpers.rs
-#. the first start's helpers window: yt-dlp's row where MDM has no copy of yt-dlp for this system (Windows 7, whose yt-dlp builds no longer start); the person can choose one that runs there
-	Reads a page and lists every quality the site offers. MDM has no copy of it for this system yet: choose one that runs here.	Reads a page and lists every quality the site offers. MDM has no copy of it for this system yet: choose one that runs here.
 #. text in the Options window
 #. column title: certificate refusal reason allowed
 	Reason	Reason
@@ -4557,6 +4592,9 @@
 #. text in errors.rs
 #. error installing Mesa's software renderer: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 	the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed	the downloaded software renderer isn't the build MDM's list of checked builds names, so it wasn't installed
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
+	the downloaded yt-dlp isn't the build MDM's list of checked builds names, so it wasn't installed	the downloaded yt-dlp isn't the build MDM's list of checked builds names, so it wasn't installed
 #. message or event log entry in the main window
 #. in the empty download list, under its title
 	The downloads you add, or drop on this window, show here.	The downloads you add, or drop on this window, show here.
@@ -5044,9 +5082,6 @@
 #. text in the Download video window
 #. why Download Now is greyed in Download video: Part's To time isn't after its From time
 	To must come after From	To must come after From
-#. text in helpers.rs
-#. the first start's helpers window, where MDM has no yt-dlp for the system (Windows 7): how to choose one; {path} = the menu, the window's button and the Helpers button that choose it, as the app names them (Tasks → Download video from a page... → Helpers... → Use another program...)
-	To save videos, choose a yt-dlp that runs here: {path}	To save videos, choose a yt-dlp that runs here: {path}
 #. text in the Batch download window
 	To:	To:
 #. text in the Scheduler window
@@ -5139,9 +5174,6 @@
 	Tuvalu	Tuvalu
 #. text in helpers.rs
 	Two free helpers make it work. Get them now, and saving a video is one click away when you find one.	Two free helpers make it work. Get them now, and saving a video is one click away when you find one.
-#. text in helpers.rs
-#. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
-	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.
 #. label in the Options window; text in the Options window
 #. Options → Proxy / Socks → Manual: label before the kind of proxy (HTTP, HTTPS, SOCKS5, SOCKS4)
 	Type	Type
@@ -5282,7 +5314,7 @@
 #. {name} = a file name (keep the braces as they are)
 #. the trailing ... means it is still going on: keep it
 	Use another program for {name}...	Use another program for {name}...
-#. text in errors.rs; text in helpers.rs; button in helpers.rs; text in the Options window
+#. text in errors.rs; button in helpers.rs; text in the Options window
 #. Video helpers: button: pick a program (yt-dlp or ffmpeg) already on the computer
 #. Options → Archives: button: pick the 7-Zip command line program to extract 7z and RAR archives with (PeaZip's own 7z.exe, a portable copy), instead of the one MDM finds
 #. the trailing ... means it opens a window: keep it
@@ -5607,12 +5639,18 @@
 #. text in the Options window
 #. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
 	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in VADM's settings, encrypted for your Windows account.	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in VADM's settings, encrypted for your Windows account.
+#. text in winupdate.rs
+#. Windows 7: Windows' own installer is installing the update (its window and the administrator prompt are Windows'); {kb} = its number
+	Windows is installing {kb}: follow its window.	Windows is installing {kb}: follow its window.
 #. text in a dialog box
 #. why the computer could not be put to sleep (fills {error})
 	Windows refused	Windows refused
 #. text in netcheck.rs
 #. the network notice's headline (#2545): Windows itself refused MDM's connection (error 10013), as a security program's or a firewall's block does
 	Windows refused MDM's connection: a security program or a firewall is blocking MDM.	Windows refused MDM's connection: a security program or a firewall is blocking MDM.
+#. text in winupdate.rs
+#. Windows 7: Windows' installer says the update doesn't apply to this computer
+	Windows says {kb} isn't for this computer, so it wasn't installed.	Windows says {kb} isn't for this computer, so it wasn't installed.
 #. text in langpick.rs
 	Windows' language	Windows' language
 #. text in langpick.rs
@@ -5725,6 +5763,13 @@
 	yt-dlp found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	yt-dlp found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.
 #. message or event log entry in the main window
 	yt-dlp is not installed (Tasks → Download video from a page installs it)	yt-dlp is not installed (Tasks → Download video from a page installs it)
+#. text in winupdate.rs
+#. Windows 7: yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+	yt-dlp needs a Windows update first: Microsoft's {kb}, which this Windows 7 doesn't have yet.	yt-dlp needs a Windows update first: Microsoft's {kb}, which this Windows 7 doesn't have yet.
+#. text in winupdate.rs
+#. the confirmation before MDM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
+#. \\n starts a new line: break lines where they fit the translation
+	yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?	yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites: the tooltip of its choices
 	yt-dlp signs in to video sites with this browser's cookies, read from its files on this computer only. Used when the browser's extension didn't pass the page's own: a pasted address, a playlist.	yt-dlp signs in to video sites with this browser's cookies, read from its files on this computer only. Used when the browser's extension didn't pass the page's own: a pasted address, a playlist.
@@ -5867,6 +5912,19 @@
 #. text in errors.rs
 #. an error: the server's address is IPv6 (or IPv4) and the chosen network adapter has none of that kind; {ip} the address, {adapter} the adapter's name
 	{ip} can't be reached through {adapter}: it has no address of that kind (IPv4 or IPv6)	{ip} can't be reached through {adapter}: it has no address of that kind (IPv4 or IPv6)
+#. text in winupdate.rs
+#. Windows 7: the update is installed, and Windows must restart before yt-dlp can start
+	{kb} is installed: restart the computer, then yt-dlp works.	{kb} is installed: restart the computer, then yt-dlp works.
+#. text in winupdate.rs
+#. Windows 7: the update is installed and yt-dlp can start
+	{kb} is installed: yt-dlp works now.	{kb} is installed: yt-dlp works now.
+#. text in winupdate.rs
+#. Windows 7: the person said No to Windows' administrator prompt or to the installer; nothing was installed
+	{kb} wasn't installed: Windows' prompt was answered No.	{kb} wasn't installed: Windows' prompt was answered No.
+#. text in winupdate.rs
+#. Windows 7: the update couldn't be downloaded or installed; {error} = why
+#. {error} = an error message (keep the braces as they are)
+	{kb} wasn't installed: {error}	{kb} wasn't installed: {error}
 #. text in the Download video window
 #. in Download video's Sound list: a language's sound track that describes the picture for people who can't see it; {language} is the language's name
 	{language}, audio description	{language}, audio description
@@ -5987,6 +6045,8 @@
 #. the progress window's Transfer rate row while a speed limit applies: {rate} is the download's speed now ("512.000 KB/sec"), {limit} the most this download may take ("512 KB/sec"). The row is narrow: keep it short
 #. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
 	{rate} (limit: {limit})	{rate} (limit: {limit})
+#. text in helpers.rs
+	{runtime}, Mister Download Manager's own copy	{runtime}, Mister Download Manager's own copy
 #. text in helpers.rs
 #. Video helpers: the Deno an earlier version of MDM installed, still used until MDM's own Node.js replaces it (by the next update, or Use MDM's own copy); {runtime} = "Deno" and its version
 	{runtime}, VADM's earlier copy: Node.js takes its place at the next update	{runtime}, VADM's earlier copy: Node.js takes its place at the next update
@@ -7151,7 +7211,7 @@ menu	Direct3D didn't start here: OpenGL draws	Direct3D didn't start here: OpenGL
 #. menu command in the main window
 #. View → Draw with: a greyed note; Direct3D draws the windows through Windows' own software renderer (WARP) instead of a graphics card
 menu	Direct3D draws with Windows' software renderer (WARP)	Direct3D draws with Windows' software renderer (WARP)
-#. menu command in the main window; menu command in helpers.rs
+#. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 menu	Download &video from a page...	Download &video from a page...
@@ -7411,7 +7471,7 @@ menubar	&File	&File
 #. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menubar	&Help	&Help
-#. menu bar title in the main window (menus, toolbar, Categories pane); menu bar title in helpers.rs
+#. menu bar title in the main window (menus, toolbar, Categories pane)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menubar	&Tasks	&Tasks
 #. menu bar title in the main window (menus, toolbar, Categories pane)

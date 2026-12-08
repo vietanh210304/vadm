@@ -10561,3 +10561,135 @@ unit	{n} MB/sec	{n} MB/सेकंद
 #. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
 #, machine
 	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	दोन मोफत सहाय्यक हे काम करतात. MDM तुमच्यासाठी ffmpeg डाउनलोड करते; या सिस्टीमवर yt-dlp तुम्ही स्वतः निवडू शकता।
+#. count in phoneoptions.rs; count in phonesettings.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} hour|{n} hours	{n} तास|{n} तास
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber → "Only these file types": none chosen, every type is kept
+#, machine
+	All file types	सर्व फाइल प्रकार
+#. text in helpers.rs
+#. the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
+#, machine
+	Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once.	दोन्ही मुक्त स्रोत आहेत. MDM स्वतःच्या डाउनलोडरने ffmpeg आणि Windows 7 साठी तयार केलेले yt-dlp (YouTube साठी QuickJS सह) डाउनलोड करते आणि चालवण्यापूर्वी प्रत्येक फाइलची MDM च्या स्वाक्षरी केलेल्या यादीशी पडताळणी करते. सुमारे 30 MB, एकदाच.
+#. text in phoneoptions.rs
+#, machine
+	DNS over HTTPS address	HTTPS पत्त्यावर DNS
+#. text in a dialog box
+#, machine
+	Don't show this again	हे पुन्हा दाखवू नका
+#. text in phoneoptions.rs
+#, machine
+	Download at most	जास्तीत जास्त डाउनलोड
+#. text in winupdate.rs
+#. Windows 7: MDM is starting to download Microsoft's update; {kb} = its number
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Downloading Microsoft's {kb}...	Microsoft चे {kb} डाउनलोड करत आहे...
+#. text in winupdate.rs
+#. Windows 7: MDM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
+#, machine
+	Downloading Microsoft's {kb}... {percent}%	Microsoft चे {kb} डाउनलोड करत आहे... {percent}%
+#. text in batchphone.rs; text in galleryphone.rs; text in phoneforms.rs; text in torrentphone.rs; text in videophone.rs
+#. Move/Rename on a phone: the row of the folder the file goes to (a tap picks another)
+#, machine
+	Folder	फोल्डर
+#. text in helpers.rs
+#. a promise in the helpers window of MDM's Windows 7 version: the helpers are free, open source and checked
+#, machine
+	Free, open source and checked	विनामूल्य, मुक्त स्रोत आणि तपासलेले
+#. text in winupdate.rs
+#. the title of the confirmation before MDM installs Microsoft's update on Windows 7
+#, machine
+	Install a Windows update	Windows अपडेट स्थापित करा
+#. text in winupdate.rs
+#. button where MDM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
+#, machine
+	Install the Windows update	Windows अपडेट स्थापित करा
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
+#, machine
+	MDM's list of checked yt-dlp builds can't be read ({detail})	MDM ची तपासलेल्या yt-dlp बिल्ड्सची सूची वाचता येत नाही ({detail})
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: MDM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	MDM's list of checked yt-dlp builds could not be downloaded: {error}	MDM ची तपासलेल्या yt-dlp बिल्ड्सची सूची डाउनलोड करता आली नाही: {error}
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts has none for this computer's processor
+#, machine
+	MDM's list of checked yt-dlp builds has none for this computer	MDM च्या तपासलेल्या yt-dlp बिल्ड्सच्या सूचीमध्ये या कॉम्प्युटरच्या प्रोसेसरसाठी एकही बिल्ड नाही
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
+#, machine
+	MDM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed	MDM ची तपासलेल्या yt-dlp बिल्ड्सची सूची आधी वापरलेल्या सूचीपेक्षा जुनी आहे, म्हणून yt-dlp इन्स्टॉल केले नाही
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts doesn't carry MDM's own signature
+#, machine
+	MDM's list of checked yt-dlp builds isn't signed by MDM's key, so yt-dlp wasn't installed	MDM च्या तपासलेल्या yt-dlp बिल्ड्सच्या सूचीवर MDM च्या कीने स्वाक्षरी केलेली नाही, त्यामुळे yt-dlp इन्स्टॉल केले नाही
+#. text in winupdate.rs
+#. Helpers, yt-dlp's row on Windows 7 (one line): yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	Needs Microsoft's update {kb} first	प्रथम Microsoft चे {kb} हे अपडेट आवश्यक आहे
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber: only a folder's files of these types are taken (ISO ZIP); every type when empty
+#, machine
+	Only these file types	फक्त हे फाइल प्रकार
+#. text in phoneoptions.rs; text in a download's Properties window
+#. the phone's download Properties page's title
+#, machine
+	Properties	गुणधर्म
+#. text in helpers.rs
+#. Helpers, Windows 7: no JavaScript runtime yet; MDM's yt-dlp for Windows 7 brings QuickJS (a program's name) with it
+#, machine
+	QuickJS comes with MDM's yt-dlp for Windows 7	QuickJS हे Windows 7 साठी MDM च्या yt-dlp सोबत येते
+#. text in phoneoptions.rs
+#, machine
+	Test archives up to	यापर्यंतचे संग्रह तपासा
+#. text in phoneoptions.rs
+#. the phone's Settings → Archives: a switch: each ZIP, 7z or RAR is read back whole and checked when its download completes (the largest tested is the row under it)
+#, machine
+	Test archives when their download completes	डाउनलोड पूर्ण झाल्यावर संग्रह तपासा
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
+#, machine
+	the downloaded yt-dlp isn't the build MDM's list of checked builds names, so it wasn't installed	डाउनलोड केलेला yt-dlp हा MDM च्या तपासलेल्या बिल्डच्या सूचीतील नाही, म्हणून तो स्थापित केला गेला नाही
+#. text in phonesettings.rs
+#. the phone's Settings → Connection → Speed limiter: the most each download may take (its value in KB/s under it)
+#, machine
+	Top speed for each download	प्रत्येक डाउनलोडसाठी कमाल गती
+#. text in winupdate.rs
+#. Windows 7: Windows' own installer is installing the update (its window and the administrator prompt are Windows'); {kb} = its number
+#, machine
+	Windows is installing {kb}: follow its window.	Windows हे {kb} स्थापित करत आहे: त्याच्या विंडोमधील सूचनांचे अनुसरण करा.
+#. text in winupdate.rs
+#. Windows 7: Windows' installer says the update doesn't apply to this computer
+#, machine
+	Windows says {kb} isn't for this computer, so it wasn't installed.	Windows नुसार {kb} या संगणकासाठी नाही, त्यामुळे ते स्थापित केले गेले नाही.
+#. text in winupdate.rs
+#. Windows 7: yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	yt-dlp needs a Windows update first: Microsoft's {kb}, which this Windows 7 doesn't have yet.	yt-dlp ला प्रथम Windows अपडेट आवश्यक आहे: Microsoft चे {kb}, जे या Windows 7 वर अद्याप नाही.
+#. text in winupdate.rs
+#. the confirmation before MDM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?	Windows 7 साठी yt-dlp ला Microsoft चे {kb} हे अपडेट आवश्यक आहे. MDM ते Microsoft कडून डाउनलोड करते, त्याची पडताळणी करते आणि त्यासाठी Windows चा स्वतःचा इंस्टॉलर उघडते. Windows प्रशासक अधिकारांची मागणी करेल आणि त्यानंतर संगणक रीस्टार्ट करण्याची आवश्यकता असू शकते.\n\nते स्थापित करायचे?
+#. text in winupdate.rs
+#. Windows 7: the update is installed, and Windows must restart before yt-dlp can start
+#, machine
+	{kb} is installed: restart the computer, then yt-dlp works.	{kb} स्थापित झाले आहे: संगणक रीस्टार्ट करा, त्यानंतर yt-dlp कार्य करेल.
+#. text in winupdate.rs
+#. Windows 7: the update is installed and yt-dlp can start
+#, machine
+	{kb} is installed: yt-dlp works now.	{kb} स्थापित झाले आहे: yt-dlp आता कार्य करत आहे.
+#. text in winupdate.rs
+#. Windows 7: the person said No to Windows' administrator prompt or to the installer; nothing was installed
+#, machine
+	{kb} wasn't installed: Windows' prompt was answered No.	{kb} स्थापित झाले नाही: Windows च्या प्रॉम्प्टला नाही असे उत्तर दिले.
+#. text in winupdate.rs
+#. Windows 7: the update couldn't be downloaded or installed; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	{kb} wasn't installed: {error}	{kb} स्थापित झाले नाही: {error}

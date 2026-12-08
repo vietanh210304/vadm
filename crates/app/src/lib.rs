@@ -45,6 +45,7 @@ mod launch;
 mod linkparts;
 mod list;
 mod lookwatch;
+mod metered;
 mod model;
 mod mover;
 mod native;

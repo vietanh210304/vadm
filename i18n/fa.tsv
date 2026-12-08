@@ -10457,3 +10457,164 @@ unit	{n} MB/sec	{n} مگابایت/ثانیه
 #. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
 #, machine
 	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	دو برنامه کمکی رایگان این کار را انجام می‌دهند. MDM برنامه ffmpeg را برایتان دریافت می‌کند؛ yt-dlp برنامه‌ای است که خودتان در این سیستم انتخاب می‌کنید.
+#. count in phoneoptions.rs; count in phonesettings.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} hour|{n} hours	{n} ساعت|{n} ساعت
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber → "Only these file types": none chosen, every type is kept
+#, machine
+	All file types	همه انواع فایل
+#. text in helpers.rs
+#. the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
+#, machine
+	Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once.	هر دو متن‌باز هستند. MDM نرم‌افزارهای ffmpeg و یک نسخه از yt-dlp ساخته‌شده برای Windows 7 (همراه با QuickJS برای YouTube) را با دانلودکننده اختصاصی خود دریافت می‌کند و هر فایل را پیش از اجرا با فهرست امضاشده MDM بررسی می‌کند. حدود 30 مگابایت، فقط یک‌بار.
+#. text in phoneoptions.rs
+#, machine
+	DNS over HTTPS address	نشانی DNS از طریق HTTPS
+#. text in a dialog box
+#, machine
+	Don't show this again	این را دوباره نشان نده
+#. text in phoneoptions.rs
+#, machine
+	Download at most	حداکثر تعداد بارگیری
+#. text in winupdate.rs
+#. Windows 7: MDM is starting to download Microsoft's update; {kb} = its number
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Downloading Microsoft's {kb}...	در حال بارگیری به‌روزرسانی مایکروسافت {kb}...
+#. text in winupdate.rs
+#. Windows 7: MDM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
+#, machine
+	Downloading Microsoft's {kb}... {percent}%	در حال بارگیری به‌روزرسانی مایکروسافت {kb}... {percent}%
+#. text in the download list (sizes, speeds, status)
+#. a video download's status once every byte is in, during the video tool's last steps
+#, machine
+	Finishing…	در حال اتمام…
+#. text in batchphone.rs; text in galleryphone.rs; text in phoneforms.rs; text in torrentphone.rs; text in videophone.rs
+#. Move/Rename on a phone: the row of the folder the file goes to (a tap picks another)
+#, machine
+	Folder	پوشه
+#. text in helpers.rs
+#. a promise in the helpers window of MDM's Windows 7 version: the helpers are free, open source and checked
+#, machine
+	Free, open source and checked	رایگان، متن‌باز و بررسی‌شده
+#. text in the download list (sizes, speeds, status)
+#. a video download's status while the video tool reads its page, before any byte comes
+#, machine
+	Getting the video…	در حال دریافت ویدیو…
+#. text in winupdate.rs
+#. the title of the confirmation before MDM installs Microsoft's update on Windows 7
+#, machine
+	Install a Windows update	نصب به‌روزرسانی Windows
+#. text in winupdate.rs
+#. button where MDM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
+#, machine
+	Install the Windows update	نصب به‌روزرسانی Windows
+#. text in the download list (sizes, speeds, status)
+#. status while MDM downloads and checks the video tool (yt-dlp), once, on its first use
+#, machine
+	Installing the video tool…	در حال نصب ابزار ویدیو…
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
+#, machine
+	MDM's list of checked yt-dlp builds can't be read ({detail})	خواندن فهرست ساخت‌های تأییدشده yt-dlp برای MDM امکان‌پذیر نیست ({detail})
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: MDM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	MDM's list of checked yt-dlp builds could not be downloaded: {error}	فهرست ساخت‌های تأییدشده yt-dlp برای MDM بارگیری نشد: {error}
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts has none for this computer's processor
+#, machine
+	MDM's list of checked yt-dlp builds has none for this computer	فهرست ساخت‌های تأییدشده yt-dlp برای MDM حاوی ساخت مناسبی برای این رایانه نیست
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
+#, machine
+	MDM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed	فهرست ساخت‌های تأییدشده yt-dlp برای MDM قدیمی‌تر از نسخه قبلی استفاده‌شده است، بنابراین yt-dlp نصب نشد
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts doesn't carry MDM's own signature
+#, machine
+	MDM's list of checked yt-dlp builds isn't signed by MDM's key, so yt-dlp wasn't installed	فهرست ساخت‌های تأییدشده yt-dlp برای MDM با کلید MDM امضا نشده است، بنابراین yt-dlp نصب نشد
+#. text in the download list (sizes, speeds, status)
+#. a video download's status while its picture and sound are joined into one file
+#, machine
+	Merging…	در حال ادغام…
+#. text in winupdate.rs
+#. Helpers, yt-dlp's row on Windows 7 (one line): yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	Needs Microsoft's update {kb} first	ابتدا به به‌روزرسانی مایکروسافت {kb} نیاز دارد
+#. text in softgl.rs
+#. the software renderer's window, offered once at a start where Windows' own software renderer (WARP, keep the name) draws MDM because no graphics card has a driver for it; llvmpipe (keep the name) is Mesa's software renderer; {size} = its download's size (e.g. 66.3 MB)
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#, machine
+	No graphics card here has a driver MDM can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? MDM draws with it from its next start.	هیچ‌یک از کارت‌های گرافیکی این رایانه درایوری ندارد که MDM بتواند برای ترسیم از آن استفاده کند؛ بنابراین رندرگر نرم‌افزاری Windows (WARP) پنجره‌های MDM را ترسیم می‌کند و پردازنده را مشغول نگه می‌دارد. رندرگر نرم‌افزاری Mesa (llvmpipe) آن‌ها را با مصرف بسیار کمتر پردازنده ترسیم می‌کند. آیا می‌خواهید آن را فقط یک‌بار بارگیری کنید ({size}، از نسخه‌های ساخته‌شده Mesa در GitHub)؟ MDM از اجرای بعدی با آن ترسیم می‌کند.
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber: only a folder's files of these types are taken (ISO ZIP); every type when empty
+#, machine
+	Only these file types	فقط این انواع فایل
+#. text in phoneoptions.rs; text in a download's Properties window
+#. the phone's download Properties page's title
+#, machine
+	Properties	ویژگی‌ها
+#. text in helpers.rs
+#. Helpers, Windows 7: no JavaScript runtime yet; MDM's yt-dlp for Windows 7 brings QuickJS (a program's name) with it
+#, machine
+	QuickJS comes with MDM's yt-dlp for Windows 7	QuickJS همراه با yt-dlp ارائه شده توسط MDM برای Windows 7 عرضه می شود
+#. text in phoneoptions.rs
+#, machine
+	Test archives up to	آزمایش بایگانی‌ها تا
+#. text in phoneoptions.rs
+#. the phone's Settings → Archives: a switch: each ZIP, 7z or RAR is read back whole and checked when its download completes (the largest tested is the row under it)
+#, machine
+	Test archives when their download completes	پس از پایان بارگیری، بایگانی‌ها را آزمایش کن
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
+#, machine
+	the downloaded yt-dlp isn't the build MDM's list of checked builds names, so it wasn't installed	نسخه yt-dlp بارگیری‌شده با ساخت‌های تأییدشده در فهرست MDM مطابقت ندارد، بنابراین نصب نشد
+#. text in phonesettings.rs
+#. the phone's Settings → Connection → Speed limiter: the most each download may take (its value in KB/s under it)
+#, machine
+	Top speed for each download	حداکثر سرعت برای هر بارگیری
+#. text in the Options window
+#. Site rules: column title: the User-Agent the rule sends (the name a browser or program gives itself to sites)
+#, machine
+	User-Agent	عامل کاربر
+#. text in a download's Properties window; text in requestedit.rs
+#. Site rule / a download's Connection settings: label before the User-Agent box (the name the browser or program gives itself to sites)
+#, machine
+	User-Agent:	عامل کاربر:
+#. text in winupdate.rs
+#. Windows 7: Windows' own installer is installing the update (its window and the administrator prompt are Windows'); {kb} = its number
+#, machine
+	Windows is installing {kb}: follow its window.	Windows در حال نصب {kb} است: دستورالعمل‌های پنجره را دنبال کنید.
+#. text in winupdate.rs
+#. Windows 7: Windows' installer says the update doesn't apply to this computer
+#, machine
+	Windows says {kb} isn't for this computer, so it wasn't installed.	Windows اعلام کرد {kb} برای این رایانه مناسب نیست، بنابراین نصب نشد.
+#. text in winupdate.rs
+#. Windows 7: yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	yt-dlp needs a Windows update first: Microsoft's {kb}, which this Windows 7 doesn't have yet.	yt-dlp ابتدا به یک به روزرسانی ویندوز نیاز دارد: {kb} مایکروسافت، که این Windows 7 هنوز آن را ندارد.
+#. text in winupdate.rs
+#. the confirmation before MDM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?	yt-dlp به به روزرسانی {kb} مایکروسافت برای Windows 7 نیاز دارد. MDM آن را از مایکروسافت دانلود می کند، بررسی می کند و نصب کننده خود ویندوز را برای آن باز می کند. ویندوز مجوزهای مدیر سیستم را درخواست می کند و ممکن است پس از آن نیاز به راه اندازی مجدد رایانه باشد.\n\nنصب شود؟
+#. text in winupdate.rs
+#. Windows 7: the update is installed, and Windows must restart before yt-dlp can start
+#, machine
+	{kb} is installed: restart the computer, then yt-dlp works.	{kb} نصب شد: رایانه را راه اندازی مجدد کنید، سپس yt-dlp کار خواهد کرد.
+#. text in winupdate.rs
+#. Windows 7: the update is installed and yt-dlp can start
+#, machine
+	{kb} is installed: yt-dlp works now.	{kb} نصب شد: yt-dlp اکنون کار می کند.
+#. text in winupdate.rs
+#. Windows 7: the person said No to Windows' administrator prompt or to the installer; nothing was installed
+#, machine
+	{kb} wasn't installed: Windows' prompt was answered No.	{kb} نصب نشد: به اعلان Windows پاسخ منفی داده شد.
+#. text in winupdate.rs
+#. Windows 7: the update couldn't be downloaded or installed; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	{kb} wasn't installed: {error}	{kb} نصب نشد: {error}

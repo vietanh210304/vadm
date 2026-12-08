@@ -10583,3 +10583,135 @@ unit	{n} MB/sec	{n} MB/giây
 #. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
 #, machine
 	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	Hai trình hỗ trợ miễn phí giúp tính năng này hoạt động. MDM tự tải xuống ffmpeg cho bạn; còn yt-dlp là trình bạn tự chọn trên hệ thống này.
+#. count in phoneoptions.rs; count in phonesettings.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} hour|{n} hours	{n} giờ
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber → "Only these file types": none chosen, every type is kept
+#, machine
+	All file types	Tất cả các loại tệp
+#. text in helpers.rs
+#. the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
+#, machine
+	Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once.	Cả hai đều là mã nguồn mở. MDM tải ffmpeg và bản dựng yt-dlp dành riêng cho Windows 7 (kèm QuickJS cho YouTube) bằng trình tải xuống riêng và kiểm tra từng tệp với danh sách đã ký của MDM trước khi chạy. Khoảng 30 MB, tải một lần.
+#. text in phoneoptions.rs
+#, machine
+	DNS over HTTPS address	Địa chỉ DNS qua HTTPS
+#. text in a dialog box
+#, machine
+	Don't show this again	Không hiển thị lại thông báo này
+#. text in phoneoptions.rs
+#, machine
+	Download at most	Tải xuống tối đa
+#. text in winupdate.rs
+#. Windows 7: MDM is starting to download Microsoft's update; {kb} = its number
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Downloading Microsoft's {kb}...	Đang tải xuống bản cập nhật {kb} của Microsoft...
+#. text in winupdate.rs
+#. Windows 7: MDM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
+#, machine
+	Downloading Microsoft's {kb}... {percent}%	Đang tải xuống bản cập nhật {kb} của Microsoft... {percent}%
+#. text in batchphone.rs; text in galleryphone.rs; text in phoneforms.rs; text in torrentphone.rs; text in videophone.rs
+#. Move/Rename on a phone: the row of the folder the file goes to (a tap picks another)
+#, machine
+	Folder	Thư mục
+#. text in helpers.rs
+#. a promise in the helpers window of MDM's Windows 7 version: the helpers are free, open source and checked
+#, machine
+	Free, open source and checked	Miễn phí, mã nguồn mở và đã kiểm tra
+#. text in winupdate.rs
+#. the title of the confirmation before MDM installs Microsoft's update on Windows 7
+#, machine
+	Install a Windows update	Cài đặt bản cập nhật Windows
+#. text in winupdate.rs
+#. button where MDM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
+#, machine
+	Install the Windows update	Cài đặt bản cập nhật Windows
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
+#, machine
+	MDM's list of checked yt-dlp builds can't be read ({detail})	Không thể đọc danh sách bản dựng yt-dlp đã xác minh của MDM ({detail})
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: MDM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	MDM's list of checked yt-dlp builds could not be downloaded: {error}	Không thể tải xuống danh sách bản dựng yt-dlp đã xác minh của MDM: {error}
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts has none for this computer's processor
+#, machine
+	MDM's list of checked yt-dlp builds has none for this computer	Danh sách bản dựng yt-dlp đã xác minh của MDM không có bản nào cho máy tính này
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
+#, machine
+	MDM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed	Danh sách bản dựng yt-dlp đã xác minh của MDM cũ hơn danh sách đã dùng, nên yt-dlp chưa được cài đặt
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts doesn't carry MDM's own signature
+#, machine
+	MDM's list of checked yt-dlp builds isn't signed by MDM's key, so yt-dlp wasn't installed	Danh sách bản dựng yt-dlp đã xác minh của MDM không có chữ ký của khóa MDM, nên yt-dlp chưa được cài đặt
+#. text in winupdate.rs
+#. Helpers, yt-dlp's row on Windows 7 (one line): yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	Needs Microsoft's update {kb} first	Cần bản cập nhật {kb} của Microsoft trước
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber: only a folder's files of these types are taken (ISO ZIP); every type when empty
+#, machine
+	Only these file types	Chỉ các loại tệp này
+#. text in phoneoptions.rs; text in a download's Properties window
+#. the phone's download Properties page's title
+#, machine
+	Properties	Thuộc tính
+#. text in helpers.rs
+#. Helpers, Windows 7: no JavaScript runtime yet; MDM's yt-dlp for Windows 7 brings QuickJS (a program's name) with it
+#, machine
+	QuickJS comes with MDM's yt-dlp for Windows 7	QuickJS đi kèm với yt-dlp dành cho Windows 7 của MDM
+#. text in phoneoptions.rs
+#, machine
+	Test archives up to	Kiểm tra tệp lưu trữ tối đa
+#. text in phoneoptions.rs
+#. the phone's Settings → Archives: a switch: each ZIP, 7z or RAR is read back whole and checked when its download completes (the largest tested is the row under it)
+#, machine
+	Test archives when their download completes	Kiểm tra tệp lưu trữ khi tải xuống hoàn tất
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
+#, machine
+	the downloaded yt-dlp isn't the build MDM's list of checked builds names, so it wasn't installed	bản yt-dlp đã tải xuống không phải bản trong danh sách đã kiểm tra của MDM nên chưa được cài đặt
+#. text in phonesettings.rs
+#. the phone's Settings → Connection → Speed limiter: the most each download may take (its value in KB/s under it)
+#, machine
+	Top speed for each download	Tốc độ tối đa cho mỗi lần tải xuống
+#. text in winupdate.rs
+#. Windows 7: Windows' own installer is installing the update (its window and the administrator prompt are Windows'); {kb} = its number
+#, machine
+	Windows is installing {kb}: follow its window.	Windows đang cài đặt {kb}: hãy làm theo hướng dẫn trong cửa sổ của nó.
+#. text in winupdate.rs
+#. Windows 7: Windows' installer says the update doesn't apply to this computer
+#, machine
+	Windows says {kb} isn't for this computer, so it wasn't installed.	Windows thông báo {kb} không dành cho máy tính này, vì vậy bản cập nhật chưa được cài đặt.
+#. text in winupdate.rs
+#. Windows 7: yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	yt-dlp needs a Windows update first: Microsoft's {kb}, which this Windows 7 doesn't have yet.	yt-dlp cần có bản cập nhật Windows trước: bản cập nhật {kb} của Microsoft mà bản Windows 7 này chưa có.
+#. text in winupdate.rs
+#. the confirmation before MDM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?	yt-dlp cần bản cập nhật {kb} của Microsoft cho Windows 7. MDM sẽ tải xuống bản cập nhật này từ Microsoft, kiểm tra và mở trình cài đặt của Windows. Windows sẽ yêu cầu quyền quản trị viên và có thể cần khởi động lại máy tính sau đó.\n\nCài đặt bản cập nhật?
+#. text in winupdate.rs
+#. Windows 7: the update is installed, and Windows must restart before yt-dlp can start
+#, machine
+	{kb} is installed: restart the computer, then yt-dlp works.	Đã cài đặt {kb}: hãy khởi động lại máy tính, sau đó yt-dlp sẽ hoạt động.
+#. text in winupdate.rs
+#. Windows 7: the update is installed and yt-dlp can start
+#, machine
+	{kb} is installed: yt-dlp works now.	Đã cài đặt {kb}: yt-dlp hiện đã có thể hoạt động.
+#. text in winupdate.rs
+#. Windows 7: the person said No to Windows' administrator prompt or to the installer; nothing was installed
+#, machine
+	{kb} wasn't installed: Windows' prompt was answered No.	Chưa cài đặt {kb}: bạn đã chọn Không ở lời nhắc của Windows.
+#. text in winupdate.rs
+#. Windows 7: the update couldn't be downloaded or installed; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	{kb} wasn't installed: {error}	Chưa cài đặt {kb}: {error}

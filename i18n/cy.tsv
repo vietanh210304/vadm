@@ -10575,3 +10575,135 @@ unit	{n} MB/sec	{n} MB/eiliad
 #. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
 #, machine
 	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	Mae dau gynorthwyydd am ddim yn gwneud iddo weithio. Mae MDM yn lawrlwytho ffmpeg ar eich cyfer; yt-dlp yw un rydych chi'n ei ddewis eich hun ar y system hon.
+#. count in phoneoptions.rs; count in phonesettings.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} hour|{n} hours	{n} awr|{n} awr|{n} awr|{n} awr|{n} awr|{n} awr
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber → "Only these file types": none chosen, every type is kept
+#, machine
+	All file types	Pob math o ffeil
+#. text in helpers.rs
+#. the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
+#, machine
+	Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once.	Mae'r ddau yn ffynhonnell agored. Mae MDM yn cael ffmpeg a yt-dlp a adeiladwyd ar gyfer Windows 7 (gyda QuickJS ar gyfer YouTube) gyda'i lawrlwythwr ei hun ac yn gwirio pob ffeil yn erbyn rhestr arwyddedig MDM cyn iddi redeg. Tua 30 MB, unwaith.
+#. text in phoneoptions.rs
+#, machine
+	DNS over HTTPS address	Cyfeiriad DNS dros HTTPS
+#. text in a dialog box
+#, machine
+	Don't show this again	Peidiwch â dangos hwn eto
+#. text in phoneoptions.rs
+#, machine
+	Download at most	Lawrlwytho ar y mwyaf
+#. text in winupdate.rs
+#. Windows 7: MDM is starting to download Microsoft's update; {kb} = its number
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Downloading Microsoft's {kb}...	Wrthi'n llwytho {kb} Microsoft i lawr...
+#. text in winupdate.rs
+#. Windows 7: MDM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
+#, machine
+	Downloading Microsoft's {kb}... {percent}%	Wrthi'n llwytho {kb} Microsoft i lawr... {percent}%
+#. text in batchphone.rs; text in galleryphone.rs; text in phoneforms.rs; text in torrentphone.rs; text in videophone.rs
+#. Move/Rename on a phone: the row of the folder the file goes to (a tap picks another)
+#, machine
+	Folder	Ffolder
+#. text in helpers.rs
+#. a promise in the helpers window of MDM's Windows 7 version: the helpers are free, open source and checked
+#, machine
+	Free, open source and checked	Am ddim, ffynhonnell agored a gwiriwyd
+#. text in winupdate.rs
+#. the title of the confirmation before MDM installs Microsoft's update on Windows 7
+#, machine
+	Install a Windows update	Gosod diweddariad Windows
+#. text in winupdate.rs
+#. button where MDM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
+#, machine
+	Install the Windows update	Gosod y diweddariad Windows
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
+#, machine
+	MDM's list of checked yt-dlp builds can't be read ({detail})	Methu darllen rhestr MDM o fersiynau profedig yt-dlp ({detail})
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: MDM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	MDM's list of checked yt-dlp builds could not be downloaded: {error}	Methu lawrlwytho rhestr MDM o fersiynau profedig yt-dlp: {error}
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts has none for this computer's processor
+#, machine
+	MDM's list of checked yt-dlp builds has none for this computer	Nid oes gan restr MDM o fersiynau profedig yt-dlp ddim ar gyfer y cyfrifiadur hwn
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
+#, machine
+	MDM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed	Mae rhestr MDM o fersiynau profedig yt-dlp yn hŷn nag un a ddefnyddiwyd eisoes, felly ni chafodd yt-dlp ei osod
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts doesn't carry MDM's own signature
+#, machine
+	MDM's list of checked yt-dlp builds isn't signed by MDM's key, so yt-dlp wasn't installed	Nid yw rhestr MDM o fersiynau profedig yt-dlp wedi'i llofnodi ag allwedd MDM, felly ni chafodd yt-dlp ei osod
+#. text in winupdate.rs
+#. Helpers, yt-dlp's row on Windows 7 (one line): yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	Needs Microsoft's update {kb} first	Angen diweddariad {kb} Microsoft yn gyntaf
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber: only a folder's files of these types are taken (ISO ZIP); every type when empty
+#, machine
+	Only these file types	Dim ond y mathau ffeil hyn
+#. text in phoneoptions.rs; text in a download's Properties window
+#. the phone's download Properties page's title
+#, machine
+	Properties	Priodweddau
+#. text in helpers.rs
+#. Helpers, Windows 7: no JavaScript runtime yet; MDM's yt-dlp for Windows 7 brings QuickJS (a program's name) with it
+#, machine
+	QuickJS comes with MDM's yt-dlp for Windows 7	Mae QuickJS yn dod gyda yt-dlp MDM ar gyfer Windows 7
+#. text in phoneoptions.rs
+#, machine
+	Test archives up to	Profi archifau hyd at
+#. text in phoneoptions.rs
+#. the phone's Settings → Archives: a switch: each ZIP, 7z or RAR is read back whole and checked when its download completes (the largest tested is the row under it)
+#, machine
+	Test archives when their download completes	Profi archifau pan fydd eu lawrlwythiad yn cwblhau
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
+#, machine
+	the downloaded yt-dlp isn't the build MDM's list of checked builds names, so it wasn't installed	nid yt-dlp a lawrlwythwyd yw'r fersiwn a enwir yn rhestr MDM o fersiynau a wiriwyd, felly ni chafodd ei osod
+#. text in phonesettings.rs
+#. the phone's Settings → Connection → Speed limiter: the most each download may take (its value in KB/s under it)
+#, machine
+	Top speed for each download	Cyflymder uchaf ar gyfer pob lawrlwythiad
+#. text in winupdate.rs
+#. Windows 7: Windows' own installer is installing the update (its window and the administrator prompt are Windows'); {kb} = its number
+#, machine
+	Windows is installing {kb}: follow its window.	Mae Windows wrthi'n gosod {kb}: dilynwch ei ffenestr.
+#. text in winupdate.rs
+#. Windows 7: Windows' installer says the update doesn't apply to this computer
+#, machine
+	Windows says {kb} isn't for this computer, so it wasn't installed.	Mae Windows yn dweud nad yw {kb} ar gyfer y cyfrifiadur hwn, felly ni chafodd ei osod.
+#. text in winupdate.rs
+#. Windows 7: yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	yt-dlp needs a Windows update first: Microsoft's {kb}, which this Windows 7 doesn't have yet.	Mae angen diweddariad Windows ar yt-dlp yn gyntaf: {kb} gan Microsoft, nad oes gan y fersiwn hon o Windows 7 eto.
+#. text in winupdate.rs
+#. the confirmation before MDM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?	Mae angen diweddariad Microsoft {kb} ar yt-dlp ar gyfer Windows 7. Mae MDM yn ei lwytho i lawr o Microsoft, yn ei wirio ac yn agor gosodwr Windows ei hun ar ei gyfer. Bydd Windows yn gofyn am hawliau gweinyddwr, ac efallai y bydd angen ailgychwyn y cyfrifiadur wedyn.\n\nEi osod?
+#. text in winupdate.rs
+#. Windows 7: the update is installed, and Windows must restart before yt-dlp can start
+#, machine
+	{kb} is installed: restart the computer, then yt-dlp works.	Mae {kb} wedi'i osod: ailgychwynnwch y cyfrifiadur, yna bydd yt-dlp yn gweithio.
+#. text in winupdate.rs
+#. Windows 7: the update is installed and yt-dlp can start
+#, machine
+	{kb} is installed: yt-dlp works now.	Mae {kb} wedi'i osod: mae yt-dlp yn gweithio nawr.
+#. text in winupdate.rs
+#. Windows 7: the person said No to Windows' administrator prompt or to the installer; nothing was installed
+#, machine
+	{kb} wasn't installed: Windows' prompt was answered No.	Ni osodwyd {kb}: atebwyd 'Na' i anogwr Windows.
+#. text in winupdate.rs
+#. Windows 7: the update couldn't be downloaded or installed; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	{kb} wasn't installed: {error}	Ni osodwyd {kb}: {error}

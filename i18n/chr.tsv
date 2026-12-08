@@ -10416,3 +10416,254 @@ unit	{n} MB/sec	{n} ᎷᏴ/ᎠᏍᏆᎶᎢ
 #. the first start's helpers window, where MDM has no yt-dlp of its own for the system (Windows 7): it downloads only ffmpeg, and the person chooses a yt-dlp that runs there
 #, machine
 	Two free helpers make it work. MDM gets ffmpeg for you; yt-dlp is one you choose yourself on this system.	ᏔᎵ ᏧᎾᎵᏍᏕᎸᎯᏙᎯ ᎾᏍᎩ ᏂᎬᏁᎭ. MDM ffmpeg ᏣᎩᏍᎨᏍᏗ; yt-dlp ᎢᏣᏑᏰᏍᏗ ᏨᏒ ᎯᎠ ᎠᏰᎵ ᏧᎸᏫᏍᏓᏁᏗᏱ.
+#. count in phoneoptions.rs; count in phonesettings.rs
+#. {n} = a number (keep the braces as they are)
+#, machine
+@plural	{n} hour|{n} hours	{n} ᎢᏳᏟᎶᏛ|{n} ᎢᏳᏟᎶᏛ
+#. message or event log entry in the main window
+#. event log, at start: MDM was closed while this download was being moved to another folder; {folder} is where its file is now
+#, machine
+	A move was cut short when MDM closed: the download is in {folder}	ᎠᏓᏟᏴᏍᏗ ᎤᏍᏆᏛᎯ ᏂᎨᏒᎾ ᎨᏎᎢ MDM ᎤᏍᏚᎢᏒᎢ: ᎠᏯᏙᎯᏍᏗ ᎯᎠ {folder} ᎡᏙᎭ
+#. text in the Download video window; text in videophone.rs
+#. why "Embed chapters" (and the subtitles) are greyed in Download video: only a part of the video is downloaded, and its chapters and subtitles would be the whole video's
+#, machine
+	A part is saved without the video's chapters and subtitles	ᎢᎦᏛ ᎤᏍᏆᏂᎪᏔᏅᎯ ᏂᎨᏒᎾ ᎨᏎᎢ ᏗᏓᏟᏴᏍᏗ ᎤᏤᎵ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ ᎠᎴ ᏗᎪᏪᎵ ᏗᏓᏟᏴᏍᏗ ᎦᏬᏂᏍᎬᎢ
+#. text in the Download video window
+#. why Part is greyed in Download video: the page is a playlist, whose videos are downloaded whole
+#, machine
+	A playlist's videos are downloaded whole	ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ ᏗᏓᏟᏴᏍᏗ ᏂᎦᏛ ᏗᏯᏙᎯᏍᏗ
+#. text in the Options window
+#. Options → Remote → aria2 RPC: the secret typed is too short or has spaces; {n} = the least number of characters
+#. {n} = a number (keep the braces as they are)
+#, machine
+	A secret needs at least {n} characters and no spaces: the one before stays.	ᎤᏕᎵᏛ ቢያᎦᎴᏂ {n} ᏗᎪᏪᎵ ᎢᏗᎦᎴᏂ ᎠᎴ ᎥᏝ ᏂᎦᎴᏂ ᏱᎨᏎᎢ: ᎾᏍᎩ ᎢᎬᏱ ᎨᏒᎢ.
+#. text in the download list (sizes, speeds, status)
+#. why a video or an image gallery that isn't finished can't be moved or renamed: yt-dlp, ffmpeg or gallery-dl keep their unfinished files in its folder
+#, machine
+	A video or a gallery can be moved once it's finished: until then its helper programs keep their unfinished files in its folder	ᏗᏓᏟᏴᏍᏗ ᎠᎴ ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᎬᏩᏓᏟᏴᏍᏗ ᎨᏎᏍᏗ ᎤᏍᏆᏛᎯ ᎨᏒᎢ: ᎾᏍᎩ ᎢᎬᏱ ᎤᏤᎵ ᏗᏍᏕᎵᏍᎩ ᏗᎪᏪᎵ ᏗᎪᏪᎵᏍᎬᎢ ᎤᏤᎵ ᏗᏓᏟᏴᏍᏗ ᎾᎿ ᎡᏙᎯ
+#. text in archtest.rs
+#. why a split archive (in several files, its volumes) isn't tested yet, in "{name} isn't complete ({why})": one of its files isn't downloaded yet
+#, machine
+	a volume of it isn't there yet	ᎤᏤᎵ ᎢᎦᏛ ᎥᏝ ᎾᎿ ᏱᎨᏎᎢ
+#. text in the Download video window; text in videophone.rs
+#. why the thumbnail-as-cover checkbox is greyed in Download video: the choice is the site's sound in a WebM file, which can't hold a picture
+#, machine
+	A WebM file can't hold a cover: choose M4A, MP3, Opus or FLAC	WebM ᏗᎪᏪᎵ ᎥᏝ ᎬᏩᏍᏆᏂᎪᏙᏗ ᏱᎨᏎᎢ: M4A, MP3, Opus ᎠᎴ FLAC ᎢᏳᏍᏗ
+#. text in the Options window
+#. Options → Archives → Link grabber check box: Click'n'Load, a link site's button that sends its links to a program on this computer (port 9666, as JDownloader)
+#, machine
+	Accept Click'n'Load from web pages (port 9666)	Click'n'Load ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ (port 9666)
+#. message or event log entry in the main window; text in the tray icon's menu
+#. title of the note when Tasks → Add batch download from clipboard finds nothing to download
+#, machine
+	Add batch download from clipboard	ᏗᏕᎬᏗ ᏗᎪᏪᎵ ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ
+#. text in extension.rs
+#. the "Add the extension" button's name for a screen reader; {name} = the browser
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Add the extension to {name}	ᏗᏕᎬᏗ ᏗᎪᏪᎵ {name} ᎢᏳᏍᏗ
+#. text in preview.rs
+#. label in the preview pane: when the download was added to the list
+#, machine
+	Added:	ᏗᏕᎬᏗ:
+#. text in the Options window; text in phoneoptions.rs
+#. Options → Add an account: a note under the user name and password fields (Mega-Debrid bans the address for some minutes after a few wrong passwords)
+#, machine
+	After a few wrong passwords the service blocks this connection for some minutes.	ᎢᏳᏃ ᎢᎸᏍᎩ ᎤᏍᏓᏲᏒᎯ ᏗᎪᏪᎵ ᎨᏒᎢ, ᎯᎠ ᏗᏓᏟᏴᏍᏗ ᎤᏍᏓᏲᏒᎯ ᎨᏎᏍᏗ ᎢᎸᏍᎩ ᎢᏯᏔᏬᏍᏗ.
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber → "Only these file types": none chosen, every type is kept
+#, machine
+	All file types	ᏂᎦᏗᏳ ᏗᎪᏪᎵ ᎢᏯᏓᏛᏁᏗ
+#. text in cnl.rs; text in phonesystem.rs
+#. button in the Click'n'Load window: let this site send links (remembered)
+#. the phone's notice's button: turn MDM's notifications on in Android's settings
+#, machine
+	Allow	ᎤᎵᏍᎪᎸᏓ
+#. text in cnl.rs
+#. Click'n'Load window, under the question: nothing happens to the links before the user adds them in Link grabber
+#, machine
+	Allow only sites you use. Nothing is looked up or downloaded before you add it in Link grabber.	ᎤᎵᏍᎪᎸᏓ ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ ᏂᎯ ᎢᏳᏍᏗ. ᎥᏝ ᎢᎸᏍᎩ ᎬᏩᏕᎶᏆᏍᏗ ᏱᎨᏎᎢ ᎠᎴ ᎥᏝ ᎬᏩᏓᏟᏴᏍᏗ ᏱᎨᏎᎢ ᎢᎬᏱ ᏂᎯ ᏗᏕᎬᏗ ᏗᎪᏪᎵ ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ.
+#. text in the Options window; window title in the Options window; text in phoneoptions.rs; text in phonesettings.rs
+#. window title: HTTPS sites whose certificate the user chose to trust
+#, machine
+	Allowed certificates	ᎤᎵᏍᎪᎸᏓ ᏗᎪᏪᎵ
+#. text in the Options window
+#. Options → Remote → aria2 RPC check box: also take calls from other devices, on the addresses chosen in Remote's "Listen on"
+#, machine
+	Also from the local network (Remote's Listen on)	ᎾᏍᏉ ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ ᎾᎿ ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ (Remote's Listen on)
+#. text in the Link grabber window
+#. Link grabber, a link's status: the remedy from the failure's sentence, for a site whose bot check lets only browsers through. The sentence, with the same advice, is the cell's hover tip
+#, machine
+	Alt+click the link	Alt+click ᏗᏕᎬᏗ ᏗᎪᏪᎵ
+#. text in requestedit.rs
+#. Site rule: check box; on, MDM connects the way a browser does from the first request to these sites, instead of only after a site turned it away ("this site lets only browsers through")
+#, machine
+	Always connect the way a browser does	ᏂᎪᎯᎸ ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ
+#. button in a dialog box
+#, machine
+	Always for this site	ᏂᎪᎯᎸ ᎯᎠ ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ
+#. text in extension.rs
+#. a check of Test browser integration (Windows), one short line: an older registry entry for MDM's helper is in the way of the right one; the entry and where it leads show on the line under it
+#, machine
+	An older registry entry is in the way:	ᎤᏪᏘ ᏗᎪᏪᎵ ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ ᎾᎿ ᎡᏙᎯ:
+#. text in a dialog box
+#. why the phone could not be turned off after the queue (fills {error}, Android)
+#, machine
+	Android doesn't let apps turn the phone off	Android ᎥᏝ ᎬᏩᎵᏍᎪᎸᏓ ᏱᎨᏎᎢ ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ ᎤᏍᏚᎢᏒᎢ
+#. text in the Options window; text in phoneoptions.rs
+#. Site rule: OK with a site another rule already has
+#, machine
+	Another rule is for this site already: change that one	ᎢᎾᎨᎢ ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ ᎯᎠ ᎢᎾᎨᎢ ᎤᏤᎵ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ: ᎾᏍᎩ ᎢᎾᎨᎢ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ
+#. checkbox in the Options window
+#. Options → Remote → aria2 RPC check box (off by default)
+#, machine
+	Answer aria2 RPC calls	ᎠᏓᏁᏟᏴᏍᏗ aria2 RPC ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ
+#. text in the Options window
+#. Options → Proxy / Socks: Test's answer; {ms} milliseconds; {ip} the internet address the site saw (the proxy's, or this computer's without one)
+#, machine
+	Answered in {ms} ms. The internet sees {ip}.	ᎠᏓᏁᏟᏴᏍᏗ {ms} ms. ᎢᎾᎨᎢ ᏕᎠᎪᏩᏘᏍᎪᎢ {ip}.
+#. window title in the Options window
+#. window title: the passwords tried on encrypted archives
+#, machine
+	Archive passwords	ᏗᎪᏪᎵ ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ
+#. text in the settings
+#. the list of archive passwords in the system's keychain (Credential Manager, the keyring): its name there
+#, machine
+	archive passwords	ᏗᎪᏪᎵ ᏗᏓᏟᏴᏍᏗ ᏗᎪᏪᎵ ᏗᏓᎴᏅᏗᏍᎬᎢ
+#. window title in the Options window
+#. window title: Options → Remote → aria2 RPC... (aria2 is a program's name: keep it)
+#, machine
+	aria2 RPC	ᎠᎵᏯ2 RPC
+#. button in the Options window
+#. Options → Remote button: opens the settings of the aria2-compatible RPC server (AriaNg, browser add-ons made for aria2)
+#. the trailing ... means it opens a window: keep it
+#, machine
+	aria2 RPC...	ᎠᎵᏯ2 RPC...
+#. text in helpers.rs
+#. the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
+#, machine
+	Both are open source. MDM gets ffmpeg and a yt-dlp built for Windows 7 (with QuickJS for YouTube) with its own downloader and checks each file against MDM's signed list before it runs. About 30 MB, once.	ᎢᏧᎳ open source. MDM ffmpeg ᎠᎴ yt-dlp ᎤᎵᏍᏕᎸᎯ Windows 7 ᎤᏤᎵ (QuickJS YouTube ᎤᏤᎵ ᎤᎵᏍᏕᎸᎯ) ᎤᏤᎵ ᏗᎦᏘᏍᏙᏗ ᎤᏮᏔᏅ ᎤᏍᏆᏅᎯ, ᎠᎴ ᏄᏓᎵᎥ ᏓᏟᎶᏍᏛ ᎠᎦᏘᏍᏙᏗ ᏚᏡᎬ ᎠᎦᏎᏍᏛ. 30 MB ᎾᎥᏂᎨ, ᏏᏴᏫᏳ.
+#. text in phoneoptions.rs
+#, machine
+	DNS over HTTPS address	DNS ᎾᎿ HTTPS ᏗᎦᏛᎢᏍᏗ
+#. text in a dialog box
+#, machine
+	Don't show this again	ᏞᏍᏗ ᎯᎠ ᏔᎵᏁ ᎬᏂᎨᏒ ᎢᎬᏁᎸ
+#. text in phoneoptions.rs
+#, machine
+	Download at most	ᎤᎪᏗᏗ ᏗᏲᎯᏍᏗ
+#. text in winupdate.rs
+#. Windows 7: MDM is starting to download Microsoft's update; {kb} = its number
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Downloading Microsoft's {kb}...	Microsoft ᎤᏤᎵ {kb} ᏓᎦᏘᎴᎩᏍᎬ...
+#. text in winupdate.rs
+#. Windows 7: MDM is downloading Microsoft's update; {kb} = its number, {percent} = how far, a number
+#, machine
+	Downloading Microsoft's {kb}... {percent}%	Microsoft ᎤᏤᎵ {kb} ᏓᎦᏘᎴᎩᏍᎬ... {percent}%
+#. text in batchphone.rs; text in galleryphone.rs; text in phoneforms.rs; text in torrentphone.rs; text in videophone.rs
+#. Move/Rename on a phone: the row of the folder the file goes to (a tap picks another)
+#, machine
+	Folder	ᏗᏟᎶᏍᏔᏅᎯ
+#. text in helpers.rs
+#. a promise in the helpers window of MDM's Windows 7 version: the helpers are free, open source and checked
+#, machine
+	Free, open source and checked	ᎠᏎᏉ, open source ᎠᎴ ᎠᎦᏎᏍᏔᏅᎯ
+#. text in winupdate.rs
+#. the title of the confirmation before MDM installs Microsoft's update on Windows 7
+#, machine
+	Install a Windows update	Windows ᎠᏓᏁᏟᏴᏍᏗ ᎥᎢᎧᏅᎦ
+#. text in winupdate.rs
+#. button where MDM's Windows 7 version offers yt-dlp and Windows lacks the update it needs: download Microsoft's update and install it (asks first)
+#, machine
+	Install the Windows update	Windows ᎠᏓᏁᏟᏴᏍᏗ ᎥᎢᎧᏅᎦ
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
+#, machine
+	MDM's list of checked yt-dlp builds can't be read ({detail})	MDM ᏚᏬᏪᎸ ᏗᎦᏎᏍᏔᏅᎯ yt-dlp ᏧᎵᏱᎵᏒ ᎥᏝ ᏯᎪᎵᏰᏗ ({detail})
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: MDM installs only the Windows 7 builds named in a list it publishes, signed with its key, and that list couldn't be downloaded; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	MDM's list of checked yt-dlp builds could not be downloaded: {error}	MDM ᏚᏬᏪᎸ ᏗᎦᏎᏍᏔᏅᎯ yt-dlp ᏧᎵᏱᎵᏒ ᎥᏝ ᏳᏠᏱᏐᎸ: {error}
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts has none for this computer's processor
+#, machine
+	MDM's list of checked yt-dlp builds has none for this computer	MDM ᏚᏬᏪᎸ ᏗᎦᏎᏍᏔᏅᎯ yt-dlp ᏧᎵᏱᎵᏒ ᎥᏝ ᎪᎱᏍᏗ ᏳᏜᏅᏗ ᎯᎠ ᎤᏍᏆᏂᎪᏛ ᎪᏢᏅᏗᏍᎩ
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts is older than one this copy of MDM already used (it never goes back to an older list)
+#, machine
+	MDM's list of checked yt-dlp builds is older than one already used, so yt-dlp wasn't installed	MDM ᏚᏬᏪᎸ ᏗᎦᏎᏍᏔᏅᎯ yt-dlp ᏧᎵᏱᎵᏒ ᎤᏟ ᎢᎦᎢ ᎤᏩᏐᏨᎯ ᎡᏍᎦᏉ ᎦᏳᎳ ᎬᏔᏅᎯ, ᎾᏍᎩᏃ ᎥᏝ yt-dlp ᏱᏚᏂᏴᏔᏁ
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: the list of builds MDM accepts doesn't carry MDM's own signature
+#, machine
+	MDM's list of checked yt-dlp builds isn't signed by MDM's key, so yt-dlp wasn't installed	MDM ᏚᏬᏪᎸ ᏗᎦᏎᏍᏔᏅᎯ yt-dlp ᏧᎵᏱᎵᏒ ᎥᏝ MDM ᎤᏤᎵ ᏍᏓᏱᏓᏍᏗ ᏱᏚᏬᏪᎳ, ᎾᏍᎩᏃ ᎥᏝ yt-dlp ᏱᏚᏂᏴᏔᏁ
+#. text in winupdate.rs
+#. Helpers, yt-dlp's row on Windows 7 (one line): yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	Needs Microsoft's update {kb} first	Microsoft ᎤᏤᎵ ᎠᏓᏁᏟᏴᏍᏗ {kb} ᎢᎬᏱ ᎤᏚᎵᎭ
+#. text in phoneoptions.rs
+#. the phone's Settings → Link grabber: only a folder's files of these types are taken (ISO ZIP); every type when empty
+#, machine
+	Only these file types	ᎢᎬᎾᏰᏛ ᎢᏗᎪᎵᏰᏗ ᎢᏳᏍᏗ
+#. text in phoneoptions.rs; text in a download's Properties window
+#. the phone's download Properties page's title
+#, machine
+	Properties	ᎪᎱᏍᏗ ᎢᏳᏍᏗ
+#. text in helpers.rs
+#. Helpers, Windows 7: no JavaScript runtime yet; MDM's yt-dlp for Windows 7 brings QuickJS (a program's name) with it
+#, machine
+	QuickJS comes with MDM's yt-dlp for Windows 7	QuickJS ᎤᏠᏯᏍᏗ MDM ᎤᏤᎵ yt-dlp ᎢᏳᎾᏛᏁᏗ ᎾᎿ Windows 7
+#. text in phoneoptions.rs
+#, machine
+	Test archives up to	ᎠᏍᏆᏗᏍᏗ ᏗᎪᏪᎵ ᏚᎪᎵᏯ
+#. text in phoneoptions.rs
+#. the phone's Settings → Archives: a switch: each ZIP, 7z or RAR is read back whole and checked when its download completes (the largest tested is the row under it)
+#, machine
+	Test archives when their download completes	ᎠᏍᏆᏗᏍᏗ ᏗᎪᏪᎵ ᏚᎪᎵᏯ ᎿᏉ ᎤᎾᏙᏢᏒᎢ
+#. text in errors.rs
+#. error installing yt-dlp on Windows 7: a file downloaded isn't the one named in the list of builds MDM accepts (its checksum differs), so it was thrown away
+#, machine
+	the downloaded yt-dlp isn't the build MDM's list of checked builds names, so it wasn't installed	ᎠᎦᏠᏯᏍᏔᏅ yt-dlp ᎥᏝ MDM ᎤᏑᏰᏛ ᏱᎩ, ᎾᏍᎩ ᎢᏳᏍᏗ ᎥᏝ ᏱᏚᏁᎧᏅ
+#. text in phonesettings.rs
+#. the phone's Settings → Connection → Speed limiter: the most each download may take (its value in KB/s under it)
+#, machine
+	Top speed for each download	ᏂᎦᎥ ᏗᎦᏃᏍᏓᏁᏗ ᎤᎵᏍᏆᏗᏍᏗ ᎦᏃᏍᏓᏁᏗ
+#. text in winupdate.rs
+#. Windows 7: Windows' own installer is installing the update (its window and the administrator prompt are Windows'); {kb} = its number
+#, machine
+	Windows is installing {kb}: follow its window.	Windows {kb} ᎠᎧᏂᏍᎦ: ᎤᏤᎵ ᏧᏛᏍᏗ ᎯᏍᏓᏩᏚᎦ.
+#. text in winupdate.rs
+#. Windows 7: Windows' installer says the update doesn't apply to this computer
+#, machine
+	Windows says {kb} isn't for this computer, so it wasn't installed.	Windows ᎦᏛᎦ {kb} ᎥᏝ ᎯᎠ ᎦᏅᏍᎦᎵ ᏱᎩ, ᎰᏩᏃ ᎥᏝ ᏱᎧᏁᎢᏍᏔᏁᎢ.
+#. text in winupdate.rs
+#. Windows 7: yt-dlp can't start without a Windows update this computer lacks; {kb} = its number (KB3063858)
+#, machine
+	yt-dlp needs a Windows update first: Microsoft's {kb}, which this Windows 7 doesn't have yet.	yt-dlp ᎢᎬᏱ Windows ᎠᏓᏁᏟᏴᏍᏗ ᎤᏚᎵᎭ: Microsoft ᎤᏤᎵ {kb}, ᎯᎠ Windows 7 ᎠᏏ ᏄᎲᎾ.
+#. text in winupdate.rs
+#. the confirmation before MDM installs Microsoft's update on Windows 7; {kb} = its number (KB3063858)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	yt-dlp needs Microsoft's update {kb} for Windows 7. MDM downloads it from Microsoft, checks it, and opens Windows' own installer for it. Windows asks for administrator rights, and may need to restart the computer afterwards.\n\nInstall it?	yt-dlp Windows 7 ᎤᏂᎩᏍᏗ Microsoft ᎤᏤᎵ ᎠᏓᏁᏟᏴᏍᏗ {kb} ᎤᏚᎵᎭ. MDM Microsoft ᎤᏓᏥᏱ ᏓᎦᏘᎴᎩᏏ, ᏓᎦᎪᎵᏱ, ᎠᎴ Windows ᎤᏤᎵ ᎠᎧᏂᏍᎩ ᎤᏍᏚᎢᏏ. Windows ᎠᏰᎵ ᎤᏂᎩᏍᏗ ᎧᏁᏤᏗ ᎤᏚᎵᏍᎨᏍᏗ, ᎠᎴ ᎣᏂ ᎦᏅᏍᎦᎵ ᎤᎵᏍᏆᎸᏙᏗ ᏱᎦᎵᏍᏓ.\n\nᎥᎢᎧᏅᎦᏍ?
+#. text in winupdate.rs
+#. Windows 7: the update is installed, and Windows must restart before yt-dlp can start
+#, machine
+	{kb} is installed: restart the computer, then yt-dlp works.	{kb} ᎠᎧᎾᏅ: ᎦᏅᏍᎦᎵ ᏔᎵᏁ ᎯᏍᏆᎸᏓ, ᎿᏊᏃ yt-dlp ᏓᎦᎸᏫᏍᏓᏁᎵ.
+#. text in winupdate.rs
+#. Windows 7: the update is installed and yt-dlp can start
+#, machine
+	{kb} is installed: yt-dlp works now.	{kb} ᎠᎧᎾᏅ: yt-dlp ᎿᏊ ᏚᎸᏫᏍᏓᏁᎭ.
+#. text in winupdate.rs
+#. Windows 7: the person said No to Windows' administrator prompt or to the installer; nothing was installed
+#, machine
+	{kb} wasn't installed: Windows' prompt was answered No.	{kb} ᎥᏝ ᏱᎧᏁᎢᏍᏔᏁᎢ: Windows ᎤᏛᏛᏅ ᎥᏝ ᏣᏛᏁᎢ.
+#. text in winupdate.rs
+#. Windows 7: the update couldn't be downloaded or installed; {error} = why
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	{kb} wasn't installed: {error}	{kb} ᎥᏝ ᏱᎧᏁᎢᏍᏔᏁᎢ: {error}
+#. menu command in the main window
+#. View → Draw with: a greyed note; what draws the windows: Mesa's software renderer, llvmpipe (keep the name), because no graphics card here has a driver MDM can draw with
+#, machine
+menu	Software (llvmpipe): no graphics card here has a driver for MDM	Software (llvmpipe): ᎥᏝ ᎪᏪᎵ ᏗᏟᏃᏍᏙᏗ ᏱᎩ ᎯᎠ ᎠᏂ ᏗᏟᏃᏍᏙᏗ MDM ᎤᏓᎾᏫᏛᏗ
