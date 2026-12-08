@@ -16,6 +16,7 @@ on:
     paths:
       - "tools/ffmpeg/**"
       - ".github/workflows/ffmpeg.yml"
+  workflow_call:
   workflow_dispatch:
 
 concurrency:
