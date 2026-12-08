@@ -514,6 +514,34 @@ pub(crate) fn sizable_window<T>(
     )
 }
 
+/// [`sizable_window`] that isn't the first of its kind (#1741): Download File Info (#2488).
+#[allow(clippy::too_many_arguments)]
+pub(crate) fn sizable_window_nth<T>(
+    ctx: &egui::Context,
+    id: &str,
+    title: &str,
+    least: [f32; 2],
+    start: [f32; 2],
+    minimize: bool,
+    bg: egui::Color32,
+    nth: Nth,
+    body: impl FnMut(&mut Ui, Pos2, [f32; 2]) -> Outcome<T>,
+) -> Outcome<T> {
+    let start = [start[0].max(least[0]), start[1].max(least[1])];
+    dialog_window(
+        ctx,
+        id,
+        title,
+        start,
+        Some(least),
+        minimize,
+        bg,
+        Kind::Plain,
+        nth,
+        body,
+    )
+}
+
 /// A [`window`] that belongs to the main window, as a dialog to its program (the first start's
 /// setup, #1839): on Linux under X11 (XWayland too) it is the main window's transient
 /// (WM_TRANSIENT_FOR, a dialog's type), so the window manager keeps it over the main window,
@@ -1681,6 +1709,8 @@ pub struct FileInfo {
     /// The "not enough free space" notice's text while it is up (Start Download pressed for a
     /// download that won't fit where it goes).
     space_ask: Option<String>,
+    /// Its client's width as the user left it (#2488), for the next one; None: its least.
+    pub width: Option<f32>,
 }
 
 /// How `FileInfo`'s background probe failed (#1964).
@@ -1803,6 +1833,7 @@ impl FileInfo {
             replace: None,
             picked_replaces: Default::default(),
             nth: Nth::FIRST,
+            width: None,
             zip_look: None,
             zip_preview: None,
             zip_pick: None,
@@ -2371,24 +2402,30 @@ impl FileInfo {
         // open at once (#1741), each with its own.
         let nth = self.nth;
         let own = |base: &str| nth.id(base);
-        let out = window_nth(
+        let lay = FileInfoLayout::desktop(wide, cx, dy, 0.0);
+        // As wide as the user last left it (#2488), never under its least.
+        let start = [self.width.unwrap_or(0.0).max(lay.client[0]), lay.client[1]];
+        let out = sizable_window_nth(
             ctx,
             FILE_INFO,
             "Download File Info",
-            [570.0 + wide, 234.0 + dy],
+            lay.client,
+            start,
             true,
             winui::BG(),
             nth,
-            |ui, o| {
+            |ui, o, size| {
+                // Widened by the user (#2488): the boxes widen by what it gained, and the
+                // right column (icon, size, Preview) moves with the edge, as wide as before.
+                let g = (size[0] - lay.client[0]).max(0.0);
+                self.width = Some(size[0]);
+                let col_w = 92.0 + wide;
+                let (wide, cx) = (wide + g, cx + g);
+                let lay = FileInfoLayout::desktop(wide, cx, dy, g);
                 let p = ui.painter().clone();
-                let url_rc = r(o, 96.0, 5.0, 366.0, 23.0);
-                winui::text_right(
-                    &p,
-                    o.x + 88.0,
-                    winui::label_beside(url_rc),
-                    crate::i18n::t("URL"),
-                    winui::TEXT(),
-                );
+                let v = o.to_vec2();
+                lay.url_label.draw(&p, o, crate::i18n::t("URL"));
+                let url_rc = lay.url.translate(v);
                 let url_box = winui::edit(ui, url_rc, &mut self.url_text, true, false);
                 // An edited address is the one downloaded (it was ignored before).
                 if url_box.changed() {
@@ -2398,15 +2435,9 @@ impl FileInfo {
                     winui::error_frame(&p, url_rc);
                 }
 
-                let cat_rect = r(o, 96.0, 36.0, 174.0, 21.0);
                 // i18n: noun: label before the list of categories
-                winui::text_right(
-                    &p,
-                    o.x + 88.0,
-                    winui::label_beside(cat_rect),
-                    crate::i18n::t("Category"),
-                    winui::TEXT(),
-                );
+                lay.category_label.draw(&p, o, crate::i18n::t("Category"));
+                let cat_rect = lay.category.translate(v);
                 let shown = self.category.shown();
                 // Its icon, the Categories tree's (#2008).
                 let icon = winui::ItemIcon::Shell(self.category.icon());
@@ -2419,21 +2450,17 @@ impl FileInfo {
                 }
                 let category_was_open = self.category_open;
                 // "+": a new category (the app's category window).
-                let new_category = winui::small_button(ui, r(o, 276.0, 35.0, 22.0, 21.0), "+");
+                let new_category = winui::small_button(ui, lay.new_category.translate(v), "+");
                 winui::name(&new_category, crate::i18n::t("Add category"));
                 if new_category.clicked() {
                     self.new_category = true;
                 }
 
-                let save_rc = r(o, 96.0, 63.0, 335.0, 21.0);
-                winui::text_right(
-                    &p,
-                    o.x + 88.0,
-                    winui::label_beside(save_rc),
-                    crate::i18n::t("Save As"),
-                    winui::TEXT(),
-                );
+                lay.save_label.draw(&p, o, crate::i18n::t("Save As"));
+                let save_rc = lay.save.translate(v);
                 let save = winui::combo_edit(ui, save_rc, &mut self.save_as);
+                // The whole path, the folder and the name, on hover (#2488).
+                let save = save.on_hover_text(self.dest().display().to_string());
                 // Opened, the keys are in Save As (its name is what one changes here).
                 if !self.focused {
                     save.request_focus();
@@ -2486,7 +2513,7 @@ impl FileInfo {
                     }
                 }
                 // "...": the system's Save dialog, its folder and file name (#1088).
-                let browse = winui::small_button(ui, r(o, 439.0, 64.0, 22.0, 21.0), "...");
+                let browse = winui::small_button(ui, lay.browse.translate(v), "...");
                 winui::name(&browse, crate::i18n::t("Browse"));
                 if browse.clicked() {
                     let dest = self.dest();
@@ -2519,39 +2546,31 @@ impl FileInfo {
                     crate::i18n::t("Remember this path for \"{category}\" category"),
                     &[("category", &self.folder_category().shown())],
                 );
-                let gap_end = o.x + 122.0 + winui::text_width(&p, &caption) + 5.0;
-                winui::group_box(
-                    &p,
-                    r(o, 96.0, 97.0, 366.0, 45.0),
-                    Some((o.x + 104.0, gap_end)),
-                );
-                winui::checkbox(
-                    ui,
-                    o + vec2(104.0, 90.0),
-                    &mut self.remember,
-                    &caption,
-                    true,
-                );
+                if let Some(group) = lay.group {
+                    let gap_end = o.x + 122.0 + winui::text_width(&p, &caption) + 5.0;
+                    winui::group_box(&p, group.translate(v), Some((o.x + 104.0, gap_end)));
+                }
+                winui::checkbox(ui, o + lay.remember, &mut self.remember, &caption, true);
                 let folder = format_remembered_folder(
                     &self.folder_of(self.category),
                     std::path::MAIN_SEPARATOR,
                 );
-                let folder_rc = r(o, 104.0, 112.0, 348.0, 23.0);
+                let folder_rc = lay.folder.translate(v);
                 // Greyed as IDM shows it, and still selected and copied (D2527).
                 let folder_resp =
                     winui::readonly_greyed(ui, folder_rc, &folder, "remembered-folder");
                 winui::name(&folder_resp, crate::i18n::t("Category folder"));
 
-                let desc_rc = r(o, 96.0, 148.0, 366.0, 23.0);
                 // i18n: noun: label before a free-text box describing the file
-                winui::text_right(
-                    &p,
-                    o.x + 88.0,
-                    winui::label_beside(desc_rc),
-                    crate::i18n::t("Description"),
-                    winui::TEXT(),
+                lay.description_label
+                    .draw(&p, o, crate::i18n::t("Description"));
+                winui::edit(
+                    ui,
+                    lay.description.translate(v),
+                    &mut self.description,
+                    true,
+                    false,
                 );
-                winui::edit(ui, desc_rc, &mut self.description, true, false);
 
                 // Through a debrid account (#44): ticked, the service unlocks the link; unticked,
                 // the address is downloaded directly. Either way it is looked up again.
@@ -2564,11 +2583,11 @@ impl FileInfo {
                     );
                     winui::checkbox_until(
                         ui,
-                        o + vec2(96.0, 186.0),
+                        o + lay.through,
                         &mut on,
                         &caption,
                         true,
-                        Some(o.x + 462.0),
+                        Some(o.x + lay.right),
                     );
                     if on == self.direct {
                         self.direct = !on;
@@ -2580,30 +2599,20 @@ impl FileInfo {
                 // nothing was asked (the browser had the answer). When the look failed, why, in
                 // words (#762: a refused certificate said so), where the size says "Error".
                 // i18n: label before where a download's server is (its country and round trip)
-                winui::text_right(
-                    &p,
-                    o.x + 88.0,
-                    o.y + 193.0 + dy,
-                    crate::i18n::t("Server"),
-                    winui::TEXT(),
-                );
+                lay.server_label.draw(&p, o, crate::i18n::t("Server"));
+                let (sx, sy) = (o.x + lay.server.x, o.y + lay.server.y);
                 match &self.info {
-                    None => crate::whereis::line(
-                        ui,
-                        o.x + 96.0,
-                        o.y + 193.0 + dy,
-                        o.x + 462.0,
-                        None,
-                        &own(FILE_INFO),
-                    ),
+                    None => {
+                        crate::whereis::line(ui, sx, sy, o.x + lay.right, None, &own(FILE_INFO))
+                    }
                     Some(Ok(pi)) => {
                         if let Some(server) = &pi.server {
                             let seen = crate::whereis::Seen::from(server);
                             crate::whereis::line(
                                 ui,
-                                o.x + 96.0,
-                                o.y + 193.0 + dy,
-                                o.x + 462.0,
+                                sx,
+                                sy,
+                                o.x + lay.right,
                                 Some(&seen),
                                 &own(FILE_INFO),
                             );
@@ -2613,11 +2622,11 @@ impl FileInfo {
                         let text = reason.text();
                         winui::select_fit(
                             ui,
-                            o.x + 96.0,
-                            o.y + 193.0 + dy,
+                            sx,
+                            sy,
                             text,
                             winui::ERROR(),
-                            o.x + 462.0,
+                            o.x + lay.right,
                             false,
                             own("file-info-failed"),
                         );
@@ -2667,45 +2676,34 @@ impl FileInfo {
                 };
                 // The row as wide as its labels in this language need (#192), ending where it
                 // ends in English.
-                let [later_at, start_at, cancel_at] = winui::button_row(
-                    &p,
-                    &[
-                        ("Download Later", 97.0, 109.0),
-                        ("Start Download", 225.0, 109.0),
-                        ("Cancel", 352.0, 109.0),
-                    ],
-                    19.0,
-                    11.0,
-                    200.0,
-                )[..] else {
-                    unreachable!("three buttons")
+                let [later_rc, start_rc, cancel_rc] = match lay.buttons {
+                    Some(b) => b.map(|b| b.translate(v)),
+                    None => {
+                        let [later_at, start_at, cancel_at] = winui::button_row(
+                            &p,
+                            &[
+                                ("Download Later", 97.0, 109.0),
+                                ("Start Download", 225.0, 109.0),
+                                ("Cancel", 352.0, 109.0),
+                            ],
+                            19.0,
+                            11.0,
+                            200.0,
+                        )[..] else {
+                            unreachable!("three buttons")
+                        };
+                        [later_at, start_at, cancel_at]
+                            .map(|(x, w)| r(o, x, 206.0 + dy, w, 21.0))
+                    }
                 };
-                let later = winui::button(
-                    ui,
-                    r(o, later_at.0, 206.0 + dy, later_at.1, 21.0),
-                    "Download Later",
-                    later_kind,
-                    false,
-                    Some(9),
-                );
+                let later =
+                    winui::button(ui, later_rc, "Download Later", later_kind, false, Some(9));
                 let later = winui::why_disabled(later, blocked.is_some(), blocked.unwrap_or(""));
-                let start = winui::button(
-                    ui,
-                    r(o, start_at.0, 206.0 + dy, start_at.1, 21.0),
-                    "Start Download",
-                    start_kind,
-                    true,
-                    Some(0),
-                );
+                let start =
+                    winui::button(ui, start_rc, "Start Download", start_kind, true, Some(0));
                 let start = winui::why_disabled(start, blocked.is_some(), blocked.unwrap_or(""));
-                let cancel = winui::button(
-                    ui,
-                    r(o, cancel_at.0, 206.0 + dy, cancel_at.1, 21.0),
-                    "Cancel",
-                    ButtonKind::Normal,
-                    false,
-                    Some(0),
-                );
+                let cancel =
+                    winui::button(ui, cancel_rc, "Cancel", ButtonKind::Normal, false, Some(0));
 
                 // Right column, centred on x ≈ 516 (+ cx): file icon, size, Preview.
                 // The shell's own 32 px icon for this file type, as IDM shows.
@@ -2713,11 +2711,7 @@ impl FileInfo {
                     .extension()
                     .map(|e| e.to_string_lossy().to_ascii_lowercase())
                     .unwrap_or_default();
-                icons.paint(
-                    ui,
-                    crate::chrome::IconKey::ExtLarge(ext),
-                    o + vec2(500.0 + cx, 45.0),
-                );
+                icons.paint(ui, crate::chrome::IconKey::ExtLarge(ext), o + lay.icon);
                 let (size, reason) = match &self.info {
                     None => ("...".to_owned(), None),
                     Some(Ok(pi)) => (
@@ -2733,16 +2727,16 @@ impl FileInfo {
                     ),
                 };
                 let w = winui::text_width(&p, &size);
-                let at = winui::text(
-                    &p,
-                    o.x + 515.0 + cx - w / 2.0,
-                    o.y + 103.0,
-                    &size,
-                    winui::TEXT(),
-                );
+                let size_x = if lay.size_centred {
+                    lay.size.x - w / 2.0
+                } else {
+                    lay.size.x
+                };
+                let size_at =
+                    winui::text(&p, o.x + size_x, o.y + lay.size.y, &size, winui::TEXT());
                 // Why the address didn't answer (not found, sign-in needed…): on hover, copyable.
                 if let Some(reason) = reason {
-                    winui::copyable(ui, at, own("file-info-error"), &reason, true);
+                    winui::copyable(ui, size_at, own("file-info-error"), &reason, true);
                 }
                 // The free space in Save As's folder, under the size, once the disk has
                 // answered: red when the download won't fit there.
@@ -2757,11 +2751,11 @@ impl FileInfo {
                     } else {
                         winui::TEXT()
                     };
-                    let w = winui::text_width(&p, &line).min(92.0 + wide);
+                    let w = winui::text_width(&p, &line).min(col_w);
                     winui::select_fit(
                         ui,
-                        o.x + 515.0 + cx - w / 2.0,
-                        o.y + 103.0 + 15.0,
+                        o.x + lay.size.x - w / 2.0,
+                        o.y + lay.size.y + 15.0,
                         &line,
                         color,
                         o.x + 562.0 + wide,
@@ -2771,8 +2765,20 @@ impl FileInfo {
                 }
                 // As wide as its label in this language (#192), around the column's centre, from
                 // 8 px after the group box (it ends at 462) to the window's edge.
-                let (px, pw) =
-                    winui::button_around(&p, "Preview", 480.0 + cx, 73.0, 470.0, 562.0 + wide);
+                let preview_rc = lay.preview.map_or_else(
+                    || {
+                        let (px, pw) = winui::button_around(
+                            &p,
+                            "Preview",
+                            480.0 + cx,
+                            73.0,
+                            470.0 + g,
+                            562.0 + wide,
+                        );
+                        r(o, px, 128.0, pw, 21.0)
+                    },
+                    |b| b.translate(v),
+                );
                 // A ZIP on a server that sends parts: its files to pick (#1775, Zip preview).
                 // Greyed, with why, while that is being asked and where it can't be; greyed for
                 // every other type.
@@ -2782,7 +2788,7 @@ impl FileInfo {
                 };
                 let preview = winui::button(
                     ui,
-                    r(o, px, 128.0, pw, 21.0),
+                    preview_rc,
                     // i18n: verb: Download File Info's button; for a ZIP, it lists the files inside it to pick those to download (#1775)
                     "Preview",
                     kind,
@@ -2810,8 +2816,8 @@ impl FileInfo {
                     let label = crate::i18n::mark("Send to");
                     // As wide as its label in this language, around the column's centre,
                     // as Preview is.
-                    let w = winui::menu_button_width(&p, label, pw, 562.0 + wide - 470.0);
-                    let x = (515.0 + cx - w / 2.0).clamp(470.0, 562.0 + wide - w);
+                    let w = winui::menu_button_width(&p, label, preview_rc.width(), col_w);
+                    let x = (515.0 + cx - w / 2.0).clamp(470.0 + g, 562.0 + wide - w);
                     send_pick = winui::menu_button(
                         ui,
                         r(o, x, 178.0, w, 21.0),
@@ -2824,7 +2830,7 @@ impl FileInfo {
                 // hover.
                 if let Some(c) = &self.zip_pick {
                     let n = crate::i18n::tn(c.files.len() as u64, "{n} file", "{n} files");
-                    let w = winui::text_width(&p, &n).min(92.0 + wide);
+                    let w = winui::text_width(&p, &n).min(col_w);
                     let (at, _) = winui::text_fit(
                         &p,
                         o.x + 515.0 + cx - w / 2.0,
@@ -3002,10 +3008,10 @@ struct FileInfoLayout {
     preview: Option<egui::Rect>,
 }
 
-#[cfg(test)]
-#[allow(dead_code)]
 impl FileInfoLayout {
-    fn desktop(wide: f32, cx: f32, dy: f32) -> Self {
+    /// `g`: what the user widened the window by (#2488): the boxes widen by it (`cx` and `wide`
+    /// already move the right column with the edge).
+    fn desktop(wide: f32, cx: f32, dy: f32, g: f32) -> Self {
         let o = Pos2::ZERO;
         // A label beside its box shares the box's text baseline (winui::label_beside).
         let label = |x, beside: egui::Rect| LabelAt {
@@ -3013,10 +3019,10 @@ impl FileInfoLayout {
             y: winui::label_beside(beside),
             right: true,
         };
-        let url = r(o, 96.0, 5.0, 366.0, 23.0);
+        let url = r(o, 96.0, 5.0, 366.0 + g, 23.0);
         let category = r(o, 96.0, 36.0, 174.0, 21.0);
-        let save = r(o, 96.0, 63.0, 335.0, 21.0);
-        let description = r(o, 96.0, 148.0, 366.0, 23.0);
+        let save = r(o, 96.0, 63.0, 335.0 + g, 21.0);
+        let description = r(o, 96.0, 148.0, 366.0 + g, 23.0);
         FileInfoLayout {
             client: [570.0 + wide, 234.0 + dy],
             url_label: label(88.0, url),
@@ -3026,10 +3032,10 @@ impl FileInfoLayout {
             new_category: r(o, 276.0, 35.0, 22.0, 21.0),
             save_label: label(88.0, save),
             save,
-            browse: r(o, 439.0, 64.0, 22.0, 21.0),
-            group: Some(r(o, 96.0, 97.0, 366.0, 45.0)),
+            browse: r(o, 439.0 + g, 64.0, 22.0, 21.0),
+            group: Some(r(o, 96.0, 97.0, 366.0 + g, 45.0)),
             remember: vec2(104.0, 90.0),
-            folder: r(o, 104.0, 112.0, 348.0, 23.0),
+            folder: r(o, 104.0, 112.0, 348.0 + g, 23.0),
             description_label: label(88.0, description),
             description,
             through: vec2(96.0, 186.0),
@@ -3040,7 +3046,7 @@ impl FileInfoLayout {
                 right: true,
             },
             server: egui::pos2(96.0, 193.0 + dy),
-            right: 462.0,
+            right: 462.0 + g,
             buttons: None,
             icon: vec2(500.0 + cx, 45.0),
             size: egui::pos2(515.0 + cx, 103.0),
@@ -6677,12 +6683,33 @@ pub fn ensure_replace_asked<T>(
 mod tests {
     use super::*;
 
+    /// #2488: widened by the user, Download File Info's boxes widen by as much and what sits on
+    /// their right moves with them; Category keeps its width.
+    #[test]
+    fn file_info_boxes_widen_with_its_window() {
+        let at = FileInfoLayout::desktop(0.0, 0.0, 0.0, 0.0);
+        let wider = FileInfoLayout::desktop(0.0, 0.0, 0.0, 120.0);
+        for (a, b) in [
+            (at.url, wider.url),
+            (at.save, wider.save),
+            (at.description, wider.description),
+            (at.folder, wider.folder),
+        ] {
+            assert_eq!(b.width(), a.width() + 120.0);
+            assert_eq!(b.left(), a.left());
+        }
+        assert_eq!(wider.browse.left(), at.browse.left() + 120.0);
+        assert_eq!(wider.right, at.right + 120.0);
+        assert_eq!(wider.category, at.category);
+        assert_eq!(wider.client, at.client, "its least size stays IDM's");
+    }
+
     /// Download File Info's labels sit on their boxes' text baselines (the owner saw Category
     /// 3 px above its drop-down's text), and end at one x, a gap before their boxes.
     #[test]
     fn file_info_labels_line_up_with_their_boxes() {
         for (wide, cx, dy) in [(0.0, 0.0, 0.0), (120.0, 60.0, 24.0)] {
-            let lay = FileInfoLayout::desktop(wide, cx, dy);
+            let lay = FileInfoLayout::desktop(wide, cx, dy, 0.0);
             for (label, rc) in [
                 (lay.url_label, lay.url),
                 (lay.category_label, lay.category),
