@@ -6,7 +6,7 @@ use chrono::{Datelike, Duration as Days, NaiveDate};
 use egui::{Color32, Pos2, Rect, Sense, Ui, pos2, vec2};
 
 use crate::chrome::{IconKey, ShellIcons};
-use crate::dialogs::{Outcome, question, window};
+use crate::dialogs::{Outcome, question, sizable_window};
 use crate::icons::Icon;
 use crate::model::{self, Item};
 use crate::queue::{Queue, TurnOff};
@@ -174,6 +174,12 @@ pub struct Scheduler {
     naming: Option<String>,
     /// Delete's question, for this queue, while it is asked.
     deleting: Option<(usize, crate::dialogs::Confirm)>,
+    /// Its client as the user last sized it (#2488's resizable dialogs; kept in
+    /// `settings.scheduler_size`): None, IDM's.
+    pub size: Option<[f32; 2]>,
+    /// What the user grew it by, this pass: the queues' box, the tabs and the queue's files
+    /// take it; the window's buttons keep to its bottom and right edges.
+    grow: egui::Vec2,
 }
 
 /// How much lower everything under "Start download at" sits than in IDM's window: the room for
@@ -249,6 +255,8 @@ impl Scheduler {
             focus: Focus::default(),
             naming: None,
             deleting: None,
+            size: settings.scheduler_size.map(|[w, h]| [w as f32, h as f32]),
+            grow: egui::Vec2::ZERO,
             base,
         };
         s.applied = s.state();
@@ -333,15 +341,23 @@ impl Scheduler {
             .collect();
         let running = running.as_slice();
         let naming = self.naming.is_some() || self.deleting.is_some();
-        let outcome = window(
+        let client = [651.0, 465.0 + DY];
+        // As the user last sized it, never under IDM's.
+        let start = self.size.unwrap_or(client);
+        let outcome = sizable_window(
             ctx,
             "scheduler",
             // i18n: noun: the tool that starts and stops queues on time
             "Scheduler",
-            [651.0, 465.0 + DY],
+            client,
+            start,
             false,
             LIGHT_BG(),
-            |ui, o| self.body(ui, o, icons, items, running, wake_error, actions, naming),
+            |ui, o, size| {
+                self.size = Some(size);
+                self.grow = vec2(size[0] - client[0], size[1] - client[1]).max(egui::Vec2::ZERO);
+                self.body(ui, o, icons, items, running, wake_error, actions, naming)
+            },
         );
         if self.naming.is_some() {
             self.name_prompt(ctx);
@@ -388,6 +404,7 @@ impl Scheduler {
         modal: bool,
     ) -> Outcome<()> {
         let p = ui.painter().clone();
+        let g = self.grow;
 
         // ---- left pane ----------------------------------------------------------------
         let clock = r(o, 11.0, 7.0, 32.0, 32.0);
@@ -400,7 +417,7 @@ impl Scheduler {
             crate::i18n::t("Queues"),
             LIGHT_TEXT(),
         );
-        let tree = r(o, 11.0, 44.0, 173.0, 379.0 + DY);
+        let tree = r(o, 11.0, 44.0, 173.0, 379.0 + DY + g.y);
         let delete_key = self.tree(ui, icons, tree);
         // The bottom row (the queue's buttons under the tree, the window's beside it), each as
         // wide as its label in this language (#192): a longer one moves its neighbours along.
@@ -421,7 +438,7 @@ impl Scheduler {
         );
         let new_queue = winui::button_light(
             ui,
-            r(o, row[0].0, 432.0 + DY, row[0].1, 21.0),
+            r(o, row[0].0, 432.0 + DY + g.y, row[0].1, 21.0),
             "&New queue",
             ButtonKind::Normal,
             false,
@@ -430,7 +447,7 @@ impl Scheduler {
         let deletable = self.selected >= 2 && self.selected < self.queues.len();
         let delete = winui::button_light(
             ui,
-            r(o, row[1].0, 432.0 + DY, row[1].1, 21.0),
+            r(o, row[1].0, 432.0 + DY + g.y, row[1].1, 21.0),
             // i18n: verb: delete the queue
             "&Delete",
             if deletable {
@@ -445,9 +462,9 @@ impl Scheduler {
         // longer label takes a button across it.
         let across = row[1].0 + row[1].1 > 197.0 - 4.0 || row[2].0 < 197.0 + 4.0;
         let line_h = if across {
-            432.0 + DY - 6.0 - 11.0
+            432.0 + DY - 6.0 - 11.0 + g.y
         } else {
-            442.0 + DY
+            442.0 + DY + g.y
         };
         winui::etched_v(&p, o.x + 197.0, o.y + 11.0, line_h);
 
@@ -459,11 +476,11 @@ impl Scheduler {
             let w = winui::text_width(&p, &name);
             let (rect, cut) = winui::text_fit(
                 &p,
-                (o.x + 412.0 - w / 2.0).max(o.x + 203.0).round(),
+                (o.x + 412.0 + g.x / 2.0 - w / 2.0).max(o.x + 203.0).round(),
                 o.y + 15.0,
                 &name,
                 LIGHT_TEXT(),
-                o.x + 640.0,
+                o.x + 640.0 + g.x,
             );
             if cut {
                 winui::full_on_hover(ui, rect, "sched-header", &name);
@@ -482,9 +499,14 @@ impl Scheduler {
                 },
             ];
             let current = if self.tab == Tab::Schedule { 0 } else { 1 };
-            if let Some(t) =
-                winui::tabs_light(ui, o, r(o, 213.0, 23.0, 428.0, 403.0 + DY), &tabs, current)
-                    .or(winui::tab_keys(ui, 2, current))
+            if let Some(t) = winui::tabs_light(
+                ui,
+                o,
+                r(o, 213.0, 23.0, 428.0 + g.x, 403.0 + DY + g.y),
+                &tabs,
+                current,
+            )
+            .or(winui::tab_keys(ui, 2, current))
             {
                 self.tab = if t == 0 { Tab::Schedule } else { Tab::Files };
             }
@@ -505,20 +527,29 @@ impl Scheduler {
                 ButtonKind::Disabled
             }
         };
-        let btn = |ui: &mut Ui, (x, w): (f32, f32), label: &str, k: ButtonKind| {
-            winui::button_light(ui, r(o, x, 432.0 + DY, w, 21.0), label, k, false).clicked()
+        let btn = |ui: &mut Ui, k: usize, label: &str, kind: ButtonKind| {
+            // Help, Apply and Close keep to the right edge; Start now and Stop to the
+            // queue's page.
+            let at = r(
+                o,
+                row[k].0 + if k >= 4 { g.x } else { 0.0 },
+                432.0 + DY + g.y,
+                row[k].1,
+                21.0,
+            );
+            winui::button_light(ui, at, label, kind, false).clicked()
         };
         // i18n: verb: start the queue now
         let start = btn(
             ui,
-            row[2],
+            2,
             crate::i18n::mark("&Start now"),
             kind(on_queue && !is_running),
         );
         // i18n: verb: stop the queue
-        let stop = btn(ui, row[3], crate::i18n::mark("S&top"), kind(is_running));
+        let stop = btn(ui, 3, crate::i18n::mark("S&top"), kind(is_running));
         // i18n: noun: button that opens the help
-        if btn(ui, row[4], crate::i18n::mark("&Help"), ButtonKind::Normal) {
+        if btn(ui, 4, crate::i18n::mark("&Help"), ButtonKind::Normal) {
             crate::help::open_page("queues-and-scheduler.md#the-scheduler-window");
         }
         let dirty = {
@@ -526,9 +557,9 @@ impl Scheduler {
             (&q, &l) != (&self.applied.0, &self.applied.1)
         };
         // i18n: verb: save the changes
-        let apply = btn(ui, row[5], crate::i18n::mark("&Apply"), kind(dirty));
+        let apply = btn(ui, 5, crate::i18n::mark("&Apply"), kind(dirty));
         // i18n: verb: close the window
-        let close = btn(ui, row[6], crate::i18n::mark("&Close"), ButtonKind::Normal);
+        let close = btn(ui, 6, crate::i18n::mark("&Close"), ButtonKind::Normal);
 
         if modal {
             return Outcome::Open;
@@ -983,6 +1014,8 @@ impl Scheduler {
     }
 
     fn files_page(&mut self, ui: &mut Ui, o: Pos2, icons: &mut ShellIcons, items: &[Item]) {
+        // The list takes what the window grew by; its buttons stay under it.
+        let g = self.grow;
         let p = ui.painter().clone();
         let boxes = winui::sentence(
             ui,
@@ -1021,24 +1054,24 @@ impl Scheduler {
         winui::name(&files, &names[0]);
 
         // The queue's files: File Name, Size, Status, Time left.
-        let list = r(o, 229.0, 82.0, 396.0, 294.0 + DY);
+        let list = r(o, 229.0, 82.0, 396.0 + g.x, 294.0 + DY + g.y);
         crate::options::list_frame(&p, list);
         fill(
             &p,
             o.x + 230.0,
             o.y + 83.0,
-            o.x + 624.0,
+            o.x + 624.0 + g.x,
             o.y + 106.0,
             winui::LIST_HEADER(),
         );
-        winui::header_shade(&p, o.x + 230.0, o.x + 624.0, o.y + 106.0, false);
+        winui::header_shade(&p, o.x + 230.0, o.x + 624.0 + g.x, o.y + 106.0, false);
         // Column widths: dragging a header border resizes the column on its left (kept while
         // the app runs).
         let widths_id = egui::Id::unique("sched-files-widths");
         let mut widths: [f32; 4] = ui
             .data(|d| d.get_temp(widths_id))
             .unwrap_or([191.0, 67.0, 52.0, 67.0]);
-        let header = r(o, 230.0, 83.0, 394.0, 23.0);
+        let header = r(o, 230.0, 83.0, 394.0 + g.x, 23.0);
         let hresp = ui.interact(header, widths_id.with("header"), Sense::drag());
         let edges: Vec<f32> = widths
             .iter()
@@ -1092,7 +1125,7 @@ impl Scheduler {
         // Columns past the list's right edge are cut there.
         let hp = p.with_clip_rect(winui::rect(Rect::from_min_max(
             o + vec2(230.0, 83.0),
-            o + vec2(623.0, 106.0),
+            o + vec2(623.0 + g.x, 106.0),
         )));
         for &(title, x0, x1) in &cols {
             // Cut to its own column, as the cells ("File NaSize" on narrow columns).
@@ -1117,7 +1150,10 @@ impl Scheduler {
             winui::header_divider(&hp, o.x + x1, o.y + 83.0, o.y + 106.0, winui::HEADER_LINE());
         }
         // The rows: the shared row list under the header (its frame on the list's).
-        let body = Rect::from_min_max(o + vec2(230.0, 108.0), o + vec2(624.0, 375.0 + DY));
+        let body = Rect::from_min_max(
+            o + vec2(230.0, 108.0),
+            o + vec2(624.0 + g.x, 375.0 + DY + g.y),
+        );
         let ids = self.queues[self.selected].items.clone();
         // Looked up once a frame (a long queue in a long list was slow to draw).
         let by_id: std::collections::HashMap<u64, &Item> =
@@ -1296,7 +1332,7 @@ impl Scheduler {
             ),
         ];
         for (icon, x, enabled, tip) in buttons {
-            let rc = r(o, x, 387.0 + DY, 19.0, 21.0);
+            let rc = r(o, x, 387.0 + DY + g.y, 19.0, 21.0);
             let clicked = winui::icon_button_light(ui, rc, icon, enabled, tip).clicked()
                 || (icon == "cross" && delete_key);
             // English, as the icon and its wash take it.
@@ -2510,6 +2546,17 @@ mod tests {
             Form::of(&out).date,
             NaiveDate::from_ymd_opt(2026, 12, 1).unwrap()
         );
+    }
+
+    /// The Scheduler opens at the size the user last gave it; none kept, at IDM's.
+    #[test]
+    fn the_scheduler_opens_at_the_size_it_was_left_at() {
+        assert_eq!(Scheduler::new(&[], &Settings::default()).size, None);
+        let settings = Settings {
+            scheduler_size: Some([800, 620]),
+            ..Settings::default()
+        };
+        assert_eq!(Scheduler::new(&[], &settings).size, Some([800.0, 620.0]));
     }
 
     #[test]
