@@ -483,6 +483,16 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.11] - 2026-12-08
+
+### Added & Changed (Synced Non-Torrent Updates from Upstream)
+
+- **Download engine & naming (`#2714`, `#2779`, `#2591`, `#2790`, `#2836`, `#2720`, `#2590`, `#2795`, `#2228`, `#2794`):** Continue links behind bot checks from where the browser download ended, retry loginless `401` responses once over the other IP family, verify no-length responses that close early against the server's end-range so cut transfers are never marked complete, prefer page titles over hex/base64-hashed browser filenames, keep learned per-host connection floors accurate, and read Windows' own Internet Settings directly for "Use system settings" proxy.
+- **Video, HLS & helper updates (`#2775`, `#2801`, `#2486`, `#2763`, `#2784`, `#2805`):** Remux fMP4 HLS downloads with a `faststart` index for seeking, defer automatic helper updates on metered connections unless enabled in **Helpers**, install Windows 7 KB3063858 when needed by `yt-dlp` (with QuickJS), and pull slim per-arch Windows `ffmpeg` builds from `mdm-ffmpeg`.
+- **Browser extension (`#1965`, `#2880`):** Show the video download button over embedded YouTube players (`youtube.com` / `youtube-nocookie.com`) covered by a page's own overlay while preserving `.grip`/`.go` separation.
+- **Desktop UI, graphics, freeze watchdog & Windows helpers (`#2781`, `#2658`, `#2793`, `#2529`, `#2785`, `#2637`, `#2796`, `#2789`, `#2802`, `#2780`, `#2809`, `#2810`, `#2808`, `#2822`, `#2867`, `#2869`, `#2872`, `#2883`, `#2866`):** Fix `TaskbarCreated` reentrancy hang in `winit`, Alt+Tab menu opening, macOS live Dark Mode & `Ctrl+Cmd+F` full-screen shortcut, macOS Local Network privacy description (`_mdm._tcp`), software-rendered list redraw throttling, Options General button sizing & empty scrollbar tracks, Direct3D 12 driver freeze fallback to OpenGL, per-arch Mesa llvmpipe archives, localized percentage brackets in Progress, narrow classic-text glyphs at 125%, Scheduler column alignment, sleep/hard-page-fault freeze watchdog filtering, async disk-watch trace formatting, platform path separators for remembered folders in Download File Info, and VADM icon/version resources on Windows helper binaries (`vadm-cli`, `vadm-mcp`, `vadm-nmhost`).
+
+
 ## [0.6.10] - 2026-12-07
 
 ### Added & Changed (Synced Non-Torrent Updates from Upstream)
