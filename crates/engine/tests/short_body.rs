@@ -108,7 +108,7 @@ async fn a_clean_close_before_the_end_is_cut_short() {
         );
         // What arrived stays as the part file; a dropped connection may deliver less than the
         // server sent before it dropped.
-        let got = std::fs::metadata(dir.path().join("setup.exe.mdm.part"))
+        let got = std::fs::metadata(dir.path().join("setup.exe.vadm.part"))
             .unwrap()
             .len();
         assert!(got > 0 && got <= 1 << 20, "{faults}: {got}");
