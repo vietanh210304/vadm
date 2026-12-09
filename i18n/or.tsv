@@ -10109,6 +10109,11 @@ menu	Find Next (F3)	ପରବର୍ତ୍ତୀ ଖୋଜନ୍ତୁ (F3)
 #, machine
 menu	First and last pieces first	ପ୍ରଥମେ ପ୍ରଥମ ଓ ଶେଷ ଅଂଶ
 #. menu command in the main window
+#. Tasks → Import submenu: read download links from the clipboard into Link grabber
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+menu	From &clipboard	&କ୍ଲିପବୋର୍ଡରୁ
+#. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 #, machine
@@ -10379,6 +10384,11 @@ menu	The graphics card was lost twice in 10 minutes	ଗ୍ରାଫିକ୍ସ 
 #. View menu: submenu choosing MDM's look (colours, sizes, icons): Classic, Native…
 #, machine
 menu	Theme	ଥିମ୍
+#. menu command in the main window
+#. Tasks → Export submenu: copy every download address to the clipboard
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+menu	To &clipboard	&କ୍ଲିପବୋର୍ଡକୁ
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it

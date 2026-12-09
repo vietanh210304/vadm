@@ -9997,6 +9997,11 @@ menu	Find Next (F3)	ᏗᏓᏟᏍᏔᏅᎯ ᎢᏗᏁᏟᏴᏍᏗ (F3)
 #, machine
 menu	First and last pieces first	ᎢᎬᏱᏱ ᎠᎴ ᎤᎵᏍᏆᎸᏗ ᎦᏰᏛᎢ ᎢᎬᏱ
 #. menu command in the main window
+#. Tasks → Import submenu: read download links from the clipboard into Link grabber
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+menu	From &clipboard	&ᎦᏛᎥᎢ ᏅᏓᏳᏓᎴᏅᎯ
+#. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 #, machine
@@ -10263,6 +10268,11 @@ menu	The graphics card was lost twice in 10 minutes	ᎪᏪᎵ ᏗᏟᎶᏍᏙᏗ
 #. View menu: submenu choosing MDM's look (colours, sizes, icons): Classic, Native…
 #, machine
 menu	Theme	ᏗᏟᎶᏍᏔᏅᎢ
+#. menu command in the main window
+#. Tasks → Export submenu: copy every download address to the clipboard
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+menu	To &clipboard	&ᎦᏛᎥᎢ ᏫᏂᏛᏁᏗ
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it

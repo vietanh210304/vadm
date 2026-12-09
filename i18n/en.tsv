@@ -7243,6 +7243,10 @@ menu	Find (Ctrl-F)	Find (Ctrl-F)
 #. menu command in the main window
 menu	Find Next (F3)	Find Next (F3)
 #. menu command in the main window
+#. Tasks → Import submenu: read download links from the clipboard into Link grabber
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	From &clipboard	From &clipboard
+#. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 menu	From &IDM export file...	From &IDM export file...
@@ -7434,6 +7438,10 @@ menu	The window froze inside the graphics driver with it	The window froze inside
 #. menu command in the main window
 #. View menu: submenu choosing MDM's look (colours, sizes, icons): Classic, Native…
 menu	Theme	Theme
+#. menu command in the main window
+#. Tasks → Export submenu: copy every download address to the clipboard
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	To &clipboard	To &clipboard
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
