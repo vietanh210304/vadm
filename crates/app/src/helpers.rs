@@ -178,12 +178,13 @@ fn has_own(t: Tool) -> bool {
 
 /// Whether to offer the helpers at this start: never asked, and one of them is missing that MDM
 /// can install here ([`has_own`]: ffmpeg only on Windows, where the system has none).
-pub fn worth_asking() -> bool {
-    let Some(dir) = mdm_tools::tools_dir() else {
+/// What is there comes from the shared status (`status`, read beside the window).
+pub fn worth_asking(status: &crate::helperstatus::Status) -> bool {
+    if status.dir.is_none() {
         return false;
-    };
-    (has_own(Tool::YtDlp) && mdm_tools::installed(&dir).is_none())
-        || (has_own(Tool::Ffmpeg) && mdm_tools::ffmpeg::installed(&dir).is_none())
+    }
+    (has_own(Tool::YtDlp) && status.found.ytdlp.is_none())
+        || (has_own(Tool::Ffmpeg) && status.found.ffmpeg.is_none())
 }
 
 /// The first row of the page's rows: where they start under the window's banner and steps.
@@ -416,7 +417,7 @@ impl Offer {
         let mut pressed = None;
         let mut y = ROWS_TOP;
         for (k, t) in rows.iter().copied().enumerate() {
-            let (icon, name, what) = row_text(t, self.dir.as_deref());
+            let (icon, name, what) = row_text(t, self.have.ffmpeg);
             let update_here = update_row && t == Tool::YtDlp && !self.installing(t);
             let (what, what_color) = if update_here {
                 let color = if crate::winupdate::failed() {
@@ -687,7 +688,7 @@ fn install_label(t: Tool) -> &'static str {
 
 /// A helper row's icon, name (translated where shown) and what it does, in the interface
 /// language.
-fn row_text(t: Tool, dir: Option<&std::path::Path>) -> (Icon, &'static str, String) {
+fn row_text(t: Tool, ffmpeg_here: bool) -> (Icon, &'static str, String) {
     match t {
         Tool::YtDlp => (
             Icon::HelperVideo,
@@ -699,7 +700,7 @@ fn row_text(t: Tool, dir: Option<&std::path::Path>) -> (Icon, &'static str, Stri
             .to_owned(),
         ),
         Tool::Ffmpeg => {
-            let ffmpeg_here = dir.and_then(mdm_tools::ffmpeg::installed).is_some();
+            // Whether ffmpeg is there was read with the rest, beside the window (#2728).
             (
                 Icon::HelperMerge,
                 // i18n: helper name and what it does (ffmpeg is a program's name)
@@ -778,6 +779,8 @@ pub struct Programs {
     dir: Option<std::path::PathBuf>,
     /// The helpers as found (read again after each change, not every frame: it reads files).
     found: [Option<mdm_tools::Installed>; 3],
+    /// The program the person chose for each row (read with `found`).
+    chosen: [Option<mdm_tools::Installed>; 3],
     /// The JavaScript runtime yt-dlp uses (`jsruntime::current`), read with `found`: at once when
     /// that runs nothing (`current_now`), else from `probe`, off the window's thread.
     runtime: Option<mdm_tools::jsruntime::Runtime>,
@@ -809,6 +812,8 @@ pub struct Programs {
 /// What the Helpers window reads from the disk ([`Programs::look`]).
 struct ProgramsRead {
     found: [Option<mdm_tools::Installed>; 3],
+    /// The program the person chose for each row, if any (chosen::chosen).
+    chosen: [Option<mdm_tools::Installed>; 3],
     /// The runtime, when it could be told without running anything (`jsruntime::current_now`).
     runtime: Option<Option<mdm_tools::jsruntime::Runtime>>,
     own: [Own; 4],
@@ -848,6 +853,7 @@ impl ProgramsRead {
         }
         ProgramsRead {
             found,
+            chosen: HELPERS.map(|h| mdm_tools::chosen::chosen(dir, h)),
             runtime,
             own,
             updates,
@@ -996,6 +1002,7 @@ impl Programs {
         let mut p = Programs {
             dir,
             found: [None, None, None],
+            chosen: [None, None, None],
             runtime: None,
             own: Default::default(),
             updates: Default::default(),
@@ -1050,6 +1057,7 @@ impl Programs {
     /// What was read ([`ProgramsRead`]), in use.
     fn take(&mut self, read: ProgramsRead) {
         self.found = read.found;
+        self.chosen = read.chosen;
         match read.runtime {
             Some(found) => {
                 self.runtime = found;
@@ -1352,10 +1360,7 @@ impl Programs {
             // Painted text a screen reader couldn't see before (#1407).
             winui::readable(ui, name_rc, ("helper-name", k), h.name());
             let found = self.found[k].as_ref();
-            let chosen = self
-                .dir
-                .as_deref()
-                .and_then(|d| mdm_tools::chosen::chosen(d, h));
+            let chosen = self.chosen[k].clone();
             // One of the person's, maybe passed over (a gallery-dl too old, #236).
             let mine = chosen.is_some();
             let too_old = chosen
