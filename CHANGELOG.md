@@ -483,6 +483,16 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.12] - 2026-12-09
+
+### Added & Changed (Synced Non-Torrent Updates from Upstream)
+
+- **Download engine & naming (`#2730`, `#2889`, `#2933`, `#2935`):** Compare CDN origin copies that differ only in `Last-Modified` (no `ETag`) by byte samples before stopping as a changed file, guard fitted filenames against empty results and Windows reserved device names (`CON`, `PRN`, `NUL`, etc.), and renew expired download links from the originating web page across all sites.
+- **Download list, dialogs & themes (`#2433`, `#2782`, `#2488`, `#2826`, `#2827`, `#2848`, `#2888`, `#2787`, `#2881`):** Add an optional **Average speed** column (hidden by default after **Download duration**), make **Download File Info**, **Scheduler**, and **Download video** resizable and remember their sizes (scrolling long video errors in the list box), move window title-bar layout/colors into `[chrome]` theme presets, and compose flat title bars consistently across renderers.
+- **Drag & drop, video audio, archives & RPC (`#2716`, `#2903`, `#2895`, `#2912`):** Extract supported URLs from dropped Windows Internet Shortcut (`.url`) files, prefer a video's original audio track over dubbed tracks, judge a chosen 7-Zip executable by its header and command output instead of a 5-second timeout, and enforce JSON depth/size limits while accepting unpadded Base64 on `aria2` RPC `GET` requests.
+- **Desktop platform, dependencies & i18n (`#2897`, `#2905`, `#2873`, `#2892`, `#2878`, `#2879`, `#2899`, `#2925`, `#2921`, `#2932`):** Avoid disabling Direct3D 12 after a slow first frame on busy machines, restore maximized state and position on Linux/Wayland/X11, avoid library exit-handler crashes on normal Linux exit, set up the Linux clipboard watcher once, bump `windows-sys` (`0.101.0`), `tray-icon` (`0.27.0`), `wreq` (`0.16.5`), and `egui`, and sync updated i18n catalogs and Italian extension messages.
+
+
 ## [0.6.11] - 2026-12-08
 
 ### Added & Changed (Synced Non-Torrent Updates from Upstream)
