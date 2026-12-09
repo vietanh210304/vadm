@@ -1555,7 +1555,7 @@
 #. title of the notice when Click'n'Load couldn't start
 #. window title: a web page used Click'n'Load (a link site's button that sends its links to this program)
 #, machine
-	Click'n'Load	ᎦᎸᎶᎢ ᎦᎸᎶᎢ
+	Click'n'Load	Click'n'Load
 #. text in cnl.rs
 #. notice: Click'n'Load couldn't start; {error} the system's reason
 #. {error} = an error message (keep the braces as they are)
@@ -7839,17 +7839,17 @@
 #. text in the Options window
 #, machine
 	User:	ᎬᏔᏅᎢ:
-#. text in the Options window
+#. text in the Options window; text in settingsnames.rs
 #. Site rules: column title: the User-Agent the rule sends (the name a browser or program gives itself to sites)
 #, machine
-	User-Agent	ᏗᎦᎴᏴᏔᏅᎯ-ᎠᎾᏓᏁᎯ
-#. text in the Options window
+	User-Agent	User-Agent
+#. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
 #, machine
-	User-Agent for manually added downloads:	ᎬᏔᏅᎢ-ᎠᏓᏁᎶᏗ ᏗᏙᎳᏤᏗ ᏗᎦᎷᎩ ᏗᏙᎳᏤᏗ:
-#. text in requestedit.rs
+	User-Agent for manually added downloads:	User-Agent ᎤᏩᏒ ᏗᎨᎦᏁᏨᎯ ᏗᎦᏠᏯᏍᏗ:
+#. text in a download's Properties window; text in requestedit.rs
 #. Site rule / a download's Connection settings: label before the User-Agent box (the name the browser or program gives itself to sites)
 #, machine
-	User-Agent:	ᏗᎦᎴᏴᏔᏅᎯ-ᎠᎾᏓᏁᎯ:
+	User-Agent:	User-Agent:
 #. label in the Options window
 #, machine
 	UserName	ᎬᏔᏅᎢ ᏚᏙᎥᎢ
@@ -8456,7 +8456,7 @@
 #. Click'n'Load window: a page whose web site the browser doesn't name, so MDM can't tell which site it is
 #. {n} = a number (keep the braces as they are)
 #, machine
-@plural	An unknown site wants to send {n} link to Link grabber.|An unknown site wants to send {n} links to Link grabber.	ᏂᎦᏔᎲᎾ ས་ᏚᏓᏢᏒᎢ ᎤᏚᎵᎭ {n} ᎠᏕᎳᏗᏗᏍᏙᏗ ᎦᏟᏐᏗᏱ ᎦᏟᏐᏗᏍᎩ.|ᏂᎦᏔᎲᎾ ས་ᏚᏓᏢᏒᎢ ᎤᏚᎵᎭ {n} ᎠᏕᎳᏗᏗᏍᏙᏗ ᎦᏟᏐᏗᏱ ᎦᏟᏐᏗᏍᎩ.
+@plural	An unknown site wants to send {n} link to Link grabber.|An unknown site wants to send {n} links to Link grabber.	ᏂᎦᏔᎲᎾ ᏚᏓᏢᏒᎢ ᎤᏚᎵᎭ {n} ᎠᏕᎳᏗᏗᏍᏙᏗ ᎦᏟᏐᏗᏱ ᎦᏟᏐᏗᏍᎩ.|ᏂᎦᏔᎲᎾ ᏚᏓᏢᏒᎢ ᎤᏚᎵᎭ {n} ᎠᏕᎳᏗᏗᏍᏙᏗ ᎦᏟᏐᏗᏱ ᎦᏟᏐᏗᏍᎩ.
 #. count in a dialog box
 #. the Turn off computer / Exit when done window: it waits until no download is still running or finishing (writing its file, being extracted…); {n} = how many are left
 #. {n} = a number (keep the braces as they are)
@@ -9767,7 +9767,7 @@ menu	&Video downloads	&ᏗᏟᎶᏍᏔᏅ ᏗᎦᏁᏟᏴᏗ
 #. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&Wayland	&ᏩᏱᎳᏂ
+menu	&Wayland	&Wayland
 #. menu command in the main window
 #. View menu: submenu choosing the window system MDM's windows use on Linux (X11 through XWayland, or Wayland)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
@@ -9976,7 +9976,7 @@ menu	Edit queue	ᏗᏓᏟᏍᏔᏅᎯ ᎢᏗᏁᏟᏴᏍᏗ
 #. menu command in the main window
 #. View → Theme: a style theme's name (a white canvas, emerald fills, 6-point corners), a name: keep "Emerald" as written
 #, machine
-menu	Emerald	ᎡᎻᎳᎵ
+menu	Emerald	Emerald
 #. menu command in the main window
 #. verb: unpack the downloaded archive (zip, 7z, rar) into its folder
 #, machine
@@ -10056,7 +10056,7 @@ menu	Metal draws with a software renderer	Metal software renderer ᎬᏗᎭ
 #. menu command in the main window
 #. View → Theme: a style theme's name (Windows 8's flat look); keep "Metro" unless your language writes it otherwise
 #, machine
-menu	Metro	ᎺᏦ
+menu	Metro	Metro
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -10533,12 +10533,12 @@ unit	{n} MB/sec	{n} ᎷᏴ/ᎠᏍᏆᎶᎢ
 #. window title in the Options window
 #. window title: Options → Remote → aria2 RPC... (aria2 is a program's name: keep it)
 #, machine
-	aria2 RPC	ᎠᎵᏯ2 RPC
+	aria2 RPC	aria2 RPC
 #. button in the Options window
 #. Options → Remote button: opens the settings of the aria2-compatible RPC server (AriaNg, browser add-ons made for aria2)
 #. the trailing ... means it opens a window: keep it
 #, machine
-	aria2 RPC...	ᎠᎵᏯ2 RPC...
+	aria2 RPC...	aria2 RPC...
 #. text in helpers.rs
 #. the first start's helpers window in MDM's Windows 7 version: yt-dlp's own builds no longer run on Windows 7, so MDM gets a yt-dlp built for Windows 7 (with QuickJS, the JavaScript runtime YouTube needs) and ffmpeg, and checks each file against the list of checked builds MDM publishes and signs (yt-dlp, ffmpeg and QuickJS are program names)
 #, machine
@@ -10667,3 +10667,416 @@ unit	{n} MB/sec	{n} ᎷᏴ/ᎠᏍᏆᎶᎢ
 #. View → Draw with: a greyed note; what draws the windows: Mesa's software renderer, llvmpipe (keep the name), because no graphics card here has a driver MDM can draw with
 #, machine
 menu	Software (llvmpipe): no graphics card here has a driver for MDM	Software (llvmpipe): ᎥᏝ ᎪᏪᎵ ᏗᏟᏃᏍᏙᏗ ᏱᎩ ᎯᎠ ᎠᏂ ᏗᏟᏃᏍᏙᏗ MDM ᎤᏓᎾᏫᏛᏗ
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: tick them (their links will be downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Check	&ᎣᏏᏳ ᏂᎬᎦ
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: untick them (their links will be left out)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Uncheck	&ᏞᏍᏗ ᏱᎪᏢᏏ
+#. text in netcheck.rs
+#. added to a download's error (#2545): the system itself refused MDM's connection
+#, machine
+	a firewall or security program blocks MDM	ᎠᏓᏍᏕᎵᏍᎩ ᎠᏐᏴ ᎠᎴ ᎠᏓᎦᏘᏯᏍᎩ ᎠᎵᏍᏕᎵᏍᎩ ᎠᏲᏍᏗᎭ MDM
+#. text in netcheck.rs
+#. added to a download's error (#2545): a proxy that reads secure (HTTPS) connections
+#, machine
+	a proxy may be reading HTTPS	proxy ᏰᎵ HTTPS ᏯᎪᎵᏰᎠ
+#. text in netcheck.rs
+#. added to a download's error (#2545): a Windows Firewall rule stops MDM's connections
+#, machine
+	a Windows Firewall rule blocks MDM	Windows ᎠᏓᏍᏕᎵᏍᎩ ᎠᏐᏴ ᎤᏂᎧᎲᏍᏗ ᎦᏲᏍᏗᎭ MDM
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows Firewall rules ({rules}: their names) block MDM's outgoing connections
+#, machine
+	A Windows Firewall rule blocks MDM's connections ({rules}).	Windows ᎠᏓᏍᏕᎵᏍᎩ ᎠᏐᏴ ᎤᏂᎧᎲᏍᏗ ᎦᏲᏍᏗᎭ MDM ᎤᏓᎵᏍᏕᎸᏗ ({rules}).
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no security program is known: {windows} = the steps for Windows' own firewall; {program} = MDM's program file
+#, machine
+	Allow MDM ({program}) in your security program's firewall (its application rules or exceptions). {windows}	ᎤᎵᏂᎬᎬ MDM ({program}) ᏣᏤᎵ ᎠᏓᏍᏕᎵᏍᎩ ᎠᏐᏴ ᎤᎾᏓᎦᏘᏯᏍᎩ (ᎤᏂᎧᎲᏍᏗ ᎠᎴ ᎬᏂᎨᏒ ᏂᎨᏒᎾ). {windows}
+#. text in netcheck.rs
+#. the network notice's steps (#2545) on Linux and macOS when the firewall isn't known; {program} = MDM's program file
+#, machine
+	Allow MDM's outgoing connections ({program}) in this computer's firewall, or ask whoever set it up.	ᎤᎵᏂᎬᎬ MDM ᎤᎵᏍᏓᏅᎯ ᎤᏓᎵᏍᏕᎸᏗ ({program}) ᎠᏂ ᎠᏍᏆᏂᎪᏛ ᎤᏓᏍᏕᎵᏍᎩ ᎠᏐᏴ, ᎠᎴ ᎡᎯᏛᎭ ᎩᎶ ᎤᏬᏢᏅᎯ.
+#. checkbox in helpers.rs
+#. Helpers: checkbox under "Keep MDM's helpers up to date automatically": also check and update on a connection the system marks as metered (a phone's hotspot, a capped data plan)
+#, machine
+	Also on a metered connection	ᎾᏍᏉ ᎠᏍᏓᏩᏛᏍᏗ ᎤᎵᏍᏕᎸᏗ ᎤᏙᎷᏩᏛᏒᎯ
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no server's name is found
+#, machine
+	Check the internet connection. A VPN, a proxy or a security program's web filter can also stop names from being found: turn it off once and try again.	ᎰᏪᎸᎦ ᏓᎾᏠᏍᎬ ᎤᏜᏅᏛᎢ. VPN, proxy, ᎠᎴ ᎠᏓᎦᏘᏯᏍᎩ ᎠᎵᏍᏕᎵᏍᎩ ᎤᏬᏢᏒ ᎤᏜᏅᏛ ᎦᎶᏒᏍᏗᏍᎩ ᏰᎵᏍᏊ ᏳᏲᏍᏓ ᏓᏙᎥ ᎤᏙᎷᏩᏛᏒᎢ: ᎬᏂᎨᏒ ᏂᎨᏒᎾ ᏂᎬᎦ ᏔᎵᏁᏃ ᎰᏪᎸᎦ.
+#. text in the Refresh download address window
+#. status in the Refresh download address window while checking a caught link; {host} = the server name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Checking the new address ({host})...	ᎠᎦᎪᎵᏰᎠ ᎢᏤ ᎦᏚᎲ ({host})...
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the DNS chosen in MDM's Options that doesn't answer; Connection and DNS are names in MDM's Options
+#, machine
+	Choose the system's DNS, or another one, in Options → Connection → DNS.	ᎦᏚᎲ ᎤᏤᎵ DNS ᎤᏑᏰᏛ, ᎠᎴ ᏅᏩᏓᎴ, Options → Connection → DNS ᎾᎿᏂ.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for LuLu (macOS); Rules, Show..., Edit Rule, Allow are LuLu's own names
+#, machine
+	Click LuLu's icon in the menu bar → Rules → Show..., find Mister Download Manager, and edit its rule (Edit Rule) to Allow.	LuLu ᎤᏤᎵ ᏗᏓᎧᏃᏗ ᎤᏜᏅᏛ ᎬᏔᏂ → Rules → Show..., ᎭᏩᏛ Mister Download Manager, ᎠᎴ ᎰᏪᎸᎦ ᎤᏂᎧᎲᏍᏗ (Edit Rule) ᎾᎿ Allow.
+#. text in a download's progress window
+#. a connection's state: connecting to one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Connecting to mirror {host}...	{host} ᎠᏓᏕᏠᎲᏍᎩ ᏕᎦᏱᎵᏒᏍᏗᎭ...
+#. text in the Refresh download address window
+#. error in the Refresh download address window when checking a candidate link failed; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	Could not check that address: {error}	ᎥᏝ ᎬᏩᎪᎵᏰᏗ ᏱᎩ ᎾᏍᎩ ᎦᏚᎲᎢ: {error}
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link's file size differs; {got} = the new link's size, {expected} = this download's size
+#, machine
+	Different file: size is {got}, expected {expected}.	ᎤᏣᏘ ᏅᏩᏓᎴ ᎦᎸᏙᏗ: ᏄᎵᏍᏛ {got}, ᎤᏚᎩ ᎨᏒ {expected}.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when a VPN may be in the way; split tunneling = a VPN's setting for which programs go through it
+#, machine
+	Disconnect the VPN once and try again. If MDM connects then, let MDM through in the VPN's settings (its split tunneling or allowed apps).	VPN ᎤᏓᏠᏍᏗ ᏂᎬᎦ ᏔᎵᏁᏃ ᎰᏪᎸᎦ. ᎢᏳᏃ MDM ᏱᏓᏠᏍᎦ, MDM ᎤᎶᎯᏍᏗ ᏂᎬᎦ VPN ᎤᏬᏢᏒ (split tunneling ᎠᎴ ᎤᎾᎵᏍᏕᎸᏗ ᏕᎦᎸᏫᏍᏓᏁᏗ).
+#. text in netcheck.rs
+#. the network notice's button (#2545): opens Windows' "Allow an app through Windows Firewall" page
+#, machine
+	Firewall settings	ᎠᏓᏍᏕᎵᏍᎩ ᎠᏐᏴ ᏕᎦᎧᎲᏒᎢ
+#. text in a dialog box
+#. Download File Info, under the file's size: the free space in the folder it is saved to; {size} a size ("12.3 GB")
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#, machine
+	Free: {size}	ᎤᏜᏅᏛ: {size}
+#. text in the Options window; text in settingsnames.rs
+#. General checkbox on macOS: closing the main window also hides its Dock icon; downloads continue in the menu bar
+#, machine
+	Hide the Dock icon when closing the main window	Dock ᏗᏓᎧᏃᏗ ᎬᏂᎨᏒ ᏂᎨᏒᎾ ᏂᎬᎦ ᏳᏍᏆᏛ ᎠᎵᏍᏕᎵᏍᎩ ᎠᏦᏩᏛ
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Little Snitch (macOS); Network Monitor and Allow are its own names
+#, machine
+	In Little Snitch, allow Mister Download Manager: choose Allow for its connections in Network Monitor, or add a rule (+) for it with Allow.	Little Snitch ᎾᎿᏂ, ᎤᎵᏂᎬᎬ Mister Download Manager: ᎭᏑᏰ Allow ᎤᏤᎵ ᏚᏠᏒᎢ ᎾᎿ Network Monitor, ᎠᎴ ᏫᎪᏢᎦ ᎤᏂᎧᎲᏍᏗ (+) ᎤᎵᏂᎬᎬ Allow.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for OpenSnitch (Linux); {program} = MDM's program file
+#, machine
+	In OpenSnitch, allow {program}: answer Allow when it asks, or change its rule for this program to allow.	OpenSnitch ᎾᎿᏂ, ᎤᎵᏂᎬᎬ {program}: ᎯᏁᎩ Allow ᎢᏳᏃ ᏱᏣᏛᏛᎭ, ᎠᎴ ᎰᏪᎸᎦ ᎤᏂᎧᎲᏍᏗ ᎾᏍᎩ ᎤᎵᏂᎬᎬ Allow.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Windows' own firewall; Windows Security, Firewall & network protection, Allow an app through firewall, Change settings, Allow another app, Browse, Add, Private, Public are Windows' own names (use Windows' own translations); {program} = MDM's program file
+#, machine
+	In Windows Security, open Firewall & network protection → Allow an app through firewall → Change settings → Allow another app... → Browse, choose {program}, then Add, tick Private and Public, and OK.	Windows Security ᎾᎿᏂ, ᎯᏍᏚᎢ Firewall & network protection → Allow an app through firewall → Change settings → Allow another app... → Browse, ᎭᏑᏰ {program}, ᎿᏊᏃ Add, ᎯᎪᏪᎸᎦ Private ᎠᎴ Public, ᎿᏊᏃ OK.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when an antivirus's HTTPS scanning may break MDM's secure connections; {program} = the antivirus
+#, machine
+	In {program}, add MDM ({program_file}) to the exceptions of its web or HTTPS scanning.	{program} ᎾᎿᏂ, ᏫᎧᎲᎦ MDM ({program_file}) ᎾᎿ web ᎠᎴ HTTPS ᎤᏕᎶᎰᎯᏍᏗ ᎬᏂᎨᏒ ᏂᎨᏒᎾ ᎨᏒᎢ.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+#, machine
+	MDM can't find servers' addresses.	MDM Ꮭ ᏱᏩᏛᎭ servers ᏚᏙᎥ ᏗᎾᏓᏁᎯ ᏓᏟᎶᏍᏛᎢ.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+#, machine
+	MDM gets no answer from servers while the VPN {vpn} is connected.	MDM Ꮭ ᏱᏓᏁᏥ ᏍᎦᏚᎩ servers ᏂᏛᎴᏅᎯ VPN {vpn} ᏥᏕᎨᎦᎵᏍᏚᎦ.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer MDM, and {program} (a security program installed here) is the likely reason
+#, machine
+	MDM gets no answer from servers, and {program} may be blocking it.	MDM Ꮭ ᏱᏓᏁᏥ ᏍᎦᏚᎩ servers ᏂᏛᎴᏅᎯ, ᎠᎴ ᏰᎵᏉ {program} ᏳᏓᏄᏫᏍᏕᏍᏗ.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in MDM's Options (host:port)
+#, machine
+	MDM's connections go through the proxy {proxy} set in Options, which doesn't answer.	MDM ᎤᏕᎦᎵᏍᏚᎬ ᏓᏳᎶᎯ Options ᏚᏙᎥ ᎪᏢᏅᎯ proxy {proxy}, ᎾᏍᎩᏃ Ꮭ ᏱᏓᏁᏥ.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+#, machine
+	MDM's connections go through the system's proxy {proxy}, which doesn't answer.	MDM ᎤᏕᎦᎵᏍᏚᎬ ᏓᏳᎶᎯ system ᎤᏤᎵ proxy {proxy}, ᎾᏍᎩᏃ Ꮭ ᏱᏓᏁᏥ.
+#. text in requestedit.rs
+#. a download's Connection settings: label above the box of its mirrors, other addresses of the same file that parts of it may come from, one a line
+#, machine
+	Mirrors, other addresses of the same file, one a line:	ᏗᏓᏟᎶᏍᏙᏗ, ᏐᎢ ᏓᏟᎶᏍᏛ ᎾᏍᎩᏯ ᎦᏅᎯᏛ, ᏑᏟᎶᎥ ᏏᏉ ᎢᎦᏘ:
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Mister Download Manager can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Mister Download Manager Ꮭ ᏰᎵ ᏳᏍᏚᎢᏏ ᏧᏦᎳᏅᎯ: Ꮭ ᏳᏩᏂᏌᏅ ᏂᎦᏗᏳ ᏧᏮᎵᏛᏍᏗ ᎯᎠ ᏗᎧᏅᏗ ᏓᏍᎦᎸᎢ. ᎯᎧᎲᎦ ᎠᎴ ᎢᏤ ᏂᎲᎦ graphics card driver (ᎾᏍᎩ ᎤᏁᏍᎨᏛ ᎤᏬᏢᏅᎯ ᎠᎴ Windows Update ᏂᏛᎴᏅᎯ), ᎿᏊᏃ Mister Download Manager ᏏᏉ ᎯᎳᎩ.\n\n{details}
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Mister Download Manager can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Mister Download Manager Ꮭ ᏰᎵ ᏳᏍᏚᎢᏏ ᏧᏦᎳᏅᎯ: Windows 7 ᎤᏚᎵᎭ graphics driver ᎤᎵᏠᏯᏍᏗ OpenGL 2.1 ᎠᎴ ᎤᏟ, ᎠᎴ ᎯᎠ ᏗᎧᏅᏗ ᏓᏍᎦᎸ Ꮭ ᏳᏥ.\n\nMesa software renderer (llvmpipe) ᏰᎵ ᏳᏮᎵᏛ ᏄᎲᎾ. ᎿᏊᏍᎪ ᏓᏣᏁᎩ ({size}, Mesa's builds ᏧᎾᏍᏕᎸᏗ GitHub ᏂᏛᎴᏅᎯ)? Mister Download Manager ᎿᏊ ᏏᏉ ᎠᏓᎴᏂᏍᎨᏍᏗ ᎠᎴ ᎾᏍᎩ ᎬᏗ ᏓᏮᎵᏛᏍᎨᏍᏗ.\n\nᎠᎴ ᎥᏝ ᎯᏑᏰᏍᏓ, graphics card driver ᎯᎧᎲᎦ (ᎤᏬᏢᏅᎯ ᎠᎴ Windows Update ᏂᏛᎴᏅᎯ), ᎿᏊᏃ Mister Download Manager ᏏᏉ ᎯᎳᎩ.\n\n{details}
+#. text in lib.rs
+#. Windows 7: a message box when Mister Download Manager can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Mister Download Manager Ꮭ ᏰᎵ ᏳᏍᏚᎢᏏ ᏧᏦᎳᏅᎯ: Windows 7 ᎤᏚᎵᎭ graphics driver ᎤᎵᏠᏯᏍᏗ OpenGL 2.1 ᎠᎴ ᎤᏟ, ᎠᎴ ᎯᎠ ᏗᎧᏅᏗ ᏓᏍᎦᎸ Ꮭ ᏳᏥ. Graphics card driver ᎯᎧᎲᎦ (ᎤᏬᏢᏅᎯ ᎠᎴ Windows Update ᏂᏛᎴᏅᎯ), ᎿᏊᏃ Mister Download Manager ᏏᏉ ᎯᎳᎩ.\n\n{details}
+#. message or event log entry in the main window
+#. event log: a link copied to the clipboard gave a download that waited for a new address its address, and it goes on from there; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#, machine
+	New address from the clipboard ({host}): going on from it	ᎢᏤ ᏓᏟᎶᏍᏛ clipboard ᏂᏛᎴᏅᎯ ({host}): ᎾᎿᏂ ᏏᏉ ᎢᏩᏛᏁᎸ
+#. text in netcheck.rs
+#. added to a download's error (#2545): no server name is found (no connection, or the DNS)
+#, machine
+	no server's name is found	Ꮭ server ᏚᏙᎥ ᏱᏩᏛᎭ
+#. text in requestedit.rs
+#. a download's Connection settings: a line of the Mirrors box isn't a web address; {address} is what was typed; keep https:// as it is
+#, machine
+	Not a web address: {address} (type each mirror whole, from https://)	Ꮭ web ᏓᏟᎶᏍᏛ ᏱᎩ: {address} (ᏂᎦᏗᏳ mirrors ᏂᎦᏛ ᎯᎪᏪᎸᎦ, https:// ᏂᏛᎴᏅᎯ)
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Avast; Protection, Firewall, Settings, View Firewall rules, Application rules, Apps, Blocked, Unblock are Avast's own names
+#, machine
+	Open Avast → Protection → Firewall → Settings → View Firewall rules → Application rules, and let Mister Download Manager connect. If it is listed under Firewall → Apps → Blocked, choose Unblock.	ᎯᏍᏚᎢᏏ Avast → Protection → Firewall → Settings → View Firewall rules → Application rules, ᎠᎴ ᎤᏁᎳᎩ Mister Download Manager ᎤᏕᎦᎵᏍᏚᎦ. ᎢᏳᏃ Firewall → Apps → Blocked ᎭᏫᏂᏗᏢ ᏱᎪᏪᎳ, Unblock ᎯᏑᏰᏍᏓ.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for AVG; Menu, Settings, Basic Protection, Enhanced Firewall, View Firewall Rules, Application Rules, More, Allow new app are AVG's own names; {program} = MDM's program file
+#, machine
+	Open AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app, and choose {program}.	ᎯᏍᏚᎢᏏ AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app, ᎠᎴ {program} ᎯᏑᏰᏍᏓ.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Bitdefender; Protection, Firewall, Settings, Rules, Add rule, Browse, Allow, Outbound, Save are Bitdefender's own names; {program} = MDM's program file
+#, machine
+	Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save.	ᎯᏍᏚᎢᏏ Bitdefender → Protection → Firewall → Settings → Rules → Add rule: {program} ᏩᏛᏓ, Permission Allow, direction Outbound, ᎿᏊᏃ Save ᎯᏍᏚᎢᏏ.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = MDM's program file
+#, machine
+	Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK.	ᎯᏍᏚᎢᏏ ESET ᎠᎴ F5 (Advanced setup) ᎯᏐᏅᎦ → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, ᎿᏊᏃ OK ᎯᏐᏅᎦ.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Kaspersky; Settings, Security settings, Firewall, Application rules, Details and rules, Allow are Kaspersky's own names
+#, machine
+	Open Kaspersky → Settings → Security settings → Firewall → Application rules, find Mister Download Manager, open Details and rules, and set its network rules to Allow.	ᎯᏍᏚᎢᏏ Kaspersky → Settings → Security settings → Firewall → Application rules, Mister Download Manager ᎯᏩᏛ, Details and rules ᎯᏍᏚᎢᏏ, ᎠᎴ ᎤᏤᎵ network rules Allow ᏂᎬᎦ.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = MDM's program file
+#, machine
+	Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Mister Download Manager full access (or Add {program}).	ᎯᏍᏚᎢᏏ McAfee → Firewall → Settings → Internet Connections for Programs, ᎠᎴ Mister Download Manager ᏂᎦᏗᏳ ᎤᎵᏍᎪᎸᏓᏏ (ᎠᎴ Add {program}).
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
+#, machine
+	Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Mister Download Manager and set its access to Allow.	ᎯᏍᏚᎢᏏ Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, Mister Download Manager ᎯᏑᏰᏍᏓ ᎠᎴ ᎤᎵᏍᎪᎸᏓᏅ Allow ᏂᎬᎦ.
+#. button in the Refresh download address window
+#. verb: open the download's web page in the browser
+#, machine
+	Open page	ᎤᏆᏓᏛ ᎯᏍᏚᎢ
+#. text in the Refresh download address window
+#. instruction in the Refresh download address window while waiting for a fresh link
+#, machine
+	Open the page you downloaded it from and click the download again, or copy the new link.	ᎾᎿ ᏣᏁᎩᏒ ᎤᏆᏓᏛ ᎯᏍᏚᎢᏏ ᎠᎴ ᏏᏉ ᏓᏁᎬ ᎯᏐᏅᎦ, ᎠᎴ ᎢᏤ link ᎯᎪᏪᎸᎦ.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a security program MDM has no steps for; {name} = its name; {program} = MDM's program file
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Open {name} and allow MDM ({program}) in its firewall's application rules (or exceptions).	{name} ᎯᏍᏚᎢᏏ ᎠᎴ MDM ({program}) ᎤᎵᏍᎪᎸᏓᏏ ᎤᏤᎵ firewall ᎤᎵᏠᏯᏍᏙᏗ application rules (ᎠᎴ exceptions) ᎭᏫᏂᏗᏢ.
+#. button in the Refresh download address window
+#. verb: check the download link currently on the clipboard
+#, machine
+	Paste link	ᏗᏕᏔᏍᏗ ᏕᏕᏍᏗ
+#. button in the Refresh download address window
+#. verb: open the download's File Properties window to enter the address by hand
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Properties...	ᏗᎨᏥᎧᎲᎢ...
+#. text in a download's progress window
+#. a connection's state: receiving data from one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Receiving data from mirror {host}...	ᏗᎦᏬᏂᎯᏍᏗ ᏓᏠᏯᏍᎦ ᏓᏟᎶᏍᏛ mirror {host}...
+#. window title in the Refresh download address window
+#, machine
+	Refresh download address	ᏗᎦᏘᏱ ᏓᏟᎶᏍᏛ ᎣᏤᎯᏐᏗ
+#. text in a dialog box
+#. Certificate warning: Subject Alternative Names (SAN) on the certificate
+#, machine
+	SAN: {san}	SAN: {san}
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail through the proxy in use
+#, machine
+	Secure connections fail: the proxy in use may be reading them.	ᏄᏍᏛ ᏚᏓᏏᏌᏛ ᎤᏓᎵᎶᎦ: proxy ᎬᏗᏍᎬ ᏓᎪᎵᏰᎠ ᏱᎩ.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail; {program} = an antivirus installed here, whose web or HTTPS scanning may cause it
+#, machine
+	Secure connections fail: {program}'s HTTPS scanning may be reading them.	ᏄᏍᏛ ᏚᏓᏏᏌᏛ ᎤᏓᎵᎶᎦ: {program} ᎤᏤᎵ HTTPS ᎠᎦᏌᏯᏍᏗ ᏓᎪᎵᏰᎠ ᏱᎩ.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the proxy set in MDM's Options that doesn't answer
+#, machine
+	Start the proxy's program again, or change the proxy in Options → Proxy / Socks.	Proxy ᎤᏤᎵ ᎧᏁᏨᎯ ᏔᎵᏁ ᎤᎵᎴᏅᏗ, ᎠᎴ ᏐᎢ ᏫᏂᎲᎦ Proxy ᎾᎿ ᎢᏳᎵᏍᏙᏗ → Proxy / Socks.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the system's proxy that doesn't answer; Proxy / Socks is the tab of MDM's Options, "No proxy/socks" its choice
+#, machine
+	Start the proxy's program again, or turn the proxy off in the system's settings. Or choose "No proxy/socks" in Options → Proxy / Socks.	Proxy ᎤᏤᎵ ᎧᏁᏨᎯ ᏔᎵᏁ ᎤᎵᎴᏅᏗ, ᎠᎴ Proxy ᎥᏍᎬ ᎤᏜᏏᏓᏍᏗ ᏄᏍᏛ ᏗᎧᏃᏩᏛᏍᏗ. ᎠᎴ ᎾᎿ "No proxy/socks" ᎰᏩ ᏫᏂᎲᎦ ᎾᎿ ᎢᏳᎵᏍᏙᏗ → Proxy / Socks.
+#. text in videolookup.rs
+#. fallback label in the video subtitle list when a captured track has no name or language ({n} = 1, 2…, {ext} = VTT, SRT…)
+#. {n} = a number (keep the braces as they are)
+#, machine
+	Subtitle {n} ({ext})	ᎭᏫᏂᏗᏢ ᎪᏪᎵ {n} ({ext})
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. button: replace MDM's Windows 7 copy with the regular one (the list and settings stay), then restart
+#, machine
+	Switch now	ᎪᎯᏊ ᏗᎧᏁᏉᏗ
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. Check for updates, under the line saying this copy is made for Windows 7: the offer; {version} = the regular copy's version, like 0.6.0
+#. {version} = a version number (keep the braces as they are)
+#, machine
+	Switch to the regular copy ({version})? Your list and settings stay.	ᏥᏄᏍᏛᏉ ᏓᏟᎶᏍᏛ ({version}) ᏗᎧᏁᏉᏙᏗ? ᏕᎪᏪᎸ ᎠᎴ ᏕᏚᎧᎲ ᏓᏂᎧᎮᏍᏗ.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the copied link is the expired one
+#, machine
+	That is the same address. Get a fresh link from the page.	ᎾᏍᎩᏉ ᏓᏟᎶᏍᏛ ᏄᏍᏗ. ᎢᏤ ᏕᎦᎸᏛ ᎤᏯᏅᏗ ᎾᎿ ᎤᏆᏓᏛᎢ.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link leads to an HTML page
+#, machine
+	That link leads to a web page, not the file.	ᎾᏍᎩ ᏕᎦᎸᏛ ᎤᏆᏓᏛ ᏩᏚᎦᏘᏍᏗ, ᎥᏝ ᎦᏬᏂᎯᏍᏗ ᏱᎩ.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard holds no supported download link
+#, machine
+	The clipboard does not hold a valid download link.	ᏗᏑᏰᏛ ᎠᏥᏱᏍᎩ ᎥᏝ ᏗᎦᎸᏉᏗ ᏗᎦᏁᏟᏗᏍᎩ ᏕᏕᎲ ᏱᏄᏍᏗ.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard is empty
+#, machine
+	The clipboard holds no text.	ᏗᏑᏰᏛ ᎠᏥᏱᏍᎩ ᎥᏝ ᎪᏪᎵ ᏱᏕᎲ.
+#. text in netcheck.rs
+#. added to a download's error (#2545): {dns} = the DNS chosen in Options (Cloudflare (DNS over HTTPS)...)
+#, machine
+	the DNS chosen in Options ({dns}) doesn't answer	ᎠᏑᏰᏍᏗ ᏕᎨᏒ ᎠᏑᏰᏛ DNS ({dns}) ᎥᏝ ᏯᏁᏣ
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {dns} = the DNS chosen in MDM's Options; the system's own DNS finds the server
+#, machine
+	The DNS chosen in Options ({dns}) doesn't answer, while the system's does.	ᎠᏑᏰᏍᏗ ᏕᎨᏒ ᎠᏑᏰᏛ DNS ({dns}) ᎥᏝ ᏯᏁᏣ, ᎠᏎᏃ ᎤᏜᏅᏛ ᎤᏤᎵᎦ ᏓᏁᏣ.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the file on the server changed (different ETag, date, or digest)
+#, machine
+	The file at that address has changed on the server.	ᎾᎿ ᏗᎦᏁᏟᏗᏍᎩ ᎪᏪᎵ ᎤᏁᏟᏴᏒ ᎦᏙᎯ ᏗᎦᏁᏟᏗᏍᎩ ᏕᎨᏒᎢ.
+#. text in a dialog box
+#. why Start Download is greyed in Download File Info (and Save As is red): the name typed, with the temporary files saved beside it while it downloads, is longer than the system allows in that folder
+#, machine
+	The file name is too long for this folder: shorten it	ᎪᏪᎵ ᏚᏙᎥ ᎢᎦᎥ ᎪᎯᏗ ᎠᏂ ᎦᎵᏦᏛᎢ: ᎠᏍᏆᎳ ᎭᏅᎦ
+#. text in the Download video window
+#. why Download Now is greyed in Download video (and the File name box is red): the name, with the temporary files saved beside it while it downloads, is longer than the system allows in this folder; {count} = how many characters to remove
+#. {count} = a number (keep the braces as they are)
+#, machine
+	The file name is too long for this folder: shorten it by {count} characters	ᎪᏪᎵ ᏚᏙᎥ ᎢᎦᎥ ᎪᎯᏗ ᎠᏂ ᎦᎵᏦᏛᎢ: {count} ᎪᏪᎵ ᏕᎦᎵᏱᎶᎲ ᎠᏍᏆᎳ ᎭᏅᎦ
+#. text in moving downloads to another folder
+#. why a download could not be moved (after "The file could not be moved: "): MDM's own thread for moves failed; the user can try the move again
+#, machine
+	the move stopped unexpectedly, try again	ᎠᏓᏅᏍᎬ ᎤᏣᏘ ᎤᏓᏅᎵ, ᏔᎵᏁ Ꮟ ᎭᏛᎦ
+#. text in a download's progress window
+#. reason shown on the Rename box when the entered name is too long for the download's folder (the system's limit, counting the temporary files saved beside the file while it downloads)
+#, machine
+	The name is too long for this folder	ᏚᏙᎥ ᎢᎦᎥ ᎪᎯᏗ ᎠᏂ ᎦᎵᏦᏛᎢ
+#. text in netcheck.rs
+#. added to a download's error (#2545): {proxy} = the proxy's address (host:port)
+#, machine
+	the proxy {proxy} doesn't answer	proxy {proxy} ᎥᏝ ᏯᏁᏣ
+#. text in netcheck.rs
+#. the network notice (#2545) once the Windows Firewall rule that blocked MDM is off
+#, machine
+	The rule is off: MDM can connect again.	ᏗᎧᎿᏩᏛᏍᏗ ᎤᏍᎦᏅᎩ: MDM ᏔᎵᏁ ᏰᎵᏉ ᏫᎬᏩᏁᎢᏍᏗ.
+#. text in netcheck.rs
+#. the network notice (#2545): the firewall rule couldn't be turned off; {reason} = why (the system's words, or the rules still on)
+#, machine
+	The rule wasn't changed ({reason}).	ᏗᎧᎿᏩᏛᏍᏗ ᎥᏝ ᏳᏁᏟᏴᏎ ({reason}).
+#. text in netcheck.rs
+#. the network notice (#2545): the user answered No to Windows' permission prompt
+#, machine
+	The rule wasn't changed: Windows' permission was not given.	ᏗᎧᎿᏩᏛᏍᏗ ᎥᏝ ᏳᏁᏟᏴᏎ: Windows ᎥᏝ ᏳᎵᏍᎪᎸᏓᏁᎴ.
+#. text in the Download video window
+#, machine
+	The selected quality is no longer available. Choose another quality.	ᎠᏑᏰᏛ ᏄᏍᏛ ᎥᏝ ᎿᏉ ᏯᎭ. ᏐᎢ ᏄᏍᏛ ᎭᏑᏯ.
+#. text in errors.rs
+#. why a download failed (#2643): the server sent the file compressed for the way ({coding} is the compression's name, such as gzip, left as is) and what arrived doesn't uncompress: it was damaged or cut short on the way
+#, machine
+	the server sent the file compressed ({coding}) and it doesn't uncompress: it arrived damaged (download it again)	ᎦᏙᎯ ᏗᎦᏁᏟᏗᏍᎩ ᎪᏪᎵ ᏧᏯᏔᏅᎩ ({coding}) ᎠᎴ ᎥᏝ ᏴᎬᏁᏥ: ᎤᏐᏅᏨᎯ ᎤᎷᏨ (ᏔᎵᏁ ᎭᎦᏁᏟᏓ)
+#. text in netcheck.rs
+#. added to a download's error (#2545): {vpn} = a VPN's network adapter (ProtonVPN, wg0...)
+#, machine
+	the VPN {vpn} may be in the way	VPN {vpn} ᏰᎵ ᏅᏘᏍᏛᏍᎦ
+#. text in netcheck.rs
+#. the network notice's last line (#2545): the downloads that failed can be resumed once the cause is fixed
+#, machine
+	Then resume the downloads that failed.	ᎿᏉ ᏔᎵᏁ ᏗᎴᏅᏓ ᏗᎦᏁᏟᏙᏗ ᏚᏲᏨᎢ.
+#. text in a dialog box
+#. Download File Info's notice as Start Download is pressed, when the file won't fit in the folder it is saved to; {needed} the space the download needs there (the file and some room kept free) and {free} the free space there, sizes ("1.2 GB"). OK goes back to the dialog
+#, machine
+	There isn't enough free space there: {needed} needed, {free} free. Choose another folder, or use Download Later and start it once there is room.	ᎥᏝ ᏰᎵ ᎤᏜᏅᏛ ᏱᏄᏍᏗ ᎾᎿᏂ: {needed} ᎤᏚᎸᏗ, {free} ᎠᏎᎯᎭ. ᏐᎢ ᎦᎵᏦᏛ ᎭᏑᏯ, ᎠᎴ ᎣᏂᎨᏒ ᎭᎦᏁᏟᏓ ᎬᏔᏅᎭ ᎠᎴ ᎯᎴᏅᏓ ᎿᏉ ᎤᏜᏅᏕᏍᏗ.
+#. text in netcheck.rs
+#. the network notice's headline (#2545) on Linux and macOS: the system itself refused MDM's connection, as a firewall's block does
+#, machine
+	This computer refused MDM's connection: a firewall is blocking MDM.	ᎯᎠ ᎤᏍᏆᏂᎪᏛ ᎤᏁᎵᏗ ᎤᏓᏑᏰᏛ MDM ᎤᏁᏟᏗᏍᎩ: ᎠᏓᎦᏎᏍᏗᏍᎩ ᎠᏐᏱ ᎤᏲᏍᏗᎭ MDM.
+#. text in errors.rs
+#. a download's error: a file-sending site's link leads to nothing any more (the transfer expired or its sender deleted it); {site} = the site's name (WeTransfer)
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+	this {site} link has expired or was deleted: ask whoever sent it for a new one	ᎯᎠ {site} ᏗᎦᏁᏟᏗᏍᎩ ᎤᎵᏍᏆᏛ ᎠᎴ ᎤᏍᏆᎸᎲ: ᎩᎶ ᎢᏳᏛᏁᎸᎯ ᎯᏔᏲᏏ ᎢᏤ ᎤᏂᏁᏗᏱ
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when the proxy may break MDM's secure connections
+#, machine
+	Turn the proxy off once and try again, or ask whoever runs it to let MDM through.	proxy ᎯᏍᎦᏂ ᏌᏊ ᎢᏳᏩᎫᏗ ᎠᎴ ᏔᎵᏁ Ꮟ ᎭᏛᎦ, ᎠᎴ ᎯᏔᏲᏏ ᎩᎶ ᎤᏙᏢᏅᎯ MDM ᎤᎦᏁᎢᏍᏗᏱ.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ufw (Linux), whose default blocks outgoing connections; the commands stay as they are
+#, machine
+	ufw blocks outgoing connections here. In a terminal: sudo ufw allow out proto tcp to any port 80,443 (or sudo ufw default allow outgoing).	ufw ᏓᏐᏍᏗᎭ ᏧᎾᏓᏅᏍᏗ ᏕᎨᏒ ᎠᏂ. ᏗᎦᎴᏴᏔᏅᎯ ᏕᎨᏒ: sudo ufw allow out proto tcp to any port 80,443 (ᎠᎴ sudo ufw default allow outgoing).
+#. text in netcheck.rs
+#. the network notice's button (#2545): turns off the Windows Firewall rule that blocks MDM (Windows asks for permission)
+#, machine
+	Unblock	ᎤᏲᎢᏍᏗ ᏂᎨᏒᎾ ᎢᏴᏛᏁᏗ
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a Windows Firewall rule that blocks MDM; Unblock is the notice's button; Windows Defender Firewall → Advanced settings → Outbound Rules are Windows' own names
+#, machine
+	Unblock turns off just that rule (Windows asks for permission). Or turn it off yourself: Windows Defender Firewall → Advanced settings → Outbound Rules.	ᎾᏍᎦᏅᎲᎾ ᎢᎬᏁᏗ ᎾᏍᎩᏉ ᏗᎧᎿᏩᏛᏍᏗ ᎠᏍᎦᏂᎭ (Windows ᎤᎵᏍᎪᎸᏔᏅ ᎤᏚᎵᎭ). ᎠᎴ ᏂᎯᏉ ᎯᏍᎦᏂ: Windows Defender Firewall → Advanced settings → Outbound Rules.
+#. text in the Refresh download address window
+#. status in the Refresh download address window while listening for a link
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for a new address from the browser or clipboard...	ᎢᏤᎢ ᏓᎦᏘᎸᎢ ᏕᎦᎶᎩᏍᎬᎢ ᎠᎴ ᏗᏍᏆᏂᎪᏙᏗᏱ ᎤᎵᏍᎨᏗᏳ ᎦᏘᏯ...
+#. text in netcheck.rs
+#. the network notice (#2545) while Windows asks for permission to turn off the firewall rule that blocks MDM
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for Windows' permission...	Windows ᎤᎵᏍᎪᎸᏙᏗ ᎦᏘᏯ...
+#. message or event log entry in the main window; text in netcheck.rs
+#. the window's title (#2545): why MDM can't connect to servers, and what to do
+#, machine
+	Why MDM can't connect	ᎦᏙᏃ MDM ᎬᏩᏚᏓᏁᏗ ᏂᎨᏒᎾ
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows itself refused MDM's connection (error 10013), as a security program's or a firewall's block does
+#, machine
+	Windows refused MDM's connection: a security program or a firewall is blocking MDM.	Windows ᎤᏲᎯᏎᎸ MDM ᎤᏚᏓᏛᎢ: ᎠᎵᏍᏕᎵᏍᎩ ᎧᏁᏟᏴᎯ ᎠᎴ ᎠᏓᏁᎵᏍᏗ ᎦᎶᎯᏍᏗᏱ MDM ᏓᏍᏛᏩᏛᏍᎦ.
+#. text in a dialog box
+#. Preview of an unfinished download on a drive (FAT32, exFAT) where it can't be opened under its own name
+#, machine
+	{file} can't be previewed on this drive.	{file} ᎬᏩᎪᏩᏛᏗ ᏂᎨᏒᎾ ᎯᎠ ᏗᏍᏆᏂᎪᏙᏗᏱ.
+#. text in a dialog box
+#. Preview of a download with no data on the disk yet (or already finished)
+#, machine
+	{file} isn't there: nothing of it is on the disk yet.	{file} ᎥᏝ ᏯᏛᎿ: ᎥᏝ ᎪᎱᏍᏗ ᏗᏍᏆᏂᎪᏙᏗᏱ ᏱᎬᏃᎢ.
+#. text in netcheck.rs
+#. a download's error ({problem}, such as "cannot connect to the server") and its likely cause on this computer ({cause}, such as "Avast may be blocking MDM"), #2545
+#, machine
+	{problem}: {cause}	{problem}: {cause}
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program (Avast, Kaspersky...) that stops MDM's connections
+#, machine
+	{program} blocks MDM	{program} ᏓᏍᏛᏩᏛᏍᎦ MDM
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {program} = the security program (Avast Premium Security...) that stops MDM's connections; the browser still connects
+#, machine
+	{program} is blocking MDM's connections to the internet.	{program} ᏓᏍᏛᏩᏛᏍᎦ MDM ᏚᏓᏕᏫᏍᎬ ᎢᏤᎢ ᏓᎦᏘᎸᏍᎬ ᎬᏂᎨᏒᎢ.
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program installed here (Avast, Kaspersky...) that is the likely reason
+#, machine
+	{program} may be blocking MDM	{program} ᏰᎵ MDM ᏳᏍᏛᏩᏛᏍᎦ
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = an antivirus that may read secure (HTTPS) connections
+#, machine
+	{program}'s HTTPS scanning may be in the way	{program} Ꭴ HTTPS ᏗᎪᎵᏰᏗᏱ ᏰᎵ ᏅᏓᎦᎵᏍᏙᏗᏍᎨᏍᏗ
+#. menu command in the main window
+#. View → Window system: X11's windows, through XWayland in a Wayland session (names of Linux display systems, usually kept as is)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+menu	&X11 (XWayland)	&X11 (XWayland)
+#. menu command in the main window
+#. verb: plays a file that is still downloading (it then downloads in order)
+#, machine
+menu	Preview	ᎢᎬᏱ ᎦᎪᏩᏛᏗ
+#. menu command in the main window
+#, machine
+menu	The window froze inside the graphics driver with it	ᏦᎸᏒ ᎤᏁᎲᏍᎨ ᏓᏓᏟᎶᏍᏗᏍᎬ ᏗᎦᏘᏯ ᎠᏫᏂᏗᏢ

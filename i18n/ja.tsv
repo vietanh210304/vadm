@@ -654,7 +654,7 @@
 #. text in the Options window
 #. Site rules window: in the empty list of rules, under its title
 #, machine
-	A rule sets the connections, User-Agent, headers or proxy for one site.	サイト ルールでは、特定のサイトの接続、ユーザー エージェント、ヘッダー、またはプロキシを設定します。
+	A rule sets the connections, User-Agent, headers or proxy for one site.	ルールにより、1 つのサイトに対する接続数、User-Agent、ヘッダー、プロキシを設定します。
 #. text in the Options window
 #. Options → Remote → aria2 RPC: the secret typed is too short or has spaces; {n} = the least number of characters
 #. {n} = a number (keep the braces as they are)
@@ -7972,17 +7972,17 @@
 #. text in the Options window
 #, machine
 	User:	ユーザー:
-#. text in the Options window
+#. text in the Options window; text in settingsnames.rs
 #. Site rules: column title: the User-Agent the rule sends (the name a browser or program gives itself to sites)
 #, machine
-	User-Agent	ユーザー エージェント
-#. text in the Options window
+	User-Agent	User-Agent
+#. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
 #, machine
-	User-Agent for manually added downloads:	手動で追加されたダウンロードのユーザー エージェント:
-#. text in requestedit.rs
+	User-Agent for manually added downloads:	手動で追加したダウンロードの User-Agent:
+#. text in a download's Properties window; text in requestedit.rs
 #. Site rule / a download's Connection settings: label before the User-Agent box (the name the browser or program gives itself to sites)
 #, machine
-	User-Agent:	ユーザー エージェント:
+	User-Agent:	User-Agent:
 #. label in the Options window
 #, machine
 	UserName	ユーザー名
@@ -8320,7 +8320,7 @@
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 #, machine
-	Your default browser's User-Agent: {browser}	既定のブラウザーのユーザー エージェント: {browser}
+	Your default browser's User-Agent: {browser}	既定のブラウザーの User-Agent: {browser}
 #. text in the settings
 #. Options → DNS: the name of a DNS the user typed in, in messages: "your DNS (DNS over TLS)"
 #, machine
@@ -10107,7 +10107,7 @@ menu	Edit queue	キューを編集
 #. menu command in the main window
 #. View → Theme: a style theme's name (a white canvas, emerald fills, 6-point corners), a name: keep "Emerald" as written
 #, machine
-menu	Emerald	エメラルド
+menu	Emerald	Emerald
 #. menu command in the main window
 #. verb: unpack the downloaded archive (zip, 7z, rar) into its folder
 #, machine
@@ -10187,7 +10187,7 @@ menu	Metal draws with a software renderer	Metal はソフトウェア レンダ�
 #. menu command in the main window
 #. View → Theme: a style theme's name (Windows 8's flat look); keep "Metro" unless your language writes it otherwise
 #, machine
-menu	Metro	メトロ
+menu	Metro	Metro
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -10683,3 +10683,432 @@ unit	{n} MB/sec	{n} MB/秒
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	{kb} wasn't installed: {error}	{kb} はインストールされませんでした: {error}
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: tick them (their links will be downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Check	オンにする(&C)
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: untick them (their links will be left out)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Uncheck	オフにする(&U)
+#. text in netcheck.rs
+#. added to a download's error (#2545): the system itself refused MDM's connection
+#, machine
+	a firewall or security program blocks MDM	ファイアウォールまたはセキュリティ プログラムが MDM をブロックしています
+#. text in netcheck.rs
+#. added to a download's error (#2545): a proxy that reads secure (HTTPS) connections
+#, machine
+	a proxy may be reading HTTPS	プロキシが HTTPS 通信を読み取っている可能性があります
+#. text in netcheck.rs
+#. added to a download's error (#2545): a Windows Firewall rule stops MDM's connections
+#, machine
+	a Windows Firewall rule blocks MDM	Windows ファイアウォールの規則が MDM をブロックしています
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows Firewall rules ({rules}: their names) block MDM's outgoing connections
+#, machine
+	A Windows Firewall rule blocks MDM's connections ({rules}).	Windows ファイアウォールの規則が MDM の接続をブロックしています ({rules})。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no security program is known: {windows} = the steps for Windows' own firewall; {program} = MDM's program file
+#, machine
+	Allow MDM ({program}) in your security program's firewall (its application rules or exceptions). {windows}	セキュリティ プログラムのファイアウォール (アプリケーションの規則または例外) で MDM ({program}) を許可してください。{windows}
+#. text in netcheck.rs
+#. the network notice's steps (#2545) on Linux and macOS when the firewall isn't known; {program} = MDM's program file
+#, machine
+	Allow MDM's outgoing connections ({program}) in this computer's firewall, or ask whoever set it up.	このコンピューターのファイアウォールで MDM の送信接続 ({program}) を許可するか、設定した人に問い合わせてください。
+#. checkbox in helpers.rs
+#. Helpers: checkbox under "Keep MDM's helpers up to date automatically": also check and update on a connection the system marks as metered (a phone's hotspot, a capped data plan)
+#, machine
+	Also on a metered connection	従量制課金接続でも実行する
+#. window title in the Options window
+#. window title: Options → Remote → aria2 RPC... (aria2 is a program's name: keep it)
+#, machine
+	aria2 RPC	aria2 RPC
+#. button in the Options window
+#. Options → Remote button: opens the settings of the aria2-compatible RPC server (AriaNg, browser add-ons made for aria2)
+#. the trailing ... means it opens a window: keep it
+#, machine
+	aria2 RPC...	aria2 RPC...
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no server's name is found
+#, machine
+	Check the internet connection. A VPN, a proxy or a security program's web filter can also stop names from being found: turn it off once and try again.	インターネット接続を確認してください。VPN、プロキシ、セキュリティ プログラムの Web フィルターによって名前解決が妨げられている場合もあります。一度オフにしてからもう一度お試しください。
+#. text in the Refresh download address window
+#. status in the Refresh download address window while checking a caught link; {host} = the server name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Checking the new address ({host})...	新しいアドレスを確認しています ({host})...
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the DNS chosen in MDM's Options that doesn't answer; Connection and DNS are names in MDM's Options
+#, machine
+	Choose the system's DNS, or another one, in Options → Connection → DNS.	［オプション］>［接続］>［DNS］で、システムの DNS または別の DNS を選択してください。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for LuLu (macOS); Rules, Show..., Edit Rule, Allow are LuLu's own names
+#, machine
+	Click LuLu's icon in the menu bar → Rules → Show..., find Mister Download Manager, and edit its rule (Edit Rule) to Allow.	メニュー バーの LuLu アイコンをクリックして ［Rules］>［Show...］ の順に選択し、Mister Download Manager を探して規則 (Edit Rule) を ［Allow］ に変更してください。
+#. message or event log entry in the main window; window title in cnl.rs
+#. title of the notice when Click'n'Load couldn't start
+#. window title: a web page used Click'n'Load (a link site's button that sends its links to this program)
+#, machine
+	Click'n'Load	Click'n'Load
+#. text in a download's progress window
+#. a connection's state: connecting to one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Connecting to mirror {host}...	ミラー {host} に接続しています...
+#. text in the Refresh download address window
+#. error in the Refresh download address window when checking a candidate link failed; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	Could not check that address: {error}	アドレスを確認できませんでした: {error}
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link's file size differs; {got} = the new link's size, {expected} = this download's size
+#, machine
+	Different file: size is {got}, expected {expected}.	異なるファイルです: サイズは {got} ですが、{expected} である必要があります。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when a VPN may be in the way; split tunneling = a VPN's setting for which programs go through it
+#, machine
+	Disconnect the VPN once and try again. If MDM connects then, let MDM through in the VPN's settings (its split tunneling or allowed apps).	VPN を一度切断してからもう一度お試しください。接続できる場合は、VPN の設定 (スプリット トンネリングまたは許可されたアプリ) で MDM を許可してください。
+#. text in netcheck.rs
+#. the network notice's button (#2545): opens Windows' "Allow an app through Windows Firewall" page
+#, machine
+	Firewall settings	ファイアウォールの設定
+#. text in a dialog box
+#. Download File Info, under the file's size: the free space in the folder it is saved to; {size} a size ("12.3 GB")
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#, machine
+	Free: {size}	空き容量: {size}
+#. text in the Options window; text in settingsnames.rs
+#. General checkbox on macOS: closing the main window also hides its Dock icon; downloads continue in the menu bar
+#, machine
+	Hide the Dock icon when closing the main window	メイン ウィンドウを閉じるときに Dock アイコンを非表示にする
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Little Snitch (macOS); Network Monitor and Allow are its own names
+#, machine
+	In Little Snitch, allow Mister Download Manager: choose Allow for its connections in Network Monitor, or add a rule (+) for it with Allow.	Little Snitch で Mister Download Manager を許可してください。Network Monitor でその接続に ［Allow］ を選択するか、［+］ で ［Allow］ の規則を追加します。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for OpenSnitch (Linux); {program} = MDM's program file
+#, machine
+	In OpenSnitch, allow {program}: answer Allow when it asks, or change its rule for this program to allow.	OpenSnitch で {program} を許可してください。確認画面が表示されたら［許可］を選択するか、このプログラムのルールを許可に変更します。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Windows' own firewall; Windows Security, Firewall & network protection, Allow an app through firewall, Change settings, Allow another app, Browse, Add, Private, Public are Windows' own names (use Windows' own translations); {program} = MDM's program file
+#, machine
+	In Windows Security, open Firewall & network protection → Allow an app through firewall → Change settings → Allow another app... → Browse, choose {program}, then Add, tick Private and Public, and OK.	Windows セキュリティを開き、［ファイアウォールとネットワーク保護］→［ファイアウォールによるアプリケーションの許可］→［設定の変更］→［別のアプリの許可...］→［参照］の順に選択して {program} を指定し、［追加］をクリックして［プライベート］と［パブリック］にチェックを入れて［OK］をクリックします。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when an antivirus's HTTPS scanning may break MDM's secure connections; {program} = the antivirus
+#, machine
+	In {program}, add MDM ({program_file}) to the exceptions of its web or HTTPS scanning.	{program} で、Web または HTTPS スキャンの除外リストに MDM ({program_file}) を追加してください。
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+#, machine
+	MDM can't find servers' addresses.	MDM はサーバーのアドレスを見つけることができません。
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+#, machine
+	MDM gets no answer from servers while the VPN {vpn} is connected.	VPN {vpn} に接続中、MDM はサーバーから応答を受信できません。
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer MDM, and {program} (a security program installed here) is the likely reason
+#, machine
+	MDM gets no answer from servers, and {program} may be blocking it.	MDM はサーバーから応答を受信できません。{program} がブロックしている可能性があります。
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in MDM's Options (host:port)
+#, machine
+	MDM's connections go through the proxy {proxy} set in Options, which doesn't answer.	MDM の接続は [オプション] で設定されたプロキシ {proxy} を経由していますが、応答がありません。
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+#, machine
+	MDM's connections go through the system's proxy {proxy}, which doesn't answer.	MDM の接続はシステムのプロキシ {proxy} を経由していますが、応答がありません。
+#. text in requestedit.rs
+#. a download's Connection settings: label above the box of its mirrors, other addresses of the same file that parts of it may come from, one a line
+#, machine
+	Mirrors, other addresses of the same file, one a line:	ミラー (同じファイルの別アドレス、1 行に 1 つ):
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Mister Download Manager can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Mister Download Manager のウィンドウを開けません。このコンピューターで利用可能ないずれの描画方法も機能しませんでした。グラフィック カードのドライバーを製造元のサイトまたは Windows Update からインストールまたは更新し、Mister Download Manager を再起動してください。\n\n{details}
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Mister Download Manager can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Mister Download Manager のウィンドウを開けません。Windows 7 では OpenGL 2.1 以降をサポートするグラフィック ドライバーが必要ですが、このコンピューターにはありません。\n\nMesa のソフトウェア レンダラー (llvmpipe) を使用すれば、ドライバーがなくても描画できます。今すぐダウンロードしますか ({size}、GitHub の Mesa ビルドから)? ダウンロード後、Mister Download Manager は再起動して、このレンダラーで描画します。\n\nまたは［いいえ］を選択し、グラフィック カードのドライバーを製造元または Windows Update からインストールして Mister Download Manager を再起動してください。\n\n{details}
+#. text in lib.rs
+#. Windows 7: a message box when Mister Download Manager can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Mister Download Manager のウィンドウを開けません。Windows 7 では OpenGL 2.1 以降をサポートするグラフィック ドライバーが必要ですが、このコンピューターにはありません。グラフィック カードのドライバーを製造元または Windows Update からインストールし、Mister Download Manager を再起動してください。\n\n{details}
+#. message or event log entry in the main window
+#. event log: a link copied to the clipboard gave a download that waited for a new address its address, and it goes on from there; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#, machine
+	New address from the clipboard ({host}): going on from it	クリップボードから新しいアドレスを取得しました ({host}): そのアドレスから続行します。
+#. text in netcheck.rs
+#. added to a download's error (#2545): no server name is found (no connection, or the DNS)
+#, machine
+	no server's name is found	サーバー名が見つかりません
+#. text in requestedit.rs
+#. a download's Connection settings: a line of the Mirrors box isn't a web address; {address} is what was typed; keep https:// as it is
+#, machine
+	Not a web address: {address} (type each mirror whole, from https://)	Web アドレスではありません: {address} (各ミラーのアドレスを https:// から完全に入力してください)
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Avast; Protection, Firewall, Settings, View Firewall rules, Application rules, Apps, Blocked, Unblock are Avast's own names
+#, machine
+	Open Avast → Protection → Firewall → Settings → View Firewall rules → Application rules, and let Mister Download Manager connect. If it is listed under Firewall → Apps → Blocked, choose Unblock.	Avast を開き、［プロテクション］→［ファイアウォール］→［設定］→［ファイアウォールのルールを表示］→［アプリケーション ルール］の順に選択して、Mister Download Manager の通信を許可してください。［ファイアウォール］→［アプリ］→［ブロック中］に表示されている場合は、［ブロック解除］を選択します。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for AVG; Menu, Settings, Basic Protection, Enhanced Firewall, View Firewall Rules, Application Rules, More, Allow new app are AVG's own names; {program} = MDM's program file
+#, machine
+	Open AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app, and choose {program}.	AVG を開き、［メニュー］→［設定］→［基本の保護］→［強化されたファイアウォール］→［ファイアウォールのルールを表示］→［アプリケーション ルール］→［詳細］→［新しいアプリを許可］の順に選択して、{program} を指定してください。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Bitdefender; Protection, Firewall, Settings, Rules, Add rule, Browse, Allow, Outbound, Save are Bitdefender's own names; {program} = MDM's program file
+#, machine
+	Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save.	Bitdefender を開き、［保護］→［ファイアウォール］→［設定］→［ルール］→［ルールの追加］の順に選択して、［参照］で {program} を指定し、アクセス権を［許可］、方向を［送信］に設定して［保存］をクリックします。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = MDM's program file
+#, machine
+	Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK.	ESET を開いて F5 キー (詳細設定) を押し、［保護］→［ネットワーク アクセス保護］→［ファイアウォール］→［ルール］→［編集］→［追加］の順に選択して、アクションを［許可］、方向を［送信］、アプリケーションを {program} に設定して［OK］をクリックします。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Kaspersky; Settings, Security settings, Firewall, Application rules, Details and rules, Allow are Kaspersky's own names
+#, machine
+	Open Kaspersky → Settings → Security settings → Firewall → Application rules, find Mister Download Manager, open Details and rules, and set its network rules to Allow.	カスペルスキーを開き、［設定］→［セキュリティ設定］→［ファイアウォール］→［アプリケーション ルール］の順に選択して Mister Download Manager を見つけ、［詳細とルール］を開いてネットワーク ルールを［許可］に設定してください。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = MDM's program file
+#, machine
+	Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Mister Download Manager full access (or Add {program}).	マカフィーを開き、［ファイアウォール］→［設定］→［プログラムのインターネット接続］の順に選択して、Mister Download Manager にフル アクセスを許可してください (または {program} を［追加］します)。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
+#, machine
+	Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Mister Download Manager and set its access to Allow.	ノートンを開き、［セキュリティ］→［高度なセキュリティ］→［ネットワーク］→［スマート ファイアウォール］→［プログラム制御］の順に選択して、Mister Download Manager を指定し、アクセスを［許可］に設定してください。
+#. button in the Refresh download address window
+#. verb: open the download's web page in the browser
+#, machine
+	Open page	ページを開く
+#. text in the Refresh download address window
+#. instruction in the Refresh download address window while waiting for a fresh link
+#, machine
+	Open the page you downloaded it from and click the download again, or copy the new link.	ダウンロード元のページを開いて再度ダウンロードをクリックするか、新しいリンクをコピーしてください。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a security program MDM has no steps for; {name} = its name; {program} = MDM's program file
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Open {name} and allow MDM ({program}) in its firewall's application rules (or exceptions).	{name} を開き、ファイアウォールのアプリケーション ルール (または例外) で MDM ({program}) を許可してください。
+#. button in the Refresh download address window
+#. verb: check the download link currently on the clipboard
+#, machine
+	Paste link	リンクを貼り付け
+#. button in the Refresh download address window
+#. verb: open the download's File Properties window to enter the address by hand
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Properties...	プロパティ...
+#. text in a download's progress window
+#. a connection's state: receiving data from one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Receiving data from mirror {host}...	ミラー {host} からデータを受信しています...
+#. window title in the Refresh download address window
+#, machine
+	Refresh download address	ダウンロード アドレスの更新
+#. text in a dialog box
+#. Certificate warning: Subject Alternative Names (SAN) on the certificate
+#, machine
+	SAN: {san}	サブジェクト代替名 (SAN): {san}
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail through the proxy in use
+#, machine
+	Secure connections fail: the proxy in use may be reading them.	安全な接続に失敗しました: 使用中のプロキシが通信を読み取っている可能性があります。
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail; {program} = an antivirus installed here, whose web or HTTPS scanning may cause it
+#, machine
+	Secure connections fail: {program}'s HTTPS scanning may be reading them.	安全な接続に失敗しました: {program} の HTTPS スキャンが通信を読み取っている可能性があります。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the proxy set in MDM's Options that doesn't answer
+#, machine
+	Start the proxy's program again, or change the proxy in Options → Proxy / Socks.	プロキシ プログラムを再起動するか、［オプション］→［プロキシ / SOCKS］でプロキシを変更してください。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the system's proxy that doesn't answer; Proxy / Socks is the tab of MDM's Options, "No proxy/socks" its choice
+#, machine
+	Start the proxy's program again, or turn the proxy off in the system's settings. Or choose "No proxy/socks" in Options → Proxy / Socks.	プロキシ プログラムを再起動するか、システム設定でプロキシを無効にしてください。または［オプション］→［プロキシ / SOCKS］で「プロキシ / SOCKS なし」を選択してください。
+#. text in videolookup.rs
+#. fallback label in the video subtitle list when a captured track has no name or language ({n} = 1, 2…, {ext} = VTT, SRT…)
+#. {n} = a number (keep the braces as they are)
+#, machine
+	Subtitle {n} ({ext})	字幕 {n} ({ext})
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. button: replace MDM's Windows 7 copy with the regular one (the list and settings stay), then restart
+#, machine
+	Switch now	今すぐ切り替える
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. Check for updates, under the line saying this copy is made for Windows 7: the offer; {version} = the regular copy's version, like 0.6.0
+#. {version} = a version number (keep the braces as they are)
+#, machine
+	Switch to the regular copy ({version})? Your list and settings stay.	通常版 ({version}) に切り替えますか? リストと設定は保持されます。
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the copied link is the expired one
+#, machine
+	That is the same address. Get a fresh link from the page.	同じアドレスです。ページから新しいリンクを取得してください。
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link leads to an HTML page
+#, machine
+	That link leads to a web page, not the file.	そのリンクはファイルではなく Web ページに移動します。
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard holds no supported download link
+#, machine
+	The clipboard does not hold a valid download link.	クリップボードに有効なダウンロード リンクがありません。
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard is empty
+#, machine
+	The clipboard holds no text.	クリップボードにテキストがありません。
+#. text in netcheck.rs
+#. added to a download's error (#2545): {dns} = the DNS chosen in Options (Cloudflare (DNS over HTTPS)...)
+#, machine
+	the DNS chosen in Options ({dns}) doesn't answer	オプションで選択した DNS ({dns}) が応答しません
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {dns} = the DNS chosen in MDM's Options; the system's own DNS finds the server
+#, machine
+	The DNS chosen in Options ({dns}) doesn't answer, while the system's does.	システムの DNS は応答しますが、オプションで選択した DNS ({dns}) が応答しません。
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the file on the server changed (different ETag, date, or digest)
+#, machine
+	The file at that address has changed on the server.	そのアドレスのファイルがサーバー上で変更されています。
+#. text in a dialog box
+#. why Start Download is greyed in Download File Info (and Save As is red): the name typed, with the temporary files saved beside it while it downloads, is longer than the system allows in that folder
+#, machine
+	The file name is too long for this folder: shorten it	このフォルダーではファイル名が長すぎます。短くしてください
+#. text in the Download video window
+#. why Download Now is greyed in Download video (and the File name box is red): the name, with the temporary files saved beside it while it downloads, is longer than the system allows in this folder; {count} = how many characters to remove
+#. {count} = a number (keep the braces as they are)
+#, machine
+	The file name is too long for this folder: shorten it by {count} characters	このフォルダーではファイル名が長すぎます。{count} 文字分短くしてください
+#. text in moving downloads to another folder
+#. why a download could not be moved (after "The file could not be moved: "): MDM's own thread for moves failed; the user can try the move again
+#, machine
+	the move stopped unexpectedly, try again	移動が予期せず停止しました。もう一度お試しください
+#. text in a download's progress window
+#. reason shown on the Rename box when the entered name is too long for the download's folder (the system's limit, counting the temporary files saved beside the file while it downloads)
+#, machine
+	The name is too long for this folder	このフォルダーでは名前が長すぎます
+#. text in netcheck.rs
+#. added to a download's error (#2545): {proxy} = the proxy's address (host:port)
+#, machine
+	the proxy {proxy} doesn't answer	プロキシ {proxy} が応答しません
+#. text in netcheck.rs
+#. the network notice (#2545) once the Windows Firewall rule that blocked MDM is off
+#, machine
+	The rule is off: MDM can connect again.	規則をオフにしました。MDM が再度接続できます。
+#. text in netcheck.rs
+#. the network notice (#2545): the firewall rule couldn't be turned off; {reason} = why (the system's words, or the rules still on)
+#, machine
+	The rule wasn't changed ({reason}).	規則は変更されませんでした ({reason})。
+#. text in netcheck.rs
+#. the network notice (#2545): the user answered No to Windows' permission prompt
+#, machine
+	The rule wasn't changed: Windows' permission was not given.	規則は変更されませんでした。Windows のアクセス許可が付与されませんでした。
+#. text in errors.rs
+#. why a download failed (#2643): the server sent the file compressed for the way ({coding} is the compression's name, such as gzip, left as is) and what arrived doesn't uncompress: it was damaged or cut short on the way
+#, machine
+	the server sent the file compressed ({coding}) and it doesn't uncompress: it arrived damaged (download it again)	サーバーから圧縮されて送信されたファイル ({coding}) を展開できませんでした。転送中に破損したか、途中で切断されました (もう一度ダウンロードしてください)
+#. text in netcheck.rs
+#. added to a download's error (#2545): {vpn} = a VPN's network adapter (ProtonVPN, wg0...)
+#, machine
+	the VPN {vpn} may be in the way	VPN {vpn} が干渉している可能性があります
+#. text in netcheck.rs
+#. the network notice's last line (#2545): the downloads that failed can be resumed once the cause is fixed
+#, machine
+	Then resume the downloads that failed.	その後、失敗したダウンロードを再開してください。
+#. text in a dialog box
+#. Download File Info's notice as Start Download is pressed, when the file won't fit in the folder it is saved to; {needed} the space the download needs there (the file and some room kept free) and {free} the free space there, sizes ("1.2 GB"). OK goes back to the dialog
+#, machine
+	There isn't enough free space there: {needed} needed, {free} free. Choose another folder, or use Download Later and start it once there is room.	空き容量が不足しています: 必要 {needed}、空き {free}。別のフォルダーを選択するか、［後でダウンロード］を使用して空き容量ができてから開始してください。
+#. text in netcheck.rs
+#. the network notice's headline (#2545) on Linux and macOS: the system itself refused MDM's connection, as a firewall's block does
+#, machine
+	This computer refused MDM's connection: a firewall is blocking MDM.	このコンピューターにより MDM の接続が拒否されました。ファイアウォールが MDM をブロックしています。
+#. text in errors.rs
+#. a download's error: a file-sending site's link leads to nothing any more (the transfer expired or its sender deleted it); {site} = the site's name (WeTransfer)
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+	this {site} link has expired or was deleted: ask whoever sent it for a new one	この {site} のリンクは期限切れか、削除されています。送信者に新しいリンクを依頼してください
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when the proxy may break MDM's secure connections
+#, machine
+	Turn the proxy off once and try again, or ask whoever runs it to let MDM through.	プロキシを一度オフにして再試行するか、プロキシの管理者に MDM を許可するよう依頼してください。
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ufw (Linux), whose default blocks outgoing connections; the commands stay as they are
+#, machine
+	ufw blocks outgoing connections here. In a terminal: sudo ufw allow out proto tcp to any port 80,443 (or sudo ufw default allow outgoing).	ここでは ufw が送信接続をブロックしています。ターミナルで実行してください: sudo ufw allow out proto tcp to any port 80,443 (または sudo ufw default allow outgoing)。
+#. text in netcheck.rs
+#. the network notice's button (#2545): turns off the Windows Firewall rule that blocks MDM (Windows asks for permission)
+#, machine
+	Unblock	ブロックを解除
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a Windows Firewall rule that blocks MDM; Unblock is the notice's button; Windows Defender Firewall → Advanced settings → Outbound Rules are Windows' own names
+#, machine
+	Unblock turns off just that rule (Windows asks for permission). Or turn it off yourself: Windows Defender Firewall → Advanced settings → Outbound Rules.	［ブロックを解除］で該当する規則のみをオフにします (Windows からアクセス許可を求められます)。または手動でオフにしてください: Windows Defender ファイアウォール → 詳細設定 → 送信の規則。
+#. text in the Refresh download address window
+#. status in the Refresh download address window while listening for a link
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for a new address from the browser or clipboard...	ブラウザーまたはクリップボードからの新しいアドレスを待機しています...
+#. text in netcheck.rs
+#. the network notice (#2545) while Windows asks for permission to turn off the firewall rule that blocks MDM
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for Windows' permission...	Windows の許可を待機しています...
+#. message or event log entry in the main window; text in netcheck.rs
+#. the window's title (#2545): why MDM can't connect to servers, and what to do
+#, machine
+	Why MDM can't connect	MDM が接続できない理由
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows itself refused MDM's connection (error 10013), as a security program's or a firewall's block does
+#, machine
+	Windows refused MDM's connection: a security program or a firewall is blocking MDM.	Windows が MDM の接続を拒否しました: セキュリティ プログラムまたはファイアウォールが MDM をブロックしています。
+#. text in a dialog box
+#. Preview of an unfinished download on a drive (FAT32, exFAT) where it can't be opened under its own name
+#, machine
+	{file} can't be previewed on this drive.	このドライブ上では {file} をプレビューできません。
+#. text in a dialog box
+#. Preview of a download with no data on the disk yet (or already finished)
+#, machine
+	{file} isn't there: nothing of it is on the disk yet.	{file} が見つかりません。ディスク上にまだデータがありません。
+#. text in netcheck.rs
+#. a download's error ({problem}, such as "cannot connect to the server") and its likely cause on this computer ({cause}, such as "Avast may be blocking MDM"), #2545
+#, machine
+	{problem}: {cause}	{problem}: {cause}
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program (Avast, Kaspersky...) that stops MDM's connections
+#, machine
+	{program} blocks MDM	{program} が MDM をブロックしています
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {program} = the security program (Avast Premium Security...) that stops MDM's connections; the browser still connects
+#, machine
+	{program} is blocking MDM's connections to the internet.	{program} が MDM のインターネット接続をブロックしています。
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program installed here (Avast, Kaspersky...) that is the likely reason
+#, machine
+	{program} may be blocking MDM	{program} が MDM をブロックしている可能性があります
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = an antivirus that may read secure (HTTPS) connections
+#, machine
+	{program}'s HTTPS scanning may be in the way	{program} の HTTPS スキャンが妨げになっている可能性があります
+#. menu command in the main window
+#. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+menu	&Wayland	&Wayland
+#. menu command in the main window
+#. View → Window system: X11's windows, through XWayland in a Wayland session (names of Linux display systems, usually kept as is)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+menu	&X11 (XWayland)	&X11 (XWayland)
+#. menu command in the main window
+#. verb: plays a file that is still downloading (it then downloads in order)
+#, machine
+menu	Preview	プレビュー
+#. menu command in the main window
+#, machine
+menu	The window froze inside the graphics driver with it	グラフィック ドライバー内でウィンドウがフリーズしました

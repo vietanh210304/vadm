@@ -10715,3 +10715,404 @@ unit	{n} MB/sec	{n} MB/s
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	{kb} wasn't installed: {error}	Aktualizácia {kb} sa nenainštalovala: {error}
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: tick them (their links will be downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Check	&Začiarknuť
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: untick them (their links will be left out)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Uncheck	&Zrušiť začiarknutie
+#. text in netcheck.rs
+#. added to a download's error (#2545): the system itself refused MDM's connection
+#, machine
+	a firewall or security program blocks MDM	brána firewall alebo bezpečnostný program blokuje MDM
+#. text in netcheck.rs
+#. added to a download's error (#2545): a proxy that reads secure (HTTPS) connections
+#, machine
+	a proxy may be reading HTTPS	Proxy server môže čítať HTTPS
+#. text in netcheck.rs
+#. added to a download's error (#2545): a Windows Firewall rule stops MDM's connections
+#, machine
+	a Windows Firewall rule blocks MDM	pravidlo brány Windows Firewall blokuje MDM
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows Firewall rules ({rules}: their names) block MDM's outgoing connections
+#, machine
+	A Windows Firewall rule blocks MDM's connections ({rules}).	Pravidlá brány Windows Firewall blokujú pripojenia aplikácie MDM ({rules}).
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no security program is known: {windows} = the steps for Windows' own firewall; {program} = MDM's program file
+#, machine
+	Allow MDM ({program}) in your security program's firewall (its application rules or exceptions). {windows}	Povoľte MDM ({program}) v bráne firewall svojho bezpečnostného programu (v pravidlách aplikácií alebo výnimkách). {windows}
+#. text in netcheck.rs
+#. the network notice's steps (#2545) on Linux and macOS when the firewall isn't known; {program} = MDM's program file
+#, machine
+	Allow MDM's outgoing connections ({program}) in this computer's firewall, or ask whoever set it up.	Povoľte odchádzajúce pripojenia pre MDM ({program}) v bráne firewall tohto počítača alebo požiadajte osobu, ktorá ju nastavila.
+#. checkbox in helpers.rs
+#. Helpers: checkbox under "Keep MDM's helpers up to date automatically": also check and update on a connection the system marks as metered (a phone's hotspot, a capped data plan)
+#, machine
+	Also on a metered connection	Aj pri pripojení účtovanom podľa objemu dát
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no server's name is found
+#, machine
+	Check the internet connection. A VPN, a proxy or a security program's web filter can also stop names from being found: turn it off once and try again.	Skontrolujte internetové pripojenie. Vyhľadávaniu názvov môže brániť aj sieť VPN, server proxy alebo webový filter bezpečnostného programu: dočasne ich vypnite a skúste to znova.
+#. text in the Refresh download address window
+#. status in the Refresh download address window while checking a caught link; {host} = the server name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Checking the new address ({host})...	Kontroluje sa nová adresa ({host})...
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the DNS chosen in MDM's Options that doesn't answer; Connection and DNS are names in MDM's Options
+#, machine
+	Choose the system's DNS, or another one, in Options → Connection → DNS.	V ponuke Možnosti → Pripojenie → DNS vyberte systémový server DNS alebo iný.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for LuLu (macOS); Rules, Show..., Edit Rule, Allow are LuLu's own names
+#, machine
+	Click LuLu's icon in the menu bar → Rules → Show..., find Mister Download Manager, and edit its rule (Edit Rule) to Allow.	Kliknite na ikonu LuLu v paneli s ponukami → Rules → Show..., vyhľadajte Mister Download Manager a upravte jej pravidlo (Edit Rule) na Allow.
+#. text in a download's progress window
+#. a connection's state: connecting to one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Connecting to mirror {host}...	Pripája sa k zrkadlu {host}...
+#. text in the Refresh download address window
+#. error in the Refresh download address window when checking a candidate link failed; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	Could not check that address: {error}	Túto adresu sa nepodarilo skontrolovať: {error}
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link's file size differs; {got} = the new link's size, {expected} = this download's size
+#, machine
+	Different file: size is {got}, expected {expected}.	Iný súbor: veľkosť je {got}, očakáva sa {expected}.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when a VPN may be in the way; split tunneling = a VPN's setting for which programs go through it
+#, machine
+	Disconnect the VPN once and try again. If MDM connects then, let MDM through in the VPN's settings (its split tunneling or allowed apps).	Dočasne odpojte sieť VPN a skúste to znova. Ak sa MDM potom pripojí, povoľte MDM v nastaveniach siete VPN (delené tunelovanie alebo povolené aplikácie).
+#. text in netcheck.rs
+#. the network notice's button (#2545): opens Windows' "Allow an app through Windows Firewall" page
+#, machine
+	Firewall settings	Nastavenia brány firewall
+#. text in a dialog box
+#. Download File Info, under the file's size: the free space in the folder it is saved to; {size} a size ("12.3 GB")
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#, machine
+	Free: {size}	Voľné: {size}
+#. text in the Options window; text in settingsnames.rs
+#. General checkbox on macOS: closing the main window also hides its Dock icon; downloads continue in the menu bar
+#, machine
+	Hide the Dock icon when closing the main window	Pri zatvorení hlavného okna skryť ikonu v Docku
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Little Snitch (macOS); Network Monitor and Allow are its own names
+#, machine
+	In Little Snitch, allow Mister Download Manager: choose Allow for its connections in Network Monitor, or add a rule (+) for it with Allow.	V aplikácii Little Snitch povoľte Mister Download Manager: v časti Network Monitor vyberte možnosť Allow pre jej pripojenia, alebo pre ňu pridajte pravidlo (+) s možnosťou Allow.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for OpenSnitch (Linux); {program} = MDM's program file
+#, machine
+	In OpenSnitch, allow {program}: answer Allow when it asks, or change its rule for this program to allow.	V aplikácii OpenSnitch povoľte {program}: po zobrazení výzvy zvoľte Allow, alebo zmeňte jej pravidlo pre tento program na povolenie.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Windows' own firewall; Windows Security, Firewall & network protection, Allow an app through firewall, Change settings, Allow another app, Browse, Add, Private, Public are Windows' own names (use Windows' own translations); {program} = MDM's program file
+#, machine
+	In Windows Security, open Firewall & network protection → Allow an app through firewall → Change settings → Allow another app... → Browse, choose {program}, then Add, tick Private and Public, and OK.	V aplikácii Zabezpečenie systému Windows otvorte časť Ochrana siete a brány firewall → Povoliť aplikácii prechod cez bránu firewall → Zmeniť nastavenia → Povoliť ďalšiu aplikáciu... → Prehľadávať, vyberte {program}, potom Pridať, začiarknite možnosti Súkromná a Verejná a kliknite na tlačidlo OK.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when an antivirus's HTTPS scanning may break MDM's secure connections; {program} = the antivirus
+#, machine
+	In {program}, add MDM ({program_file}) to the exceptions of its web or HTTPS scanning.	V aplikácii {program} pridajte MDM ({program_file}) do výnimiek kontroly webu alebo HTTPS.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+#, machine
+	MDM can't find servers' addresses.	MDM nemôže nájsť adresy serverov.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+#, machine
+	MDM gets no answer from servers while the VPN {vpn} is connected.	MDM nedostáva žiadnu odpoveď zo serverov, kým je pripojená sieť VPN {vpn}.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer MDM, and {program} (a security program installed here) is the likely reason
+#, machine
+	MDM gets no answer from servers, and {program} may be blocking it.	MDM nedostáva žiadnu odpoveď zo serverov a program {program} ho môže blokovať.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in MDM's Options (host:port)
+#, machine
+	MDM's connections go through the proxy {proxy} set in Options, which doesn't answer.	Pripojenia MDM prechádzajú cez proxy server {proxy} nastavený v Možnostiach, ktorý neodpovedá.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+#, machine
+	MDM's connections go through the system's proxy {proxy}, which doesn't answer.	Pripojenia MDM prechádzajú cez systémový proxy server {proxy}, ktorý neodpovedá.
+#. text in requestedit.rs
+#. a download's Connection settings: label above the box of its mirrors, other addresses of the same file that parts of it may come from, one a line
+#, machine
+	Mirrors, other addresses of the same file, one a line:	Zrkadlá, ďalšie adresy toho istého súboru, jedna na riadok:
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Mister Download Manager can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Aplikácia Mister Download Manager nemôže otvoriť svoje okná: v tomto počítači nefungoval žiadny zo spôsobov vykresľovania. Nainštalujte alebo aktualizujte ovládač grafickej karty (od jej výrobcu alebo cez Windows Update) a potom znova spustite Mister Download Manager.\n\n{details}
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Mister Download Manager can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Aplikácia Mister Download Manager nemôže otvoriť svoje okná: v systéme Windows 7 vyžaduje grafický ovládač s podporou OpenGL 2.1 alebo novšej verzie a tento počítač ho nemá.\n\nSoftvérový renderer Mesa (llvmpipe) ich môže vykresľovať aj bez neho. Chcete ho stiahnuť ({size}, zo zostáv Mesa na GitHube)? Mister Download Manager sa potom znova spustí a bude vykresľovať pomocou neho.\n\nAlebo vyberte Nie, nainštalujte ovládač grafickej karty (od jej výrobcu alebo cez Windows Update) a znova spustite Mister Download Manager.\n\n{details}
+#. text in lib.rs
+#. Windows 7: a message box when Mister Download Manager can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Aplikácia Mister Download Manager nemôže otvoriť svoje okná: v systéme Windows 7 vyžaduje grafický ovládač s podporou OpenGL 2.1 alebo novšej verzie a tento počítač ho nemá. Nainštalujte ovládač grafickej karty (od jej výrobcu alebo cez Windows Update) a potom znova spustite Mister Download Manager.\n\n{details}
+#. message or event log entry in the main window
+#. event log: a link copied to the clipboard gave a download that waited for a new address its address, and it goes on from there; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#, machine
+	New address from the clipboard ({host}): going on from it	Nová adresa zo schránky ({host}): pokračuje sa z nej
+#. text in netcheck.rs
+#. added to a download's error (#2545): no server name is found (no connection, or the DNS)
+#, machine
+	no server's name is found	nenašiel sa žiadny názov servera
+#. text in requestedit.rs
+#. a download's Connection settings: a line of the Mirrors box isn't a web address; {address} is what was typed; keep https:// as it is
+#, machine
+	Not a web address: {address} (type each mirror whole, from https://)	Nie je webová adresa: {address} (zadajte každé zrkadlo celé, od https://)
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Avast; Protection, Firewall, Settings, View Firewall rules, Application rules, Apps, Blocked, Unblock are Avast's own names
+#, machine
+	Open Avast → Protection → Firewall → Settings → View Firewall rules → Application rules, and let Mister Download Manager connect. If it is listed under Firewall → Apps → Blocked, choose Unblock.	Otvorte Avast → Protection → Firewall → Settings → View Firewall rules → Application rules a povoľte pripojenie pre Mister Download Manager. Ak je uvedený v zozname Firewall → Apps → Blocked, vyberte položku Unblock.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for AVG; Menu, Settings, Basic Protection, Enhanced Firewall, View Firewall Rules, Application Rules, More, Allow new app are AVG's own names; {program} = MDM's program file
+#, machine
+	Open AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app, and choose {program}.	Otvorte AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app a vyberte {program}.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Bitdefender; Protection, Firewall, Settings, Rules, Add rule, Browse, Allow, Outbound, Save are Bitdefender's own names; {program} = MDM's program file
+#, machine
+	Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save.	Otvorte Bitdefender → Protection → Firewall → Settings → Rules → Add rule: vyhľadajte súbor {program}, vyberte Permission Allow, smer Outbound a potom kliknite na Save.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = MDM's program file
+#, machine
+	Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK.	Otvorte ESET a stlačte kláves F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program} a potom kliknite na tlačidlo OK.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Kaspersky; Settings, Security settings, Firewall, Application rules, Details and rules, Allow are Kaspersky's own names
+#, machine
+	Open Kaspersky → Settings → Security settings → Firewall → Application rules, find Mister Download Manager, open Details and rules, and set its network rules to Allow.	Otvorte Kaspersky → Settings → Security settings → Firewall → Application rules, nájdite Mister Download Manager, otvorte Details and rules a nastavte jeho sieťové pravidlá na Allow.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = MDM's program file
+#, machine
+	Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Mister Download Manager full access (or Add {program}).	Otvorte McAfee → Firewall → Settings → Internet Connections for Programs a udeľte aplikácii Mister Download Manager úplný prístup (alebo vyberte Add {program}).
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
+#, machine
+	Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Mister Download Manager and set its access to Allow.	Otvorte Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, vyberte Mister Download Manager a nastavte prístup na Allow.
+#. button in the Refresh download address window
+#. verb: open the download's web page in the browser
+#, machine
+	Open page	Otvoriť stránku
+#. text in the Refresh download address window
+#. instruction in the Refresh download address window while waiting for a fresh link
+#, machine
+	Open the page you downloaded it from and click the download again, or copy the new link.	Otvorte stránku, z ktorej ste súbor stiahli, a znova kliknite na tlačidlo stiahnutia alebo skopírujte nový odkaz.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a security program MDM has no steps for; {name} = its name; {program} = MDM's program file
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Open {name} and allow MDM ({program}) in its firewall's application rules (or exceptions).	Otvorte program {name} a povoľte MDM ({program}) v pravidlách brány firewall pre aplikácie (alebo vo výnimkách).
+#. button in the Refresh download address window
+#. verb: check the download link currently on the clipboard
+#, machine
+	Paste link	Prilepiť prepojenie
+#. button in the Refresh download address window
+#. verb: open the download's File Properties window to enter the address by hand
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Properties...	Vlastnosti...
+#. text in a download's progress window
+#. a connection's state: receiving data from one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Receiving data from mirror {host}...	Prijímajú sa údaje zo zrkadla {host}...
+#. window title in the Refresh download address window
+#, machine
+	Refresh download address	Obnoviť adresu sťahovania
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail through the proxy in use
+#, machine
+	Secure connections fail: the proxy in use may be reading them.	Zabezpečené pripojenia zlyhávajú: používaný server proxy ich môže čítať.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail; {program} = an antivirus installed here, whose web or HTTPS scanning may cause it
+#, machine
+	Secure connections fail: {program}'s HTTPS scanning may be reading them.	Zabezpečené pripojenia zlyhávajú: skenovanie HTTPS v programe {program} ich môže čítať.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the proxy set in MDM's Options that doesn't answer
+#, machine
+	Start the proxy's program again, or change the proxy in Options → Proxy / Socks.	Znova spustite program servera proxy alebo zmeňte proxy v ponuke Možnosti → Proxy / Socks.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the system's proxy that doesn't answer; Proxy / Socks is the tab of MDM's Options, "No proxy/socks" its choice
+#, machine
+	Start the proxy's program again, or turn the proxy off in the system's settings. Or choose "No proxy/socks" in Options → Proxy / Socks.	Znova spustite program servera proxy alebo vypnite proxy v nastaveniach systému. Prípadne vyberte „Bez servera proxy/socks“ v ponuke Možnosti → Proxy / Socks.
+#. text in videolookup.rs
+#. fallback label in the video subtitle list when a captured track has no name or language ({n} = 1, 2…, {ext} = VTT, SRT…)
+#. {n} = a number (keep the braces as they are)
+#, machine
+	Subtitle {n} ({ext})	Titulok {n} ({ext})
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. button: replace MDM's Windows 7 copy with the regular one (the list and settings stay), then restart
+#, machine
+	Switch now	Prepnúť teraz
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. Check for updates, under the line saying this copy is made for Windows 7: the offer; {version} = the regular copy's version, like 0.6.0
+#. {version} = a version number (keep the braces as they are)
+#, machine
+	Switch to the regular copy ({version})? Your list and settings stay.	Chcete prejsť na štandardnú verziu ({version})? Váš zoznam aj nastavenia zostanú zachované.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the copied link is the expired one
+#, machine
+	That is the same address. Get a fresh link from the page.	Toto je rovnaká adresa. Získajte nové prepojenie zo stránky.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link leads to an HTML page
+#, machine
+	That link leads to a web page, not the file.	Toto prepojenie vedie na webovú stránku, nie na súbor.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard holds no supported download link
+#, machine
+	The clipboard does not hold a valid download link.	Schránka neobsahuje platné prepojenie na stiahnutie.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard is empty
+#, machine
+	The clipboard holds no text.	Schránka neobsahuje žiadny text.
+#. text in netcheck.rs
+#. added to a download's error (#2545): {dns} = the DNS chosen in Options (Cloudflare (DNS over HTTPS)...)
+#, machine
+	the DNS chosen in Options ({dns}) doesn't answer	server DNS vybratý v časti Možnosti ({dns}) neodpovedá
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {dns} = the DNS chosen in MDM's Options; the system's own DNS finds the server
+#, machine
+	The DNS chosen in Options ({dns}) doesn't answer, while the system's does.	Server DNS vybratý v časti Možnosti ({dns}) neodpovedá, zatiaľ čo systémový server áno.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the file on the server changed (different ETag, date, or digest)
+#, machine
+	The file at that address has changed on the server.	Súbor na tejto adrese sa na serveri zmenil.
+#. text in a dialog box
+#. why Start Download is greyed in Download File Info (and Save As is red): the name typed, with the temporary files saved beside it while it downloads, is longer than the system allows in that folder
+#, machine
+	The file name is too long for this folder: shorten it	Názov súboru je pre tento priečinok príliš dlhý: skráťte ho
+#. text in the Download video window
+#. why Download Now is greyed in Download video (and the File name box is red): the name, with the temporary files saved beside it while it downloads, is longer than the system allows in this folder; {count} = how many characters to remove
+#. {count} = a number (keep the braces as they are)
+#, machine
+	The file name is too long for this folder: shorten it by {count} characters	Názov súboru je pre tento priečinok príliš dlhý: skráťte ho o {count} znakov
+#. text in moving downloads to another folder
+#. why a download could not be moved (after "The file could not be moved: "): MDM's own thread for moves failed; the user can try the move again
+#, machine
+	the move stopped unexpectedly, try again	presúvanie sa neočakávane zastavilo, skúste to znova
+#. text in a download's progress window
+#. reason shown on the Rename box when the entered name is too long for the download's folder (the system's limit, counting the temporary files saved beside the file while it downloads)
+#, machine
+	The name is too long for this folder	Názov je pre tento priečinok príliš dlhý
+#. text in netcheck.rs
+#. added to a download's error (#2545): {proxy} = the proxy's address (host:port)
+#, machine
+	the proxy {proxy} doesn't answer	proxy server {proxy} neodpovedá
+#. text in netcheck.rs
+#. the network notice (#2545) once the Windows Firewall rule that blocked MDM is off
+#, machine
+	The rule is off: MDM can connect again.	Pravidlo je vypnuté: aplikácia MDM sa môže znova pripojiť.
+#. text in netcheck.rs
+#. the network notice (#2545): the firewall rule couldn't be turned off; {reason} = why (the system's words, or the rules still on)
+#, machine
+	The rule wasn't changed ({reason}).	Pravidlo sa nezmenilo ({reason}).
+#. text in netcheck.rs
+#. the network notice (#2545): the user answered No to Windows' permission prompt
+#, machine
+	The rule wasn't changed: Windows' permission was not given.	Pravidlo sa nezmenilo: povolenie systému Windows nebolo udelené.
+#. text in errors.rs
+#. why a download failed (#2643): the server sent the file compressed for the way ({coding} is the compression's name, such as gzip, left as is) and what arrived doesn't uncompress: it was damaged or cut short on the way
+#, machine
+	the server sent the file compressed ({coding}) and it doesn't uncompress: it arrived damaged (download it again)	server odoslal súbor komprimovaný ({coding}) a nedá sa dekomprimovať: pri prenose sa poškodil (stiahnite ho znova)
+#. text in netcheck.rs
+#. added to a download's error (#2545): {vpn} = a VPN's network adapter (ProtonVPN, wg0...)
+#, machine
+	the VPN {vpn} may be in the way	sieťové pripojenie VPN {vpn} môže spôsobovať problém
+#. text in netcheck.rs
+#. the network notice's last line (#2545): the downloads that failed can be resumed once the cause is fixed
+#, machine
+	Then resume the downloads that failed.	Potom obnovte sťahovania, ktoré zlyhali.
+#. text in a dialog box
+#. Download File Info's notice as Start Download is pressed, when the file won't fit in the folder it is saved to; {needed} the space the download needs there (the file and some room kept free) and {free} the free space there, sizes ("1.2 GB"). OK goes back to the dialog
+#, machine
+	There isn't enough free space there: {needed} needed, {free} free. Choose another folder, or use Download Later and start it once there is room.	Na tomto mieste nie je dostatok voľného miesta: vyžaduje sa {needed}, k dispozícii je {free}. Vyberte iný priečinok alebo použite možnosť Stiahnuť neskôr a spustite sťahovanie, keď bude k dispozícii miesto.
+#. text in netcheck.rs
+#. the network notice's headline (#2545) on Linux and macOS: the system itself refused MDM's connection, as a firewall's block does
+#, machine
+	This computer refused MDM's connection: a firewall is blocking MDM.	Tento počítač odmietol pripojenie aplikácie MDM: brána firewall blokuje aplikáciu MDM.
+#. text in errors.rs
+#. a download's error: a file-sending site's link leads to nothing any more (the transfer expired or its sender deleted it); {site} = the site's name (WeTransfer)
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+	this {site} link has expired or was deleted: ask whoever sent it for a new one	platnosť tohto prepojenia služby {site} vypršala alebo bolo odstránené: požiadajte odosielateľa o nové
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when the proxy may break MDM's secure connections
+#, machine
+	Turn the proxy off once and try again, or ask whoever runs it to let MDM through.	Skúste proxy server vypnúť a zopakovať akciu, alebo požiadajte jeho správcu o povolenie prístupu pre aplikáciu MDM.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ufw (Linux), whose default blocks outgoing connections; the commands stay as they are
+#, machine
+	ufw blocks outgoing connections here. In a terminal: sudo ufw allow out proto tcp to any port 80,443 (or sudo ufw default allow outgoing).	ufw tu blokuje odchádzajúce pripojenia. V termináli: sudo ufw allow out proto tcp to any port 80,443 (alebo sudo ufw default allow outgoing).
+#. text in netcheck.rs
+#. the network notice's button (#2545): turns off the Windows Firewall rule that blocks MDM (Windows asks for permission)
+#, machine
+	Unblock	Odblokovať
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a Windows Firewall rule that blocks MDM; Unblock is the notice's button; Windows Defender Firewall → Advanced settings → Outbound Rules are Windows' own names
+#, machine
+	Unblock turns off just that rule (Windows asks for permission). Or turn it off yourself: Windows Defender Firewall → Advanced settings → Outbound Rules.	Tlačidlom Odblokovať sa vypne iba toto pravidlo (systém Windows požiada o povolenie). Alebo ho vypnite sami: Windows Defender Firewall → Rozšírené nastavenia → Pravidlá pre odchádzajúce pripojenia.
+#. text in the Refresh download address window
+#. status in the Refresh download address window while listening for a link
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for a new address from the browser or clipboard...	Čaká sa na novú adresu z prehliadača alebo zo schránky...
+#. text in netcheck.rs
+#. the network notice (#2545) while Windows asks for permission to turn off the firewall rule that blocks MDM
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for Windows' permission...	Čaká sa na povolenie od systému Windows...
+#. message or event log entry in the main window; text in netcheck.rs
+#. the window's title (#2545): why MDM can't connect to servers, and what to do
+#, machine
+	Why MDM can't connect	Prečo sa MDM nemôže pripojiť
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows itself refused MDM's connection (error 10013), as a security program's or a firewall's block does
+#, machine
+	Windows refused MDM's connection: a security program or a firewall is blocking MDM.	Systém Windows odmietol pripojenie aplikácie MDM: bezpečnostný program alebo brána firewall blokuje MDM.
+#. text in a dialog box
+#. Preview of an unfinished download on a drive (FAT32, exFAT) where it can't be opened under its own name
+#, machine
+	{file} can't be previewed on this drive.	Súbor {file} nemožno na tejto jednotke zobraziť v ukážke.
+#. text in a dialog box
+#. Preview of a download with no data on the disk yet (or already finished)
+#, machine
+	{file} isn't there: nothing of it is on the disk yet.	Súbor {file} neexistuje: na disku z neho zatiaľ nič nie je.
+#. text in netcheck.rs
+#. a download's error ({problem}, such as "cannot connect to the server") and its likely cause on this computer ({cause}, such as "Avast may be blocking MDM"), #2545
+#, machine
+	{problem}: {cause}	{problem}: {cause}
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program (Avast, Kaspersky...) that stops MDM's connections
+#, machine
+	{program} blocks MDM	Program {program} blokuje MDM
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {program} = the security program (Avast Premium Security...) that stops MDM's connections; the browser still connects
+#, machine
+	{program} is blocking MDM's connections to the internet.	Program {program} blokuje pripojenia aplikácie MDM na internet.
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program installed here (Avast, Kaspersky...) that is the likely reason
+#, machine
+	{program} may be blocking MDM	Program {program} pravdepodobne blokuje MDM
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = an antivirus that may read secure (HTTPS) connections
+#, machine
+	{program}'s HTTPS scanning may be in the way	Kontrola pripojení HTTPS v programe {program} môže spôsobovať problémy
+#. menu command in the main window
+#. verb: plays a file that is still downloading (it then downloads in order)
+#, machine
+menu	Preview	Zobraziť v ukážke
+#. menu command in the main window
+#, machine
+menu	The window froze inside the graphics driver with it	Okno s tým zamrzlo v grafickom ovládači

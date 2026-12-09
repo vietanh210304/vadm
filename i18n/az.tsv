@@ -658,7 +658,7 @@
 #. text in the Options window
 #. Site rules window: in the empty list of rules, under its title
 #, machine
-	A rule sets the connections, User-Agent, headers or proxy for one site.	Qayda bir sayt üçün bağlantıları, İstifadəçi Agenti, başlıqları və ya proksini təyin edir.
+	A rule sets the connections, User-Agent, headers or proxy for one site.	Qayda bir sayt üçün bağlantıları, User-Agent-i, başlıqları və ya proksini təyin edir.
 #. text in the Options window
 #. Options → Remote → aria2 RPC: the secret typed is too short or has spaces; {n} = the least number of characters
 #. {n} = a number (keep the braces as they are)
@@ -10707,3 +10707,404 @@ unit	{n} MB/sec	{n} MB/san
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	{kb} wasn't installed: {error}	{kb} quraşdırılmadı: {error}
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: tick them (their links will be downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Check	&Seç
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: untick them (their links will be left out)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Uncheck	Seçimi &ləğv et
+#. text in netcheck.rs
+#. added to a download's error (#2545): the system itself refused MDM's connection
+#, machine
+	a firewall or security program blocks MDM	fayrvol və ya təhlükəsizlik proqramı MDM-i bloklayır
+#. text in netcheck.rs
+#. added to a download's error (#2545): a proxy that reads secure (HTTPS) connections
+#, machine
+	a proxy may be reading HTTPS	proksi HTTPS bağlantılarını oxuyur ola bilər
+#. text in netcheck.rs
+#. added to a download's error (#2545): a Windows Firewall rule stops MDM's connections
+#, machine
+	a Windows Firewall rule blocks MDM	Windows Təhlükəsizlik Divarı qaydası MDM-i bloklayır
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows Firewall rules ({rules}: their names) block MDM's outgoing connections
+#, machine
+	A Windows Firewall rule blocks MDM's connections ({rules}).	Windows Təhlükəsizlik Divarı qaydası MDM-in bağlantılarını bloklayır ({rules}).
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no security program is known: {windows} = the steps for Windows' own firewall; {program} = MDM's program file
+#, machine
+	Allow MDM ({program}) in your security program's firewall (its application rules or exceptions). {windows}	Təhlükəsizlik proqramınızın fayrvolunda (tətbiq qaydaları və ya istisnalarında) MDM-ə ({program}) icazə verin. {windows}
+#. text in netcheck.rs
+#. the network notice's steps (#2545) on Linux and macOS when the firewall isn't known; {program} = MDM's program file
+#, machine
+	Allow MDM's outgoing connections ({program}) in this computer's firewall, or ask whoever set it up.	Bu kompüterin fayrvolunda MDM-in gedən bağlantılarına ({program}) icazə verin və ya onu quraşdıran şəxsdən xahiş edin.
+#. checkbox in helpers.rs
+#. Helpers: checkbox under "Keep MDM's helpers up to date automatically": also check and update on a connection the system marks as metered (a phone's hotspot, a capped data plan)
+#, machine
+	Also on a metered connection	Ölçülən bağlantıda da
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no server's name is found
+#, machine
+	Check the internet connection. A VPN, a proxy or a security program's web filter can also stop names from being found: turn it off once and try again.	İnternet bağlantısını yoxlayın. VPN, proksi və ya təhlükəsizlik proqramının veb filtri də adların tapılmasına mane ola bilər: onu bir dəfə söndürün və yenidən cəhd edin.
+#. text in the Refresh download address window
+#. status in the Refresh download address window while checking a caught link; {host} = the server name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Checking the new address ({host})...	Yeni ünvan yoxlanılır ({host})...
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the DNS chosen in MDM's Options that doesn't answer; Connection and DNS are names in MDM's Options
+#, machine
+	Choose the system's DNS, or another one, in Options → Connection → DNS.	Parametrlər → Bağlantı → DNS bölməsində sistemin DNS-ini və ya başqasını seçin.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for LuLu (macOS); Rules, Show..., Edit Rule, Allow are LuLu's own names
+#, machine
+	Click LuLu's icon in the menu bar → Rules → Show..., find Mister Download Manager, and edit its rule (Edit Rule) to Allow.	Menyu panelində LuLu ikonuna klikləyin → Rules → Show..., Mister Download Manager tətbiqini tapın və onun qaydasını (Edit Rule) Allow olaraq dəyişin.
+#. text in a download's progress window
+#. a connection's state: connecting to one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Connecting to mirror {host}...	{host} güzgüsünə qoşulur...
+#. text in the Refresh download address window
+#. error in the Refresh download address window when checking a candidate link failed; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	Could not check that address: {error}	Bu ünvanı yoxlamaq mümkün olmadı: {error}
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link's file size differs; {got} = the new link's size, {expected} = this download's size
+#, machine
+	Different file: size is {got}, expected {expected}.	Fərqli fayl: ölçü {got}, gözlənilən isə {expected}.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when a VPN may be in the way; split tunneling = a VPN's setting for which programs go through it
+#, machine
+	Disconnect the VPN once and try again. If MDM connects then, let MDM through in the VPN's settings (its split tunneling or allowed apps).	VPN bağlantısını bir dəfə kəsin və yenidən cəhd edin. Əgər MDM qoşularsa, VPN parametrlərində (split tunneling və ya icazə verilən tətbiqlər) MDM-ə icazə verin.
+#. text in netcheck.rs
+#. the network notice's button (#2545): opens Windows' "Allow an app through Windows Firewall" page
+#, machine
+	Firewall settings	Təhlükəsizlik divarı parametrləri
+#. text in a dialog box
+#. Download File Info, under the file's size: the free space in the folder it is saved to; {size} a size ("12.3 GB")
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#, machine
+	Free: {size}	Boş yer: {size}
+#. text in the Options window; text in settingsnames.rs
+#. General checkbox on macOS: closing the main window also hides its Dock icon; downloads continue in the menu bar
+#, machine
+	Hide the Dock icon when closing the main window	Əsas pəncərə bağlandıqda Dock ikonunu gizlət
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Little Snitch (macOS); Network Monitor and Allow are its own names
+#, machine
+	In Little Snitch, allow Mister Download Manager: choose Allow for its connections in Network Monitor, or add a rule (+) for it with Allow.	Little Snitch-də Mister Download Manager üçün icazə verin: Network Monitor-da onun bağlantıları üçün Allow seçin və ya onun üçün Allow ilə qayda (+) əlavə edin.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for OpenSnitch (Linux); {program} = MDM's program file
+#, machine
+	In OpenSnitch, allow {program}: answer Allow when it asks, or change its rule for this program to allow.	OpenSnitch-də {program} üçün icazə verin: soruşulduqda Allow cavabını verin və ya bu proqram üçün qaydasını icazə verilməsinə dəyişin.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Windows' own firewall; Windows Security, Firewall & network protection, Allow an app through firewall, Change settings, Allow another app, Browse, Add, Private, Public are Windows' own names (use Windows' own translations); {program} = MDM's program file
+#, machine
+	In Windows Security, open Firewall & network protection → Allow an app through firewall → Change settings → Allow another app... → Browse, choose {program}, then Add, tick Private and Public, and OK.	Windows Təhlükəsizliyi bölməsində Təhlükəsizlik divarı və şəbəkə mühafizəsi → Təhlükəsizlik divarı vasitəsilə tətbiqə icazə ver → Parametrləri dəyiş → Başqa tətbiqə icazə ver... → Gözdən keçir bölmələrini açın, {program} faylını seçin, sonra Əlavə et düyməsinə klikləyin, Şəxsi və İctimai xanalarını işarələyin və OK düyməsinə klikləyin.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when an antivirus's HTTPS scanning may break MDM's secure connections; {program} = the antivirus
+#, machine
+	In {program}, add MDM ({program_file}) to the exceptions of its web or HTTPS scanning.	{program} proqramında MDM-i ({program_file}) onun veb və ya HTTPS yoxlamasının istisnalarına əlavə edin.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+#, machine
+	MDM can't find servers' addresses.	MDM serverlərin ünvanlarını tapa bilmir.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+#, machine
+	MDM gets no answer from servers while the VPN {vpn} is connected.	{vpn} VPN bağlantısı qoşulu olduqda MDM serverlərdən cavab almır.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer MDM, and {program} (a security program installed here) is the likely reason
+#, machine
+	MDM gets no answer from servers, and {program} may be blocking it.	MDM serverlərdən cavab almır və {program} bunu əngəlləyir ola bilər.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in MDM's Options (host:port)
+#, machine
+	MDM's connections go through the proxy {proxy} set in Options, which doesn't answer.	MDM bağlantıları Parametrlərdə təyin edilmiş {proxy} proksisi vasitəsilə qurulur, lakin o cavab vermir.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+#, machine
+	MDM's connections go through the system's proxy {proxy}, which doesn't answer.	MDM bağlantıları sistemin {proxy} proksisi vasitəsilə qurulur, lakin o cavab vermir.
+#. text in requestedit.rs
+#. a download's Connection settings: label above the box of its mirrors, other addresses of the same file that parts of it may come from, one a line
+#, machine
+	Mirrors, other addresses of the same file, one a line:	Güzgülər, eyni faylın digər ünvanları, hər sətirdə biri:
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Mister Download Manager can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Mister Download Manager pəncərələrini aça bilmir: onları çəkmək üçün üsulların heç biri bu kompüterdə işləmədi. Qrafika kartınızın drayverini quraşdırın və ya yeniləyin (istehsalçısından yaxud Windows Update vasitəsilə), sonra Mister Download Manager proqramını yenidən başladın.\n\n{details}
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Mister Download Manager can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Mister Download Manager pəncərələrini aça bilmir: Windows 7 sistemində OpenGL 2.1 və ya daha yeni versiyanı dəstəkləyən qrafika drayveri tələb olunur, lakin bu kompüterdə belə drayver yoxdur.\n\nMesa proqram təminatı renderləyicisi (llvmpipe) onları drayversiz çəkə bilər. İndi endirilsin ({size}, GitHub-dakı Mesa buraxılışlarından)? Mister Download Manager sonra yenidən başlayacaq və onunla çəkəcək.\n\nYaxud «Xeyr» seçin, qrafika kartınızın drayverini quraşdırın (istehsalçısından yaxud Windows Update vasitəsilə) və Mister Download Manager proqramını yenidən başladın.\n\n{details}
+#. text in lib.rs
+#. Windows 7: a message box when Mister Download Manager can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Mister Download Manager pəncərələrini aça bilmir: Windows 7 sistemində OpenGL 2.1 və ya daha yeni versiyanı dəstəkləyən qrafika drayveri tələb olunur, lakin bu kompüterdə belə drayver yoxdur. Qrafika kartınızın drayverini quraşdırın (istehsalçısından yaxud Windows Update vasitəsilə), sonra Mister Download Manager proqramını yenidən başladın.\n\n{details}
+#. message or event log entry in the main window
+#. event log: a link copied to the clipboard gave a download that waited for a new address its address, and it goes on from there; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#, machine
+	New address from the clipboard ({host}): going on from it	Mübadilə buferindən yeni ünvan alındı ({host}): oradan davam edilir
+#. text in netcheck.rs
+#. added to a download's error (#2545): no server name is found (no connection, or the DNS)
+#, machine
+	no server's name is found	heç bir server adı tapılmadı
+#. text in requestedit.rs
+#. a download's Connection settings: a line of the Mirrors box isn't a web address; {address} is what was typed; keep https:// as it is
+#, machine
+	Not a web address: {address} (type each mirror whole, from https://)	Veb-ünvan deyil: {address} (hər güzgünü bütöv yazın, https:// ilə başlayaraq)
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Avast; Protection, Firewall, Settings, View Firewall rules, Application rules, Apps, Blocked, Unblock are Avast's own names
+#, machine
+	Open Avast → Protection → Firewall → Settings → View Firewall rules → Application rules, and let Mister Download Manager connect. If it is listed under Firewall → Apps → Blocked, choose Unblock.	Avast → Protection → Firewall → Settings → View Firewall rules → Application rules bölməsini açın və Mister Download Manager proqramının qoşulmasına icazə verin. Əgər o, Firewall → Apps → Blocked siyahısındadırsa, Unblock seçin.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for AVG; Menu, Settings, Basic Protection, Enhanced Firewall, View Firewall Rules, Application Rules, More, Allow new app are AVG's own names; {program} = MDM's program file
+#, machine
+	Open AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app, and choose {program}.	AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app yolunu açın və {program} faylını seçin.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Bitdefender; Protection, Firewall, Settings, Rules, Add rule, Browse, Allow, Outbound, Save are Bitdefender's own names; {program} = MDM's program file
+#, machine
+	Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save.	Bitdefender → Protection → Firewall → Settings → Rules → Add rule bölməsini açın: Browse ilə {program} faylını seçin, Permission üçün Allow, Direction üçün Outbound seçin, sonra Save düyməsini seçin.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = MDM's program file
+#, machine
+	Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK.	ESET-i açın və F5 basın (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action üçün Allow, Direction üçün Out, Application üçün {program} seçin, sonra OK düyməsini basın.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Kaspersky; Settings, Security settings, Firewall, Application rules, Details and rules, Allow are Kaspersky's own names
+#, machine
+	Open Kaspersky → Settings → Security settings → Firewall → Application rules, find Mister Download Manager, open Details and rules, and set its network rules to Allow.	Kaspersky → Settings → Security settings → Firewall → Application rules bölməsini açın, Mister Download Manager proqramını tapın, Details and rules bölməsini açın və şəbəkə qaydalarını Allow olaraq təyin edin.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = MDM's program file
+#, machine
+	Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Mister Download Manager full access (or Add {program}).	McAfee → Firewall → Settings → Internet Connections for Programs bölməsini açın və Mister Download Manager proqramına tam giriş verin (və ya Add seçərək {program} faylını əlavə edin).
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
+#, machine
+	Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Mister Download Manager and set its access to Allow.	Norton → Security → Advanced Security → Network → Smart Firewall → Program Control bölməsini açın, Mister Download Manager proqramını seçin və girişini Allow olaraq təyin edin.
+#. button in the Refresh download address window
+#. verb: open the download's web page in the browser
+#, machine
+	Open page	Səhifəni aç
+#. text in the Refresh download address window
+#. instruction in the Refresh download address window while waiting for a fresh link
+#, machine
+	Open the page you downloaded it from and click the download again, or copy the new link.	Faylı endirdiyiniz səhifəni açın və endirməyə yenidən klikləyin, yaxud yeni keçidi kopyalayın.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a security program MDM has no steps for; {name} = its name; {program} = MDM's program file
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Open {name} and allow MDM ({program}) in its firewall's application rules (or exceptions).	{name} proqramını açın və onun brandmauer tətbiq qaydalarında (yaxud istisnalarda) MDM ({program}) üçün icazə verin.
+#. button in the Refresh download address window
+#. verb: check the download link currently on the clipboard
+#, machine
+	Paste link	Keçidi yapışdır
+#. button in the Refresh download address window
+#. verb: open the download's File Properties window to enter the address by hand
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Properties...	Xüsusiyyətlər...
+#. text in a download's progress window
+#. a connection's state: receiving data from one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Receiving data from mirror {host}...	{host} güzgüsündən verilənlər alınır...
+#. window title in the Refresh download address window
+#, machine
+	Refresh download address	Endirmə ünvanının yenilənməsi
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail through the proxy in use
+#, machine
+	Secure connections fail: the proxy in use may be reading them.	Təhlükəsiz bağlantılar qurulmur: istifadə olunan proksi onları oxuya bilər.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail; {program} = an antivirus installed here, whose web or HTTPS scanning may cause it
+#, machine
+	Secure connections fail: {program}'s HTTPS scanning may be reading them.	Təhlükəsiz bağlantılar qurulmur: {program} proqramının HTTPS yoxlaması onları oxuya bilər.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the proxy set in MDM's Options that doesn't answer
+#, machine
+	Start the proxy's program again, or change the proxy in Options → Proxy / Socks.	Proksinin proqramını yenidən başladın və ya Seçimlər → Proksi / Socks bölməsində proksini dəyişin.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the system's proxy that doesn't answer; Proxy / Socks is the tab of MDM's Options, "No proxy/socks" its choice
+#, machine
+	Start the proxy's program again, or turn the proxy off in the system's settings. Or choose "No proxy/socks" in Options → Proxy / Socks.	Proksinin proqramını yenidən başladın və ya sistem parametrlərində proksini söndürün. Yaxud Seçimlər → Proksi / Socks bölməsində "Proksi/socks yoxdur" seçin.
+#. text in videolookup.rs
+#. fallback label in the video subtitle list when a captured track has no name or language ({n} = 1, 2…, {ext} = VTT, SRT…)
+#. {n} = a number (keep the braces as they are)
+#, machine
+	Subtitle {n} ({ext})	Altyazı {n} ({ext})
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. button: replace MDM's Windows 7 copy with the regular one (the list and settings stay), then restart
+#, machine
+	Switch now	İndi keç
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. Check for updates, under the line saying this copy is made for Windows 7: the offer; {version} = the regular copy's version, like 0.6.0
+#. {version} = a version number (keep the braces as they are)
+#, machine
+	Switch to the regular copy ({version})? Your list and settings stay.	Standart nüsxəyə ({version}) keçilsin? Siyahınız və parametrləriniz qalacaq.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the copied link is the expired one
+#, machine
+	That is the same address. Get a fresh link from the page.	Bu, eyni ünvandır. Səhifədən yeni keçid əldə edin.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link leads to an HTML page
+#, machine
+	That link leads to a web page, not the file.	Bu keçid fayla deyil, veb-səhifəyə aparır.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard holds no supported download link
+#, machine
+	The clipboard does not hold a valid download link.	Mübadilə buferində etibarlı endirmə keçidi yoxdur.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard is empty
+#, machine
+	The clipboard holds no text.	Mübadilə buferində mətn yoxdur.
+#. text in netcheck.rs
+#. added to a download's error (#2545): {dns} = the DNS chosen in Options (Cloudflare (DNS over HTTPS)...)
+#, machine
+	the DNS chosen in Options ({dns}) doesn't answer	Parametrlərdə seçilmiş DNS ({dns}) cavab vermir
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {dns} = the DNS chosen in MDM's Options; the system's own DNS finds the server
+#, machine
+	The DNS chosen in Options ({dns}) doesn't answer, while the system's does.	Parametrlərdə seçilmiş DNS ({dns}) cavab vermir, lakin sistemin DNS-i cavab verir.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the file on the server changed (different ETag, date, or digest)
+#, machine
+	The file at that address has changed on the server.	Həmin ünvandakı fayl serverdə dəyişdirilib.
+#. text in a dialog box
+#. why Start Download is greyed in Download File Info (and Save As is red): the name typed, with the temporary files saved beside it while it downloads, is longer than the system allows in that folder
+#, machine
+	The file name is too long for this folder: shorten it	Fayl adı bu qovluq üçün çox uzundur: onu qısaldın
+#. text in the Download video window
+#. why Download Now is greyed in Download video (and the File name box is red): the name, with the temporary files saved beside it while it downloads, is longer than the system allows in this folder; {count} = how many characters to remove
+#. {count} = a number (keep the braces as they are)
+#, machine
+	The file name is too long for this folder: shorten it by {count} characters	Fayl adı bu qovluq üçün çox uzundur: onu {count} simvol qısaldın
+#. text in moving downloads to another folder
+#. why a download could not be moved (after "The file could not be moved: "): MDM's own thread for moves failed; the user can try the move again
+#, machine
+	the move stopped unexpectedly, try again	köçürmə gözlənilmədən dayandı, yenidən cəhd edin
+#. text in a download's progress window
+#. reason shown on the Rename box when the entered name is too long for the download's folder (the system's limit, counting the temporary files saved beside the file while it downloads)
+#, machine
+	The name is too long for this folder	Ad bu qovluq üçün çox uzundur
+#. text in netcheck.rs
+#. added to a download's error (#2545): {proxy} = the proxy's address (host:port)
+#, machine
+	the proxy {proxy} doesn't answer	{proxy} proksisi cavab vermir
+#. text in netcheck.rs
+#. the network notice (#2545) once the Windows Firewall rule that blocked MDM is off
+#, machine
+	The rule is off: MDM can connect again.	Qayda söndürüldü: MDM yenidən qoşula bilər.
+#. text in netcheck.rs
+#. the network notice (#2545): the firewall rule couldn't be turned off; {reason} = why (the system's words, or the rules still on)
+#, machine
+	The rule wasn't changed ({reason}).	Qayda dəyişdirilmədi ({reason}).
+#. text in netcheck.rs
+#. the network notice (#2545): the user answered No to Windows' permission prompt
+#, machine
+	The rule wasn't changed: Windows' permission was not given.	Qayda dəyişdirilmədi: Windows icazəsi verilmədi.
+#. text in errors.rs
+#. why a download failed (#2643): the server sent the file compressed for the way ({coding} is the compression's name, such as gzip, left as is) and what arrived doesn't uncompress: it was damaged or cut short on the way
+#, machine
+	the server sent the file compressed ({coding}) and it doesn't uncompress: it arrived damaged (download it again)	server faylı sıxılmış göndərdi ({coding}) və o açılmır: zədələnmiş gəlib (yenidən endirin)
+#. text in netcheck.rs
+#. added to a download's error (#2545): {vpn} = a VPN's network adapter (ProtonVPN, wg0...)
+#, machine
+	the VPN {vpn} may be in the way	{vpn} VPN-i mane ola bilər
+#. text in netcheck.rs
+#. the network notice's last line (#2545): the downloads that failed can be resumed once the cause is fixed
+#, machine
+	Then resume the downloads that failed.	Sonra uğursuz olan endirmələri davam etdirin.
+#. text in a dialog box
+#. Download File Info's notice as Start Download is pressed, when the file won't fit in the folder it is saved to; {needed} the space the download needs there (the file and some room kept free) and {free} the free space there, sizes ("1.2 GB"). OK goes back to the dialog
+#, machine
+	There isn't enough free space there: {needed} needed, {free} free. Choose another folder, or use Download Later and start it once there is room.	Orada kifayət qədər boş yer yoxdur: {needed} tələb olunur, {free} boşdur. Başqa qovluq seçin və ya “Sonra endir”dən istifadə edib yer olduqda başladın.
+#. text in netcheck.rs
+#. the network notice's headline (#2545) on Linux and macOS: the system itself refused MDM's connection, as a firewall's block does
+#, machine
+	This computer refused MDM's connection: a firewall is blocking MDM.	Bu kompüter MDM bağlantısını rədd etdi: təhlükəsizlik divarı MDM-i bloklayır.
+#. text in errors.rs
+#. a download's error: a file-sending site's link leads to nothing any more (the transfer expired or its sender deleted it); {site} = the site's name (WeTransfer)
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+	this {site} link has expired or was deleted: ask whoever sent it for a new one	bu {site} keçidinin vaxtı bitib və ya o silinib: onu göndərən şəxsdən yenisini istəyin
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when the proxy may break MDM's secure connections
+#, machine
+	Turn the proxy off once and try again, or ask whoever runs it to let MDM through.	Proksini müvəqqəti söndürüb yenidən cəhd edin və ya onu idarə edən şəxsdən MDM-ə icazə verməsini xahiş edin.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ufw (Linux), whose default blocks outgoing connections; the commands stay as they are
+#, machine
+	ufw blocks outgoing connections here. In a terminal: sudo ufw allow out proto tcp to any port 80,443 (or sudo ufw default allow outgoing).	ufw burada gedən bağlantıları bloklayır. Terminalda: sudo ufw allow out proto tcp to any port 80,443 (və ya sudo ufw default allow outgoing).
+#. text in netcheck.rs
+#. the network notice's button (#2545): turns off the Windows Firewall rule that blocks MDM (Windows asks for permission)
+#, machine
+	Unblock	Blokdan çıxar
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a Windows Firewall rule that blocks MDM; Unblock is the notice's button; Windows Defender Firewall → Advanced settings → Outbound Rules are Windows' own names
+#, machine
+	Unblock turns off just that rule (Windows asks for permission). Or turn it off yourself: Windows Defender Firewall → Advanced settings → Outbound Rules.	“Blokdan çıxar” yalnız həmin qaydanı söndürür (Windows icazə istəyir). Yaxud özünüz söndürün: Windows Defender Təhlükəsizlik Divarı → Əlavə parametrlər → Gedən qaydaları.
+#. text in the Refresh download address window
+#. status in the Refresh download address window while listening for a link
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for a new address from the browser or clipboard...	Brauzerdən və ya mübadilə buferindən yeni ünvan gözlənilir...
+#. text in netcheck.rs
+#. the network notice (#2545) while Windows asks for permission to turn off the firewall rule that blocks MDM
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for Windows' permission...	Windows icazəsi gözlənilir...
+#. message or event log entry in the main window; text in netcheck.rs
+#. the window's title (#2545): why MDM can't connect to servers, and what to do
+#, machine
+	Why MDM can't connect	MDM nə üçün qoşula bilmir
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows itself refused MDM's connection (error 10013), as a security program's or a firewall's block does
+#, machine
+	Windows refused MDM's connection: a security program or a firewall is blocking MDM.	Windows MDM bağlantısını rədd etdi: təhlükəsizlik proqramı və ya qoruyucu divar MDM-i bloklayır.
+#. text in a dialog box
+#. Preview of an unfinished download on a drive (FAT32, exFAT) where it can't be opened under its own name
+#, machine
+	{file} can't be previewed on this drive.	{file} faylını bu diskdə önbaxış etmək mümkün deyil.
+#. text in a dialog box
+#. Preview of a download with no data on the disk yet (or already finished)
+#, machine
+	{file} isn't there: nothing of it is on the disk yet.	{file} mövcud deyil: hələlik diskdə heç nə yoxdur.
+#. text in netcheck.rs
+#. a download's error ({problem}, such as "cannot connect to the server") and its likely cause on this computer ({cause}, such as "Avast may be blocking MDM"), #2545
+#, machine
+	{problem}: {cause}	{problem}: {cause}
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program (Avast, Kaspersky...) that stops MDM's connections
+#, machine
+	{program} blocks MDM	{program} MDM-i bloklayır
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {program} = the security program (Avast Premium Security...) that stops MDM's connections; the browser still connects
+#, machine
+	{program} is blocking MDM's connections to the internet.	{program} MDM-in internet bağlantılarını bloklayır.
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program installed here (Avast, Kaspersky...) that is the likely reason
+#, machine
+	{program} may be blocking MDM	{program} MDM-i bloklaya bilər
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = an antivirus that may read secure (HTTPS) connections
+#, machine
+	{program}'s HTTPS scanning may be in the way	{program} proqramının HTTPS skanlaması mane ola bilər
+#. menu command in the main window
+#. verb: plays a file that is still downloading (it then downloads in order)
+#, machine
+menu	Preview	Önizlə
+#. menu command in the main window
+#, machine
+menu	The window froze inside the graphics driver with it	Pəncərə onunla qrafika drayverinin daxilində dondu

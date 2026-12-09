@@ -7953,17 +7953,17 @@
 #. text in the Options window
 #, machine
 	User:	පරිශීලක:
-#. text in the Options window
+#. text in the Options window; text in settingsnames.rs
 #. Site rules: column title: the User-Agent the rule sends (the name a browser or program gives itself to sites)
 #, machine
-	User-Agent	පරිශීලක-නියෝජිත
+	User-Agent	User-Agent
 #. text in the Options window
 #, machine
 	User-Agent for manually added downloads:	හස්තීයව එක් කරන ලද බාගැනීම් සඳහා User-Agent:
-#. text in requestedit.rs
+#. text in a download's Properties window; text in requestedit.rs
 #. Site rule / a download's Connection settings: label before the User-Agent box (the name the browser or program gives itself to sites)
 #, machine
-	User-Agent:	පරිශීලක-නියෝජිත:
+	User-Agent:	User-Agent:
 #. label in the Options window
 #, machine
 	UserName	පරිශීලක නාමය
@@ -9884,7 +9884,7 @@ menu	&Video downloads	&වීඩියෝ බාගැනීම්
 #. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&Wayland	&වේලන්ඩ්
+menu	&Wayland	&Wayland
 #. menu command in the main window
 #. View menu: submenu choosing the window system MDM's windows use on Linux (X11 through XWayland, or Wayland)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
@@ -10098,7 +10098,7 @@ menu	Edit queue	පෝලිම සංස්කරණය කරන්න
 #. menu command in the main window
 #. View → Theme: a style theme's name (a white canvas, emerald fills, 6-point corners), a name: keep "Emerald" as written
 #, machine
-menu	Emerald	එමරල්ඩ්
+menu	Emerald	Emerald
 #. menu command in the main window
 #. verb: unpack the downloaded archive (zip, 7z, rar) into its folder
 #, machine
@@ -10178,7 +10178,7 @@ menu	Metal draws with a software renderer	Metal මෘදුකාංග වි�
 #. menu command in the main window
 #. View → Theme: a style theme's name (Windows 8's flat look); keep "Metro" unless your language writes it otherwise
 #, machine
-menu	Metro	මෙට්‍රෝ
+menu	Metro	Metro
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -10742,3 +10742,373 @@ unit	{n} MB/sec	{n} MB/තත්
 #. verb: plays a file that is still downloading (it then downloads in order)
 #, machine
 menu	Preview	පෙරදසුන් කරන්න
+#. text in netcheck.rs
+#. added to a download's error (#2545): the system itself refused MDM's connection
+#, machine
+	a firewall or security program blocks MDM	ෆයර්වෝලයක් හෝ ආරක්ෂක වැඩසටහනක් MDM සම්බන්ධතාව අවහිර කරයි
+#. text in netcheck.rs
+#. added to a download's error (#2545): a proxy that reads secure (HTTPS) connections
+#, machine
+	a proxy may be reading HTTPS	ප්‍රොක්සියක් මඟින් HTTPS කියවනවා විය හැක
+#. text in netcheck.rs
+#. added to a download's error (#2545): a Windows Firewall rule stops MDM's connections
+#, machine
+	a Windows Firewall rule blocks MDM	Windows Firewall රීතියක් MDM හි සම්බන්ධතා අවහිර කරයි
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows Firewall rules ({rules}: their names) block MDM's outgoing connections
+#, machine
+	A Windows Firewall rule blocks MDM's connections ({rules}).	Windows Firewall රීතියක් මඟින් MDM හි සබඳතා අවහිර කරයි ({rules}).
+#. text in categories.rs
+#. hint under the category window's Sites box; keep a.com *.a.com as they are
+#, machine
+	Addresses separated by spaces, for example a.com *.a.com; empty takes files from every site	හිස්තැන් මඟින් වෙන් කළ ලිපින, උදාහරණයක් ලෙස a.com *.a.com; හිස්ව තැබීමෙන් සෑම අඩවියකින්ම ගොනු ලබා ගනී
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no security program is known: {windows} = the steps for Windows' own firewall; {program} = MDM's program file
+#, machine
+	Allow MDM ({program}) in your security program's firewall (its application rules or exceptions). {windows}	ඔබගේ ආරක්ෂක වැඩසටහනේ ෆයර්වෝලය (එහි යෙදුම් රීති හෝ ව්‍යතිරේක) තුළ MDM ({program}) සඳහා ඉඩ දෙන්න. {windows}
+#. text in netcheck.rs
+#. the network notice's steps (#2545) on Linux and macOS when the firewall isn't known; {program} = MDM's program file
+#, machine
+	Allow MDM's outgoing connections ({program}) in this computer's firewall, or ask whoever set it up.	මෙම පරිගණකයේ ෆයර්වෝලය තුළ MDM හි පිටතට යන සබඳතා ({program}) සඳහා ඉඩ දෙන්න, නැතහොත් එය සැකසූ අයගෙන් විමසන්න.
+#. checkbox in helpers.rs
+#. Helpers: checkbox under "Keep MDM's helpers up to date automatically": also check and update on a connection the system marks as metered (a phone's hotspot, a capped data plan)
+#, machine
+	Also on a metered connection	දත්ත සීමා සහිත සම්බන්ධතාවලදී ද
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no server's name is found
+#, machine
+	Check the internet connection. A VPN, a proxy or a security program's web filter can also stop names from being found: turn it off once and try again.	අන්තර්ජාල සබඳතාව පරීක්ෂා කරන්න. VPN, ප්‍රොක්සියක් හෝ ආරක්ෂක වැඩසටහනක වෙබ් පෙරහනක් මඟින් නම් සොයාගැනීම වැළැක්විය හැක: එය එක් වරක් අක්‍රිය කර නැවත උත්සාහ කරන්න.
+#. text in the Refresh download address window
+#. status in the Refresh download address window while checking a caught link; {host} = the server name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Checking the new address ({host})...	නව ලිපිනය ({host}) පරීක්ෂා කරමින්...
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the DNS chosen in MDM's Options that doesn't answer; Connection and DNS are names in MDM's Options
+#, machine
+	Choose the system's DNS, or another one, in Options → Connection → DNS.	විකල්ප → සබඳතාව → DNS වෙත ගොස් පද්ධතියේ DNS, හෝ වෙනත් එකක් තෝරන්න.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for LuLu (macOS); Rules, Show..., Edit Rule, Allow are LuLu's own names
+#, machine
+	Click LuLu's icon in the menu bar → Rules → Show..., find Mister Download Manager, and edit its rule (Edit Rule) to Allow.	මෙනු තීරුවේ LuLu නිරූපකය ක්ලික් කරන්න → Rules → Show..., Mister Download Manager සොයාගෙන, එහි රීතිය (Edit Rule) Allow ලෙස සංස්කරණය කරන්න.
+#. text in a download's progress window
+#. a connection's state: connecting to one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Connecting to mirror {host}...	{host} දර්පණයට සම්බන්ධ වෙමින්...
+#. text in the Refresh download address window
+#. error in the Refresh download address window when checking a candidate link failed; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	Could not check that address: {error}	එම ලිපිනය පරීක්ෂා කිරීමට නොහැකි විය: {error}
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link's file size differs; {got} = the new link's size, {expected} = this download's size
+#, machine
+	Different file: size is {got}, expected {expected}.	වෙනස් ගොනුවකි: ප්‍රමාණය {got} වේ, බලාපොරොත්තු වූයේ {expected}.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when a VPN may be in the way; split tunneling = a VPN's setting for which programs go through it
+#, machine
+	Disconnect the VPN once and try again. If MDM connects then, let MDM through in the VPN's settings (its split tunneling or allowed apps).	VPN විසන්ධි කර නැවත උත්සාහ කරන්න. MDM සම්බන්ධ වන්නේ නම්, VPN සැකසුම් (එහි split tunneling හෝ ඉඩ දුන් යෙදුම්) තුළ MDM සඳහා ඉඩ දෙන්න.
+#. text in netcheck.rs
+#. the network notice's button (#2545): opens Windows' "Allow an app through Windows Firewall" page
+#, machine
+	Firewall settings	ෆයර්වෝල් සැකසුම්
+#. text in a dialog box
+#. Download File Info, under the file's size: the free space in the folder it is saved to; {size} a size ("12.3 GB")
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#, machine
+	Free: {size}	හිස් ඉඩ: {size}
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Little Snitch (macOS); Network Monitor and Allow are its own names
+#, machine
+	In Little Snitch, allow Mister Download Manager: choose Allow for its connections in Network Monitor, or add a rule (+) for it with Allow.	Little Snitch තුළ, Mister Download Manager සඳහා ඉඩ දෙන්න: Network Monitor තුළ එහි සබඳතා සඳහා Allow තෝරන්න, නැතහොත් Allow සමඟ ඒ සඳහා රීතියක් (+) එක් කරන්න.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for OpenSnitch (Linux); {program} = MDM's program file
+#, machine
+	In OpenSnitch, allow {program}: answer Allow when it asks, or change its rule for this program to allow.	OpenSnitch තුළ, {program} සඳහා ඉඩ දෙන්න: එය විමසන විට Allow තෝරන්න, නැතහොත් මෙම වැඩසටහන සඳහා එහි රීතිය ඉඩ දීමට වෙනස් කරන්න.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Windows' own firewall; Windows Security, Firewall & network protection, Allow an app through firewall, Change settings, Allow another app, Browse, Add, Private, Public are Windows' own names (use Windows' own translations); {program} = MDM's program file
+#, machine
+	In Windows Security, open Firewall & network protection → Allow an app through firewall → Change settings → Allow another app... → Browse, choose {program}, then Add, tick Private and Public, and OK.	Windows ආරක්ෂණය තුළ, Firewall & network protection → Allow an app through firewall → සැකසුම් වෙනස් කරන්න → Allow another app... → Browse විවෘත කර, {program} තෝරා, පසුව Add ක්ලික් කර, Private සහ Public සලකුණු කර, OK ක්ලික් කරන්න.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when an antivirus's HTTPS scanning may break MDM's secure connections; {program} = the antivirus
+#, machine
+	In {program}, add MDM ({program_file}) to the exceptions of its web or HTTPS scanning.	{program} තුළ, එහි වෙබ් හෝ HTTPS පිරික්සුමේ ව්‍යතිරේක සඳහා MDM ({program_file}) එක් කරන්න.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+#, machine
+	MDM can't find servers' addresses.	MDM හට සේවාදායක ලිපින සොයාගත නොහැක.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+#, machine
+	MDM gets no answer from servers while the VPN {vpn} is connected.	{vpn} VPN සම්බන්ධ කර ඇති අතරතුර MDM හට සේවාදායකයන්ගෙන් ප්‍රතිචාරයක් නොලැබේ.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer MDM, and {program} (a security program installed here) is the likely reason
+#, machine
+	MDM gets no answer from servers, and {program} may be blocking it.	MDM හට සේවාදායකයන්ගෙන් ප්‍රතිචාරයක් නොලැබෙන අතර, {program} මඟින් එය වළක්වනවා විය හැක.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in MDM's Options (host:port)
+#, machine
+	MDM's connections go through the proxy {proxy} set in Options, which doesn't answer.	MDM හි සම්බන්ධතා විකල්ප තුළ සකසා ඇති {proxy} ප්‍රොක්සිය හරහා ගමන් කරන නමුත්, එය ප්‍රතිචාර නොදක්වයි.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+#, machine
+	MDM's connections go through the system's proxy {proxy}, which doesn't answer.	MDM හි සම්බන්ධතා පද්ධතියේ {proxy} ප්‍රොක්සිය හරහා ගමන් කරන නමුත්, එය ප්‍රතිචාර නොදක්වයි.
+#. text in requestedit.rs
+#. a download's Connection settings: label above the box of its mirrors, other addresses of the same file that parts of it may come from, one a line
+#, machine
+	Mirrors, other addresses of the same file, one a line:	මිරර්, එකම ගොනුවේ අනෙකුත් ලිපින, පේළියකට එකක් බැගින්:
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Mister Download Manager can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Mister Download Manager හට එහි කවුළු විවෘත කළ නොහැක: එය කවුළු අඳින ක්‍රම කිසිවක් මෙම පරිගණකයේ ක්‍රියා කළේ නැත. ඔබගේ ග්‍රැෆික් කාඩ්පත් ධාවකය ස්ථාපනය හෝ යාවත්කාලීන කර (එහි නිෂ්පාදකයාගෙන් හෝ Windows Update මඟින්), ඉන්පසු Mister Download Manager නැවත ආරම්භ කරන්න.\n\n{details}
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Mister Download Manager can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Mister Download Manager හට එහි කවුළු විවෘත කළ නොහැක: Windows 7 මත ධාවනය වීමට OpenGL 2.1 හෝ ඊට පසු අනුවාදයක් සහිත ග්‍රැෆික් ධාවකයක් අවශ්‍ය වන නමුත් මෙම පරිගණකයේ එවැනි එකක් නොමැත.\n\nMesa හි මෘදුකාංග විදැහුම්කාරකයට (llvmpipe) එය නොමැතිව කවුළු ඇඳිය හැක. එය දැන් බාගන්නද ({size}, GitHub හි Mesa හි ගොඩනැගීම් වලින්)? ඉන්පසු Mister Download Manager නැවත ආරම්භ වී එය භාවිතයෙන් කවුළු අඳියි.\n\nනැතහොත් 'නැත' තෝරා, ඔබගේ ග්‍රැෆික් කාඩ්පත් ධාවකය ස්ථාපනය කර (එහි නිෂ්පාදකයාගෙන් හෝ Windows Update මඟින්), Mister Download Manager නැවත ආරම්භ කරන්න.\n\n{details}
+#. text in lib.rs
+#. Windows 7: a message box when Mister Download Manager can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Mister Download Manager හට එහි කවුළු විවෘත කළ නොහැක: Windows 7 මත ධාවනය වීමට OpenGL 2.1 හෝ ඊට පසු අනුවාදයක් සහිත ග්‍රැෆික් ධාවකයක් අවශ්‍ය වන නමුත් මෙම පරිගණකයේ එවැනි එකක් නොමැත. ඔබගේ ග්‍රැෆික් කාඩ්පත් ධාවකය ස්ථාපනය කර (එහි නිෂ්පාදකයාගෙන් හෝ Windows Update මඟින්), ඉන්පසු Mister Download Manager නැවත ආරම්භ කරන්න.\n\n{details}
+#. message or event log entry in the main window
+#. event log: a link copied to the clipboard gave a download that waited for a new address its address, and it goes on from there; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#, machine
+	New address from the clipboard ({host}): going on from it	ක්ලිප්බෝඩයෙන් නව ලිපිනයක් ලැබිණි ({host}): එතැන් සිට ඉදිරියට යයි
+#. text in netcheck.rs
+#. added to a download's error (#2545): no server name is found (no connection, or the DNS)
+#, machine
+	no server's name is found	සේවාදායක නාමයක් හමු නොවීය
+#. text in requestedit.rs
+#. a download's Connection settings: a line of the Mirrors box isn't a web address; {address} is what was typed; keep https:// as it is
+#, machine
+	Not a web address: {address} (type each mirror whole, from https://)	වෙබ් ලිපිනයක් නොවේ: {address} (සෑම මිරර් එකක්ම https:// සිට සම්පූර්ණයෙන්ම ටයිප් කරන්න)
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Avast; Protection, Firewall, Settings, View Firewall rules, Application rules, Apps, Blocked, Unblock are Avast's own names
+#, machine
+	Open Avast → Protection → Firewall → Settings → View Firewall rules → Application rules, and let Mister Download Manager connect. If it is listed under Firewall → Apps → Blocked, choose Unblock.	Avast → Protection → Firewall → Settings → View Firewall rules → Application rules විවෘත කර, Mister Download Manager හට සම්බන්ධ වීමට ඉඩ දෙන්න. එය Firewall → Apps → Blocked යටතේ ලැයිස්තුගත කර ඇත්නම්, Unblock තෝරන්න.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for AVG; Menu, Settings, Basic Protection, Enhanced Firewall, View Firewall Rules, Application Rules, More, Allow new app are AVG's own names; {program} = MDM's program file
+#, machine
+	Open AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app, and choose {program}.	AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app විවෘත කර, {program} තෝරන්න.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Bitdefender; Protection, Firewall, Settings, Rules, Add rule, Browse, Allow, Outbound, Save are Bitdefender's own names; {program} = MDM's program file
+#, machine
+	Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save.	Bitdefender → Protection → Firewall → Settings → Rules → Add rule විවෘත කරන්න: {program} වෙත Browse කර, Permission Allow, Direction Outbound ලෙස තෝරා, Save කරන්න.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = MDM's program file
+#, machine
+	Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK.	ESET විවෘත කර F5 (Advanced setup) ඔබන්න → Protections → Network access protection → Firewall → Rules → Edit → Add වෙත යන්න: Action Allow, Direction Out, Application {program} ලෙස සකසා, OK ක්ලික් කරන්න.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Kaspersky; Settings, Security settings, Firewall, Application rules, Details and rules, Allow are Kaspersky's own names
+#, machine
+	Open Kaspersky → Settings → Security settings → Firewall → Application rules, find Mister Download Manager, open Details and rules, and set its network rules to Allow.	Kaspersky → Settings → Security settings → Firewall → Application rules විවෘත කර, Mister Download Manager සොයා, Details and rules විවෘත කර, එහි ජාල නීති Allow ලෙස සකසන්න.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = MDM's program file
+#, machine
+	Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Mister Download Manager full access (or Add {program}).	McAfee → Firewall → Settings → Internet Connections for Programs විවෘත කර, Mister Download Manager හට සම්පූර්ණ ප්‍රවේශය ලබා දෙන්න (හෝ {program} එක් කරන්න).
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
+#, machine
+	Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Mister Download Manager and set its access to Allow.	Norton → Security → Advanced Security → Network → Smart Firewall → Program Control විවෘත කර, Mister Download Manager තෝරා එහි ප්‍රවේශය Allow ලෙස සකසන්න.
+#. button in the Refresh download address window
+#. verb: open the download's web page in the browser
+#, machine
+	Open page	පිටුව විවෘත කරන්න
+#. text in the Refresh download address window
+#. instruction in the Refresh download address window while waiting for a fresh link
+#, machine
+	Open the page you downloaded it from and click the download again, or copy the new link.	ඔබ එය බාගත් පිටුව විවෘත කර නැවත බාගැනීම ක්ලික් කරන්න, නැතහොත් නව සබැඳුම පිටපත් කරන්න.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a security program MDM has no steps for; {name} = its name; {program} = MDM's program file
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Open {name} and allow MDM ({program}) in its firewall's application rules (or exceptions).	{name} විවෘත කර එහි ෆයර්වෝලයේ යෙදුම් නීති (හෝ ව්‍යතිරේක) තුළ MDM ({program}) සඳහා ඉඩ දෙන්න.
+#. button in the Refresh download address window
+#. verb: check the download link currently on the clipboard
+#, machine
+	Paste link	සබැඳුම අලවන්න
+#. button in the Refresh download address window
+#. verb: open the download's File Properties window to enter the address by hand
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Properties...	ගුණාංග...
+#. text in a download's progress window
+#. a connection's state: receiving data from one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Receiving data from mirror {host}...	{host} දර්පණයෙන් දත්ත ලබා ගනිමින්...
+#. window title in the Refresh download address window
+#, machine
+	Refresh download address	බාගැනීම් ලිපිනය නැවුම් කරන්න
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail through the proxy in use
+#, machine
+	Secure connections fail: the proxy in use may be reading them.	ආරක්ෂිත සබඳතා අසාර්ථක විය: භාවිතයේ ඇති ප්‍රොක්සිය ඒවා කියවනවා විය හැක.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail; {program} = an antivirus installed here, whose web or HTTPS scanning may cause it
+#, machine
+	Secure connections fail: {program}'s HTTPS scanning may be reading them.	ආරක්ෂිත සබඳතා අසාර්ථක විය: {program} හි HTTPS ස්කෑන් කිරීම මඟින් ඒවා කියවනවා විය හැක.
+#. text in categories.rs
+#. label in the category window: the web sites a category takes files from
+#, machine
+	Sites:	අඩවි:
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the proxy set in MDM's Options that doesn't answer
+#, machine
+	Start the proxy's program again, or change the proxy in Options → Proxy / Socks.	ප්‍රොක්සි වැඩසටහන නැවත අරඹන්න, නැතහොත් විකල්ප → Proxy / Socks වෙතින් ප්‍රොක්සිය වෙනස් කරන්න.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the system's proxy that doesn't answer; Proxy / Socks is the tab of MDM's Options, "No proxy/socks" its choice
+#, machine
+	Start the proxy's program again, or turn the proxy off in the system's settings. Or choose "No proxy/socks" in Options → Proxy / Socks.	ප්‍රොක්සි වැඩසටහන නැවත අරඹන්න, නැතහොත් පද්ධති සැකසුම් වෙතින් ප්‍රොක්සිය අක්‍රිය කරන්න. නැතහොත් විකල්ප → Proxy / Socks වෙතින් "No proxy/socks" තෝරන්න.
+#. text in videolookup.rs
+#. fallback label in the video subtitle list when a captured track has no name or language ({n} = 1, 2…, {ext} = VTT, SRT…)
+#. {n} = a number (keep the braces as they are)
+#, machine
+	Subtitle {n} ({ext})	උපසිරැසි {n} ({ext})
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. button: replace MDM's Windows 7 copy with the regular one (the list and settings stay), then restart
+#, machine
+	Switch now	දැන් මාරු වන්න
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. Check for updates, under the line saying this copy is made for Windows 7: the offer; {version} = the regular copy's version, like 0.6.0
+#. {version} = a version number (keep the braces as they are)
+#, machine
+	Switch to the regular copy ({version})? Your list and settings stay.	සාමාන්‍ය පිටපතට ({version}) මාරු වන්නද? ඔබගේ ලැයිස්තුව සහ සැකසුම් එලෙසම පවතිනු ඇත.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the copied link is the expired one
+#, machine
+	That is the same address. Get a fresh link from the page.	එය එකම ලිපිනයයි. පිටුවෙන් නැවුම් සබැඳුමක් ලබා ගන්න.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link leads to an HTML page
+#, machine
+	That link leads to a web page, not the file.	එම සබැඳුම යොමු වන්නේ වෙබ් පිටුවකට මිස ගොනුවට නොවේ.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard holds no supported download link
+#, machine
+	The clipboard does not hold a valid download link.	ක්ලිප්බෝඩයේ වලංගු බාගැනීම් සබැඳුමක් නැත.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard is empty
+#, machine
+	The clipboard holds no text.	ක්ලිප්බෝඩයේ කිසිදු පෙළක් නැත.
+#. text in netcheck.rs
+#. added to a download's error (#2545): {dns} = the DNS chosen in Options (Cloudflare (DNS over HTTPS)...)
+#, machine
+	the DNS chosen in Options ({dns}) doesn't answer	විකල්ප තුළ තෝරාගත් DNS ({dns}) ප්‍රතිචාර නොදක්වයි
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {dns} = the DNS chosen in MDM's Options; the system's own DNS finds the server
+#, machine
+	The DNS chosen in Options ({dns}) doesn't answer, while the system's does.	පද්ධතියේ DNS ප්‍රතිචාර දක්වන අතර, විකල්ප තුළ තෝරාගත් DNS ({dns}) ප්‍රතිචාර නොදක්වයි.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the file on the server changed (different ETag, date, or digest)
+#, machine
+	The file at that address has changed on the server.	එම ලිපිනයේ ඇති ගොනුව සේවාදායකය තුළ වෙනස් වී ඇත.
+#. text in moving downloads to another folder
+#. why a download could not be moved (after "The file could not be moved: "): MDM's own thread for moves failed; the user can try the move again
+#, machine
+	the move stopped unexpectedly, try again	ගෙන යාම බලාපොරොත්තු නොවූ ලෙස නතර විය, නැවත උත්සාහ කරන්න
+#. text in netcheck.rs
+#. added to a download's error (#2545): {proxy} = the proxy's address (host:port)
+#, machine
+	the proxy {proxy} doesn't answer	{proxy} ප්‍රොක්සිය ප්‍රතිචාර නොදක්වයි
+#. text in netcheck.rs
+#. the network notice (#2545) once the Windows Firewall rule that blocked MDM is off
+#, machine
+	The rule is off: MDM can connect again.	රීතිය ක්‍රියාවිරහිතයි: MDM හට නැවත සම්බන්ධ විය හැක.
+#. text in netcheck.rs
+#. the network notice (#2545): the firewall rule couldn't be turned off; {reason} = why (the system's words, or the rules still on)
+#, machine
+	The rule wasn't changed ({reason}).	රීතිය වෙනස් නොකෙරිණි ({reason}).
+#. text in netcheck.rs
+#. the network notice (#2545): the user answered No to Windows' permission prompt
+#, machine
+	The rule wasn't changed: Windows' permission was not given.	රීතිය වෙනස් නොකෙරිණි: Windows සඳහා අවසරය ලබා දුන්නේ නැත.
+#. text in errors.rs
+#. why a download failed (#2643): the server sent the file compressed for the way ({coding} is the compression's name, such as gzip, left as is) and what arrived doesn't uncompress: it was damaged or cut short on the way
+#, machine
+	the server sent the file compressed ({coding}) and it doesn't uncompress: it arrived damaged (download it again)	සේවාදායකය ගොනුව සම්පීඩිතව ({coding}) එවා ඇති අතර එය විසම්පීඩනය කළ නොහැක: එය පැමිණියේ හානි වී ඇත (නැවත බාගන්න)
+#. text in netcheck.rs
+#. added to a download's error (#2545): {vpn} = a VPN's network adapter (ProtonVPN, wg0...)
+#, machine
+	the VPN {vpn} may be in the way	{vpn} VPN සම්බන්ධතාවට බාධාවක් විය හැක
+#. text in netcheck.rs
+#. the network notice's last line (#2545): the downloads that failed can be resumed once the cause is fixed
+#, machine
+	Then resume the downloads that failed.	ඉන්පසු අසාර්ථක වූ බාගැනීම් නැවත අරඹන්න.
+#. text in a dialog box
+#. Download File Info's notice as Start Download is pressed, when the file won't fit in the folder it is saved to; {needed} the space the download needs there (the file and some room kept free) and {free} the free space there, sizes ("1.2 GB"). OK goes back to the dialog
+#, machine
+	There isn't enough free space there: {needed} needed, {free} free. Choose another folder, or use Download Later and start it once there is room.	එහි ප්‍රමාණවත් නිදහස් ඉඩක් නොමැත: {needed} අවශ්‍යයි, {free} නිදහස්ව ඇත. වෙනත් ෆෝල්ඩරයක් තෝරන්න, නැතහොත් පසුව බාගන්න භාවිතා කර ඉඩ ලැබුණු පසු එය අරඹන්න.
+#. text in netcheck.rs
+#. the network notice's headline (#2545) on Linux and macOS: the system itself refused MDM's connection, as a firewall's block does
+#, machine
+	This computer refused MDM's connection: a firewall is blocking MDM.	මෙම පරිගණකය MDM හි සම්බන්ධතාව ප්‍රතික්ෂේප කළේය: ෆයර්වෝලයක් මඟින් MDM අවහිර කර ඇත.
+#. text in errors.rs
+#. a download's error: a file-sending site's link leads to nothing any more (the transfer expired or its sender deleted it); {site} = the site's name (WeTransfer)
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+	this {site} link has expired or was deleted: ask whoever sent it for a new one	මෙම {site} සබැඳුම කල් ඉකුත් වී ඇත හෝ මකා දමා ඇත: එය එවූ කෙනෙකුගෙන් අලුත් එකක් ඉල්ලන්න
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when the proxy may break MDM's secure connections
+#, machine
+	Turn the proxy off once and try again, or ask whoever runs it to let MDM through.	වරක් ප්‍රොක්සිය අක්‍රිය කර නැවත උත්සාහ කරන්න, නැතහොත් MDM සඳහා ඉඩ දෙන ලෙස එය පවත්වාගෙන යන අයගෙන් ඉල්ලන්න.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ufw (Linux), whose default blocks outgoing connections; the commands stay as they are
+#, machine
+	ufw blocks outgoing connections here. In a terminal: sudo ufw allow out proto tcp to any port 80,443 (or sudo ufw default allow outgoing).	ufw මෙහි පිටතට යන සම්බන්ධතා අවහිර කරයි. ටර්මිනලයක: sudo ufw allow out proto tcp to any port 80,443 (හෝ sudo ufw default allow outgoing).
+#. text in netcheck.rs
+#. the network notice's button (#2545): turns off the Windows Firewall rule that blocks MDM (Windows asks for permission)
+#, machine
+	Unblock	අවහිරය ඉවත් කරන්න
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a Windows Firewall rule that blocks MDM; Unblock is the notice's button; Windows Defender Firewall → Advanced settings → Outbound Rules are Windows' own names
+#, machine
+	Unblock turns off just that rule (Windows asks for permission). Or turn it off yourself: Windows Defender Firewall → Advanced settings → Outbound Rules.	අවහිරය ඉවත් කරන්න මඟින් එම රීතිය පමණක් අක්‍රිය කරයි (Windows අවසර ඉල්ලනු ඇත). නැතහොත් එය ඔබම අක්‍රිය කරන්න: Windows Defender Firewall → Advanced settings → Outbound Rules.
+#. text in the Refresh download address window
+#. status in the Refresh download address window while listening for a link
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for a new address from the browser or clipboard...	බ්‍රවුසරයෙන් හෝ ක්ලිප්බෝඩයෙන් නව ලිපිනයක් ලැබෙන තුරු රැඳෙමින් පවතී...
+#. text in netcheck.rs
+#. the network notice (#2545) while Windows asks for permission to turn off the firewall rule that blocks MDM
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for Windows' permission...	Windows අවසරය ලැබෙන තුරු රැඳෙමින් පවතී...
+#. message or event log entry in the main window; text in netcheck.rs
+#. the window's title (#2545): why MDM can't connect to servers, and what to do
+#, machine
+	Why MDM can't connect	MDM වෙත සම්බන්ධ විය නොහැක්කේ ඇයි
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows itself refused MDM's connection (error 10013), as a security program's or a firewall's block does
+#, machine
+	Windows refused MDM's connection: a security program or a firewall is blocking MDM.	Windows විසින් MDM හි සම්බන්ධතාව ප්‍රතික්ෂේප කරන ලදී: ආරක්ෂණ වැඩසටහනක් හෝ ෆයර්වෝලයක් මඟින් MDM අවහිර කරයි.
+#. text in netcheck.rs
+#. a download's error ({problem}, such as "cannot connect to the server") and its likely cause on this computer ({cause}, such as "Avast may be blocking MDM"), #2545
+#, machine
+	{problem}: {cause}	{problem}: {cause}
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program (Avast, Kaspersky...) that stops MDM's connections
+#, machine
+	{program} blocks MDM	{program} MDM අවහිර කරයි
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {program} = the security program (Avast Premium Security...) that stops MDM's connections; the browser still connects
+#, machine
+	{program} is blocking MDM's connections to the internet.	{program} විසින් MDM හි අන්තර්ජාල සම්බන්ධතා අවහිර කරමින් පවතී.
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program installed here (Avast, Kaspersky...) that is the likely reason
+#, machine
+	{program} may be blocking MDM	{program} මඟින් MDM අවහිර කරනවා විය හැක
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = an antivirus that may read secure (HTTPS) connections
+#, machine
+	{program}'s HTTPS scanning may be in the way	{program} හි HTTPS ස්කෑන් කිරීම බාධාවක් විය හැක
+#. menu command in the main window
+#, machine
+menu	The window froze inside the graphics driver with it	එය සමඟ කවුළුව චිත්‍රක ධාවකය තුළ හිරවිය

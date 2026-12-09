@@ -4988,7 +4988,7 @@
 #. text in a dialog box
 #. Certificate warning: Subject Alternative Names (SAN) on the certificate
 #, machine
-	SAN: {san}	الأسماء البديلة للموضوع: {san}
+	SAN: {san}	SAN: {san}
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Sao Tome and Principe	ساو تومي وبرينسيبي
@@ -6158,6 +6158,9 @@
 #. why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
 #, machine
 	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to MDM	أرسل الموقع صفحة ويب بدلا من الملف (صفحة انتظار، أو CAPTCHA، أو تسجيل دخول): افتح الرابط في مستعرضك، وأكمل هناك، وسيعود التنزيل إلى MDM
+#. text in the Download video window
+#. the Download video window: the site's page came cut short or the connection dropped while yt-dlp read it (asked twice already)
+#, machine
 	The site stopped sending the page partway through. Check the connection and look the page up again in a moment.	توقف الموقع عن إرسال جزء الصفحة في المنتصف. تحقق من الاتصال وابحث عن الصفحة مرة أخرى بعد قليل.
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in although yt-dlp had the cookies of the browser chosen in Options; {browser} = its name
@@ -6973,16 +6976,16 @@
 	User names and passwords for servers/sites	أسماء المستخدمين وكلمات المرور للخوادم/المواقع
 #. text in the Options window
 	User:	المستخدم:
-#. text in the Options window
+#. text in the Options window; text in settingsnames.rs
 #. Site rules: column title: the User-Agent the rule sends (the name a browser or program gives itself to sites)
 #, machine
-	User-Agent	وكيل المستخدم
+	User-Agent	User-Agent
 #. text in the Options window
 	User-Agent for manually added downloads:	User-Agent للتنزيلات المضافة يدويا:
-#. text in requestedit.rs
+#. text in a download's Properties window; text in requestedit.rs
 #. Site rule / a download's Connection settings: label before the User-Agent box (the name the browser or program gives itself to sites)
 #, machine
-	User-Agent:	وكيل المستخدم:
+	User-Agent:	User-Agent:
 #. label in the Options window
 	UserName	اسم المستخدم
 #. tooltip (why a control is greyed) in the Add torrent window
@@ -8899,7 +8902,7 @@ menu	Edit queue	تحرير قائمة الانتظار
 #. menu command in the main window
 #. View → Theme: a style theme's name (a white canvas, emerald fills, 6-point corners), a name: keep "Emerald" as written
 #, machine
-menu	Emerald	زمردي
+menu	Emerald	Emerald
 #. menu command in the main window
 #. verb: unpack the downloaded archive (zip, 7z, rar) into its folder
 menu	Extract	استخراج
@@ -9392,3 +9395,202 @@ unit	{n} MB/sec	{n} ميغابايت/ثانية
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	{kb} wasn't installed: {error}	لم يتم تثبيت {kb}: {error}
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: tick them (their links will be downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Check	&تحديد
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: untick them (their links will be left out)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Uncheck	إ&لغاء التحديد
+#. checkbox in helpers.rs
+#. Helpers: checkbox under "Keep MDM's helpers up to date automatically": also check and update on a connection the system marks as metered (a phone's hotspot, a capped data plan)
+#, machine
+	Also on a metered connection	أيضا عبر اتصال محدود
+#. window title in the Options window
+#. window title: Options → Remote → aria2 RPC... (aria2 is a program's name: keep it)
+#, machine
+	aria2 RPC	بروتوكول aria2 RPC
+#. button in the Options window
+#. Options → Remote button: opens the settings of the aria2-compatible RPC server (AriaNg, browser add-ons made for aria2)
+#. the trailing ... means it opens a window: keep it
+#, machine
+	aria2 RPC...	بروتوكول aria2 RPC...
+#. text in the Refresh download address window
+#. status in the Refresh download address window while checking a caught link; {host} = the server name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Checking the new address ({host})...	قيد التحقق من العنوان الجديد ({host})...
+#. message or event log entry in the main window; window title in cnl.rs
+#. title of the notice when Click'n'Load couldn't start
+#. window title: a web page used Click'n'Load (a link site's button that sends its links to this program)
+#, machine
+	Click'n'Load	خاصية Click'n'Load
+#. text in the Refresh download address window
+#. error in the Refresh download address window when checking a candidate link failed; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	Could not check that address: {error}	تعذر التحقق من ذلك العنوان: {error}
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link's file size differs; {got} = the new link's size, {expected} = this download's size
+#, machine
+	Different file: size is {got}, expected {expected}.	ملف مختلف: الحجم هو {got}، والحجم المتوقع {expected}.
+#. text in the download list (sizes, speeds, status)
+#. a video download's status once every byte is in, during the video tool's last steps
+#, machine
+	Finishing…	قيد الإنهاء…
+#. text in a dialog box
+#. Download File Info, under the file's size: the free space in the folder it is saved to; {size} a size ("12.3 GB")
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#, machine
+	Free: {size}	المساحة المتوفرة: {size}
+#. text in the download list (sizes, speeds, status)
+#. a video download's status while the video tool reads its page, before any byte comes
+#, machine
+	Getting the video…	قيد جلب الفيديو…
+#. text in the download list (sizes, speeds, status)
+#. status while MDM downloads and checks the video tool (yt-dlp), once, on its first use
+#, machine
+	Installing the video tool…	قيد تثبيت أداة الفيديو…
+#. text in the download list (sizes, speeds, status)
+#. a video download's status while its picture and sound are joined into one file
+#, machine
+	Merging…	قيد الدمج…
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Mister Download Manager can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	لا يمكن لـ Mister Download Manager فتح نوافذه: لم تنجح أي طريقة من طرق رسمها على هذا الكمبيوتر. ثبت برنامج تشغيل بطاقة الرسومات أو حدثه (من جهة تصنيعها أو عبر Windows Update)، ثم شغل Mister Download Manager مجددا.\n\n{details}
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Mister Download Manager can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	يتعذر على Mister Download Manager فتح نوافذه: يحتاج في نظام Windows 7 إلى برنامج تشغيل رسومات يدعم OpenGL 2.1 أو أحدث، ولا يملك هذا الكمبيوتر أيا منها.\n\nيمكن لبرنامج التصيير البرمجي Mesa (llvmpipe) رسمها بدونه. هل تريد تنزيله الآن ({size}، من إصدارات Mesa على GitHub)؟ سيعاد بعد ذلك تشغيل Mister Download Manager ليستخدمه في الرسم.\n\nأو اختر «لا»، وثبت برنامج تشغيل بطاقة الرسومات (من الشركة المصنعة أو عبر Windows Update)، ثم أعد تشغيل Mister Download Manager.\n\n{details}
+#. text in lib.rs
+#. Windows 7: a message box when Mister Download Manager can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	لا يمكن لـ Mister Download Manager فتح نوافذه: يحتاج Windows 7 إلى برنامج تشغيل رسومات يدعم OpenGL 2.1 أو أحدث، ولا يتوفر على هذا الكمبيوتر برنامج تشغيل كهذا. ثبت برنامج تشغيل بطاقة الرسومات (من جهة تصنيعها أو عبر Windows Update)، ثم شغل Mister Download Manager مجددا.\n\n{details}
+#. message or event log entry in the main window
+#. event log: a link copied to the clipboard gave a download that waited for a new address its address, and it goes on from there; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#, machine
+	New address from the clipboard ({host}): going on from it	عنوان جديد من الحافظة ({host}): تجري المتابعة منه
+#. button in the Refresh download address window
+#. verb: open the download's web page in the browser
+#, machine
+	Open page	افتح الصفحة
+#. text in the Refresh download address window
+#. instruction in the Refresh download address window while waiting for a fresh link
+#, machine
+	Open the page you downloaded it from and click the download again, or copy the new link.	افتح الصفحة التي نزلت منها وانقر فوق التنزيل مجددا، أو انسخ الرابط الجديد.
+#. button in the Refresh download address window
+#. verb: check the download link currently on the clipboard
+#, machine
+	Paste link	الصق الرابط
+#. button in the Refresh download address window
+#. verb: open the download's File Properties window to enter the address by hand
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Properties...	خصائص...
+#. window title in the Refresh download address window
+#, machine
+	Refresh download address	تحديث عنوان التنزيل
+#. text in videolookup.rs
+#. fallback label in the video subtitle list when a captured track has no name or language ({n} = 1, 2…, {ext} = VTT, SRT…)
+#. {n} = a number (keep the braces as they are)
+#, machine
+	Subtitle {n} ({ext})	ترجمة {n} ({ext})
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. button: replace MDM's Windows 7 copy with the regular one (the list and settings stay), then restart
+#, machine
+	Switch now	التبديل الآن
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. Check for updates, under the line saying this copy is made for Windows 7: the offer; {version} = the regular copy's version, like 0.6.0
+#. {version} = a version number (keep the braces as they are)
+#, machine
+	Switch to the regular copy ({version})? Your list and settings stay.	هل تريد التبديل إلى النسخة العادية ({version})؟ ستبقى قائمتك وإعداداتك.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the copied link is the expired one
+#, machine
+	That is the same address. Get a fresh link from the page.	هذا هو العنوان نفسه. احصل على رابط جديد من الصفحة.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link leads to an HTML page
+#, machine
+	That link leads to a web page, not the file.	يؤدي هذا الرابط إلى صفحة ويب، وليس إلى الملف.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard holds no supported download link
+#, machine
+	The clipboard does not hold a valid download link.	لا تحتوي الحافظة على رابط تنزيل صالح.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard is empty
+#, machine
+	The clipboard holds no text.	لا تحتوي الحافظة على أي نص.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the file on the server changed (different ETag, date, or digest)
+#, machine
+	The file at that address has changed on the server.	تغير الملف الموجود في هذا العنوان على الخادم.
+#. text in a dialog box
+#. why Start Download is greyed in Download File Info (and Save As is red): the name typed, with the temporary files saved beside it while it downloads, is longer than the system allows in that folder
+#, machine
+	The file name is too long for this folder: shorten it	اسم الملف طويل جدا بالنسبة لهذا المجلد: قم بتقصيره
+#. text in the Download video window
+#. why Download Now is greyed in Download video (and the File name box is red): the name, with the temporary files saved beside it while it downloads, is longer than the system allows in this folder; {count} = how many characters to remove
+#. {count} = a number (keep the braces as they are)
+#, machine
+	The file name is too long for this folder: shorten it by {count} characters	اسم الملف طويل جدا بالنسبة لهذا المجلد: قم بتقصيره بمقدار {count} من الأحرف
+#. text in moving downloads to another folder
+#. why a download could not be moved (after "The file could not be moved: "): MDM's own thread for moves failed; the user can try the move again
+#, machine
+	the move stopped unexpectedly, try again	توقف النقل بشكل غير متوقع، أعد المحاولة
+#. text in a download's progress window
+#. reason shown on the Rename box when the entered name is too long for the download's folder (the system's limit, counting the temporary files saved beside the file while it downloads)
+#, machine
+	The name is too long for this folder	الاسم طويل جدا بالنسبة لهذا المجلد
+#. text in errors.rs
+#. why a download failed (#2643): the server sent the file compressed for the way ({coding} is the compression's name, such as gzip, left as is) and what arrived doesn't uncompress: it was damaged or cut short on the way
+#, machine
+	the server sent the file compressed ({coding}) and it doesn't uncompress: it arrived damaged (download it again)	أرسل الخادم الملف مضغوطا ({coding}) ولا يمكن فك ضغطه: وصل تالفا (أعد تنزيله)
+#. text in a dialog box
+#. Download File Info's notice as Start Download is pressed, when the file won't fit in the folder it is saved to; {needed} the space the download needs there (the file and some room kept free) and {free} the free space there, sizes ("1.2 GB"). OK goes back to the dialog
+#, machine
+	There isn't enough free space there: {needed} needed, {free} free. Choose another folder, or use Download Later and start it once there is room.	لا توجد مساحة حرة كافية هناك: المساحة المطلوبة {needed}، والمساحة الحرة {free}. اختر مجلدا آخر، أو استخدم «التنزيل لاحقا» وابدأه عند توفر مساحة.
+#. text in errors.rs
+#. a download's error: a file-sending site's link leads to nothing any more (the transfer expired or its sender deleted it); {site} = the site's name (WeTransfer)
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+	this {site} link has expired or was deleted: ask whoever sent it for a new one	انتهت صلاحية رابط {site} هذا أو تم حذفه: اطلب رابطا جديدا ممن أرسله
+#. text in the Refresh download address window
+#. status in the Refresh download address window while listening for a link
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for a new address from the browser or clipboard...	في انتظار عنوان جديد من المستعرض أو الحافظة...
+#. text in a dialog box
+#. Preview of an unfinished download on a drive (FAT32, exFAT) where it can't be opened under its own name
+#, machine
+	{file} can't be previewed on this drive.	لا يمكن معاينة {file} على هذا القرص.
+#. text in a dialog box
+#. Preview of a download with no data on the disk yet (or already finished)
+#, machine
+	{file} isn't there: nothing of it is on the disk yet.	{file} غير موجود: لا يوجد أي شيء منه على القرص بعد.
+#. menu command in the main window
+#. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+menu	&Wayland	&Wayland
+#. menu command in the main window
+#. View → Window system: X11's windows, through XWayland in a Wayland session (names of Linux display systems, usually kept as is)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+menu	&X11 (XWayland)	&X11 (XWayland)
+#. menu command in the main window
+#. verb: plays a file that is still downloading (it then downloads in order)
+#, machine
+menu	Preview	معاينة
+#. menu command in the main window
+#, machine
+menu	The window froze inside the graphics driver with it	تجمدت النافذة داخل برنامج تشغيل الرسومات باستخدامه

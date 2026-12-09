@@ -654,7 +654,7 @@
 #. text in the Options window
 #. Site rules window: in the empty list of rules, under its title
 #, machine
-	A rule sets the connections, User-Agent, headers or proxy for one site.	ஒரு விதி ஒரு தளத்திற்கான இணைப்புகள், பயனர்-முகவர், தலைப்புகள் அல்லது ப்ராக்ஸியை அமைக்கிறது.
+	A rule sets the connections, User-Agent, headers or proxy for one site.	ஒரு விதி என்பது ஒரு தளத்திற்கான இணைப்புகள், User-Agent, தலைப்புகள் அல்லது proxy அமைப்புகளை அமைக்கும்.
 #. text in the Options window
 #. Options → Remote → aria2 RPC: the secret typed is too short or has spaces; {n} = the least number of characters
 #. {n} = a number (keep the braces as they are)
@@ -1707,7 +1707,7 @@
 #. title of the notice when Click'n'Load couldn't start
 #. window title: a web page used Click'n'Load (a link site's button that sends its links to this program)
 #, machine
-	Click'n'Load	கிளிக்'ன்'லோட்
+	Click'n'Load	Click'n'Load
 #. text in cnl.rs
 #. notice: Click'n'Load couldn't start; {error} the system's reason
 #. {error} = an error message (keep the braces as they are)
@@ -7192,7 +7192,7 @@
 #. text in requestedit.rs
 #. Site rule / a download's Connection settings: the User-Agent typed holds a control character
 #, machine
-	The User-Agent has a character a header can't hold	பயனர்-முகவரில் தலைப்பில் இருக்க முடியாத ஒரு எழுத்து உள்ளது
+	The User-Agent has a character a header can't hold	User-Agent-இல் தலைப்பு கொண்டிருக்க முடியாத எழுத்து உள்ளது
 #. text in a download's Properties window
 #, machine
 	The web page from which this file was obtained:	இந்தக் கோப்பு பெறப்பட்ட வலைப்பக்கம்:
@@ -7977,17 +7977,17 @@
 #. text in the Options window
 #, machine
 	User:	பயனர்:
-#. text in the Options window
+#. text in the Options window; text in settingsnames.rs
 #. Site rules: column title: the User-Agent the rule sends (the name a browser or program gives itself to sites)
 #, machine
-	User-Agent	பயனர் முகவர்
-#. text in the Options window
+	User-Agent	User-Agent
+#. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
 #, machine
-	User-Agent for manually added downloads:	கைமுறையாகச் சேர்க்கப்பட்ட பதிவிறக்கங்களுக்கான பயனர்-முகவர்:
-#. text in requestedit.rs
+	User-Agent for manually added downloads:	கைமுறையாகச் சேர்க்கப்பட்ட பதிவிறக்கங்களுக்கான User-Agent:
+#. text in a download's Properties window; text in requestedit.rs
 #. Site rule / a download's Connection settings: label before the User-Agent box (the name the browser or program gives itself to sites)
 #, machine
-	User-Agent:	பயனர் முகவர்:
+	User-Agent:	User-Agent:
 #. label in the Options window
 #, machine
 	UserName	பயனர் பெயர்
@@ -8325,7 +8325,7 @@
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 #, machine
-	Your default browser's User-Agent: {browser}	உங்கள் இயல்புநிலை உலாவியின் பயனர்-முகவர்: {browser}
+	Your default browser's User-Agent: {browser}	உங்கள் இயல்புநிலை உலாவியின் User-Agent: {browser}
 #. text in the settings
 #. Options → DNS: the name of a DNS the user typed in, in messages: "your DNS (DNS over TLS)"
 #, machine
@@ -9908,7 +9908,7 @@ menu	&Video downloads	வீடியோ பதிவிறக்கங்கள
 #. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&Wayland	வேலேண்ட்(&W)
+menu	&Wayland	&Wayland
 #. menu command in the main window
 #. View menu: submenu choosing the window system MDM's windows use on Linux (X11 through XWayland, or Wayland)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
@@ -9918,7 +9918,7 @@ menu	&Window system	&சாளர அமைப்பு
 #. View → Window system: X11's windows, through XWayland in a Wayland session (names of Linux display systems, usually kept as is)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&X11 (XWayland)	X11 (Xவேலேண்ட்)(&X)
+menu	&X11 (XWayland)	&X11 (XWayland)
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -10122,7 +10122,7 @@ menu	Edit queue	வரிசையைத் திருத்தவும்
 #. menu command in the main window
 #. View → Theme: a style theme's name (a white canvas, emerald fills, 6-point corners), a name: keep "Emerald" as written
 #, machine
-menu	Emerald	எமரால்டு
+menu	Emerald	Emerald
 #. menu command in the main window
 #. verb: unpack the downloaded archive (zip, 7z, rar) into its folder
 #, machine
@@ -10202,7 +10202,7 @@ menu	Metal draws with a software renderer	Metal ஆனது மென்பொ�
 #. menu command in the main window
 #. View → Theme: a style theme's name (Windows 8's flat look); keep "Metro" unless your language writes it otherwise
 #, machine
-menu	Metro	மெட்ரோ
+menu	Metro	Metro
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -10284,7 +10284,7 @@ menu	Properties	பண்புகள்
 #. menu command in the main window
 #. View → Theme: the colours of pywal (a program making colour schemes from the wallpaper), followed as they change; a name: keep "pywal" as written
 #, machine
-menu	pywal	பைவால்
+menu	pywal	pywal
 #. menu command in the main window
 #. verb: download the file again from the start
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
@@ -10698,3 +10698,417 @@ unit	{n} MB/sec	{n} MB/வி
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	{kb} wasn't installed: {error}	{kb} நிறுவப்படவில்லை: {error}
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: tick them (their links will be downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Check	&தேர்ந்தெடு
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: untick them (their links will be left out)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Uncheck	தேர்வை &நீக்கு
+#. text in netcheck.rs
+#. added to a download's error (#2545): the system itself refused MDM's connection
+#, machine
+	a firewall or security program blocks MDM	ஃபயர்வால் அல்லது பாதுகாப்பு நிரல் MDM-ஐத் தடுக்கிறது
+#. text in netcheck.rs
+#. added to a download's error (#2545): a proxy that reads secure (HTTPS) connections
+#, machine
+	a proxy may be reading HTTPS	ஒரு ப்ராக்ஸி HTTPS-ஐப் படித்துக்கொண்டிருக்கலாம்
+#. text in netcheck.rs
+#. added to a download's error (#2545): a Windows Firewall rule stops MDM's connections
+#, machine
+	a Windows Firewall rule blocks MDM	Windows Firewall விதி ஒன்று MDM-ஐத் தடுக்கிறது
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows Firewall rules ({rules}: their names) block MDM's outgoing connections
+#, machine
+	A Windows Firewall rule blocks MDM's connections ({rules}).	Windows Firewall விதி ஒன்று MDM-இன் இணைப்புகளைத் தடுக்கிறது ({rules}).
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no security program is known: {windows} = the steps for Windows' own firewall; {program} = MDM's program file
+#, machine
+	Allow MDM ({program}) in your security program's firewall (its application rules or exceptions). {windows}	உங்கள் பாதுகாப்பு நிரலின் ஃபயர்வாலில் (அதன் பயன்பாட்டு விதிகள் அல்லது விதிவிலக்குகளில்) MDM ({program})-ஐ அனுமதிக்கவும். {windows}
+#. text in netcheck.rs
+#. the network notice's steps (#2545) on Linux and macOS when the firewall isn't known; {program} = MDM's program file
+#, machine
+	Allow MDM's outgoing connections ({program}) in this computer's firewall, or ask whoever set it up.	இந்தக் கணினியின் ஃபயர்வாலில் MDM-இன் வெளிச்செல்லும் இணைப்புகளை ({program}) அனுமதிக்கவும் அல்லது அதை அமைத்தவரைக் கேட்கவும்.
+#. checkbox in helpers.rs
+#. Helpers: checkbox under "Keep MDM's helpers up to date automatically": also check and update on a connection the system marks as metered (a phone's hotspot, a capped data plan)
+#, machine
+	Also on a metered connection	அளவிடப்பட்ட இணைப்பிலும்
+#. window title in the Options window
+#. window title: Options → Remote → aria2 RPC... (aria2 is a program's name: keep it)
+#, machine
+	aria2 RPC	aria2 RPC
+#. button in the Options window
+#. Options → Remote button: opens the settings of the aria2-compatible RPC server (AriaNg, browser add-ons made for aria2)
+#. the trailing ... means it opens a window: keep it
+#, machine
+	aria2 RPC...	aria2 RPC...
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no server's name is found
+#, machine
+	Check the internet connection. A VPN, a proxy or a security program's web filter can also stop names from being found: turn it off once and try again.	இணைய இணைப்பைச் சரிபார்க்கவும். VPN, ப்ராக்ஸி அல்லது பாதுகாப்பு நிரலின் வலை வடிகட்டியும் பெயர்கள் கண்டறியப்படுவதைத் தடுக்கலாம்: அதை ஒருமுறை முடக்கிவிட்டு மீண்டும் முயற்சிக்கவும்.
+#. text in the Refresh download address window
+#. status in the Refresh download address window while checking a caught link; {host} = the server name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Checking the new address ({host})...	புதிய முகவரியைச் சரிபார்க்கிறது ({host})...
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the DNS chosen in MDM's Options that doesn't answer; Connection and DNS are names in MDM's Options
+#, machine
+	Choose the system's DNS, or another one, in Options → Connection → DNS.	விருப்பங்கள் → இணைப்பு → DNS என்பதில் கணினியின் DNS-ஐ அல்லது வேறொன்றைத் தேர்ந்தெடுக்கவும்.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for LuLu (macOS); Rules, Show..., Edit Rule, Allow are LuLu's own names
+#, machine
+	Click LuLu's icon in the menu bar → Rules → Show..., find Mister Download Manager, and edit its rule (Edit Rule) to Allow.	மெனு பட்டியில் உள்ள LuLu ஐகானைக் கிளிக் செய்யவும் → Rules → Show..., Mister Download Manager-ஐக் கண்டறிந்து, அதன் விதியை (Edit Rule) Allow என மாற்றவும்.
+#. text in a download's progress window
+#. a connection's state: connecting to one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Connecting to mirror {host}...	மிரர் {host}-உடன் இணைக்கிறது...
+#. text in the Refresh download address window
+#. error in the Refresh download address window when checking a candidate link failed; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	Could not check that address: {error}	அந்த முகவரியைச் சரிபார்க்க முடியவில்லை: {error}
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link's file size differs; {got} = the new link's size, {expected} = this download's size
+#, machine
+	Different file: size is {got}, expected {expected}.	வேறுபட்ட கோப்பு: அளவு {got}, எதிர்பார்க்கப்பட்டது {expected}.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when a VPN may be in the way; split tunneling = a VPN's setting for which programs go through it
+#, machine
+	Disconnect the VPN once and try again. If MDM connects then, let MDM through in the VPN's settings (its split tunneling or allowed apps).	VPN-ஐ ஒருமுறை துண்டித்துவிட்டு மீண்டும் முயற்சிக்கவும். பின்னர் MDM இணைந்தால், VPN அமைப்புகளில் (அதன் ஸ்பிளிட் டன்னலிங் அல்லது அனுமதிக்கப்பட்ட பயன்பாடுகளில்) MDM-ஐ அனுமதிக்கவும்.
+#. text in netcheck.rs
+#. the network notice's button (#2545): opens Windows' "Allow an app through Windows Firewall" page
+#, machine
+	Firewall settings	ஃபயர்வால் அமைப்புகள்
+#. text in a dialog box
+#. Download File Info, under the file's size: the free space in the folder it is saved to; {size} a size ("12.3 GB")
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#, machine
+	Free: {size}	காலியிடம்: {size}
+#. text in the Options window; text in settingsnames.rs
+#. General checkbox on macOS: closing the main window also hides its Dock icon; downloads continue in the menu bar
+#, machine
+	Hide the Dock icon when closing the main window	முதன்மைச் சாளரத்தை மூடும்போது Dock ஐகானை மறைக்கவும்
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Little Snitch (macOS); Network Monitor and Allow are its own names
+#, machine
+	In Little Snitch, allow Mister Download Manager: choose Allow for its connections in Network Monitor, or add a rule (+) for it with Allow.	Little Snitch-இல், Mister Download Manager-ஐ அனுமதிக்கவும்: Network Monitor-இல் அதன் இணைப்புகளுக்கு Allow என்பதைத் தேர்ந்தெடுக்கவும் அல்லது அதற்காக Allow-உடன் ஒரு விதியை (+) சேர்க்கவும்.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for OpenSnitch (Linux); {program} = MDM's program file
+#, machine
+	In OpenSnitch, allow {program}: answer Allow when it asks, or change its rule for this program to allow.	OpenSnitch-இல், {program}-ஐ அனுமதிக்கவும்: அது கேட்கும்போது Allow என்று பதிலளிக்கவும் அல்லது இந்த நிரலுக்கான அதன் விதியை allow என மாற்றவும்.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Windows' own firewall; Windows Security, Firewall & network protection, Allow an app through firewall, Change settings, Allow another app, Browse, Add, Private, Public are Windows' own names (use Windows' own translations); {program} = MDM's program file
+#, machine
+	In Windows Security, open Firewall & network protection → Allow an app through firewall → Change settings → Allow another app... → Browse, choose {program}, then Add, tick Private and Public, and OK.	Windows Security இல், Firewall & network protection → Allow an app through firewall → Change settings → Allow another app... → Browse என்பதற்குச் சென்று, {program} ஐத் தேர்ந்தெடுத்து, Add என்பதைச் சொடுக்கி, Private மற்றும் Public என்பதைத் தேர்வுசெய்து, OK என்பதைச் சொடுக்கவும்.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when an antivirus's HTTPS scanning may break MDM's secure connections; {program} = the antivirus
+#, machine
+	In {program}, add MDM ({program_file}) to the exceptions of its web or HTTPS scanning.	{program} இல், அதன் இணைய அல்லது HTTPS ஸ்கேனிங் விதிவிலக்குகளில் MDM ({program_file}) ஐச் சேர்க்கவும்.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+#, machine
+	MDM can't find servers' addresses.	MDM ஆல் சேவையகங்களின் முகவரிகளைக் கண்டறிய முடியவில்லை.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+#, machine
+	MDM gets no answer from servers while the VPN {vpn} is connected.	VPN {vpn} இணைக்கப்பட்டிருக்கும் போது சேவையகங்களிலிருந்து MDM க்கு எந்தப் பதிலும் கிடைக்கவில்லை.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer MDM, and {program} (a security program installed here) is the likely reason
+#, machine
+	MDM gets no answer from servers, and {program} may be blocking it.	சேவையகங்களிலிருந்து MDM க்கு எந்தப் பதிலும் கிடைக்கவில்லை, மேலும் {program} அதைத் தடுக்கக்கூடும்.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in MDM's Options (host:port)
+#, machine
+	MDM's connections go through the proxy {proxy} set in Options, which doesn't answer.	விருப்பங்கள் இல் அமைக்கப்பட்ட ப்ராக்ஸி {proxy} வழியாக MDM இன் இணைப்புகள் செல்கின்றன, அது பதிலளிக்கவில்லை.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+#, machine
+	MDM's connections go through the system's proxy {proxy}, which doesn't answer.	கணினியின் ப்ராக்ஸி {proxy} வழியாக MDM இன் இணைப்புகள் செல்கின்றன, அது பதிலளிக்கவில்லை.
+#. text in requestedit.rs
+#. a download's Connection settings: label above the box of its mirrors, other addresses of the same file that parts of it may come from, one a line
+#, machine
+	Mirrors, other addresses of the same file, one a line:	மாற்று முகவரிகள், ஒரே கோப்பின் பிற முகவரிகள், வரிக்கு ஒன்று:
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Mister Download Manager can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Mister Download Manager ஆல் அதன் சாளரங்களைத் திறக்க முடியவில்லை: இந்தக் கணினியில் சாளரங்களை வரைவதற்கான எந்த வழியும் செயல்படவில்லை. உங்கள் கிராபிக்ஸ் கார்டின் இயக்கியை (அதன் தயாரிப்பாளரிடமிருந்து அல்லது Windows Update இலிருந்து) நிறுவவும் அல்லது புதுப்பிக்கவும்; பின்னர் Mister Download Manager ஐ மீண்டும் தொடங்கவும்.\n\n{details}
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Mister Download Manager can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Mister Download Manager ஆல் அதன் சாளரங்களைத் திறக்க முடியவில்லை: Windows 7 இல் இதற்கு OpenGL 2.1 அல்லது அதற்குப் பிந்தைய பதிப்பு கொண்ட கிராபிக்ஸ் இயக்கி தேவை, ஆனால் இந்தக் கணினியில் எதுவும் இல்லை.\n\nMesa இன் மென்பொருள் ரெண்டரரால் (llvmpipe) இயக்கி இல்லாமலேயே அவற்றை வரைய முடியும். அதை இப்போது பதிவிறக்கவா (GitHub இல் உள்ள Mesa இன் உருவாக்கங்களிலிருந்து, {size})? Mister Download Manager பின்னர் மீண்டும் தொடங்கி அதைக் கொண்டு வரையும்.\n\nஅல்லது இல்லை என்பதைத் தேர்ந்தெடுத்து, உங்கள் கிராபிக்ஸ் கார்டின் இயக்கியை (அதன் தயாரிப்பாளரிடமிருந்து அல்லது Windows Update இலிருந்து) நிறுவி, Mister Download Manager ஐ மீண்டும் தொடங்கவும்.\n\n{details}
+#. text in lib.rs
+#. Windows 7: a message box when Mister Download Manager can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Mister Download Manager ஆல் அதன் சாளரங்களைத் திறக்க முடியவில்லை: Windows 7 இல் இதற்கு OpenGL 2.1 அல்லது அதற்குப் பிந்தைய பதிப்பு கொண்ட கிராபிக்ஸ் இயக்கி தேவை, ஆனால் இந்தக் கணினியில் எதுவும் இல்லை. உங்கள் கிராபிக்ஸ் கார்டின் இயக்கியை (அதன் தயாரிப்பாளரிடமிருந்து அல்லது Windows Update இலிருந்து) நிறுவி, பின்னர் Mister Download Manager ஐ மீண்டும் தொடங்கவும்.\n\n{details}
+#. message or event log entry in the main window
+#. event log: a link copied to the clipboard gave a download that waited for a new address its address, and it goes on from there; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#, machine
+	New address from the clipboard ({host}): going on from it	கிளிப்போர்டிலிருந்து புதிய முகவரி ({host}): அதிலிருந்து தொடர்கிறது
+#. text in netcheck.rs
+#. added to a download's error (#2545): no server name is found (no connection, or the DNS)
+#, machine
+	no server's name is found	சேவையகப் பெயர் எதுவும் கிடைக்கவில்லை
+#. text in requestedit.rs
+#. a download's Connection settings: a line of the Mirrors box isn't a web address; {address} is what was typed; keep https:// as it is
+#, machine
+	Not a web address: {address} (type each mirror whole, from https://)	இணைய முகவரி அல்ல: {address} (ஒவ்வொரு மாற்று முகவரியையும் https:// முதல் முழுமையாக உள்ளிடவும்)
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Avast; Protection, Firewall, Settings, View Firewall rules, Application rules, Apps, Blocked, Unblock are Avast's own names
+#, machine
+	Open Avast → Protection → Firewall → Settings → View Firewall rules → Application rules, and let Mister Download Manager connect. If it is listed under Firewall → Apps → Blocked, choose Unblock.	Avast → Protection → Firewall → Settings → View Firewall rules → Application rules என்பதைத் திறந்து, Mister Download Manager இணைக்க அனுமதிக்கவும். அது Firewall → Apps → Blocked என்பதன் கீழ் பட்டியலிடப்பட்டிருந்தால், Unblock என்பதைத் தேர்ந்தெடுக்கவும்.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for AVG; Menu, Settings, Basic Protection, Enhanced Firewall, View Firewall Rules, Application Rules, More, Allow new app are AVG's own names; {program} = MDM's program file
+#, machine
+	Open AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app, and choose {program}.	AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app என்பதற்குச் சென்று, {program} ஐத் தேர்ந்தெடுக்கவும்.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Bitdefender; Protection, Firewall, Settings, Rules, Add rule, Browse, Allow, Outbound, Save are Bitdefender's own names; {program} = MDM's program file
+#, machine
+	Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save.	Bitdefender → Protection → Firewall → Settings → Rules → Add rule என்பதைத் திறக்கவும்: {program} ஐ Browse செய்து, Permission ஐ Allow என்றும், direction ஐ Outbound என்றும் அமைத்து, பின்னர் Save செய்யவும்.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = MDM's program file
+#, machine
+	Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK.	ESET ஐத் திறந்து F5 (Advanced setup) ஐ அழுத்தவும் → Protections → Network access protection → Firewall → Rules → Edit → Add: Action ஐ Allow எனவும், Direction ஐ Out எனவும், Application ஐ {program} எனவும் அமைத்து, பின்னர் OK செய்யவும்.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Kaspersky; Settings, Security settings, Firewall, Application rules, Details and rules, Allow are Kaspersky's own names
+#, machine
+	Open Kaspersky → Settings → Security settings → Firewall → Application rules, find Mister Download Manager, open Details and rules, and set its network rules to Allow.	Kaspersky → Settings → Security settings → Firewall → Application rules என்பதைத் திறந்து, Mister Download Manager ஐக் கண்டறிந்து, Details and rules என்பதைத் திறந்து, அதன் பிணைய விதிகளை Allow என அமைக்கவும்.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = MDM's program file
+#, machine
+	Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Mister Download Manager full access (or Add {program}).	McAfee → Firewall → Settings → Internet Connections for Programs என்பதைத் திறந்து, Mister Download Manager க்கு முழு அணுகலை வழங்கவும் (அல்லது {program} ஐ Add செய்யவும்).
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
+#, machine
+	Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Mister Download Manager and set its access to Allow.	Norton → Security → Advanced Security → Network → Smart Firewall → Program Control என்பதைத் திறந்து, Mister Download Manager ஐத் தேர்ந்தெடுத்து, அதன் அணுகலை Allow என அமைக்கவும்.
+#. button in the Refresh download address window
+#. verb: open the download's web page in the browser
+#, machine
+	Open page	பக்கத்தைத் திறக்கவும்
+#. text in the Refresh download address window
+#. instruction in the Refresh download address window while waiting for a fresh link
+#, machine
+	Open the page you downloaded it from and click the download again, or copy the new link.	நீங்கள் பதிவிறக்கிய பக்கத்தைத் திறந்து மீண்டும் பதிவிறக்கத்தைக் கிளிக் செய்யவும் அல்லது புதிய இணைப்பை நகலெடுக்கவும்.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a security program MDM has no steps for; {name} = its name; {program} = MDM's program file
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Open {name} and allow MDM ({program}) in its firewall's application rules (or exceptions).	{name}-ஐத் திறந்து, அதன் ஃபயர்வால் பயன்பாட்டு விதிகளில் (அல்லது விதிவிலக்குகளில்) MDM ({program})-ஐ அனுமதிக்கவும்.
+#. button in the Refresh download address window
+#. verb: check the download link currently on the clipboard
+#, machine
+	Paste link	இணைப்பை ஒட்டவும்
+#. button in the Refresh download address window
+#. verb: open the download's File Properties window to enter the address by hand
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Properties...	பண்புகளைத் திறக்கவும்...
+#. text in a download's progress window
+#. a connection's state: receiving data from one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Receiving data from mirror {host}...	மிரர் {host}-இலிருந்து தரவு பெறப்படுகிறது...
+#. window title in the Refresh download address window
+#, machine
+	Refresh download address	பதிவிறக்க முகவரியைப் புதுப்பிக்கவும்
+#. text in a dialog box
+#. Certificate warning: Subject Alternative Names (SAN) on the certificate
+#, machine
+	SAN: {san}	SAN: {san}
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail through the proxy in use
+#, machine
+	Secure connections fail: the proxy in use may be reading them.	பாதுகாப்பான இணைப்புகள் தோல்வியடைகின்றன: பயன்பாட்டில் உள்ள ப்ராக்ஸி அவற்றைப் படிக்கக்கூடும்.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail; {program} = an antivirus installed here, whose web or HTTPS scanning may cause it
+#, machine
+	Secure connections fail: {program}'s HTTPS scanning may be reading them.	பாதுகாப்பான இணைப்புகள் தோல்வியடைகின்றன: {program}-இன் HTTPS ஸ்கேனிங் அவற்றைப் படிக்கக்கூடும்.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the proxy set in MDM's Options that doesn't answer
+#, machine
+	Start the proxy's program again, or change the proxy in Options → Proxy / Socks.	ப்ராக்ஸி நிரலை மீண்டும் தொடங்கவும், அல்லது விருப்பங்கள் → Proxy / Socks என்பதில் ப்ராக்ஸியை மாற்றவும்.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the system's proxy that doesn't answer; Proxy / Socks is the tab of MDM's Options, "No proxy/socks" its choice
+#, machine
+	Start the proxy's program again, or turn the proxy off in the system's settings. Or choose "No proxy/socks" in Options → Proxy / Socks.	ப்ராக்ஸி நிரலை மீண்டும் தொடங்கவும், அல்லது கணினி அமைப்புகளில் ப்ராக்ஸியை அணைக்கவும். அல்லது விருப்பங்கள் → Proxy / Socks என்பதில் "No proxy/socks" என்பதைத் தேர்வுசெய்யவும்.
+#. text in videolookup.rs
+#. fallback label in the video subtitle list when a captured track has no name or language ({n} = 1, 2…, {ext} = VTT, SRT…)
+#. {n} = a number (keep the braces as they are)
+#, machine
+	Subtitle {n} ({ext})	துணைத்தலைப்பு {n} ({ext})
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. button: replace MDM's Windows 7 copy with the regular one (the list and settings stay), then restart
+#, machine
+	Switch now	இப்போதே மாறவும்
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. Check for updates, under the line saying this copy is made for Windows 7: the offer; {version} = the regular copy's version, like 0.6.0
+#. {version} = a version number (keep the braces as they are)
+#, machine
+	Switch to the regular copy ({version})? Your list and settings stay.	வழக்கமான பதிப்பிற்கு ({version}) மாற வேண்டுமா? உங்கள் பட்டியலும் அமைப்புகளும் அப்படியே இருக்கும்.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the copied link is the expired one
+#, machine
+	That is the same address. Get a fresh link from the page.	அது அதே முகவரி. பக்கத்திலிருந்து புதிய இணைப்பைப் பெறவும்.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link leads to an HTML page
+#, machine
+	That link leads to a web page, not the file.	அந்த இணைப்பு வலைப்பக்கத்திற்கு இட்டுச் செல்கிறது, கோப்பிற்கு அல்ல.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard holds no supported download link
+#, machine
+	The clipboard does not hold a valid download link.	கிளிப்போர்டில் சரியான பதிவிறக்க இணைப்பு இல்லை.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard is empty
+#, machine
+	The clipboard holds no text.	கிளிப்போர்டில் உரை எதுவும் இல்லை.
+#. text in netcheck.rs
+#. added to a download's error (#2545): {dns} = the DNS chosen in Options (Cloudflare (DNS over HTTPS)...)
+#, machine
+	the DNS chosen in Options ({dns}) doesn't answer	விருப்பங்களில் தேர்ந்தெடுக்கப்பட்ட DNS ({dns}) பதிலளிக்கவில்லை
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {dns} = the DNS chosen in MDM's Options; the system's own DNS finds the server
+#, machine
+	The DNS chosen in Options ({dns}) doesn't answer, while the system's does.	விருப்பங்களில் தேர்ந்தெடுக்கப்பட்ட DNS ({dns}) பதிலளிக்கவில்லை, ஆனால் கணினியின் DNS பதிலளிக்கிறது.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the file on the server changed (different ETag, date, or digest)
+#, machine
+	The file at that address has changed on the server.	அந்த முகவரியில் உள்ள கோப்பு சேவையகத்தில் மாற்றப்பட்டுள்ளது.
+#. text in a dialog box
+#. why Start Download is greyed in Download File Info (and Save As is red): the name typed, with the temporary files saved beside it while it downloads, is longer than the system allows in that folder
+#, machine
+	The file name is too long for this folder: shorten it	இந்தக் கோப்புறைக்குக் கோப்பு பெயர் மிக நீளமாக உள்ளது: அதைச் சுருக்கவும்
+#. text in the Download video window
+#. why Download Now is greyed in Download video (and the File name box is red): the name, with the temporary files saved beside it while it downloads, is longer than the system allows in this folder; {count} = how many characters to remove
+#. {count} = a number (keep the braces as they are)
+#, machine
+	The file name is too long for this folder: shorten it by {count} characters	இந்தக் கோப்புறைக்குக் கோப்பு பெயர் மிக நீளமாக உள்ளது: அதை {count} எழுத்துகள் சுருக்கவும்
+#. text in moving downloads to another folder
+#. why a download could not be moved (after "The file could not be moved: "): MDM's own thread for moves failed; the user can try the move again
+#, machine
+	the move stopped unexpectedly, try again	நகர்த்துவது எதிர்பாராமல் நின்றது, மீண்டும் முயற்சிக்கவும்
+#. text in a download's progress window
+#. reason shown on the Rename box when the entered name is too long for the download's folder (the system's limit, counting the temporary files saved beside the file while it downloads)
+#, machine
+	The name is too long for this folder	இந்தக் கோப்புறைக்குப் பெயர் மிக நீளமாக உள்ளது
+#. text in netcheck.rs
+#. added to a download's error (#2545): {proxy} = the proxy's address (host:port)
+#, machine
+	the proxy {proxy} doesn't answer	ப்ராக்ஸி {proxy} பதிலளிக்கவில்லை
+#. text in netcheck.rs
+#. the network notice (#2545) once the Windows Firewall rule that blocked MDM is off
+#, machine
+	The rule is off: MDM can connect again.	விதி முடக்கப்பட்டது: MDM மீண்டும் இணைக்க முடியும்.
+#. text in netcheck.rs
+#. the network notice (#2545): the firewall rule couldn't be turned off; {reason} = why (the system's words, or the rules still on)
+#, machine
+	The rule wasn't changed ({reason}).	விதி மாற்றப்படவில்லை ({reason}).
+#. text in netcheck.rs
+#. the network notice (#2545): the user answered No to Windows' permission prompt
+#, machine
+	The rule wasn't changed: Windows' permission was not given.	விதி மாற்றப்படவில்லை: Windows அனுமதி வழங்கப்படவில்லை.
+#. text in errors.rs
+#. why a download failed (#2643): the server sent the file compressed for the way ({coding} is the compression's name, such as gzip, left as is) and what arrived doesn't uncompress: it was damaged or cut short on the way
+#, machine
+	the server sent the file compressed ({coding}) and it doesn't uncompress: it arrived damaged (download it again)	சேவையகம் கோப்பை அழுத்தப்பட்ட வடிவில் ({coding}) அனுப்பியது, ஆனால் அதை விரிக்க முடியவில்லை: கோப்பு சேதமடைந்து வந்துள்ளது (மீண்டும் பதிவிறக்கவும்)
+#. text in netcheck.rs
+#. added to a download's error (#2545): {vpn} = a VPN's network adapter (ProtonVPN, wg0...)
+#, machine
+	the VPN {vpn} may be in the way	VPN {vpn} தடையாக இருக்கலாம்
+#. text in netcheck.rs
+#. the network notice's last line (#2545): the downloads that failed can be resumed once the cause is fixed
+#, machine
+	Then resume the downloads that failed.	பிறகு தோல்வியடைந்த பதிவிறக்கங்களை மீண்டும் தொடங்கவும்.
+#. text in a dialog box
+#. Download File Info's notice as Start Download is pressed, when the file won't fit in the folder it is saved to; {needed} the space the download needs there (the file and some room kept free) and {free} the free space there, sizes ("1.2 GB"). OK goes back to the dialog
+#, machine
+	There isn't enough free space there: {needed} needed, {free} free. Choose another folder, or use Download Later and start it once there is room.	அங்குப் போதுமான காலி இடம் இல்லை: {needed} தேவை, {free} காலியாக உள்ளது. வேறொரு கோப்புறையைத் தேர்ந்தெடுக்கவும், அல்லது பின்னர் பதிவிறக்கு என்பதைப் பயன்படுத்தி, இடம் கிடைத்ததும் தொடங்கவும்.
+#. text in netcheck.rs
+#. the network notice's headline (#2545) on Linux and macOS: the system itself refused MDM's connection, as a firewall's block does
+#, machine
+	This computer refused MDM's connection: a firewall is blocking MDM.	இந்தக் கணினி MDM-இன் இணைப்பை நிராகரித்தது: ஃபயர்வால் MDM-ஐத் தடுக்கிறது.
+#. text in errors.rs
+#. a download's error: a file-sending site's link leads to nothing any more (the transfer expired or its sender deleted it); {site} = the site's name (WeTransfer)
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+	this {site} link has expired or was deleted: ask whoever sent it for a new one	இந்த {site} இணைப்பு காலாவதியாகிவிட்டது அல்லது நீக்கப்பட்டுவிட்டது: அனுப்பியவரிடம் புதிய ஒன்றைக் கேட்கவும்
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when the proxy may break MDM's secure connections
+#, machine
+	Turn the proxy off once and try again, or ask whoever runs it to let MDM through.	ப்ராக்ஸியை ஒருமுறை அணைத்துவிட்டு மீண்டும் முயற்சிக்கவும், அல்லது அதை நிர்வகிப்பவரிடம் MDM-ஐ அனுமதிக்கக் கேட்கவும்.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ufw (Linux), whose default blocks outgoing connections; the commands stay as they are
+#, machine
+	ufw blocks outgoing connections here. In a terminal: sudo ufw allow out proto tcp to any port 80,443 (or sudo ufw default allow outgoing).	ufw இங்கு வெளிச்செல்லும் இணைப்புகளைத் தடுக்கிறது. டெர்மினலில்: sudo ufw allow out proto tcp to any port 80,443 (அல்லது sudo ufw default allow outgoing).
+#. text in netcheck.rs
+#. the network notice's button (#2545): turns off the Windows Firewall rule that blocks MDM (Windows asks for permission)
+#, machine
+	Unblock	தடையை நீக்கு
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a Windows Firewall rule that blocks MDM; Unblock is the notice's button; Windows Defender Firewall → Advanced settings → Outbound Rules are Windows' own names
+#, machine
+	Unblock turns off just that rule (Windows asks for permission). Or turn it off yourself: Windows Defender Firewall → Advanced settings → Outbound Rules.	தடையை நீக்கு என்பது அந்த விதியை மட்டுமே முடக்கும் (Windows அனுமதி கேட்கும்). அல்லது நீங்களே அதை அணைக்கவும்: Windows Defender Firewall → Advanced settings → Outbound Rules.
+#. text in the Refresh download address window
+#. status in the Refresh download address window while listening for a link
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for a new address from the browser or clipboard...	உலாவி அல்லது கிளிப்போர்டில் இருந்து புதிய முகவரிக்காகக் காத்திருக்கிறது...
+#. text in netcheck.rs
+#. the network notice (#2545) while Windows asks for permission to turn off the firewall rule that blocks MDM
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for Windows' permission...	Windows-இன் அனுமதிக்காகக் காத்திருக்கிறது...
+#. message or event log entry in the main window; text in netcheck.rs
+#. the window's title (#2545): why MDM can't connect to servers, and what to do
+#, machine
+	Why MDM can't connect	MDM ஏன் இணைக்க முடியவில்லை
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows itself refused MDM's connection (error 10013), as a security program's or a firewall's block does
+#, machine
+	Windows refused MDM's connection: a security program or a firewall is blocking MDM.	Windows ஆனது MDM-இன் இணைப்பை நிராகரித்தது: ஒரு பாதுகாப்புத் திட்டம் அல்லது ஃபயர்வால் MDM-ஐத் தடுக்கிறது.
+#. text in a dialog box
+#. Preview of an unfinished download on a drive (FAT32, exFAT) where it can't be opened under its own name
+#, machine
+	{file} can't be previewed on this drive.	இந்த இயக்ககத்தில் {file} கோப்பை மாதிரிக்காட்சி பார்க்க முடியாது.
+#. text in a dialog box
+#. Preview of a download with no data on the disk yet (or already finished)
+#, machine
+	{file} isn't there: nothing of it is on the disk yet.	{file} அங்கு இல்லை: அதன் எந்தவொரு தரவும் இன்னும் வட்டில் இல்லை.
+#. text in netcheck.rs
+#. a download's error ({problem}, such as "cannot connect to the server") and its likely cause on this computer ({cause}, such as "Avast may be blocking MDM"), #2545
+#, machine
+	{problem}: {cause}	{problem}: {cause}
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program (Avast, Kaspersky...) that stops MDM's connections
+#, machine
+	{program} blocks MDM	{program} MDM-ஐத் தடுக்கிறது
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {program} = the security program (Avast Premium Security...) that stops MDM's connections; the browser still connects
+#, machine
+	{program} is blocking MDM's connections to the internet.	MDM இணையத்துடன் இணைவதை {program} தடுக்கிறது.
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program installed here (Avast, Kaspersky...) that is the likely reason
+#, machine
+	{program} may be blocking MDM	{program} MDM-ஐத் தடுக்கக்கூடும்
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = an antivirus that may read secure (HTTPS) connections
+#, machine
+	{program}'s HTTPS scanning may be in the way	{program}-இன் HTTPS ஸ்கேனிங் தடையாக இருக்கலாம்
+#. menu command in the main window
+#. verb: plays a file that is still downloading (it then downloads in order)
+#, machine
+menu	Preview	முன்னோட்டம் பார்க்கவும்
+#. menu command in the main window
+#, machine
+menu	The window froze inside the graphics driver with it	அதனுடன் கிராபிக்ஸ் இயக்கியினுள் சாளரம் உறைந்துவிட்டது

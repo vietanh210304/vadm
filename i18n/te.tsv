@@ -654,7 +654,7 @@
 #. text in the Options window
 #. Site rules window: in the empty list of rules, under its title
 #, machine
-	A rule sets the connections, User-Agent, headers or proxy for one site.	ఒక నియమం ఒక సైట్ కోసం కనెక్షన్‌లు, యూజర్-ఏజెంట్, హెడర్‌లు లేదా ప్రాక్సీని సెట్ చేస్తుంది.
+	A rule sets the connections, User-Agent, headers or proxy for one site.	ఒక నియమం ఒక సైట్‌కు సంబంధించిన కనెక్షన్‌లు, User-Agent, హెడర్‌లు లేదా ప్రాక్సీని సెట్ చేస్తుంది.
 #. text in the Options window
 #. Options → Remote → aria2 RPC: the secret typed is too short or has spaces; {n} = the least number of characters
 #. {n} = a number (keep the braces as they are)
@@ -1707,7 +1707,7 @@
 #. title of the notice when Click'n'Load couldn't start
 #. window title: a web page used Click'n'Load (a link site's button that sends its links to this program)
 #, machine
-	Click'n'Load	క్లిక్'న్'లోడ్
+	Click'n'Load	Click'n'Load
 #. text in cnl.rs
 #. notice: Click'n'Load couldn't start; {error} the system's reason
 #. {error} = an error message (keep the braces as they are)
@@ -7192,7 +7192,7 @@
 #. text in requestedit.rs
 #. Site rule / a download's Connection settings: the User-Agent typed holds a control character
 #, machine
-	The User-Agent has a character a header can't hold	యూజర్-ఏజెంట్‌లో హెడర్ కలిగి ఉండలేని అక్షరం ఉంది
+	The User-Agent has a character a header can't hold	User-Agentలో హెడర్‌లో ఉండలేని అక్షరం ఉంది
 #. text in a download's Properties window
 #, machine
 	The web page from which this file was obtained:	ఈ ఫైల్ పొందిన వెబ్ పేజీ:
@@ -7977,17 +7977,17 @@
 #. text in the Options window
 #, machine
 	User:	వినియోగదారు:
-#. text in the Options window
+#. text in the Options window; text in settingsnames.rs
 #. Site rules: column title: the User-Agent the rule sends (the name a browser or program gives itself to sites)
 #, machine
-	User-Agent	యూజర్-ఏజెంట్
-#. text in the Options window
+	User-Agent	User-Agent
+#. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
 #, machine
-	User-Agent for manually added downloads:	మాన్యువల్‌గా జోడించిన డౌన్‌లోడ్‌ల కోసం యూజర్-ఏజెంట్:
-#. text in requestedit.rs
+	User-Agent for manually added downloads:	మాన్యువల్‌గా జోడించిన డౌన్‌లోడ్‌ల కోసం User-Agent:
+#. text in a download's Properties window; text in requestedit.rs
 #. Site rule / a download's Connection settings: label before the User-Agent box (the name the browser or program gives itself to sites)
 #, machine
-	User-Agent:	యూజర్-ఏజెంట్:
+	User-Agent:	User-Agent:
 #. label in the Options window
 #, machine
 	UserName	వినియోగదారు పేరు
@@ -9908,7 +9908,7 @@ menu	&Video downloads	&వీడియో డౌన్‌లోడ్‌లు
 #. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
-menu	&Wayland	&వేల్యాండ్
+menu	&Wayland	&Wayland
 #. menu command in the main window
 #. View menu: submenu choosing the window system MDM's windows use on Linux (X11 through XWayland, or Wayland)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
@@ -10117,7 +10117,7 @@ menu	Edit queue	క్యూను సవరించండి
 #. menu command in the main window
 #. View → Theme: a style theme's name (a white canvas, emerald fills, 6-point corners), a name: keep "Emerald" as written
 #, machine
-menu	Emerald	ఎమరాల్డ్
+menu	Emerald	Emerald
 #. menu command in the main window
 #. verb: unpack the downloaded archive (zip, 7z, rar) into its folder
 #, machine
@@ -10161,7 +10161,7 @@ menu	High contrast	అధిక కాంట్రాస్ట్
 #. menu command in the main window
 #. View → Window system: a greyed note; MDM's windows are Wayland's now
 #, machine
-menu	In use: Wayland	ఉపయోగంలో ఉంది: వేల్యాండ్
+menu	In use: Wayland	ఉపయోగంలో ఉంది: Wayland
 #. menu command in the main window
 #. View → Window system: a greyed note; MDM's windows are X11's (through XWayland) now
 #, machine
@@ -10197,7 +10197,7 @@ menu	Metal draws with a software renderer	Metal సాఫ్ట్‌వేర�
 #. menu command in the main window
 #. View → Theme: a style theme's name (Windows 8's flat look); keep "Metro" unless your language writes it otherwise
 #, machine
-menu	Metro	మెట్రో
+menu	Metro	Metro
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #, machine
@@ -10279,7 +10279,7 @@ menu	Properties	గుణాలు
 #. menu command in the main window
 #. View → Theme: the colours of pywal (a program making colour schemes from the wallpaper), followed as they change; a name: keep "pywal" as written
 #, machine
-menu	pywal	పైవాల్
+menu	pywal	pywal
 #. menu command in the main window
 #. verb: download the file again from the start
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
@@ -10693,3 +10693,422 @@ unit	{n} MB/sec	{n} MB/సెకను
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	{kb} wasn't installed: {error}	{kb} ఇన్‌స్టాల్ చేయబడలేదు: {error}
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: tick them (their links will be downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Check	&ఎంచుకోండి
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: untick them (their links will be left out)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Uncheck	ఎంపికను తీసి&వేయండి
+#. text in netcheck.rs
+#. added to a download's error (#2545): the system itself refused MDM's connection
+#, machine
+	a firewall or security program blocks MDM	ఫైర్‌వాల్ లేదా భద్రతా ప్రోగ్రామ్ MDMను నిరోధిస్తోంది
+#. text in netcheck.rs
+#. added to a download's error (#2545): a proxy that reads secure (HTTPS) connections
+#, machine
+	a proxy may be reading HTTPS	ప్రాక్సీ HTTPSను చదువుతుండవచ్చు
+#. text in netcheck.rs
+#. added to a download's error (#2545): a Windows Firewall rule stops MDM's connections
+#, machine
+	a Windows Firewall rule blocks MDM	Windows ఫైర్‌వాల్ నియమం MDMను నిరోధిస్తోంది
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows Firewall rules ({rules}: their names) block MDM's outgoing connections
+#, machine
+	A Windows Firewall rule blocks MDM's connections ({rules}).	Windows ఫైర్‌వాల్ నియమం MDM కనెక్షన్‌లను నిరోధిస్తోంది ({rules}).
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no security program is known: {windows} = the steps for Windows' own firewall; {program} = MDM's program file
+#, machine
+	Allow MDM ({program}) in your security program's firewall (its application rules or exceptions). {windows}	మీ భద్రతా ప్రోగ్రామ్ ఫైర్‌వాల్‌లో (దాని అప్లికేషన్ నియమాలు లేదా మినహాయింపులలో) MDM ({program})ను అనుమతించండి. {windows}
+#. text in netcheck.rs
+#. the network notice's steps (#2545) on Linux and macOS when the firewall isn't known; {program} = MDM's program file
+#, machine
+	Allow MDM's outgoing connections ({program}) in this computer's firewall, or ask whoever set it up.	ఈ కంప్యూటర్ ఫైర్‌వాల్‌లో MDM అవుట్‌గోయింగ్ కనెక్షన్‌లను ({program}) అనుమతించండి, లేదా దాన్ని సెటప్ చేసిన వారిని అడగండి.
+#. checkbox in helpers.rs
+#. Helpers: checkbox under "Keep MDM's helpers up to date automatically": also check and update on a connection the system marks as metered (a phone's hotspot, a capped data plan)
+#, machine
+	Also on a metered connection	మీటర్డ్ కనెక్షన్‌లో కూడా
+#. window title in the Options window
+#. window title: Options → Remote → aria2 RPC... (aria2 is a program's name: keep it)
+#, machine
+	aria2 RPC	aria2 RPC
+#. button in the Options window
+#. Options → Remote button: opens the settings of the aria2-compatible RPC server (AriaNg, browser add-ons made for aria2)
+#. the trailing ... means it opens a window: keep it
+#, machine
+	aria2 RPC...	aria2 RPC...
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no server's name is found
+#, machine
+	Check the internet connection. A VPN, a proxy or a security program's web filter can also stop names from being found: turn it off once and try again.	ఇంటర్నెట్ కనెక్షన్‌ను తనిఖీ చేయండి. VPN, ప్రాక్సీ లేదా భద్రతా ప్రోగ్రామ్ వెబ్ ఫిల్టర్ కూడా పేర్లు కనుగొనబడకుండా ఆపవచ్చు: దాన్ని ఒకసారి ఆఫ్ చేసి, మళ్లీ ప్రయత్నించండి.
+#. text in the Refresh download address window
+#. status in the Refresh download address window while checking a caught link; {host} = the server name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Checking the new address ({host})...	కొత్త చిరునామాను తనిఖీ చేస్తోంది ({host})...
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the DNS chosen in MDM's Options that doesn't answer; Connection and DNS are names in MDM's Options
+#, machine
+	Choose the system's DNS, or another one, in Options → Connection → DNS.	ఎంపికలు → కనెక్షన్ → DNSలో సిస్టమ్ DNSను లేదా మరొకదాన్ని ఎంచుకోండి.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for LuLu (macOS); Rules, Show..., Edit Rule, Allow are LuLu's own names
+#, machine
+	Click LuLu's icon in the menu bar → Rules → Show..., find Mister Download Manager, and edit its rule (Edit Rule) to Allow.	మెనూ బార్‌లోని LuLu చిహ్నాన్ని క్లిక్ చేయండి → Rules → Show..., Mister Download Managerను కనుగొని, దాని నియమాన్ని (Edit Rule) Allowకి సవరించండి.
+#. text in a download's progress window
+#. a connection's state: connecting to one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Connecting to mirror {host}...	మిర్రర్ {host}కు కనెక్ట్ అవుతోంది...
+#. text in the Refresh download address window
+#. error in the Refresh download address window when checking a candidate link failed; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	Could not check that address: {error}	ఆ చిరునామాను తనిఖీ చేయడం సాధ్యం కాలేదు: {error}
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link's file size differs; {got} = the new link's size, {expected} = this download's size
+#, machine
+	Different file: size is {got}, expected {expected}.	వేరే ఫైల్: పరిమాణం {got}, ఆశించిన పరిమాణం {expected}.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when a VPN may be in the way; split tunneling = a VPN's setting for which programs go through it
+#, machine
+	Disconnect the VPN once and try again. If MDM connects then, let MDM through in the VPN's settings (its split tunneling or allowed apps).	VPNను ఒకసారి డిస్‌కనెక్ట్ చేసి, మళ్లీ ప్రయత్నించండి. అప్పుడు MDM కనెక్ట్ అయితే, VPN సెట్టింగ్‌లలో (దాని స్ప్లిట్ టన్నెలింగ్ లేదా అనుమతించబడిన యాప్‌లలో) MDMను అనుమతించండి.
+#. text in netcheck.rs
+#. the network notice's button (#2545): opens Windows' "Allow an app through Windows Firewall" page
+#, machine
+	Firewall settings	ఫైర్‌వాల్ సెట్టింగ్‌లు
+#. text in a dialog box
+#. Download File Info, under the file's size: the free space in the folder it is saved to; {size} a size ("12.3 GB")
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#, machine
+	Free: {size}	ఖాళీ స్థలం: {size}
+#. text in the Options window; text in settingsnames.rs
+#. General checkbox on macOS: closing the main window also hides its Dock icon; downloads continue in the menu bar
+#, machine
+	Hide the Dock icon when closing the main window	ప్రధాన విండోను మూసివేసేటప్పుడు డాక్ చిహ్నాన్ని దాచండి
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Little Snitch (macOS); Network Monitor and Allow are its own names
+#, machine
+	In Little Snitch, allow Mister Download Manager: choose Allow for its connections in Network Monitor, or add a rule (+) for it with Allow.	Little Snitchలో, Mister Download Managerను అనుమతించండి: Network Monitorలో దాని కనెక్షన్‌ల కోసం Allowను ఎంచుకోండి, లేదా Allowతో దాని కోసం ఒక నియమాన్ని (+) జోడించండి.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for OpenSnitch (Linux); {program} = MDM's program file
+#, machine
+	In OpenSnitch, allow {program}: answer Allow when it asks, or change its rule for this program to allow.	OpenSnitchలో {program}ను అనుమతించండి: అడిగినప్పుడు Allow అని సమాధానం ఇవ్వండి లేదా ఈ ప్రోగ్రామ్ కోసం నియమాన్ని అనుమతించేలా మార్చండి.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Windows' own firewall; Windows Security, Firewall & network protection, Allow an app through firewall, Change settings, Allow another app, Browse, Add, Private, Public are Windows' own names (use Windows' own translations); {program} = MDM's program file
+#, machine
+	In Windows Security, open Firewall & network protection → Allow an app through firewall → Change settings → Allow another app... → Browse, choose {program}, then Add, tick Private and Public, and OK.	Windows Securityలో, Firewall & network protection → Allow an app through firewall → Change settings → Allow another app... తెరిచి → Browse క్లిక్ చేసి, {program}ను ఎంచుకుని, తర్వాత Add క్లిక్ చేసి, Private మరియు Publicలను ఎంచుకుని, OK క్లిక్ చేయండి.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when an antivirus's HTTPS scanning may break MDM's secure connections; {program} = the antivirus
+#, machine
+	In {program}, add MDM ({program_file}) to the exceptions of its web or HTTPS scanning.	{program}లో, దాని వెబ్ లేదా HTTPS స్కానింగ్ మినహాయింపులకు MDM ({program_file})ని జోడించండి.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+#, machine
+	MDM can't find servers' addresses.	MDM సర్వర్‌ల చిరునామాలను కనుగొనలేకపోతోంది.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+#, machine
+	MDM gets no answer from servers while the VPN {vpn} is connected.	VPN {vpn} కనెక్ట్ అయి ఉన్నప్పుడు MDMకు సర్వర్‌ల నుండి సమాధానం అందడం లేదు.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer MDM, and {program} (a security program installed here) is the likely reason
+#, machine
+	MDM gets no answer from servers, and {program} may be blocking it.	MDMకు సర్వర్‌ల నుండి సమాధానం అందడం లేదు, మరియు {program} దాన్ని బ్లాక్ చేస్తూ ఉండవచ్చు.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in MDM's Options (host:port)
+#, machine
+	MDM's connections go through the proxy {proxy} set in Options, which doesn't answer.	MDM కనెక్షన్‌లు ఎంపికలలో సెట్ చేసిన ప్రాక్సీ {proxy} ద్వారా వెళ్తున్నాయి, అది ప్రతిస్పందించడం లేదు.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+#, machine
+	MDM's connections go through the system's proxy {proxy}, which doesn't answer.	MDM కనెక్షన్‌లు సిస్టమ్ ప్రాక్సీ {proxy} ద్వారా వెళ్తున్నాయి, అది ప్రతిస్పందించడం లేదు.
+#. text in requestedit.rs
+#. a download's Connection settings: label above the box of its mirrors, other addresses of the same file that parts of it may come from, one a line
+#, machine
+	Mirrors, other addresses of the same file, one a line:	మిర్రర్‌లు, ఒకే ఫైల్ యొక్క ఇతర చిరునామాలు, పంక్తికి ఒకటి:
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Mister Download Manager can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Mister Download Manager దాని విండోలను తెరవలేకపోతోంది: ఇది ప్రదర్శించే పద్ధతులేవీ ఈ కంప్యూటర్‌లో పని చేయలేదు. మీ గ్రాఫిక్స్ కార్డ్ డ్రైవర్‌ను ఇన్‌స్టాల్ చేయండి లేదా నవీకరించండి (దాని తయారీదారు నుండి లేదా Windows Update నుండి), ఆపై Mister Download Managerని మళ్ళీ ప్రారంభించండి.\n\n{details}
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Mister Download Manager can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Mister Download Manager దాని విండోలను తెరవలేకపోతోంది: Windows 7లో దీనికి OpenGL 2.1 లేదా తర్వాతి వెర్షన్ కలిగిన గ్రాఫిక్స్ డ్రైవర్ అవసరం, మరియు ఈ కంప్యూటర్‌లో అది లేదు.\n\nMesa యొక్క సాఫ్ట్‌వేర్ రెండరర్ (llvmpipe) అది లేకుండానే వీటిని ప్రదర్శించగలదు. దాన్ని ఇప్పుడే డౌన్‌లోడ్ చేయాలా ({size}, GitHubలోని Mesa బిల్డ్‌ల నుండి)? ఆ తర్వాత Mister Download Manager మళ్ళీ ప్రారంభమై దానితో ప్రదర్శిస్తుంది.\n\nలేదా కాదు ఎంచుకుని, మీ గ్రాఫిక్స్ కార్డ్ డ్రైవర్‌ను ఇన్‌స్టాల్ చేసి (దాని తయారీదారు నుండి లేదా Windows Update నుండి), Mister Download Managerని మళ్ళీ ప్రారంభించండి.\n\n{details}
+#. text in lib.rs
+#. Windows 7: a message box when Mister Download Manager can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Mister Download Manager దాని విండోలను తెరవలేకపోతోంది: Windows 7లో దీనికి OpenGL 2.1 లేదా తర్వాతి వెర్షన్ కలిగిన గ్రాఫిక్స్ డ్రైవర్ అవసరం, మరియు ఈ కంప్యూటర్‌లో అది లేదు. మీ గ్రాఫిక్స్ కార్డ్ డ్రైవర్‌ను ఇన్‌స్టాల్ చేసి (దాని తయారీదారు నుండి లేదా Windows Update నుండి), ఆపై Mister Download Managerని మళ్ళీ ప్రారంభించండి.\n\n{details}
+#. message or event log entry in the main window
+#. event log: a link copied to the clipboard gave a download that waited for a new address its address, and it goes on from there; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#, machine
+	New address from the clipboard ({host}): going on from it	క్లిప్‌బోర్డ్ నుండి కొత్త చిరునామా వచ్చింది ({host}): దాని నుండి కొనసాగుతోంది
+#. text in netcheck.rs
+#. added to a download's error (#2545): no server name is found (no connection, or the DNS)
+#, machine
+	no server's name is found	సర్వర్ పేరు కనుగొనబడలేదు
+#. text in requestedit.rs
+#. a download's Connection settings: a line of the Mirrors box isn't a web address; {address} is what was typed; keep https:// as it is
+#, machine
+	Not a web address: {address} (type each mirror whole, from https://)	వెబ్ చిరునామా కాదు: {address} (ప్రతి మిర్రర్‌ను పూర్తిగా https://తో టైప్ చేయండి)
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Avast; Protection, Firewall, Settings, View Firewall rules, Application rules, Apps, Blocked, Unblock are Avast's own names
+#, machine
+	Open Avast → Protection → Firewall → Settings → View Firewall rules → Application rules, and let Mister Download Manager connect. If it is listed under Firewall → Apps → Blocked, choose Unblock.	Avast తెరిచి → Protection → Firewall → Settings → View Firewall rules → Application rulesకి వెళ్లి, Mister Download Managerని కనెక్ట్ కావడానికి అనుమతించండి. ఇది Firewall → Apps → Blocked కింద జాబితా చేయబడి ఉంటే, Unblockని ఎంచుకోండి.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for AVG; Menu, Settings, Basic Protection, Enhanced Firewall, View Firewall Rules, Application Rules, More, Allow new app are AVG's own names; {program} = MDM's program file
+#, machine
+	Open AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app, and choose {program}.	AVG తెరిచి → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new appకి వెళ్లి, {program}ని ఎంచుకోండి.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Bitdefender; Protection, Firewall, Settings, Rules, Add rule, Browse, Allow, Outbound, Save are Bitdefender's own names; {program} = MDM's program file
+#, machine
+	Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save.	Bitdefender తెరిచి → Protection → Firewall → Settings → Rules → Add ruleకి వెళ్లండి: {program}కి Browse చేసి, Permission Allowగా, Direction Outboundగా ఉంచి, తర్వాత Save క్లిక్ చేయండి.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = MDM's program file
+#, machine
+	Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK.	ESET తెరిచి F5 (Advanced setup) నొక్కండి → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}గా సెట్ చేసి, ఆపై OK క్లిక్ చేయండి.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Kaspersky; Settings, Security settings, Firewall, Application rules, Details and rules, Allow are Kaspersky's own names
+#, machine
+	Open Kaspersky → Settings → Security settings → Firewall → Application rules, find Mister Download Manager, open Details and rules, and set its network rules to Allow.	Kaspersky తెరిచి → Settings → Security settings → Firewall → Application rulesకి వెళ్లి, Mister Download Managerని కనుగొని, Details and rules తెరిచి, దాని నెట్‌వర్క్ నియమాలను Allowకి సెట్ చేయండి.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = MDM's program file
+#, machine
+	Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Mister Download Manager full access (or Add {program}).	McAfee తెరిచి → Firewall → Settings → Internet Connections for Programsకి వెళ్లి, Mister Download Managerకి పూర్తి యాక్సెస్‌ను ఇవ్వండి (లేదా {program}ని Add చేయండి).
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
+#, machine
+	Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Mister Download Manager and set its access to Allow.	Norton తెరిచి → Security → Advanced Security → Network → Smart Firewall → Program Controlకి వెళ్లి, Mister Download Managerని ఎంచుకుని, దాని యాక్సెస్‌ను Allowకి సెట్ చేయండి.
+#. button in the Refresh download address window
+#. verb: open the download's web page in the browser
+#, machine
+	Open page	పేజీని తెరువు
+#. text in the Refresh download address window
+#. instruction in the Refresh download address window while waiting for a fresh link
+#, machine
+	Open the page you downloaded it from and click the download again, or copy the new link.	మీరు దేని నుండి డౌన్‌లోడ్ చేశారో ఆ పేజీని తెరిచి, మళ్ళీ డౌన్‌లోడ్‌పై క్లిక్ చేయండి లేదా కొత్త లింక్‌ను కాపీ చేయండి.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a security program MDM has no steps for; {name} = its name; {program} = MDM's program file
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Open {name} and allow MDM ({program}) in its firewall's application rules (or exceptions).	{name}ని తెరిచి, దాని ఫైర్‌వాల్ అప్లికేషన్ నియమాలలో (లేదా మినహాయింపులలో) MDM ({program})ని అనుమతించండి.
+#. button in the Refresh download address window
+#. verb: check the download link currently on the clipboard
+#, machine
+	Paste link	లింక్‌ను అతికించండి
+#. button in the Refresh download address window
+#. verb: open the download's File Properties window to enter the address by hand
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Properties...	లక్షణాలు...
+#. text in a download's progress window
+#. a connection's state: receiving data from one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Receiving data from mirror {host}...	{host} మిర్రర్ నుండి డేటాను స్వీకరిస్తోంది...
+#. window title in the Refresh download address window
+#, machine
+	Refresh download address	డౌన్‌లోడ్ చిరునామాను రిఫ్రెష్ చేయండి
+#. text in a dialog box
+#. Certificate warning: Subject Alternative Names (SAN) on the certificate
+#, machine
+	SAN: {san}	SAN: {san}
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail through the proxy in use
+#, machine
+	Secure connections fail: the proxy in use may be reading them.	సురక్షిత కనెక్షన్‌లు విఫలమవుతున్నాయి: ఉపయోగంలో ఉన్న ప్రాక్సీ వాటిని చదువుతూ ఉండవచ్చు.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail; {program} = an antivirus installed here, whose web or HTTPS scanning may cause it
+#, machine
+	Secure connections fail: {program}'s HTTPS scanning may be reading them.	సురక్షిత కనెక్షన్‌లు విఫలమవుతున్నాయి: {program} యొక్క HTTPS స్కానింగ్ వాటిని చదువుతూ ఉండవచ్చు.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the proxy set in MDM's Options that doesn't answer
+#, machine
+	Start the proxy's program again, or change the proxy in Options → Proxy / Socks.	ప్రాక్సీ ప్రోగ్రామ్‌ను మళ్లీ ప్రారంభించండి లేదా ఎంపికలు → Proxy / Socksలో ప్రాక్సీని మార్చండి.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the system's proxy that doesn't answer; Proxy / Socks is the tab of MDM's Options, "No proxy/socks" its choice
+#, machine
+	Start the proxy's program again, or turn the proxy off in the system's settings. Or choose "No proxy/socks" in Options → Proxy / Socks.	ప్రాక్సీ ప్రోగ్రామ్‌ను మళ్లీ ప్రారంభించండి లేదా సిస్టమ్ సెట్టింగ్‌లలో ప్రాక్సీని ఆఫ్ చేయండి. లేదా ఎంపికలు → Proxy / Socksలో "No proxy/socks" ఎంచుకోండి.
+#. text in videolookup.rs
+#. fallback label in the video subtitle list when a captured track has no name or language ({n} = 1, 2…, {ext} = VTT, SRT…)
+#. {n} = a number (keep the braces as they are)
+#, machine
+	Subtitle {n} ({ext})	ఉపశీర్షిక {n} ({ext})
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. button: replace MDM's Windows 7 copy with the regular one (the list and settings stay), then restart
+#, machine
+	Switch now	ఇప్పుడే మార్చండి
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. Check for updates, under the line saying this copy is made for Windows 7: the offer; {version} = the regular copy's version, like 0.6.0
+#. {version} = a version number (keep the braces as they are)
+#, machine
+	Switch to the regular copy ({version})? Your list and settings stay.	సాధారణ కాపీకి ({version}) మారాలా? మీ జాబితా మరియు సెట్టింగ్‌లు అలాగే ఉంటాయి.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the copied link is the expired one
+#, machine
+	That is the same address. Get a fresh link from the page.	అది అదే చిరునామా. పేజీ నుండి తాజా లింక్‌ను పొందండి.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link leads to an HTML page
+#, machine
+	That link leads to a web page, not the file.	ఆ లింక్ వెబ్ పేజీకి దారితీస్తుంది, ఫైల్‌కు కాదు.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard holds no supported download link
+#, machine
+	The clipboard does not hold a valid download link.	క్లిప్‌బోర్డ్‌లో చెల్లుబాటు అయ్యే డౌన్‌లోడ్ లింక్ లేదు.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard is empty
+#, machine
+	The clipboard holds no text.	క్లిప్‌బోర్డ్‌లో వచనం ఏదీ లేదు.
+#. text in netcheck.rs
+#. added to a download's error (#2545): {dns} = the DNS chosen in Options (Cloudflare (DNS over HTTPS)...)
+#, machine
+	the DNS chosen in Options ({dns}) doesn't answer	ఎంపికలలో ఎంచుకున్న DNS ({dns}) స్పందించడం లేదు
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {dns} = the DNS chosen in MDM's Options; the system's own DNS finds the server
+#, machine
+	The DNS chosen in Options ({dns}) doesn't answer, while the system's does.	ఎంపికలలో ఎంచుకున్న DNS ({dns}) స్పందించడం లేదు, అయితే సిస్టమ్ DNS స్పందిస్తోంది.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the file on the server changed (different ETag, date, or digest)
+#, machine
+	The file at that address has changed on the server.	ఆ చిరునామా వద్ద ఉన్న ఫైల్ సర్వర్‌లో మారింది.
+#. text in a dialog box
+#. why Start Download is greyed in Download File Info (and Save As is red): the name typed, with the temporary files saved beside it while it downloads, is longer than the system allows in that folder
+#, machine
+	The file name is too long for this folder: shorten it	ఈ ఫోల్డర్ కోసం ఫైల్ పేరు చాలా పొడవుగా ఉంది: దాన్ని తగ్గించండి
+#. text in the Download video window
+#. why Download Now is greyed in Download video (and the File name box is red): the name, with the temporary files saved beside it while it downloads, is longer than the system allows in this folder; {count} = how many characters to remove
+#. {count} = a number (keep the braces as they are)
+#, machine
+	The file name is too long for this folder: shorten it by {count} characters	ఈ ఫోల్డర్ కోసం ఫైల్ పేరు చాలా పొడవుగా ఉంది: దాన్ని {count} అక్షరాలు తగ్గించండి
+#. text in moving downloads to another folder
+#. why a download could not be moved (after "The file could not be moved: "): MDM's own thread for moves failed; the user can try the move again
+#, machine
+	the move stopped unexpectedly, try again	తరలింపు ఊహించని విధంగా ఆగింది, మళ్లీ ప్రయత్నించండి
+#. text in a download's progress window
+#. reason shown on the Rename box when the entered name is too long for the download's folder (the system's limit, counting the temporary files saved beside the file while it downloads)
+#, machine
+	The name is too long for this folder	ఈ ఫోల్డర్ కోసం పేరు చాలా పొడవుగా ఉంది
+#. text in netcheck.rs
+#. added to a download's error (#2545): {proxy} = the proxy's address (host:port)
+#, machine
+	the proxy {proxy} doesn't answer	ప్రాక్సీ {proxy} స్పందించడం లేదు
+#. text in netcheck.rs
+#. the network notice (#2545) once the Windows Firewall rule that blocked MDM is off
+#, machine
+	The rule is off: MDM can connect again.	నియమం ఆఫ్ చేయబడింది: MDM మళ్లీ కనెక్ట్ కాగలదు.
+#. text in netcheck.rs
+#. the network notice (#2545): the firewall rule couldn't be turned off; {reason} = why (the system's words, or the rules still on)
+#, machine
+	The rule wasn't changed ({reason}).	నియమం మార్చబడలేదు ({reason}).
+#. text in netcheck.rs
+#. the network notice (#2545): the user answered No to Windows' permission prompt
+#, machine
+	The rule wasn't changed: Windows' permission was not given.	నియమం మార్చబడలేదు: Windows అనుమతి ఇవ్వబడలేదు.
+#. text in errors.rs
+#. why a download failed (#2643): the server sent the file compressed for the way ({coding} is the compression's name, such as gzip, left as is) and what arrived doesn't uncompress: it was damaged or cut short on the way
+#, machine
+	the server sent the file compressed ({coding}) and it doesn't uncompress: it arrived damaged (download it again)	సర్వర్ ఫైల్‌ను కుదించి ({coding}) పంపింది మరియు అది అన్‌కంప్రెస్ కావడం లేదు: అది దెబ్బతిని వచ్చింది (దాన్ని మళ్లీ డౌన్‌లోడ్ చేయండి)
+#. text in netcheck.rs
+#. added to a download's error (#2545): {vpn} = a VPN's network adapter (ProtonVPN, wg0...)
+#, machine
+	the VPN {vpn} may be in the way	VPN {vpn} అడ్డుపడుతూ ఉండవచ్చు
+#. text in netcheck.rs
+#. the network notice's last line (#2545): the downloads that failed can be resumed once the cause is fixed
+#, machine
+	Then resume the downloads that failed.	ఆ తర్వాత విఫలమైన డౌన్‌లోడ్‌లను పునఃప్రారంభించండి.
+#. text in a dialog box
+#. Download File Info's notice as Start Download is pressed, when the file won't fit in the folder it is saved to; {needed} the space the download needs there (the file and some room kept free) and {free} the free space there, sizes ("1.2 GB"). OK goes back to the dialog
+#, machine
+	There isn't enough free space there: {needed} needed, {free} free. Choose another folder, or use Download Later and start it once there is room.	అక్కడ తగినంత ఖాళీ స్థలం లేదు: {needed} అవసరం, {free} ఖాళీగా ఉంది. మరొక ఫోల్డర్‌ను ఎంచుకోండి, లేదా తర్వాత డౌన్‌లోడ్ చేయి ఉపయోగించి స్థలం ఉన్నప్పుడు దాన్ని ప్రారంభించండి.
+#. text in netcheck.rs
+#. the network notice's headline (#2545) on Linux and macOS: the system itself refused MDM's connection, as a firewall's block does
+#, machine
+	This computer refused MDM's connection: a firewall is blocking MDM.	ఈ కంప్యూటర్ MDM కనెక్షన్‌ను తిరస్కరించింది: ఫైర్‌వాల్ MDMని నిరోధిస్తోంది.
+#. text in errors.rs
+#. a download's error: a file-sending site's link leads to nothing any more (the transfer expired or its sender deleted it); {site} = the site's name (WeTransfer)
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+	this {site} link has expired or was deleted: ask whoever sent it for a new one	ఈ {site} లింక్ గడువు ముగిసింది లేదా తొలగించబడింది: పంపిన వారిని కొత్తది అడగండి
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when the proxy may break MDM's secure connections
+#, machine
+	Turn the proxy off once and try again, or ask whoever runs it to let MDM through.	ఒకసారి ప్రాక్సీని ఆఫ్ చేసి మళ్లీ ప్రయత్నించండి, లేదా MDMను అనుమతించమని దాన్ని నడుపుతున్న వారిని అడగండి.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ufw (Linux), whose default blocks outgoing connections; the commands stay as they are
+#, machine
+	ufw blocks outgoing connections here. In a terminal: sudo ufw allow out proto tcp to any port 80,443 (or sudo ufw default allow outgoing).	ఇక్కడ అవుట్‌గోయింగ్ కనెక్షన్‌లను ufw బ్లాక్ చేస్తుంది. టెర్మినల్‌లో: sudo ufw allow out proto tcp to any port 80,443 (లేదా sudo ufw default allow outgoing).
+#. text in netcheck.rs
+#. the network notice's button (#2545): turns off the Windows Firewall rule that blocks MDM (Windows asks for permission)
+#, machine
+	Unblock	నిరోధాన్ని తీసివేయండి
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a Windows Firewall rule that blocks MDM; Unblock is the notice's button; Windows Defender Firewall → Advanced settings → Outbound Rules are Windows' own names
+#, machine
+	Unblock turns off just that rule (Windows asks for permission). Or turn it off yourself: Windows Defender Firewall → Advanced settings → Outbound Rules.	నిరోధాన్ని తీసివేయడం ఆ నియమాన్ని మాత్రమే ఆఫ్ చేస్తుంది (Windows అనుమతి అడుగుతుంది). లేదా మీరే దాన్ని ఆఫ్ చేయండి: Windows Defender Firewall → Advanced settings → Outbound Rules.
+#. text in the Refresh download address window
+#. status in the Refresh download address window while listening for a link
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for a new address from the browser or clipboard...	బ్రౌజర్ లేదా క్లిప్‌బోర్డ్ నుండి కొత్త చిరునామా కోసం వేచి చూస్తోంది...
+#. text in netcheck.rs
+#. the network notice (#2545) while Windows asks for permission to turn off the firewall rule that blocks MDM
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for Windows' permission...	Windows అనుమతి కోసం వేచి చూస్తోంది...
+#. message or event log entry in the main window; text in netcheck.rs
+#. the window's title (#2545): why MDM can't connect to servers, and what to do
+#, machine
+	Why MDM can't connect	MDM ఎందుకు కనెక్ట్ కాలేకపోతోంది
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows itself refused MDM's connection (error 10013), as a security program's or a firewall's block does
+#, machine
+	Windows refused MDM's connection: a security program or a firewall is blocking MDM.	Windows MDM కనెక్షన్‌ను తిరస్కరించింది: భద్రతా ప్రోగ్రామ్ లేదా ఫైర్‌వాల్ MDMను నిరోధిస్తోంది.
+#. text in a dialog box
+#. Preview of an unfinished download on a drive (FAT32, exFAT) where it can't be opened under its own name
+#, machine
+	{file} can't be previewed on this drive.	ఈ డ్రైవ్‌లో {file} పరిదృశ్యం సాధ్యం కాదు.
+#. text in a dialog box
+#. Preview of a download with no data on the disk yet (or already finished)
+#, machine
+	{file} isn't there: nothing of it is on the disk yet.	{file} అక్కడ లేదు: డిస్క్‌లో ఇంకా ఏ డేటా లేదు.
+#. text in netcheck.rs
+#. a download's error ({problem}, such as "cannot connect to the server") and its likely cause on this computer ({cause}, such as "Avast may be blocking MDM"), #2545
+#, machine
+	{problem}: {cause}	{problem}: {cause}
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program (Avast, Kaspersky...) that stops MDM's connections
+#, machine
+	{program} blocks MDM	{program} MDMను నిరోధిస్తుంది
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {program} = the security program (Avast Premium Security...) that stops MDM's connections; the browser still connects
+#, machine
+	{program} is blocking MDM's connections to the internet.	ఇంటర్నెట్‌కు MDM కనెక్షన్‌లను {program} నిరోధిస్తోంది.
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program installed here (Avast, Kaspersky...) that is the likely reason
+#, machine
+	{program} may be blocking MDM	{program} MDMను నిరోధిస్తూ ఉండవచ్చు
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = an antivirus that may read secure (HTTPS) connections
+#, machine
+	{program}'s HTTPS scanning may be in the way	{program} యొక్క HTTPS స్కానింగ్ అడ్డంకిగా ఉండవచ్చు
+#. menu command in the main window
+#. View → Window system: X11's windows, through XWayland in a Wayland session (names of Linux display systems, usually kept as is)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+menu	&X11 (XWayland)	&X11 (XWayland)
+#. menu command in the main window
+#. verb: plays a file that is still downloading (it then downloads in order)
+#, machine
+menu	Preview	ప్రివ్యూ చేయండి
+#. menu command in the main window
+#, machine
+menu	The window froze inside the graphics driver with it	దీనితో గ్రాఫిక్స్ డ్రైవర్ లోపల విండో నిలిచిపోయింది

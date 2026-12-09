@@ -7998,9 +7998,9 @@
 #. Site rules: column title: the User-Agent the rule sends (the name a browser or program gives itself to sites)
 #, machine
 	User-Agent	User-Agent
-#. text in the Options window
+#. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
 #, machine
-	User-Agent for manually added downloads:	Àidseant-cleachdaiche airson luchdaich sìos a chaidh a chur ris le làimh:
+	User-Agent for manually added downloads:	User-Agent airson luchdachaidhean a-nuas a chuirear ris le làimh:
 #. text in requestedit.rs
 #. Site rule / a download's Connection settings: label before the User-Agent box (the name the browser or program gives itself to sites)
 #, machine
@@ -10707,3 +10707,404 @@ unit	{n} MB/sec	{n} MB/diog
 #. {error} = an error message (keep the braces as they are)
 #, machine
 	{kb} wasn't installed: {error}	Cha deach {kb} a stàladh: {error}
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: tick them (their links will be downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Check	&Cuir cromag ris
+#. text in the Link grabber window
+#. Link grabber, right-click menu of the highlighted rows: untick them (their links will be left out)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#, machine
+	&Uncheck	&Thoir a’ chromag dheth
+#. text in netcheck.rs
+#. added to a download's error (#2545): the system itself refused MDM's connection
+#, machine
+	a firewall or security program blocks MDM	tha balla-teine no prògram tèarainteachd a’ cur bacadh air MDM
+#. text in netcheck.rs
+#. added to a download's error (#2545): a proxy that reads secure (HTTPS) connections
+#, machine
+	a proxy may be reading HTTPS	dh’fhaodadh neach-ionaid a bhith a’ leughadh HTTPS
+#. text in netcheck.rs
+#. added to a download's error (#2545): a Windows Firewall rule stops MDM's connections
+#, machine
+	a Windows Firewall rule blocks MDM	tha riaghailt Balla-teine Windows a’ cur bacadh air MDM
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows Firewall rules ({rules}: their names) block MDM's outgoing connections
+#, machine
+	A Windows Firewall rule blocks MDM's connections ({rules}).	Tha riaghailt Balla-teine Windows a’ cur bacadh air ceanglaichean MDM ({rules}).
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no security program is known: {windows} = the steps for Windows' own firewall; {program} = MDM's program file
+#, machine
+	Allow MDM ({program}) in your security program's firewall (its application rules or exceptions). {windows}	Ceadaich MDM ({program}) ann am balla-teine a’ phrògraim thèarainteachd agad (na riaghailtean no na h-eisgeachdan aplacaid aige). {windows}
+#. text in netcheck.rs
+#. the network notice's steps (#2545) on Linux and macOS when the firewall isn't known; {program} = MDM's program file
+#, machine
+	Allow MDM's outgoing connections ({program}) in this computer's firewall, or ask whoever set it up.	Ceadaich ceanglaichean a-mach MDM ({program}) ann am balla-teine a’ choimpiutair seo, no faighnich don neach a shuidhich e.
+#. checkbox in helpers.rs
+#. Helpers: checkbox under "Keep MDM's helpers up to date automatically": also check and update on a connection the system marks as metered (a phone's hotspot, a capped data plan)
+#, machine
+	Also on a metered connection	Cuideachd air ceangal le tomhas
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when no server's name is found
+#, machine
+	Check the internet connection. A VPN, a proxy or a security program's web filter can also stop names from being found: turn it off once and try again.	Thoir sùil air a’ cheangal eadar-lìn. Faodaidh VPN, neach-ionaid no criathar lìn aig prògram tèarainteachd bacadh a chur air lorg ainmean cuideachd: cuir dheth e aon turas agus feuch ris a-rithist.
+#. text in the Refresh download address window
+#. status in the Refresh download address window while checking a caught link; {host} = the server name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Checking the new address ({host})...	A’ sgrùdadh an t-seòlaidh ùir ({host})...
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the DNS chosen in MDM's Options that doesn't answer; Connection and DNS are names in MDM's Options
+#, machine
+	Choose the system's DNS, or another one, in Options → Connection → DNS.	Tagh DNS an t-siostaim, no fear eile, ann an Roghainnean → Ceangal → DNS.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for LuLu (macOS); Rules, Show..., Edit Rule, Allow are LuLu's own names
+#, machine
+	Click LuLu's icon in the menu bar → Rules → Show..., find Mister Download Manager, and edit its rule (Edit Rule) to Allow.	Briog air ìomhaigheag LuLu air bàr a’ chlàir-thaice → Rules → Show..., lorg Mister Download Manager, agus deasaich an riaghailt aige (Edit Rule) gu Allow.
+#. text in a download's progress window
+#. a connection's state: connecting to one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Connecting to mirror {host}...	A’ ceangal ris an sgàthan {host}...
+#. text in the Refresh download address window
+#. error in the Refresh download address window when checking a candidate link failed; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	Could not check that address: {error}	Cha b’ urrainn dhuinn an seòladh sin a sgrùdadh: {error}
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link's file size differs; {got} = the new link's size, {expected} = this download's size
+#, machine
+	Different file: size is {got}, expected {expected}.	Faidhle eadar-dhealaichte: ’s e {got} am meud, an dùil ri {expected}.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when a VPN may be in the way; split tunneling = a VPN's setting for which programs go through it
+#, machine
+	Disconnect the VPN once and try again. If MDM connects then, let MDM through in the VPN's settings (its split tunneling or allowed apps).	Dì-cheangail am VPN aon turas agus feuch ris a-rithist. Ma cheanglas MDM an uairsin, leig le MDM tro shuidheachaidhean a’ VPN (a thunail sgaraidh no na h-aplacaidean ceadaichte).
+#. text in netcheck.rs
+#. the network notice's button (#2545): opens Windows' "Allow an app through Windows Firewall" page
+#, machine
+	Firewall settings	Roghainnean a’ bhalla-theine
+#. text in a dialog box
+#. Download File Info, under the file's size: the free space in the folder it is saved to; {size} a size ("12.3 GB")
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#, machine
+	Free: {size}	Saor: {size}
+#. text in the Options window; text in settingsnames.rs
+#. General checkbox on macOS: closing the main window also hides its Dock icon; downloads continue in the menu bar
+#, machine
+	Hide the Dock icon when closing the main window	Folaich ìomhaigheag an Dock nuair a dhùinidh am prìomh uinneag
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Little Snitch (macOS); Network Monitor and Allow are its own names
+#, machine
+	In Little Snitch, allow Mister Download Manager: choose Allow for its connections in Network Monitor, or add a rule (+) for it with Allow.	Ann an Little Snitch, ceadaich Mister Download Manager: tagh Allow airson a cheanglaichean ann an Network Monitor, no cuir riaghailt ris (+) leis an roghainn Allow.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for OpenSnitch (Linux); {program} = MDM's program file
+#, machine
+	In OpenSnitch, allow {program}: answer Allow when it asks, or change its rule for this program to allow.	Ann an OpenSnitch, ceadaich {program}: freagair le Allow nuair a dh’fhaighnicheas e, no atharraich a riaghailt airson a’ phrògraim seo gu ceadachadh.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Windows' own firewall; Windows Security, Firewall & network protection, Allow an app through firewall, Change settings, Allow another app, Browse, Add, Private, Public are Windows' own names (use Windows' own translations); {program} = MDM's program file
+#, machine
+	In Windows Security, open Firewall & network protection → Allow an app through firewall → Change settings → Allow another app... → Browse, choose {program}, then Add, tick Private and Public, and OK.	Ann an Tèarainteachd Windows, fosgail Balla-teine ⁊ dìon lìonraidh → Ceadaich aplacaid tro bhalla-teine → Atharraich na roghainnean → Ceadaich aplacaid eile... → Dèan brobhsadh, tagh {program}, an uairsin Cuir ris, cuir cromag ri Prìobhaideach agus Poblach, agus Ceart ma-tha.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when an antivirus's HTTPS scanning may break MDM's secure connections; {program} = the antivirus
+#, machine
+	In {program}, add MDM ({program_file}) to the exceptions of its web or HTTPS scanning.	Ann an {program}, cuir MDM ({program_file}) ri eisgeachdan an sganaidh lìn no HTTPS aige.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers' names (such as github.com) can't be turned into addresses
+#, machine
+	MDM can't find servers' addresses.	Chan urrainn dha MDM seòlaidhean nam frithealaichean a lorg.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {vpn} = a VPN's network adapter that is connected
+#, machine
+	MDM gets no answer from servers while the VPN {vpn} is connected.	Chan eil frithealaichean a’ freagairt MDM fhad ’s a tha an VPN {vpn} ceangailte.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): servers don't answer MDM, and {program} (a security program installed here) is the likely reason
+#, machine
+	MDM gets no answer from servers, and {program} may be blocking it.	Chan eil frithealaichean a’ freagairt MDM, agus dh’fhaodadh gu bheil {program} ga bhacadh.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the proxy set in MDM's Options (host:port)
+#, machine
+	MDM's connections go through the proxy {proxy} set in Options, which doesn't answer.	Tha ceanglaichean MDM a’ dol tron phrogsaidh {proxy} a chaidh a shuidheachadh ann an Roghainnean, nach eil a’ freagairt.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {proxy} = the system's proxy (host:port) that every connection goes through
+#, machine
+	MDM's connections go through the system's proxy {proxy}, which doesn't answer.	Tha ceanglaichean MDM a’ dol tro phrogsaidh an t-siostaim {proxy}, nach eil a’ freagairt.
+#. text in requestedit.rs
+#. a download's Connection settings: label above the box of its mirrors, other addresses of the same file that parts of it may come from, one a line
+#, machine
+	Mirrors, other addresses of the same file, one a line:	Sgàthanan, seòlaidhean eile den aon fhaidhle, fear air gach loidhne:
+#. text in lib.rs
+#. Windows 10 and 11: a message box when Mister Download Manager can't draw its windows at all: none of the ways it draws them (Direct3D 12, Windows' software renderer for it, OpenGL) started on this computer; {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: none of the ways it draws them worked on this computer. Install or update your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Chan urrainn dha Mister Download Manager na h-uinneagan aige fhosgladh: cha do dh’obraich dòigh sam bith air an tarraing air a’ choimpiutair seo. Stàlaich no ùraich draibhear a’ chairt-ghrafaigs agad (bhon neach-dèanaidh no tro Windows Update), agus tòisich Mister Download Manager a-rithist às dèidh sin.\n\n{details}
+#. text in softgl.rs
+#. Windows 7: a system message box (Yes / No) when Mister Download Manager can't draw its windows because this computer's graphics driver has no OpenGL 2.1 (a PC without its graphics card's driver, a virtual machine, Remote Desktop); Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Chan urrainn dha Mister Download Manager na h-uinneagan aige fhosgladh: air Windows 7 feumaidh e draibhear grafaigs le OpenGL 2.1 no nas ùire, agus chan eil gin aig a’ choimpiutair seo.\n\nIs urrainn do phrògram reandaraidh bathar-bog Mesa (llvmpipe) an tarraing às aonais sin. A bheil thu airson a luchdadh a-nuas an-dràsta ({size}, bho thogalaichean Mesa air GitHub)? Tòisichidh Mister Download Manager a-rithist às dèidh sin agus cleachdaidh e sin.\n\nNo tagh “Chan eil”, stàlaich draibhear a’ chairt-ghrafaigs agad (bhon neach-dèanaidh no tro Windows Update), agus tòisich Mister Download Manager a-rithist.\n\n{details}
+#. text in lib.rs
+#. Windows 7: a message box when Mister Download Manager can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
+#. \\n starts a new line: break lines where they fit the translation
+#, machine
+	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Chan urrainn dha Mister Download Manager na h-uinneagan aige fhosgladh: air Windows 7 feumaidh e draibhear grafaigs le OpenGL 2.1 no nas ùire, agus chan eil gin aig a’ choimpiutair seo. Stàlaich draibhear a’ chairt-ghrafaigs agad (bhon neach-dèanaidh no tro Windows Update), agus tòisich Mister Download Manager a-rithist às dèidh sin.\n\n{details}
+#. message or event log entry in the main window
+#. event log: a link copied to the clipboard gave a download that waited for a new address its address, and it goes on from there; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#, machine
+	New address from the clipboard ({host}): going on from it	Seòladh ùr bhon stòr-bhòrd ({host}): a’ leantainn air adhart leis
+#. text in netcheck.rs
+#. added to a download's error (#2545): no server name is found (no connection, or the DNS)
+#, machine
+	no server's name is found	cha deach ainm frithealaiche a lorg
+#. text in requestedit.rs
+#. a download's Connection settings: a line of the Mirrors box isn't a web address; {address} is what was typed; keep https:// as it is
+#, machine
+	Not a web address: {address} (type each mirror whole, from https://)	Chan e seòladh lìn a th’ ann: {address} (sgrìobh gach sgàthan gu h-iomlan, a’ tòiseachadh le https://)
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Avast; Protection, Firewall, Settings, View Firewall rules, Application rules, Apps, Blocked, Unblock are Avast's own names
+#, machine
+	Open Avast → Protection → Firewall → Settings → View Firewall rules → Application rules, and let Mister Download Manager connect. If it is listed under Firewall → Apps → Blocked, choose Unblock.	Fosgail Avast → Protection → Firewall → Settings → View Firewall rules → Application rules, agus leig le Mister Download Manager ceangal a dhèanamh. Ma tha e air an liosta fo Firewall → Apps → Blocked, tagh Unblock.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for AVG; Menu, Settings, Basic Protection, Enhanced Firewall, View Firewall Rules, Application Rules, More, Allow new app are AVG's own names; {program} = MDM's program file
+#, machine
+	Open AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app, and choose {program}.	Fosgail AVG → Menu → Settings → Basic Protection → Enhanced Firewall → View Firewall Rules → Application Rules → More → Allow new app, agus tagh {program}.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Bitdefender; Protection, Firewall, Settings, Rules, Add rule, Browse, Allow, Outbound, Save are Bitdefender's own names; {program} = MDM's program file
+#, machine
+	Open Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Browse to {program}, Permission Allow, direction Outbound, then Save.	Fosgail Bitdefender → Protection → Firewall → Settings → Rules → Add rule: Rùraich gu {program}, Permission Allow, direction Outbound, agus tagh Save.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ESET; Advanced setup, Protections, Network access protection, Firewall, Rules, Edit, Add, Allow, Out, Application are ESET's own names; {program} = MDM's program file
+#, machine
+	Open ESET and press F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, then OK.	Fosgail ESET agus brùth air F5 (Advanced setup) → Protections → Network access protection → Firewall → Rules → Edit → Add: Action Allow, Direction Out, Application {program}, agus an uair sin OK.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Kaspersky; Settings, Security settings, Firewall, Application rules, Details and rules, Allow are Kaspersky's own names
+#, machine
+	Open Kaspersky → Settings → Security settings → Firewall → Application rules, find Mister Download Manager, open Details and rules, and set its network rules to Allow.	Fosgail Kaspersky → Settings → Security settings → Firewall → Application rules, lorg Mister Download Manager, fosgail Details and rules, agus suidhich na riaghailtean lìonraidh aige gu Allow.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = MDM's program file
+#, machine
+	Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Mister Download Manager full access (or Add {program}).	Fosgail McAfee → Firewall → Settings → Internet Connections for Programs, agus thoir làn-chothrom dha Mister Download Manager (no cuir ris {program}).
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
+#, machine
+	Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Mister Download Manager and set its access to Allow.	Fosgail Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, tagh Mister Download Manager agus suidhich a chothrom gu Allow.
+#. button in the Refresh download address window
+#. verb: open the download's web page in the browser
+#, machine
+	Open page	Fosgail an duilleag
+#. text in the Refresh download address window
+#. instruction in the Refresh download address window while waiting for a fresh link
+#, machine
+	Open the page you downloaded it from and click the download again, or copy the new link.	Fosgail an duilleag far an do luchdaich thu a-nuas e agus briog air a’ cheangal luchdaidh a-rithist, no dèan lethbhreac den cheangal ùr.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a security program MDM has no steps for; {name} = its name; {program} = MDM's program file
+#. {name} = a file name (keep the braces as they are)
+#, machine
+	Open {name} and allow MDM ({program}) in its firewall's application rules (or exceptions).	Fosgail {name} agus leig le MDM ({program}) ann an riaghailtean aplacaid a’ bhalla-theine (no ann an eisgeachdan).
+#. button in the Refresh download address window
+#. verb: check the download link currently on the clipboard
+#, machine
+	Paste link	Cuir a-steach ceangal
+#. button in the Refresh download address window
+#. verb: open the download's File Properties window to enter the address by hand
+#. the trailing ... means it opens a window: keep it
+#, machine
+	Properties...	Feartan...
+#. text in a download's progress window
+#. a connection's state: receiving data from one of the download's mirrors (another server with the same file); {host} is its name
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Receiving data from mirror {host}...	A' faighinn dàta o sgàthan {host}...
+#. window title in the Refresh download address window
+#, machine
+	Refresh download address	Ath-nuadhaich seòladh an luchdachaidh a-nuas
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail through the proxy in use
+#, machine
+	Secure connections fail: the proxy in use may be reading them.	Dh'fhàillig ceanglaichean tèarainte: 's dòcha gu bheil am pròsaidh gan leughadh.
+#. text in netcheck.rs
+#. the network notice's headline (#2545): secure (HTTPS) connections fail; {program} = an antivirus installed here, whose web or HTTPS scanning may cause it
+#, machine
+	Secure connections fail: {program}'s HTTPS scanning may be reading them.	Dh'fhàillig ceanglaichean tèarainte: 's dòcha gu bheil sganadh HTTPS aig {program} gan leughadh.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the proxy set in MDM's Options that doesn't answer
+#, machine
+	Start the proxy's program again, or change the proxy in Options → Proxy / Socks.	Tòisich prògram a' phròsaidh a-rithist, no atharraich am pròsaidh ann an Roghainnean → Pròsaidh / Socks.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for the system's proxy that doesn't answer; Proxy / Socks is the tab of MDM's Options, "No proxy/socks" its choice
+#, machine
+	Start the proxy's program again, or turn the proxy off in the system's settings. Or choose "No proxy/socks" in Options → Proxy / Socks.	Tòisich prògram a' phròsaidh a-rithist, no cuir am pròsaidh dheth ann an roghainnean an t-siostaim. No tagh "Gun phròsaidh/socks" ann an Roghainnean → Pròsaidh / Socks.
+#. text in videolookup.rs
+#. fallback label in the video subtitle list when a captured track has no name or language ({n} = 1, 2…, {ext} = VTT, SRT…)
+#. {n} = a number (keep the braces as they are)
+#, machine
+	Subtitle {n} ({ext})	Fo-thiotal {n} ({ext})
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. button: replace MDM's Windows 7 copy with the regular one (the list and settings stay), then restart
+#, machine
+	Switch now	Tionndaidh a-nis
+#. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
+#. Check for updates, under the line saying this copy is made for Windows 7: the offer; {version} = the regular copy's version, like 0.6.0
+#. {version} = a version number (keep the braces as they are)
+#, machine
+	Switch to the regular copy ({version})? Your list and settings stay.	A bheil thu airson tionndadh chun lethbhric àbhaisteach ({version})? Mairidh do liosta agus do shuidheachaidhean.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the copied link is the expired one
+#, machine
+	That is the same address. Get a fresh link from the page.	'S e an aon seòladh a tha sin. Faigh ceangal ùr bhon duilleig.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the new link leads to an HTML page
+#, machine
+	That link leads to a web page, not the file.	Tha an ceangal sin a' dol gu duilleag-lìn, chan ann chun fhaidhle.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard holds no supported download link
+#, machine
+	The clipboard does not hold a valid download link.	Chan eil ceangal luchdaidh a-nuas dligheach air a' chriomag-bhòrd.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the clipboard is empty
+#, machine
+	The clipboard holds no text.	Chan eil teacsa sam bith air a' chriomag-bhòrd.
+#. text in netcheck.rs
+#. added to a download's error (#2545): {dns} = the DNS chosen in Options (Cloudflare (DNS over HTTPS)...)
+#, machine
+	the DNS chosen in Options ({dns}) doesn't answer	chan eil an DNS a thagh thu ann an Roghainnean ({dns}) a' freagairt
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {dns} = the DNS chosen in MDM's Options; the system's own DNS finds the server
+#, machine
+	The DNS chosen in Options ({dns}) doesn't answer, while the system's does.	Chan eil an DNS a thagh thu ann an Roghainnean ({dns}) a' freagairt, ach tha DNS an t-siostaim a' freagairt.
+#. text in the Refresh download address window
+#. error in the Refresh download address window when the file on the server changed (different ETag, date, or digest)
+#, machine
+	The file at that address has changed on the server.	Chaidh am faidhle aig an t-seòladh sin atharrachadh air an fhrithealaiche.
+#. text in a dialog box
+#. why Start Download is greyed in Download File Info (and Save As is red): the name typed, with the temporary files saved beside it while it downloads, is longer than the system allows in that folder
+#, machine
+	The file name is too long for this folder: shorten it	Tha ainm an fhaidhle ro fhada dhan phasgan seo: giorraich e
+#. text in the Download video window
+#. why Download Now is greyed in Download video (and the File name box is red): the name, with the temporary files saved beside it while it downloads, is longer than the system allows in this folder; {count} = how many characters to remove
+#. {count} = a number (keep the braces as they are)
+#, machine
+	The file name is too long for this folder: shorten it by {count} characters	Tha ainm an fhaidhle ro fhada dhan phasgan seo: giorraich e le {count} caractar
+#. text in moving downloads to another folder
+#. why a download could not be moved (after "The file could not be moved: "): MDM's own thread for moves failed; the user can try the move again
+#, machine
+	the move stopped unexpectedly, try again	stad an gluasad gun dùil, feuch ris a-rithist
+#. text in a download's progress window
+#. reason shown on the Rename box when the entered name is too long for the download's folder (the system's limit, counting the temporary files saved beside the file while it downloads)
+#, machine
+	The name is too long for this folder	Tha an t-ainm ro fhada dhan phasgan seo
+#. text in netcheck.rs
+#. added to a download's error (#2545): {proxy} = the proxy's address (host:port)
+#, machine
+	the proxy {proxy} doesn't answer	chan eil am pròbhaidh {proxy} a' freagairt
+#. text in netcheck.rs
+#. the network notice (#2545) once the Windows Firewall rule that blocked MDM is off
+#, machine
+	The rule is off: MDM can connect again.	Tha an riaghailt dheth: is urrainn do MDM ceangal a dhèanamh a-rithist.
+#. text in netcheck.rs
+#. the network notice (#2545): the firewall rule couldn't be turned off; {reason} = why (the system's words, or the rules still on)
+#, machine
+	The rule wasn't changed ({reason}).	Cha deach an riaghailt atharrachadh ({reason}).
+#. text in netcheck.rs
+#. the network notice (#2545): the user answered No to Windows' permission prompt
+#, machine
+	The rule wasn't changed: Windows' permission was not given.	Cha deach an riaghailt atharrachadh: cha deach cead Windows a thoirt seachad.
+#. text in errors.rs
+#. why a download failed (#2643): the server sent the file compressed for the way ({coding} is the compression's name, such as gzip, left as is) and what arrived doesn't uncompress: it was damaged or cut short on the way
+#, machine
+	the server sent the file compressed ({coding}) and it doesn't uncompress: it arrived damaged (download it again)	chuir am frithealaiche am faidhle dhlùthaichte ({coding}) agus chan eil e a' dì-dhlùthachadh: ràinig e millte (luchdaich a-nuas a-rithist e)
+#. text in netcheck.rs
+#. added to a download's error (#2545): {vpn} = a VPN's network adapter (ProtonVPN, wg0...)
+#, machine
+	the VPN {vpn} may be in the way	dh'fhaoidte gu bheil an VPN {vpn} san rathad
+#. text in netcheck.rs
+#. the network notice's last line (#2545): the downloads that failed can be resumed once the cause is fixed
+#, machine
+	Then resume the downloads that failed.	An uairsin lean air adhart leis na luchdaidhean a dh'fhàillig.
+#. text in a dialog box
+#. Download File Info's notice as Start Download is pressed, when the file won't fit in the folder it is saved to; {needed} the space the download needs there (the file and some room kept free) and {free} the free space there, sizes ("1.2 GB"). OK goes back to the dialog
+#, machine
+	There isn't enough free space there: {needed} needed, {free} free. Choose another folder, or use Download Later and start it once there is room.	Chan eil àite saor gu leòr ann: tha feum air {needed}, agus tha {free} saor. Tagh pasgan eile, no cleachd “Luchdaich a-nuas an ceann greis” agus tòisich e nuair a bhios rùm ann.
+#. text in netcheck.rs
+#. the network notice's headline (#2545) on Linux and macOS: the system itself refused MDM's connection, as a firewall's block does
+#, machine
+	This computer refused MDM's connection: a firewall is blocking MDM.	Dhiùlt an coimpiutair seo ceangal MDM: tha balla-teine a' bacadh MDM.
+#. text in errors.rs
+#. a download's error: a file-sending site's link leads to nothing any more (the transfer expired or its sender deleted it); {site} = the site's name (WeTransfer)
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+	this {site} link has expired or was deleted: ask whoever sent it for a new one	dh'fhalbh an ùine air a' cheangal {site} seo no chaidh a sguabadh às: iarr fear ùr air an neach a chuir thugad e
+#. text in netcheck.rs
+#. the network notice's steps (#2545) when the proxy may break MDM's secure connections
+#, machine
+	Turn the proxy off once and try again, or ask whoever runs it to let MDM through.	Cuir am pròbhaidh dheth aon turas agus feuch a-rithist, no iarr air an neach a tha ga ruith cead a thoirt do MDM.
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for ufw (Linux), whose default blocks outgoing connections; the commands stay as they are
+#, machine
+	ufw blocks outgoing connections here. In a terminal: sudo ufw allow out proto tcp to any port 80,443 (or sudo ufw default allow outgoing).	Tha ufw a' bacadh cheanglaichean a-mach an seo. Ann an teirmineal: sudo ufw allow out proto tcp to any port 80,443 (no sudo ufw default allow outgoing).
+#. text in netcheck.rs
+#. the network notice's button (#2545): turns off the Windows Firewall rule that blocks MDM (Windows asks for permission)
+#, machine
+	Unblock	Dì-bhlocaich
+#. text in netcheck.rs
+#. the network notice's steps (#2545) for a Windows Firewall rule that blocks MDM; Unblock is the notice's button; Windows Defender Firewall → Advanced settings → Outbound Rules are Windows' own names
+#, machine
+	Unblock turns off just that rule (Windows asks for permission). Or turn it off yourself: Windows Defender Firewall → Advanced settings → Outbound Rules.	Cuiridh “Dì-bhac” dìreach an riaghailt sin dheth (iarraidh Windows cead). No cuir dheth thu fhèin e: Windows Defender Firewall → Advanced settings → Outbound Rules.
+#. text in the Refresh download address window
+#. status in the Refresh download address window while listening for a link
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for a new address from the browser or clipboard...	A' feitheamh ri seòladh ùr bhon bhrobhsair no bhon chriomag-bhòrd...
+#. text in netcheck.rs
+#. the network notice (#2545) while Windows asks for permission to turn off the firewall rule that blocks MDM
+#. the trailing ... means it is still going on: keep it
+#, machine
+	Waiting for Windows' permission...	A’ feitheamh ri cead bho Windows...
+#. message or event log entry in the main window; text in netcheck.rs
+#. the window's title (#2545): why MDM can't connect to servers, and what to do
+#, machine
+	Why MDM can't connect	Carson nach urrainn do MDM ceangal a dhèanamh
+#. text in netcheck.rs
+#. the network notice's headline (#2545): Windows itself refused MDM's connection (error 10013), as a security program's or a firewall's block does
+#, machine
+	Windows refused MDM's connection: a security program or a firewall is blocking MDM.	Dhiùlt Windows ceangal MDM: tha prògram tèarainteachd no balla-teine a’ bacadh MDM.
+#. text in a dialog box
+#. Preview of an unfinished download on a drive (FAT32, exFAT) where it can't be opened under its own name
+#, machine
+	{file} can't be previewed on this drive.	Cha ghabh ro-shealladh de {file} a shealltainn air an draibh seo.
+#. text in a dialog box
+#. Preview of a download with no data on the disk yet (or already finished)
+#, machine
+	{file} isn't there: nothing of it is on the disk yet.	Chan eil {file} ann: chan eil dad dheth air an diosg fhathast.
+#. text in netcheck.rs
+#. a download's error ({problem}, such as "cannot connect to the server") and its likely cause on this computer ({cause}, such as "Avast may be blocking MDM"), #2545
+#, machine
+	{problem}: {cause}	{problem}: {cause}
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program (Avast, Kaspersky...) that stops MDM's connections
+#, machine
+	{program} blocks MDM	Tha {program} a’ bacadh MDM
+#. text in netcheck.rs
+#. the network notice's headline (#2545): {program} = the security program (Avast Premium Security...) that stops MDM's connections; the browser still connects
+#, machine
+	{program} is blocking MDM's connections to the internet.	Tha {program} a’ bacadh ceanglaichean MDM ris an eadar-lìon.
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = a security program installed here (Avast, Kaspersky...) that is the likely reason
+#, machine
+	{program} may be blocking MDM	Dh’fhaoidte gu bheil {program} a’ bacadh MDM
+#. text in netcheck.rs
+#. added to a download's error (#2545): {program} = an antivirus that may read secure (HTTPS) connections
+#, machine
+	{program}'s HTTPS scanning may be in the way	Dh’fhaoidte gu bheil sganadh HTTPS aig {program} san rathad
+#. menu command in the main window
+#. verb: plays a file that is still downloading (it then downloads in order)
+#, machine
+menu	Preview	Ro-sheall
+#. menu command in the main window
+#, machine
+menu	The window froze inside the graphics driver with it	Reoth an uinneag taobh a-staigh dràibhear nan grafaigean leis

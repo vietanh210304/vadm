@@ -850,6 +850,7 @@
 #. page title in the Options window
 	Categories, file types, folders	Categories, file types, folders
 #. text in a dialog box; text in the Options window; text in remote.rs; text in settingsnames.rs
+#. noun: label before the list of categories
 #. remote control page (on a phone): label of the category choice for a new download
 #. Import settings: which built-in category the user changed
 	Category	Category
@@ -6162,6 +6163,9 @@
 #. column title in the download list in the download list
 #. past participle: when the download was added
 column	Added	Added
+#. column title in the download list in the download list
+#. column title: the download's average speed over the time it was active (what came in, divided by its Download duration)
+column	Average speed	Average speed
 #. column title in the download list in the download list
 #. noun: the download's description
 column	Description	Description
