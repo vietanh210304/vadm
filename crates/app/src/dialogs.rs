@@ -578,33 +578,6 @@ pub(crate) fn window_of_main<T>(
     )
 }
 
-/// [`window`] number `nth` of its kind (#1741): its id and title numbered, a cascade step
-/// further than the one before ([`Nth`]).
-#[allow(clippy::too_many_arguments)]
-pub(crate) fn window_nth<T>(
-    ctx: &egui::Context,
-    id: &str,
-    title: &str,
-    client: [f32; 2],
-    minimize: bool,
-    bg: egui::Color32,
-    nth: Nth,
-    mut body: impl FnMut(&mut Ui, Pos2) -> Outcome<T>,
-) -> Outcome<T> {
-    dialog_window(
-        ctx,
-        id,
-        title,
-        client,
-        None,
-        minimize,
-        bg,
-        Kind::Plain,
-        nth,
-        |ui, o, _| body(ui, o),
-    )
-}
-
 /// A question that must be answered (Yes / No, a countdown): a `window` that stays above the
 /// app's other windows and takes the focus when it opens, so a click on the dialog that asked
 /// it, or on the main window, never hides it behind them (on Windows it is also owned by the
@@ -3055,8 +3028,6 @@ impl FileInfo {
 
 /// A label's place: its baseline at `y`, ending at `x` (the desktop's, right-aligned before
 /// its box) or starting there (a phone's, over its box).
-#[cfg(test)]
-#[allow(dead_code)]
 #[derive(Clone, Copy)]
 struct LabelAt {
     x: f32,
@@ -3064,8 +3035,6 @@ struct LabelAt {
     right: bool,
 }
 
-#[cfg(test)]
-#[allow(dead_code)]
 impl LabelAt {
     fn draw(self, p: &egui::Painter, o: Pos2, text: &str) {
         if self.right {
@@ -3079,8 +3048,6 @@ impl LabelAt {
 /// Where Download File Info's parts are, from its client's top left: the desktop's window
 /// (IDM's, client 570 × 234 and wider for a long Preview), or on a phone one column as wide as
 /// the screen (phone.rs). `dy`: the "Download through" row's height, when it shows.
-#[cfg(test)]
-#[allow(dead_code)]
 struct FileInfoLayout {
     client: [f32; 2],
     url_label: LabelAt,
