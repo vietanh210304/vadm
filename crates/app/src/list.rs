@@ -47,10 +47,10 @@ themed! {
 
 /// Columns, by their fixed data slot in [`Row::cells`]: IDM's eight, then the user's additions:
 /// "Added" (2026-10-30: when the download was added; sorts in order of addition), "Save To"
-/// (#1827: the folder it's saved in), and "Download duration" (#2116: active downloading time).
-/// A saved layout is indexed by slot, so a new column must not take a slot an older build
-/// already meant something else by.
-pub const COLS: usize = 11;
+/// (#1827: the folder it's saved in), "Download duration" (#2116: active downloading time), and
+/// "Average speed" (#2433: what came in over that time). A saved layout is indexed by slot, so a
+/// new column must not take a slot an older build already meant something else by.
+pub const COLS: usize = 12;
 pub const TITLES: [&str; COLS] = [
     "File Name",
     // i18n: column title: one letter for Queue (the column is narrow)
@@ -70,6 +70,8 @@ pub const TITLES: [&str; COLS] = [
     "Save To",
     // i18n: column title: how long the download was active from start to finish
     "Download duration",
+    // i18n: column title: the download's average speed over the time it was active (what came in, divided by its Download duration)
+    "Average speed",
 ];
 /// The "Status" column's data slot.
 pub const STATUS: usize = 3;
@@ -120,8 +122,11 @@ pub const ADDED: usize = 8;
 /// Description.
 pub const SAVE_TO: usize = 9;
 /// The "Download duration" column's data slot (#2116): active time spent downloading (`MM:SS` or
-/// `HH:MM:SS`). Last slot, hidden by default after Time left.
+/// `HH:MM:SS`). Hidden by default after Time left.
 pub const DURATION: usize = 10;
+/// The "Average speed" column's data slot (#2433): what came in over the download's active time
+/// (Download duration). Last slot, hidden by default after Download duration.
+pub const AVG_SPEED: usize = 11;
 
 /// IDM's default column widths (and ours for Added: room for a 12-hour clock's
 /// `Oct 28 9:05:01 AM 2026`). Status is wider than IDM's 65 px (#736): one word and a percentage
@@ -129,16 +134,20 @@ pub const DURATION: usize = 10;
 /// after its status icon (#2008). 148 px is the least it has (132 before the icon): while nobody
 /// resized it, it grows to what the list's font needs in the interface language
 /// ([`status_width`]). Linux draws with fontconfig's interface font, often DejaVu Sans, wider
-/// than Windows' Segoe UI.
+/// than Windows' Segoe UI. Average speed has room for its title in DejaVu Sans (100 px cut it
+/// to "Average spe…" on Linux).
 pub const DEFAULT_WIDTHS: [f32; COLS] = [
-    150.0, 20.0, 75.0, 148.0, 75.0, 95.0, 65.0, 200.0, 145.0, 220.0, 150.0,
+    150.0, 20.0, 75.0, 148.0, 75.0, 95.0, 65.0, 200.0, 145.0, 220.0, 150.0, 125.0,
 ];
-/// Default display order: IDM's columns (Download duration after Time left), Added after Last Try
-/// Date, and Save To last.
-const DEFAULT_ORDER: [usize; COLS] = [0, 1, 2, 3, 4, DURATION, 5, 6, ADDED, 7, SAVE_TO];
-/// Default visibility by data slot: every column shown except Download duration (#2116).
+/// Default display order: IDM's columns (Download duration and Average speed after Time left),
+/// Added after Last Try Date, and Save To last.
+const DEFAULT_ORDER: [usize; COLS] = [
+    0, 1, 2, 3, 4, DURATION, AVG_SPEED, 5, 6, ADDED, 7, SAVE_TO,
+];
+/// Default visibility by data slot: every column shown except Download duration (#2116) and
+/// Average speed (#2433).
 const DEFAULT_VISIBLE: [bool; COLS] = [
-    true, true, true, true, true, true, true, true, true, true, false,
+    true, true, true, true, true, true, true, true, true, true, false, false,
 ];
 
 const MIN_WIDTH: f32 = 16.0;
@@ -321,7 +330,7 @@ impl ListState {
     pub fn apply(&mut self, mut l: Layout) {
         if l.widths.len() > COLS || l.order.iter().any(|&c| c >= COLS) {
             // Layouts saved when Source/Peers/Share ratio/Upload speed existed had Save To at 13
-            // (and Download duration at 14 if saved from upstream).
+            // (and Download duration at 14, Average speed at 15 if saved from upstream).
             let save_wv = l
                 .order
                 .contains(&13)
@@ -330,12 +339,18 @@ impl ListState {
                 .order
                 .contains(&14)
                 .then(|| (l.widths.get(14).copied(), l.visible.get(14).copied()));
-            l.order.retain(|&c| c <= 8 || c == 13 || c == 14);
+            let avg_wv = l
+                .order
+                .contains(&15)
+                .then(|| (l.widths.get(15).copied(), l.visible.get(15).copied()));
+            l.order.retain(|&c| c <= 8 || c == 13 || c == 14 || c == 15);
             for c in &mut l.order {
                 if *c == 13 {
                     *c = SAVE_TO;
                 } else if *c == 14 {
                     *c = DURATION;
+                } else if *c == 15 {
+                    *c = AVG_SPEED;
                 }
             }
             l.widths.truncate(SAVE_TO);
@@ -343,13 +358,20 @@ impl ListState {
             if let Some((w, v)) = save_wv {
                 l.widths.push(w.unwrap_or(DEFAULT_WIDTHS[SAVE_TO]));
                 l.visible.push(v.unwrap_or(DEFAULT_VISIBLE[SAVE_TO]));
-            } else if dur_wv.is_some() {
+            } else if dur_wv.is_some() || avg_wv.is_some() {
                 l.widths.push(DEFAULT_WIDTHS[SAVE_TO]);
                 l.visible.push(DEFAULT_VISIBLE[SAVE_TO]);
             }
             if let Some((w, v)) = dur_wv {
                 l.widths.push(w.unwrap_or(DEFAULT_WIDTHS[DURATION]));
                 l.visible.push(v.unwrap_or(DEFAULT_VISIBLE[DURATION]));
+            } else if avg_wv.is_some() {
+                l.widths.push(DEFAULT_WIDTHS[DURATION]);
+                l.visible.push(DEFAULT_VISIBLE[DURATION]);
+            }
+            if let Some((w, v)) = avg_wv {
+                l.widths.push(w.unwrap_or(DEFAULT_WIDTHS[AVG_SPEED]));
+                l.visible.push(v.unwrap_or(DEFAULT_VISIBLE[AVG_SPEED]));
             }
             l.sort = l.sort.and_then(|(c, d)| {
                 if c <= 8 {
@@ -358,6 +380,8 @@ impl ListState {
                     Some((SAVE_TO, d))
                 } else if c == 14 {
                     Some((DURATION, d))
+                } else if c == 15 {
+                    Some((AVG_SPEED, d))
                 } else {
                     None
                 }
@@ -384,6 +408,16 @@ impl ListState {
                 .position(|c| *c == 4)
                 .map_or(l.order.len(), |p| p + 1);
             l.order.insert(at, DURATION);
+        }
+        // A layout from before "Average speed" (#2433) gets it after Download duration, hidden by
+        // default, at its default width.
+        if !l.order.contains(&AVG_SPEED) {
+            let at = l
+                .order
+                .iter()
+                .position(|c| *c == DURATION)
+                .map_or(l.order.len(), |p| p + 1);
+            l.order.insert(at, AVG_SPEED);
         }
         let mut seen = l.order.clone();
         seen.sort_unstable();
@@ -1532,8 +1566,8 @@ fn widen_cjk_headers(
 fn cell_text(col: usize, s: &str) -> String {
     match col {
         0 | 7 => crate::i18n::isolate(s),
-        // Dates and compact durations (02:35) read left to right.
-        6 | ADDED | DURATION => crate::i18n::ltr(s),
+        // Dates, compact durations (02:35), and speeds read left to right.
+        6 | ADDED | DURATION | AVG_SPEED => crate::i18n::ltr(s),
         _ => s.to_owned(),
     }
 }
@@ -2059,6 +2093,30 @@ mod tests {
         assert!(st.visible[SAVE_TO]);
         assert_eq!(st.widths[SAVE_TO], DEFAULT_WIDTHS[SAVE_TO]);
         assert!(!st.visible[DURATION], "Download duration starts hidden");
+        assert!(!st.visible[AVG_SPEED], "Average speed starts hidden");
+    }
+
+    /// #2433: a layout saved before "Average speed" (11 slots) keeps everything it had and gets
+    /// the new column after Download duration, hidden, at its default width.
+    #[test]
+    fn a_layout_saved_before_average_speed_gets_it_hidden_after_duration() {
+        let mut st = ListState::default();
+        st.apply(Layout {
+            order: vec![0, 1, 2, 3, 4, DURATION, 5, 6, ADDED, 7, SAVE_TO],
+            widths: DEFAULT_WIDTHS[..AVG_SPEED].to_vec(),
+            visible: vec![true; AVG_SPEED],
+            sort: Some((DURATION, true)),
+            status_fits: None,
+        });
+        assert_eq!(st.order, DEFAULT_ORDER.to_vec());
+        assert!(
+            st.visible[DURATION],
+            "the saved layout showed Download duration"
+        );
+        assert!(!st.visible[AVG_SPEED]);
+        assert_eq!(st.widths[AVG_SPEED], DEFAULT_WIDTHS[AVG_SPEED]);
+        assert_eq!(st.sort, Some((DURATION, true)));
+        assert_eq!(TITLES[AVG_SPEED], "Average speed");
     }
 
     #[test]
@@ -2078,16 +2136,21 @@ mod tests {
             sort: Some((2, false)),
             status_fits: Some(false),
         });
-        assert_eq!(st.order, [0, 2, 1, 3, 5, 4, DURATION, 6, ADDED, 7, SAVE_TO]);
+        assert_eq!(
+            st.order,
+            [0, 2, 1, 3, 5, 4, DURATION, AVG_SPEED, 6, ADDED, 7, SAVE_TO]
+        );
         assert_eq!(st.widths[0], 240.0);
         assert_eq!(st.widths[4], 88.0);
         assert_eq!(st.widths[DURATION], DEFAULT_WIDTHS[DURATION]);
+        assert_eq!(st.widths[AVG_SPEED], DEFAULT_WIDTHS[AVG_SPEED]);
         assert!(!st.visible[6], "user's hidden columns stay hidden");
         assert!(!st.visible[SAVE_TO], "user's hidden columns stay hidden");
         assert!(
             !st.visible[DURATION],
             "Download duration is hidden by default"
         );
+        assert!(!st.visible[AVG_SPEED], "Average speed is hidden by default");
         assert_eq!(st.sort, Some((2, false)), "user's sort stays");
 
         // Once the user turns Download duration on, saving and reloading keeps it shown.
@@ -2111,12 +2174,17 @@ mod tests {
         };
         let mut st = ListState::default();
         st.apply(old);
-        // Download duration after Time left (hidden), Added after Last Try Date, Save To last.
-        assert_eq!(st.order, [0, 2, 1, 3, 4, DURATION, 5, 6, ADDED, 7, SAVE_TO]);
+        // Download duration and Average speed after Time left (hidden), Added after Last Try Date, Save To last.
+        assert_eq!(
+            st.order,
+            [0, 2, 1, 3, 4, DURATION, AVG_SPEED, 5, 6, ADDED, 7, SAVE_TO]
+        );
         assert_eq!(st.widths[0], 200.0, "the saved widths stay");
         assert_eq!(st.widths[ADDED], DEFAULT_WIDTHS[ADDED]);
         assert!(st.visible[ADDED]);
         assert!(!st.visible[DURATION]);
+        assert!(!st.visible[AVG_SPEED]);
+        assert!(!st.visible[AVG_SPEED]);
         assert_eq!(st.sort, Some((2, false)));
     }
 
@@ -2127,7 +2195,7 @@ mod tests {
         let saved = |status: f32| Layout {
             order: DEFAULT_ORDER.to_vec(),
             widths: vec![
-                150.0, 20.0, 75.0, status, 75.0, 95.0, 65.0, 200.0, 145.0, 220.0, 150.0,
+                150.0, 20.0, 75.0, status, 75.0, 95.0, 65.0, 200.0, 145.0, 220.0, 150.0, 125.0,
             ],
             visible: vec![true; COLS],
             sort: None,
@@ -2212,6 +2280,7 @@ mod tests {
         assert_eq!(st.widths[0], 160.0);
         assert_eq!(st.widths[SAVE_TO], 250.0);
         assert!(!st.visible[DURATION]);
+        assert!(!st.visible[AVG_SPEED]);
         assert_eq!(st.sort, Some((SAVE_TO, true)));
         // A layout that names one column twice (and so misses another) is ignored whole.
         let bad = Layout {
