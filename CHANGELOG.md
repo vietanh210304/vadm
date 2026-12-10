@@ -483,6 +483,14 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.13] - 2026-12-10
+
+### Added & Changed (Synced Non-Torrent Updates from Upstream)
+
+- **Tasks → Import / Export via clipboard (`#2913`):** Add **Tasks → Import → From clipboard** (reading URLs or `.ef2` blocks straight into **Link grabber** off the UI thread) and **Tasks → Export → To clipboard** (copying every download address, one per line), keeping VADM's supported `http`/`https`/`ftp` link filtering.
+- **Off-thread video helper status (`#2728`, `#2885`):** Move helper discovery (`yt-dlp`, `ffmpeg`, `gallery-dl`, Node.js) onto a dedicated background status reader (`helperstatus.rs`) so **Download video from a page**, **Download a gallery**, **Helpers**, first-run setup, and the browser extension's quality menu never block the UI thread (`Checking helpers...` is shown until the initial scan completes).
+
+
 ## [0.6.12] - 2026-12-09
 
 ### Added & Changed (Synced Non-Torrent Updates from Upstream)
