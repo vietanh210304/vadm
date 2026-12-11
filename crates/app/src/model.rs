@@ -3548,8 +3548,50 @@ pub fn parse_address(typed: &str) -> Result<url::Url, url::ParseError> {
     }
 }
 
+/// A magnet link VADM hands to the system's torrent client: `magnet:?xt=urn:btih:` with a
+/// whole info hash (40 hex digits, or 32 base32 letters). VADM has no torrent engine of its
+/// own, so a validated link goes to the OS default handler, as a finished `.torrent` file
+/// does. Anything else (no hash, a cut hash, another scheme wearing the name) is `None`, so
+/// only a real magnet link is ever handed to the shell.
+pub fn magnet_link(typed: &str) -> Option<String> {
+    let url = url::Url::parse(typed.trim()).ok()?;
+    if url.scheme() != "magnet" {
+        return None;
+    }
+    let hash = url.query_pairs().find_map(|(key, value)| {
+        (key == "xt")
+            .then(|| value.strip_prefix("urn:btih:").map(str::to_owned))
+            .flatten()
+    })?;
+    let whole = (hash.len() == 40 && hash.bytes().all(|b| b.is_ascii_hexdigit()))
+        || (hash.len() == 32
+            && hash
+                .bytes()
+                .all(|b| b.is_ascii_uppercase() || (b'2'..=b'7').contains(&b)));
+    whole.then(|| url.to_string())
+}
+
 #[cfg(test)]
 mod address_tests {
+    #[test]
+    fn magnet_links_need_a_whole_btih_hash() {
+        let hex = "0123456789abcdef0123456789abcdef01234567";
+        assert_eq!(
+            super::magnet_link(&format!("magnet:?xt=urn:btih:{hex}&dn=Show")).as_deref(),
+            Some(format!("magnet:?xt=urn:btih:{hex}&dn=Show").as_str())
+        );
+        let base32 = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+        assert!(super::magnet_link(&format!("magnet:?xt=urn:btih:{base32}")).is_some());
+        for bad in [
+            "magnet:?dn=no-hash",
+            "magnet:?xt=urn:btih:ab",
+            "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef0123456g",
+            "https://example.org/?xt=urn:btih:0123456789abcdef0123456789abcdef01234567",
+            "magnet:xt=urn:btih:0123456789abcdef0123456789abcdef01234567",
+        ] {
+            assert_eq!(super::magnet_link(bad), None, "{bad}");
+        }
+    }
     #[test]
     fn an_address_without_its_scheme_is_https() {
         let u = super::parse_address(" www.example.com/a.zip ").unwrap();
