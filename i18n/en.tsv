@@ -7596,3 +7596,19 @@ menu	&Close	&Close
 menu	&Restore	&Restore
 menu	Ma&ximize	Ma&ximize
 menu	Mi&nimize	Mi&nimize
+#. under "Also delete the files from disk", after the line saying how many files go to the Recycle Bin or Trash: how many other finished files are deleted for good, with no way to restore them (their drive has no bin, or the bin is off or too small)
+@plural	This also deletes {n} finished file for good.|This also deletes {n} finished files for good.	This also deletes {n} finished file for good.|This also deletes {n} finished files for good.
+#. under "Also delete the files from disk", while it is ticked: how many of the downloads being deleted are finished, whose complete files are deleted from the disk too (for good: their drive has no Recycle Bin or Trash)
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files go to the Recycle Bin, where they can be restored from
+@plural	This also moves {n} finished file to the Recycle Bin.|This also moves {n} finished files to the Recycle Bin.	This also moves {n} finished file to the Recycle Bin.|This also moves {n} finished files to the Recycle Bin.
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files go to the Trash, where they can be restored from
+@plural	This also moves {n} finished file to the Trash.|This also moves {n} finished files to the Trash.	This also moves {n} finished file to the Trash.|This also moves {n} finished files to the Trash.
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin wouldn't take the file, so it stayed (Windows would have deleted it for good)
+	the Recycle Bin can't take it (it is turned off for that drive, or the file is too big for it)	the Recycle Bin can't take it (it is turned off for that drive, or the file is too big for it)
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin didn't take the file, which is still in its folder
+	the Recycle Bin didn't take it	the Recycle Bin didn't take it
+#. after "{file} could not be deleted from the disk: ": the Trash (macOS, Linux) wouldn't take the file, so it stayed
+	the Trash can't take it	the Trash can't take it
+#. after "{file} could not be deleted from the disk: ": the file was meant for the Recycle Bin, but Windows erased it instead (it can't be restored)
+	Windows deleted it for good instead of moving it to the Recycle Bin	Windows deleted it for good instead of moving it to the Recycle Bin

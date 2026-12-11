@@ -2552,6 +2552,11 @@ Everything below ships together, in version 0.6.0, the next release.
   Windows, in place of macOS's own; it moves the window, resizes from the edges, and a
   double-click does what System Settings says
   ([#45](https://github.com/anefzaoui/misterdownloadmanager/issues/45))
+- ✅ A finished file deleted with its download goes to the Recycle Bin (the Trash on macOS and
+  Linux), and the delete question says which go for good, on a drive with no bin or a Recycle Bin
+  turned off or too small for the file; a file the bin turns down stays where it is and is
+  reported, archives after extracting too
+  ([#2661](https://github.com/anefzaoui/misterdownloadmanager/issues/2661), in [#2739](https://github.com/anefzaoui/misterdownloadmanager/issues/2739))
 
 ## Being worked on
 
