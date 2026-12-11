@@ -547,6 +547,8 @@ enum Cmd {
     ReportProblem,
     CheckUpdates,
     About,
+    /// Downloads → Statistics..., Help → Statistics... (#2434).
+    Statistics,
     TellFriend,
     /// Help → Support MDM: the creator's GitHub Sponsors page in the browser.
     Support,
@@ -1709,6 +1711,8 @@ pub struct App {
     updates_auto: bool,
     settings: Settings,
     speed_settings: Option<dialogs::SpeedSettings>,
+    /// Downloads → Statistics... (#2434).
+    stats_window: Option<crate::statswin::StatsWindow>,
     scheduler: Option<crate::scheduler::Scheduler>,
     options: Option<crate::options::OptionsDialog>,
     /// Downloads to finish off once stopped: Download File Info was cancelled after an early
@@ -2650,6 +2654,7 @@ impl App {
             updates_auto: false,
             settings,
             speed_settings: None,
+            stats_window: None,
             scheduler: None,
             options: None,
             category_dlg: None,
@@ -3792,6 +3797,13 @@ impl App {
                 }
             }
             "about" => self.run(Cmd::About, None, ctx),
+            // statistics:<tab> opens it on that tab (0 Summary, 1 Where from, 2 Reliability).
+            "statistics" => {
+                self.run(Cmd::Statistics, None, ctx);
+                if let (Some(w), Ok(k)) = (&mut self.stats_window, tab.parse()) {
+                    w.show_tab(k);
+                }
+            }
             // Mesa's software renderer's window (#476), as View → Draw with opens it.
             #[cfg(windows)]
             "software-renderer" => self.run(Cmd::SoftwareRenderer, None, ctx),
@@ -5363,6 +5375,22 @@ impl App {
         self.remove_downloads_to(ids, files, BinChoice::now());
     }
 
+    /// The statistics record's lines (#2434) for the downloads that just finished or failed.
+    fn record_stats(&self, finished: &[u64], failed: &[u64]) {
+        use crate::stats::{Entry, Outcome};
+        let now = unix_now();
+        let lines: Vec<Entry> = finished
+            .iter()
+            .map(|id| (id, Outcome::Finished))
+            .chain(failed.iter().map(|id| (id, Outcome::Failed)))
+            .filter_map(|(id, o)| {
+                let item = self.items.iter().find(|i| i.id == *id)?;
+                Some(Entry::of(item, o, now))
+            })
+            .collect();
+        crate::stats::record(&self.rt, lines);
+    }
+
     /// [`Self::remove_downloads`], their finished files sent to the bin as `bin` says: as the
     /// delete question promised, or decided now when no question was asked (#2946).
     fn remove_downloads_to(&mut self, ids: &[u64], files: bool, mut bin: BinChoice) {
@@ -5429,6 +5457,16 @@ impl App {
         {
             return None;
         }
+        // Removed before it finished, with something downloaded (the list's Remove, the
+        // automation API, a share limit): a cancelled one, for the statistics (#2434).
+        if let Some(i) = self.item(id)
+            && i.status != Status::Complete
+            && i.downloaded > 0
+        {
+            let line = crate::stats::Entry::of(i, crate::stats::Outcome::Cancelled, unix_now());
+            crate::stats::record(&self.rt, vec![line]);
+        }
+        let protected = self.claimed_paths(Some(id));>>>>>>> c9cc4914 (Statistics window: how much, how fast, from where and how reliably MDM downloaded (#2434) (#3055))
         self.release_link(id);
         let mut doomed = None;
         if files
@@ -9973,6 +10011,14 @@ impl App {
             Cmd::LimiterSettings => {
                 self.speed_settings = Some(dialogs::SpeedSettings::new(&self.settings));
             }
+            // The phone's page of it is still to come (#2434): the desktop window only.
+            Cmd::Statistics => {
+                if self.stats_window.is_none() {
+                    self.stats_window = Some(crate::statswin::StatsWindow::open(&self.rt));
+                } else {
+                    dialogs::raise(ctx, dialogs::dialog_viewport("statistics"));
+                }
+            }
             Cmd::Find => {
                 if self.find.is_none() {
                     self.find = Some(crate::find::Find::new(self.last_find.as_ref()));
@@ -10248,6 +10294,7 @@ impl App {
         failed.retain(|id| !self.move_if_unwritable(*id, ctx));
         failed.extend(self.healed(ctx));
         failed.extend(self.relocated(ctx));
+        self.record_stats(&finished, &failed);
         for id in &finished {
             self.heal_retry.remove(id);
             self.interactive_starts.remove(id);
@@ -11181,6 +11228,8 @@ impl App {
                     ],
                 ),
                 Sep,
+                // i18n: menu item: opens the Statistics window (how much, how fast and from where MDM downloaded)
+                I("Stat&istics...", Cmd::Statistics, true, false),
                 I("&Options", Cmd::Options, true, false),
             ],
             3 => vec![
@@ -11259,7 +11308,9 @@ impl App {
                 Sep,
                 I("Check for &updates...", Cmd::CheckUpdates, true, false),
                 Sep,
+                I("Stat&istics...", Cmd::Statistics, true, false),
                 I("&About VADM", Cmd::About, true, false),
+>>>>>>> c9cc4914 (Statistics window: how much, how fast, from where and how reliably MDM downloaded (#2434) (#3055))
                 I("Tell a &friend", Cmd::TellFriend, true, false),
                 // MDM's, not IDM's: the creator's GitHub Sponsors page, asked for only.
                 I("Support VAD&M", Cmd::Support, true, false),
@@ -15462,6 +15513,11 @@ impl App {
         if let Some(widths) = crate::columns::take_changed() {
             self.settings.column_widths = widths;
             self.dirty = true;
+        }
+        if let Some(w) = &mut self.stats_window
+            && !matches!(w.show(ctx), Outcome::Open)
+        {
+            self.stats_window = None;
         }
         if let Some(d) = &mut self.speed_settings {
             match d.show(ctx) {

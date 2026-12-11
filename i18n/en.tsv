@@ -7630,3 +7630,101 @@ menu	Mi&nimize	Mi&nimize
 #. Options → Sites Logins → Cookies for video sites: don't read any browser's cookies (the default)
 #. the Download video window: the site asked for a sign-in; Options → Sites Logins → Cookies for video sites is From a file, and that file gave no working sign-in for the site
 	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.
+#. count in the main window; count in the Batch download window; count in batchphone.rs; count in a dialog box; count in the Link grabber window; count in statswin.rs; count in the Add torrent window; count in torrentfiles.rs; count in torrentphone.rs; count in zipphone.rs; count in zippreview.rs
+#. Statistics window: how many downloads finished, in a list's row
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the disk (full, gone, a path too long, the file in use)
+	A problem with the disk	A problem with the disk
+#. Statistics window: period picker: everything recorded
+	All time	All time
+#. text in statswin.rs
+#. Statistics window, Where from: the column of a site's average speed
+	Average speed	Average speed
+#. Statistics window, Summary: the data over the time spent downloading
+	Average speed:	Average speed:
+#. Statistics window, Reliability → Records: the day with the most data finished
+	Busiest day:	Busiest day:
+#. Statistics window, Where from: the list of categories (Video, Music...) with their data and files
+	By category	By category
+#. Statistics window, Where from: the list of kinds of download (files, videos, torrents...) with their data and files
+	By kind	By kind
+#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); text in crashui.rs; button in a dialog box; text in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; text in phone.rs; text in phonebrowser.rs; text in phonekit.rs; button in rssdlg.rs; button in setup.rs; button in statswin.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
+#. Statistics window, Summary: the data in the downloads finished in the period
+	Data downloaded:	Data downloaded:
+#. Statistics window, Summary: the chart's title: data finished each day
+	Data per day	Data per day
+#. Statistics window, Summary: the chart's title: data finished each month
+	Data per month	Data per month
+#. text in a dialog box; text in statswin.rs
+#. Statistics window, Reliability: downloads that failed in the period (each failure counts)
+#. Statistics window, Reliability → Records: the highest average speed of one download
+	Fastest download:	Fastest download:
+#. text in batchphone.rs; text in filetreeview.rs; text in phonefiletree.rs; text in phonetorrent.rs; text in a download's progress window; text in stats.rs; text in torrentphone.rs
+#. Statistics window: a kind of download: an ordinary file from a web address
+#. Statistics window, Summary: how many downloads finished in the period
+	Files finished:	Files finished:
+#. text in preview.rs; text in statswin.rs
+#. Statistics window, Reliability: downloads that finished in the period
+#. Statistics window: a kind of download: from an FTP server
+	FTP	FTP
+#. Statistics window: a kind of download: image galleries (gallery-dl)
+	Galleries	Galleries
+#. Statistics window: a note at its foot: the statistics are kept and shown on this computer only
+	Kept on this computer only.	Kept on this computer only.
+#. Statistics window, Reliability → Records: the largest file finished
+	Largest file:	Largest file:
+#. Statistics window: period picker: today and the 29 days before
+	Last 30 days	Last 30 days
+#. Statistics window: period picker: today and the 6 days before
+	Last 7 days	Last 7 days
+	Most common failure reasons	Most common failure reasons
+#. Statistics window, Summary: beside the chart: its tallest bar's data; {size} is e.g. 1.2 GB
+	Most: {size}	Most: {size}
+#. Statistics window: no speed to show (nothing timed in the period)
+	None yet	None yet
+#. Statistics window: nothing recorded in the period
+	Nothing recorded in this period yet. Downloads count here once they finish, fail or are removed before finishing.	Nothing recorded in this period yet. Downloads count here once they finish, fail or are removed before finishing.
+#. Statistics window: label before the period picker
+	Period:	Period:
+#. Statistics window: while the record is being read
+	Reading the statistics...	Reading the statistics...
+#. Statistics window, Reliability: the period's records (largest file, fastest download, busiest day)
+	Records	Records
+#. Statistics window: the tab with finished, failed and cancelled downloads, failure reasons and records
+	Reliability	Reliability
+#. Statistics window, Reliability: downloads removed from the list before they finished, in the period
+	Removed before finishing:	Removed before finishing:
+#. Statistics window, Reliability: a failure reason none of the others
+	Something else	Something else
+#. the Statistics window's title (Downloads → Statistics...)
+	Statistics	Statistics
+#. Statistics window: the tab with the totals and the chart of data per day
+	Summary	Summary
+#. Statistics window, Reliability: a failure reason: the connection failed (no network, a timeout, a refused connection)
+	The connection failed	The connection failed
+#. Statistics window, Reliability: a failure reason: the file on the server changed, or the server couldn't resume it
+	The file changed on the server	The file changed on the server
+#. Statistics window, Reliability: a failure reason: the server answered with an error code; {code} is its number (404, 503)
+	The server refused (HTTP {code})	The server refused (HTTP {code})
+#. Statistics window, Reliability: a failure reason: the site sent a web page, a bot check or asked to wait
+	The site held it back	The site held it back
+#. Statistics window: the record couldn't be read; {error} is the system's reason
+	The statistics couldn't be read: {error}	The statistics couldn't be read: {error}
+#. Statistics window: period picker: since January 1
+	This year	This year
+#. Statistics window, Summary: the time downloads were receiving data (paused, queued or waiting doesn't count)
+	Time spent downloading:	Time spent downloading:
+#. Statistics window: period picker: since midnight
+	Today	Today
+#. Statistics window, Where from: the sites MDM downloaded the most data from (host names only)
+	Top sites	Top sites
+#. text in the download list (sizes, speeds, status); text in phonesettings.rs; text in stats.rs
+#. Statistics window: a kind of download: torrents and magnet links
+#. text in phonesettings.rs; text in playlistdlg.rs; text in stats.rs
+#. Statistics window: a kind of download: videos from a page (yt-dlp)
+#. Statistics window: the tab with data by category, by kind of download and by site
+	Where from	Where from
+#. Statistics window: lines of the record that couldn't be read (cut short, edited); {n} is how many
+	{n} lines of the record couldn't be read and are left out.	{n} lines of the record couldn't be read and are left out.
+#. menu item: opens the Statistics window (how much, how fast and from where MDM downloaded)
+menu	Stat&istics...	Stat&istics...

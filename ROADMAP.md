@@ -2572,6 +2572,10 @@ Everything below ships together, in version 0.6.0, the next release.
   own cookies; MDM only reads the file, again for each look-up, and the copy yt-dlp gets is
   deleted when it ends ([#2691](https://github.com/anefzaoui/misterdownloadmanager/issues/2691),
   in [#2737](https://github.com/anefzaoui/misterdownloadmanager/issues/2737))
+- ✅ **Downloads → Statistics...**: how much, how fast, from where and how reliably MDM downloaded,
+  for today, the last 7 or 30 days, this year or all time, from MDM's own record of finished,
+  failed and removed downloads, kept on the computer only; the phone's page comes later
+  ([#2434](https://github.com/anefzaoui/misterdownloadmanager/issues/2434))
 
 ## Being worked on
 

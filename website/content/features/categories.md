@@ -79,3 +79,18 @@ either way.
 Changed your mind? **Options → Save to → Restore the built-in categories** brings them back as
 they came, and leaves your own categories alone. **General** still changes only
 its folder.
+
+<!--@coming 0.6.0-->
+
+## A category for one site
+
+A category can be limited to a site, so the same MP4 goes to a different folder depending on where
+it came from. More file types are sorted for you too.
+
+## Statistics: what MDM did for you
+
+**Downloads → Statistics...** sums up how much you downloaded, how fast, from which sites and
+categories, and how reliably, for today, the last 7 or 30 days, this year or all time, with a
+chart of the data per day. Removing downloads from the list keeps their statistics, and they stay
+on your computer: MDM never sends them anywhere.
+>>>>>>> c9cc4914 (Statistics window: how much, how fast, from where and how reliably MDM downloaded (#2434) (#3055))
