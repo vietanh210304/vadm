@@ -2563,6 +2563,10 @@ Everything below ships together, in version 0.6.0, the next release.
 - ✅ macOS: yt-dlp, gallery-dl and the other helpers installed with `pip install --user`, in
   `~/Library/Python/<version>/bin`, are found without picking them by hand
   ([discussion #2951](https://github.com/anefzaoui/misterdownloadmanager/discussions/2951), in [#2735](https://github.com/anefzaoui/misterdownloadmanager/issues/2735))
+- ✅ Bilibili videos download again: its video servers send a file only in pieces of limited size and
+  turned away MDM's whole-file request as a bot check; MDM now asks such a server for its file in
+  pieces, on several connections, and goes on so after a pause
+  ([#2996](https://github.com/anefzaoui/misterdownloadmanager/issues/2996))
 
 ## Being worked on
 
