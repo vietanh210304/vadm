@@ -7612,3 +7612,21 @@ menu	Mi&nimize	Mi&nimize
 	the Trash can't take it	the Trash can't take it
 #. after "{file} could not be deleted from the disk: ": the file was meant for the Recycle Bin, but Windows erased it instead (it can't be restored)
 	Windows deleted it for good instead of moving it to the Recycle Bin	Windows deleted it for good instead of moving it to the Recycle Bin
+#. Options → Sites Logins → Cookies for video sites → From a file: the tooltip of the choice and of its box
+	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.
+#. message or event log entry in the main window; text in the Options window; text in settingsio.rs; text in standard windows
+#. Options → Sites Logins → Cookies for video sites → From a file: the title of the window, and the tooltip of the button, that pick the cookie file
+	Choose the cookie file	Choose the cookie file
+#. Options → Sites Logins → Cookies for video sites: From a file chosen, no file named yet
+	Choose the cookie file: until then, no cookies are used.	Choose the cookie file: until then, no cookies are used.
+#. Import settings: Options → Sites Logins → Cookies for video sites: the cookie file chosen
+	Cookie file for video sites	Cookie file for video sites
+#. Options → Sites Logins → Cookies for video sites → From a file: the file type in its window
+	Cookie files	Cookie files
+#. Import settings: Cookies for video sites: the cookies come from a file the person chose
+	From a file	From a file
+#. Options → Sites Logins → Cookies for video sites: read the cookies of the file named in the box after it
+	From a file:	From a file:
+#. Options → Sites Logins → Cookies for video sites: don't read any browser's cookies (the default)
+#. the Download video window: the site asked for a sign-in; Options → Sites Logins → Cookies for video sites is From a file, and that file gave no working sign-in for the site
+	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.
