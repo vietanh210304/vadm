@@ -7590,3 +7590,9 @@ unit	{n} MB	{n} MB
 #. unit after a number in the download list (sizes, speeds, status)
 #. {n} = a number (keep the braces as they are)
 unit	{n} MB/sec	{n} MB/sec
+#. the window menu (a right-click on the title bar)
+menu	&Close	&Close
+#. the window menu (a right-click on the title bar): the window back to its size before it was maximized
+menu	&Restore	&Restore
+menu	Ma&ximize	Ma&ximize
+menu	Mi&nimize	Mi&nimize

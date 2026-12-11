@@ -2543,6 +2543,11 @@ Everything below ships together, in version 0.6.0, the next release.
   the internet (a "paste this into PowerShell" fix, an encoded command, a password-protected
   archive) are hidden as soon as they are posted, with a note telling readers not to run it and
   what to do if they did (`tools/comment-guard/`)
+- ✅ Themes on Linux: a theme's title bar and frame on the main window, drawn by MDM on X11 and
+  Wayland (GNOME, KDE, XFCE and the others), moved, sized, snapped and maximized by the
+  desktop as its own windows are, with the desktop's window menu on a right-click; rounded corners
+  and a soft shadow where the desktop composites windows, the theme's square corners where it
+  doesn't. The System look keeps the desktop's own title bar (part of [#2729](https://github.com/anefzaoui/misterdownloadmanager/issues/2729))
 
 ## Being worked on
 
