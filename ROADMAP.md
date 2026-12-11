@@ -253,6 +253,10 @@ Everything below ships together, in version 0.5.0.
 - ✅ Themes compared with the real systems: Aero's title bar one smooth glass gradient (no step
   across its middle) with Windows 7's joined caption buttons, Metro's red Close at rest, Aqua's
   red, amber and green buttons ([#45](https://github.com/anefzaoui/misterdownloadmanager/issues/45))
+- ✅ Themes: each window's frame and corners from its theme, as far as Windows can draw them: on
+  Windows 7 Basic and Classic the theme's frame (Luna's blue one, Aero's pale Basic one, never a
+  black line) and its rounded corners cut out; on Windows 11 the corners rounded as the theme says
+  (Metro's square) (part of [#2729](https://github.com/anefzaoui/misterdownloadmanager/issues/2729))
 - ✅ Drop-down lists open lined up with their box (left edges together, right edges in a
   right-to-left language), their rows' pictures and names under the box's own; every label
   beside a box on the box's text line
