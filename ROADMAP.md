@@ -2560,6 +2560,9 @@ Everything below ships together, in version 0.6.0, the next release.
 - ✅ macOS before 14: the **Add MDM to your browser** window no longer offers Safari, whose
   extension needs macOS 14 or later; the other browsers' rows stay
   ([discussion #2948](https://github.com/anefzaoui/misterdownloadmanager/discussions/2948), in [#2735](https://github.com/anefzaoui/misterdownloadmanager/issues/2735))
+- ✅ macOS: yt-dlp, gallery-dl and the other helpers installed with `pip install --user`, in
+  `~/Library/Python/<version>/bin`, are found without picking them by hand
+  ([discussion #2951](https://github.com/anefzaoui/misterdownloadmanager/discussions/2951), in [#2735](https://github.com/anefzaoui/misterdownloadmanager/issues/2735))
 
 ## Being worked on
 
