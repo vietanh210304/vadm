@@ -2548,6 +2548,10 @@ Everything below ships together, in version 0.6.0, the next release.
   desktop as its own windows are, with the desktop's window menu on a right-click; rounded corners
   and a soft shadow where the desktop composites windows, the theme's square corners where it
   doesn't. The System look keeps the desktop's own title bar (part of [#2729](https://github.com/anefzaoui/misterdownloadmanager/issues/2729))
+- ✅ macOS (experimental): the style themes draw their own title bar in the main window, as on
+  Windows, in place of macOS's own; it moves the window, resizes from the edges, and a
+  double-click does what System Settings says
+  ([#45](https://github.com/anefzaoui/misterdownloadmanager/issues/45))
 
 ## Being worked on
 
