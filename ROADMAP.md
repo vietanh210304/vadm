@@ -2539,6 +2539,10 @@ Everything below ships together, in version 0.6.0, the next release.
   on the player (F on YouTube), as it does after the mouse: a key on the player shows it for a
   moment, the next key brings it back, and Tab still reaches it and keeps it while it has the
   focus ([#3015](https://github.com/anefzaoui/misterdownloadmanager/issues/3015))
+- ✅ Comments in the project's issues and discussions that try to make people run a program from
+  the internet (a "paste this into PowerShell" fix, an encoded command, a password-protected
+  archive) are hidden as soon as they are posted, with a note telling readers not to run it and
+  what to do if they did (`tools/comment-guard/`)
 
 ## Being worked on
 
