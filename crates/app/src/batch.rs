@@ -103,7 +103,12 @@ impl Batch {
             // i18n: why Batch download's OK is greyed
             return Err(crate::i18n::mark("Use one * only"));
         }
-        let width: usize = self.size.parse().unwrap_or(1).clamp(1, 10);
+        // A number typed with its zeros (`01`, #2977) is as wide as typed, whatever the size says.
+        let width: usize = [&self.from, &self.to]
+            .into_iter()
+            .filter_map(|n| zero_padded(n))
+            .fold(self.size.parse().unwrap_or(1), usize::max)
+            .clamp(1, 10);
         let parts: Vec<String> = if self.letters {
             let (Some(a), Some(b)) = (self.from.chars().next(), self.to.chars().next()) else {
                 // i18n: why Batch download's OK is greyed
@@ -469,6 +474,30 @@ impl Batch {
 
     /// An edit with its up-down buddy (`x` edit, `spin_x` buddy), 26 px tall.
     fn spin(&mut self, ui: &mut Ui, o: Pos2, x: f32, spin_x: f32, which: &str) -> egui::Response {
+        self.spin_at(ui, o, x, spin_x, 154.0, which)
+    }
+
+    /// #2977: a number typed with its zeros (`01`) gives Wildcard size its width when that is
+    /// larger, so the window shows the width the addresses use (`pattern`) once the box
+    /// writes the number without them. Never lowered.
+    fn keep_zeros(&mut self, typed: &str) {
+        if let Some(w) = zero_padded(typed)
+            && self.size.parse::<usize>().unwrap_or(1) < w
+        {
+            self.size = w.min(10).to_string();
+        }
+    }
+
+    /// [`Self::spin`] with its top at `top`.
+    fn spin_at(
+        &mut self,
+        ui: &mut Ui,
+        o: Pos2,
+        x: f32,
+        spin_x: f32,
+        top: f32,
+        which: &str,
+    ) -> egui::Response {
         let letters = self.letters && which != "size";
         let value = match which {
             "from" => &mut self.from,
@@ -476,7 +505,7 @@ impl Batch {
             _ => &mut self.size,
         };
         // One box, its arrows inside (they were a separate up-down beside it).
-        let rc = r(o, x, 154.0, spin_x + 18.0 - x, 26.0);
+        let rc = r(o, x, top, spin_x + 18.0 - x, 26.0);
         let id = format!("batch-{which}");
         // The wildcard size runs 1 to 10 (what expand() makes); from and to, any number.
         let (min, max) = if which == "size" {
@@ -485,7 +514,15 @@ impl Batch {
             (0, 999_999_999)
         };
         if !letters {
-            return winui::spin_box(ui, rc, value, min, max, true, &id);
+            let typed = value.clone();
+            let resp = winui::spin_box(ui, rc, value, min, max, true, &id);
+            // #2977: this frame took the zeros away (left, the box writes `01` as `1`; Up/Down,
+            // Page Up/Down and the arrows step it): they go to Wildcard size. Not when the
+            // user typed them away (`01` replaced by `5`): that width is no longer wanted.
+            if which != "size" && zero_padded(value).is_none() && !resp.changed() {
+                self.keep_zeros(&typed);
+            }
+            return resp;
         }
         let (resp, step) = winui::spin_frame(ui, rc, true, &id, |ui, text| {
             winui::field_text(ui, text, value, true)
@@ -509,9 +546,168 @@ impl Batch {
     }
 }
 
+/// The width a number was typed with when it starts with a zero (`01`, `007`): its zeros are
+/// part of the file names it stands for (#2977). None for a number without one (`1`, `10`, `0`).
+fn zero_padded(n: &str) -> Option<usize> {
+    let n = n.trim();
+    (n.len() > 1 && n.starts_with('0') && n.bytes().all(|b| b.is_ascii_digit())).then_some(n.len())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    /// #2977: From typed as `01` keeps its zero in every address, Wildcard size left at 1; a
+    /// wider size still wins, and a plain number or a lone 0 pads nothing.
+    #[test]
+    fn a_number_typed_with_its_zeros_keeps_them() {
+        let mut b = batch("http://x/ep*.mp4");
+        b.from = "01".into();
+        b.to = "12".into();
+        let urls = b.expand();
+        assert_eq!(urls.len(), 12);
+        assert_eq!(urls[0].as_str(), "http://x/ep01.mp4");
+        assert_eq!(urls[11].as_str(), "http://x/ep12.mp4");
+        b.size = "3".into();
+        assert_eq!(b.expand()[0].as_str(), "http://x/ep001.mp4");
+        b.size = "1".into();
+        b.from = "0".into();
+        b.to = "2".into();
+        assert_eq!(b.expand()[0].as_str(), "http://x/ep0.mp4");
+        // Wildcard size takes a typed number's width once the box drops the zeros, never lowered.
+        b.keep_zeros("01");
+        assert_eq!(b.size, "2");
+        b.size = "3".into();
+        b.keep_zeros("01");
+        assert_eq!(b.size, "3");
+        b.keep_zeros("12");
+        assert_eq!(b.size, "3");
+        assert_eq!(zero_padded("007"), Some(3));
+        assert_eq!(zero_padded("10"), None);
+        assert_eq!(zero_padded("0"), None);
+        assert_eq!(zero_padded("0a"), None);
+    }
+
+    /// One frame of From's box (left 10, top 10, 88 wide, its arrows in its last 19 px) with
+    /// `events`; the box's response.
+    fn from_box_frame(
+        ctx: &egui::Context,
+        b: &mut Batch,
+        t: f64,
+        events: Vec<egui::Event>,
+    ) -> egui::Response {
+        let input = egui::RawInput {
+            time: Some(t),
+            screen_rect: Some(egui::Rect::from_min_size(Pos2::ZERO, vec2(400.0, 300.0))),
+            events,
+            ..Default::default()
+        };
+        let mut resp = None;
+        let mut out = ctx.run_ui(input, |ui| {
+            resp = Some(b.spin_at(ui, Pos2::ZERO, 10.0, 80.0, 10.0, "from"));
+        });
+        out.textures_delta.clear();
+        resp.unwrap()
+    }
+
+    /// A click at `p`, from frame time `t`: the pointer moved there in one frame (egui finds the
+    /// widget under it from the frame before), pressed in the next, let go in the one after.
+    fn click_from_box(ctx: &egui::Context, b: &mut Batch, t: f64, p: Pos2) {
+        let button = |pressed| egui::Event::PointerButton {
+            pos: p,
+            button: egui::PointerButton::Primary,
+            pressed,
+            modifiers: egui::Modifiers::NONE,
+        };
+        from_box_frame(ctx, b, t, vec![egui::Event::PointerMoved(p)]);
+        from_box_frame(ctx, b, t + 0.02, vec![button(true)]);
+        from_box_frame(ctx, b, t + 0.05, vec![button(false)]);
+    }
+
+    fn key(k: egui::Key) -> egui::Event {
+        egui::Event::Key {
+            key: k,
+            physical_key: None,
+            pressed: true,
+            repeat: false,
+            modifiers: egui::Modifiers::NONE,
+        }
+    }
+
+    /// From's box given the keys: `01` in it, a click into it, a quiet frame.
+    fn focused_from(b: &mut Batch) -> egui::Context {
+        let ctx = egui::Context::default();
+        b.from = "01".into();
+        from_box_frame(&ctx, b, 0.0, vec![]);
+        click_from_box(&ctx, b, 0.1, egui::pos2(30.0, 23.0));
+        let focused = from_box_frame(&ctx, b, 0.2, vec![]);
+        assert!(
+            focused.has_focus(),
+            "the click focuses the box (focused: {:?})",
+            ctx.memory(|m| m.focused())
+        );
+        assert_eq!((b.from.as_str(), b.size.as_str()), ("01", "1"));
+        ctx
+    }
+
+    /// #2977 review: `01` stepped in its box before it is left (Up / Down, Page Up, the box's
+    /// arrow) is written without its zero, as leaving it does: each raises Wildcard size to the
+    /// typed width, so the addresses keep it (`ep02`, not `ep2`).
+    #[test]
+    fn stepping_a_number_typed_with_its_zeros_keeps_the_width() {
+        for (k, want) in [
+            (egui::Key::ArrowUp, "2"),
+            (egui::Key::ArrowDown, "0"),
+            (egui::Key::PageUp, "11"),
+        ] {
+            let mut b = batch("http://x/ep*.mp4");
+            b.to = "12".into();
+            let ctx = focused_from(&mut b);
+            from_box_frame(&ctx, &mut b, 0.3, vec![key(k)]);
+            assert_eq!(b.from, want, "{k:?} steps the number");
+            assert_eq!(b.size, "2", "{k:?} keeps the typed width");
+            let first = b.expand()[0].to_string();
+            assert_eq!(first, format!("http://x/ep{want:0>2}.mp4"), "{k:?}");
+        }
+        // The box's up arrow, without the box ever having the keys.
+        let ctx = egui::Context::default();
+        let mut b = batch("http://x/ep*.mp4");
+        b.from = "001".into();
+        from_box_frame(&ctx, &mut b, 0.0, vec![]);
+        click_from_box(&ctx, &mut b, 0.1, egui::pos2(88.0, 15.0));
+        assert_eq!((b.from.as_str(), b.size.as_str()), ("2", "3"), "the arrow");
+        // Left (a click elsewhere): the size takes the width.
+        let mut b = batch("http://x/ep*.mp4");
+        let ctx = focused_from(&mut b);
+        click_from_box(&ctx, &mut b, 0.3, egui::pos2(300.0, 250.0));
+        from_box_frame(&ctx, &mut b, 0.5, vec![]);
+        assert_eq!((b.from.as_str(), b.size.as_str()), ("1", "2"), "left");
+        // A larger size the user chose stays.
+        let mut b = batch("http://x/ep*.mp4");
+        b.size = "4".into();
+        b.from = "01".into();
+        let ctx = egui::Context::default();
+        from_box_frame(&ctx, &mut b, 0.0, vec![]);
+        click_from_box(&ctx, &mut b, 0.1, egui::pos2(30.0, 23.0));
+        from_box_frame(&ctx, &mut b, 0.2, vec![]);
+        from_box_frame(&ctx, &mut b, 0.3, vec![key(egui::Key::ArrowUp)]);
+        assert_eq!(
+            (b.from.as_str(), b.size.as_str()),
+            ("2", "4"),
+            "larger size"
+        );
+        // The zeros typed away (`01` erased, `5` typed): no width is kept for them.
+        let mut b = batch("http://x/ep*.mp4");
+        let ctx = focused_from(&mut b);
+        let typed = vec![
+            key(egui::Key::End),
+            key(egui::Key::Backspace),
+            key(egui::Key::Backspace),
+            egui::Event::Text("5".into()),
+        ];
+        from_box_frame(&ctx, &mut b, 0.3, typed);
+        assert_eq!((b.from.as_str(), b.size.as_str()), ("5", "1"), "typed away");
+    }
 
     fn batch(address: &str) -> Batch {
         Batch {
