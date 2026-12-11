@@ -11131,3 +11131,9 @@ menu	Preview	पूर्वावलोकन
 #. menu command in the main window
 #, machine
 menu	The window froze inside the graphics driver with it	त्यामुळे ग्राफिक्स ड्रायव्हरमध्ये विंडो गोठली
+#. text in the browser extension
+#. button after popup_access in the toolbar button's popup: the browser then asks the user to let the extension read every web site (its access to their pages, cookies and downloads)
+extension	Allow on all sites	सर्व साइटवर परवानगी द्या
+#. text in the browser extension
+#. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
+extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	हा ब्राउझर अद्याप VADM ला वेबसाइट वाचू देत नाही, त्यामुळे त्यांचे डाउनलोड ब्राउझरमध्येच राहतात.

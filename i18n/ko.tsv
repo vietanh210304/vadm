@@ -11131,3 +11131,9 @@ menu	Preview	미리 보기
 #. menu command in the main window
 #, machine
 menu	The window froze inside the graphics driver with it	그래픽 드라이버 내부에서 창이 멈춤
+#. text in the browser extension
+#. button after popup_access in the toolbar button's popup: the browser then asks the user to let the extension read every web site (its access to their pages, cookies and downloads)
+extension	Allow on all sites	모든 사이트에서 허용
+#. text in the browser extension
+#. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
+extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	이 브라우저는 아직 VADM가 웹사이트를 읽도록 허용하지 않으므로 해당 다운로드는 브라우저에 남습니다.

@@ -10534,3 +10534,9 @@ menu	Preview	প্রিভিউ
 #. menu command in the main window
 #, machine
 menu	The window froze inside the graphics driver with it	এর কারণে উইন্ডোটি গ্রাফিক্স ড্রাইভারের ভেতরে হ্যাং করেছে
+#. text in the browser extension
+#. button after popup_access in the toolbar button's popup: the browser then asks the user to let the extension read every web site (its access to their pages, cookies and downloads)
+extension	Allow on all sites	সব সাইটে অনুমতি দিন
+#. text in the browser extension
+#. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
+extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	এই ব্রাউজার এখনও VADM-কে ওয়েবসাইট পড়তে দেয় না, তাই সেগুলোর ডাউনলোড ব্রাউজারেই থেকে যায়।

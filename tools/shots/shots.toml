@@ -288,49 +288,6 @@ take = "video-playlist:8"
 alt = "The video window listing a playlist's videos, each with its length and a box to tick, and one quality for all"
 caption = "A playlist: every video ticked, one quality for all."
 
-# ---- Torrents -----------------------------------------------------------------------------------
-
-[[shot]]
-id = "torrent-add"
-page = "torrents.md"
-under = "Add a torrent"
-take = "@torrent"
-ring = ["Download Now"]
-alt = "Add torrent with a torrent's files as a folder tree, the folder they go to, and Download Now"
-caption = "Untick what you don't want, then Download Now."
-
-[[shot]]
-id = "torrent-files"
-page = "torrents.md"
-under = "Add a torrent"
-from = "docs/images/progress-torrent.webp"
-alt = "A torrent's progress window on its Files tab"
-caption = "Its progress window: each file and how much of it is here."
-
-[[shot]]
-id = "torrent-pieces"
-page = "torrents.md"
-under = "Add a torrent"
-from = "docs/images/progress-torrent-pieces.webp"
-alt = "The Pieces tab: a square for each piece, filled once it's here"
-caption = "Pieces: the torrent's map, filling in."
-
-[[shot]]
-id = "rss-feeds"
-page = "torrents.md"
-under = "RSS feeds"
-take = "rss"
-alt = "RSS feeds: the feeds MDM follows and their items"
-caption = "RSS feeds, and the rules that pick what to download."
-
-[[shot]]
-id = "torrent-settings"
-page = "torrents.md"
-under = "Torrent settings"
-take = "torrent-settings"
-alt = "Torrent settings: sharing, limits and what others can see"
-caption = "Tasks → Torrent settings..."
-
 # ---- Queues and the Scheduler -------------------------------------------------------------------
 
 [[shot]]

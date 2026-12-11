@@ -3041,8 +3041,7 @@ impl FileInfo {
                         )[..] else {
                             unreachable!("three buttons")
                         };
-                        [later_at, start_at, cancel_at]
-                            .map(|(x, w)| r(o, x, 206.0 + dy, w, 21.0))
+                        [later_at, start_at, cancel_at].map(|(x, w)| r(o, x, 206.0 + dy, w, 21.0))
                     }
                 };
                 let later =
@@ -3081,8 +3080,7 @@ impl FileInfo {
                 } else {
                     lay.size.x
                 };
-                let size_at =
-                    winui::text(&p, o.x + size_x, o.y + lay.size.y, &size, winui::TEXT());
+                let size_at = winui::text(&p, o.x + size_x, o.y + lay.size.y, &size, winui::TEXT());
                 // Why the address didn't answer (not found, sign-in needed…): on hover, copyable.
                 if let Some(reason) = reason {
                     winui::copyable(ui, size_at, own("file-info-error"), &reason, true);
@@ -3133,13 +3131,9 @@ impl FileInfo {
                     _ => ButtonKind::Disabled,
                 };
                 let preview = winui::button(
-                    ui,
-                    preview_rc,
+                    ui, preview_rc,
                     // i18n: verb: Download File Info's button; for a ZIP, it lists the files inside it to pick those to download (#1775)
-                    "Preview",
-                    kind,
-                    false,
-                    None,
+                    "Preview", kind, false, None,
                 );
                 let tip = match &zip_state {
                     Some(Ok(())) => crate::i18n::t(

@@ -11755,9 +11755,8 @@ impl App {
         let testable = chosen
             .iter()
             .any(|i| crate::archtest::testable(i) && !i.testing && !self.extracts.extracting(i.id));
-        let refreshable = !live
-            && !done
-            && it.is_some_and(|i| i.gallery.is_none() && i.zip.is_none());
+        let refreshable =
+            !live && !done && it.is_some_and(|i| i.gallery.is_none() && i.zip.is_none());
         // Only what a player shows before it is complete (#1682): a video or a sound file.
         let previewable = it.is_some_and(|i| {
             !done && i.video.is_none() && i.downloaded > 0 && previewable_file(i).is_some()

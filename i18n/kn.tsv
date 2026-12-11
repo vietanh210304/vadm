@@ -11131,3 +11131,9 @@ menu	Preview	ಪೂರ್ವವೀಕ್ಷಿಸಿ
 #. menu command in the main window
 #, machine
 menu	The window froze inside the graphics driver with it	ಇದರೊಂದಿಗೆ ಗ್ರಾಫಿಕ್ಸ್ ಡ್ರೈವರ್‌ನಲ್ಲಿ ವಿಂಡೋ ಸ್ಥಗಿತಗೊಂಡಿದೆ
+#. text in the browser extension
+#. button after popup_access in the toolbar button's popup: the browser then asks the user to let the extension read every web site (its access to their pages, cookies and downloads)
+extension	Allow on all sites	ಎಲ್ಲಾ ಸೈಟ್‌ಗಳಲ್ಲಿ ಅನುಮತಿಸಿ
+#. text in the browser extension
+#. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
+extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	ಈ ಬ್ರೌಸರ್ ಇನ್ನೂ VADM ಗೆ ವೆಬ್‌ಸೈಟ್‌ಗಳನ್ನು ಓದಲು ಬಿಡುವುದಿಲ್ಲ, ಆದ್ದರಿಂದ ಅವುಗಳ ಡೌನ್‌ಲೋಡ್‌ಗಳು ಬ್ರೌಸರ್‌ನಲ್ಲೇ ಉಳಿಯುತ್ತವೆ.

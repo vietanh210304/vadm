@@ -142,9 +142,7 @@ pub const DEFAULT_WIDTHS: [f32; COLS] = [
 ];
 /// Default display order: IDM's columns (Download duration and Average speed after Time left),
 /// Added after Last Try Date, and Save To last.
-const DEFAULT_ORDER: [usize; COLS] = [
-    0, 1, 2, 3, 4, DURATION, AVG_SPEED, 5, 6, ADDED, 7, SAVE_TO,
-];
+const DEFAULT_ORDER: [usize; COLS] = [0, 1, 2, 3, 4, DURATION, AVG_SPEED, 5, 6, ADDED, 7, SAVE_TO];
 /// Default visibility by data slot: every column shown except Download duration (#2116) and
 /// Average speed (#2433).
 const DEFAULT_VISIBLE: [bool; COLS] = [

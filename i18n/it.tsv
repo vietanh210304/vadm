@@ -8685,3 +8685,9 @@ unit	{n} MB/sec	{n} MB/sec
 menu	Preview	Anteprima
 #. menu command in the main window
 menu	The window froze inside the graphics driver with it	La finestra si è bloccata nel driver grafico mentre lo usava
+#. text in the browser extension
+#. button after popup_access in the toolbar button's popup: the browser then asks the user to let the extension read every web site (its access to their pages, cookies and downloads)
+extension	Allow on all sites	Consenti su tutti i siti
+#. text in the browser extension
+#. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
+extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	Questo browser non consente ancora a VADM di leggere i siti web, quindi i loro download restano nel browser.

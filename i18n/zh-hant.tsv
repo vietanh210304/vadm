@@ -11125,3 +11125,9 @@ menu	Preview	預覽
 #. menu command in the main window
 #, machine
 menu	The window froze inside the graphics driver with it	視窗隨之在顯示卡驅動程式中凍結
+#. text in the browser extension
+#. button after popup_access in the toolbar button's popup: the browser then asks the user to let the extension read every web site (its access to their pages, cookies and downloads)
+extension	Allow on all sites	在所有網站上允許
+#. text in the browser extension
+#. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
+extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	此瀏覽器尚未允許 VADM 讀取網站，因此這些網站的下載仍留在瀏覽器中。

@@ -11120,3 +11120,9 @@ menu	Preview	Lire
 #. menu command in the main window
 #, machine
 menu	The window froze inside the graphics driver with it	La fenêtre s’est figée dans le pilote graphique avec cette option
+#. text in the browser extension
+#. button after popup_access in the toolbar button's popup: the browser then asks the user to let the extension read every web site (its access to their pages, cookies and downloads)
+extension	Allow on all sites	Autoriser sur tous les sites
+#. text in the browser extension
+#. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
+extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	Ce navigateur ne laisse pas encore VADM lire les sites web : leurs téléchargements restent donc dans le navigateur.
