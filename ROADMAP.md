@@ -2535,6 +2535,10 @@ Everything below ships together, in version 0.6.0, the next release.
 - ✅ Downloads: a custom or browser-supplied `Referer` stays intact across HTTP redirects instead of
   being overwritten with the redirecting URL
   ([#2110](https://github.com/anefzaoui/misterdownloadmanager/issues/2110))
+- ✅ Browser add-on: the Download video button fades in a video's full screen after a key press
+  on the player (F on YouTube), as it does after the mouse: a key on the player shows it for a
+  moment, the next key brings it back, and Tab still reaches it and keeps it while it has the
+  focus ([#3015](https://github.com/anefzaoui/misterdownloadmanager/issues/3015))
 
 ## Being worked on
 
