@@ -141,17 +141,17 @@ jobs:
           git diff --exit-code -- i18n/en.tsv
 
       - name: Clippy
-        run: cargo clippy --workspace --all-targets ${{ env.TARGET_ARGS }} -- -D warnings
+        run: cargo clippy --locked --workspace --all-targets ${{ env.TARGET_ARGS }} -- -D warnings
 
       - name: Tests
-        run: cargo test --workspace ${{ env.TARGET_ARGS }} -- --test-threads=4
+        run: cargo test --locked --workspace ${{ env.TARGET_ARGS }} -- --test-threads=4
 
       # Safari's extension (macOS): its native half relays to the helper from inside the
       # sandbox Safari makes it run in. Safari itself isn't needed.
       - name: Safari extension's relay and helper, sandboxed
         if: runner.os == 'macOS'
         run: |
-          cargo build --release -p mdm-nmhost
+          cargo build --locked --release -p mdm-nmhost
           tools/safari/selftest.sh target/release/vadm-nmhost
 
       # The daily User-Agent list's gate (#2559): what is published from the look-ups, with
