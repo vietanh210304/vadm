@@ -1781,8 +1781,7 @@ fn colour_emoji_files() -> Vec<std::path::PathBuf> {
     } else {
         ":charset=1f600:color=true"
     };
-    // The emoji fonts are single-face files: the path alone names them.
-    fc_lookup(pattern).into_iter().map(|f| f.path).collect()
+    fc_lookup(pattern)
 }
 
 /// The fonts for text outside the interface language, in the order they are asked: the colour
