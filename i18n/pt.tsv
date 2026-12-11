@@ -1515,6 +1515,10 @@
 #. title of the folder picker of the category dialog
 #, machine
 	Category folder	Pasta da categoria
+#. message or event log entry in the main window
+#. title of an error preparing the download category folders
+#, machine
+	Category folders	Pastas de categorias
 #. text in categories.rs
 #, machine
 	Category properties	Propriedades da categoria
@@ -1934,6 +1938,11 @@
 #. a helper (yt-dlp, ffmpeg) couldn't be downloaded: the proxy set in Options ({proxy}, its address) didn't let MDM connect
 #, machine
 	could not connect through the proxy {proxy}	Não foi possível ligar através do proxy {proxy}
+#. text in categories.rs
+#. a category folder couldn't be created; {folder} is its path, {error} is the system's explanation
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	Could not create {folder}: {error}	Não foi possível criar {folder}: {error}
 #. text in errors.rs
 #. a helper (yt-dlp, ffmpeg) couldn't be downloaded: its server ({host}) couldn't be reached
 #. {host} = a server name such as "example.com" (keep the braces as they are)
@@ -11126,3 +11135,9 @@ menu	Preview	Reproduzir
 #. menu command in the main window
 #, machine
 menu	The window froze inside the graphics driver with it	A janela bloqueou no controlador gráfico com esta opção
+#. text in the browser extension
+#. button after popup_access in the toolbar button's popup: the browser then asks the user to let the extension read every web site (its access to their pages, cookies and downloads)
+extension	Allow on all sites	Permitir em todos os sites
+#. text in the browser extension
+#. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
+extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	Este navegador ainda não deixa o VADM ler sites, por isso as transferências deles ficam no navegador.

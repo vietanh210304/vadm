@@ -615,8 +615,7 @@
 	A rule adds the new articles whose titles it matches, as they come.	Правило добавляет новые статьи по мере поступления, если их заголовки соответствуют условию.
 #. text in the Options window
 #. Site rules window: in the empty list of rules, under its title
-#, machine
-	A rule sets the connections, User-Agent, headers or proxy for one site.	Правило задает подключения, User-Agent, заголовки или прокси для одного сайта.
+	A rule sets the connections, User-Agent, headers or proxy for one site.	Правило задаёт число соединений, User-Agent, заголовки или прокси для одного сайта.
 #. text in the Options window
 #. Options → Remote → aria2 RPC: the secret typed is too short or has spaces; {n} = the least number of characters
 #. {n} = a number (keep the braces as they are)
@@ -1284,6 +1283,10 @@
 #. text in categories.rs; text in a dialog box
 #. title of the folder picker of the category dialog
 	Category folder	Папка категории
+#. message or event log entry in the main window
+#. title of an error preparing the download category folders
+#, machine
+	Category folders	Папки категорий
 #. text in categories.rs
 	Category properties	Свойства категории
 #. text in countries.rs
@@ -1618,6 +1621,11 @@
 #. text in errors.rs
 #. a helper (yt-dlp, ffmpeg) couldn't be downloaded: the proxy set in Options ({proxy}, its address) didn't let MDM connect
 	could not connect through the proxy {proxy}	не удалось подключиться через прокси-сервер {proxy}
+#. text in categories.rs
+#. a category folder couldn't be created; {folder} is its path, {error} is the system's explanation
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	Could not create {folder}: {error}	Не удалось создать {folder}: {error}
 #. text in errors.rs
 #. a helper (yt-dlp, ffmpeg) couldn't be downloaded: its server ({host}) couldn't be reached
 #. {host} = a server name such as "example.com" (keep the braces as they are)
@@ -7612,8 +7620,7 @@
 #. count in a dialog box
 #. the Turn off computer / Exit when done window: it waits until no download is still running or finishing (writing its file, being extracted…); {n} = how many are left
 #. {n} = a number (keep the braces as they are)
-#, machine
-@plural	Waiting for {n} download to finish.|Waiting for {n} downloads to finish.	Ожидание завершения {n} загрузки.|Ожидание завершения {n} загрузок.|Ожидание завершения {n} загрузок.
+@plural	Waiting for {n} download to finish.|Waiting for {n} downloads to finish.	Ожидаю завершения {n} загрузки.|Ожидаю завершения {n} загрузок.|Ожидаю завершения {n} загрузок.
 #. count in traypanel.rs
 #. the notification-area icon's panel (#1365), under the downloads it lists: how many others are running; {n} a number
 #. {n} = a number (keep the braces as they are)
@@ -7659,8 +7666,7 @@
 #. count in a dialog box
 #. confirmation dialog for Delete Missing; {n} = number of missing completed list entries
 #. {n} = a number (keep the braces as they are)
-#, machine
-@plural	Remove {n} missing download from the list? Only the list entry will be removed; no files on disk will be deleted.|Remove {n} missing downloads from the list? Only the list entries will be removed; no files on disk will be deleted.	Удалить {n} отсутствующую загрузку из списка? Будет удалена только запись из списка, файлы на диске затронуты не будут.|Удалить {n} отсутствующие загрузки из списка? Будут удалены только записи из списка, файлы на диске затронуты не будут.|Удалить {n} отсутствующих загрузок из списка? Будут удалены только записи из списка, файлы на диске затронуты не будут.
+@plural	Remove {n} missing download from the list? Only the list entry will be removed; no files on disk will be deleted.|Remove {n} missing downloads from the list? Only the list entries will be removed; no files on disk will be deleted.	Удалить {n} загрузку без файла на диске? Из списка пропадет только запись — файл не удалится.|Удалить {n} загрузки без файлов на диске? Из списка пропадут только записи — файлы не удалятся.|Удалить {n} загрузок без файлов на диске? Из списка пропадут только записи — файлы не удалятся.
 #. count in archtest.rs
 #. in a download's log: the archive test found files in it that don't read back whole; {n} how many, {files} their names
 #. {n} = a number (keep the braces as they are)
@@ -7676,8 +7682,7 @@
 #. count in the Options window
 #. Import settings: above the list of changes; {n} is how many settings Apply changes
 #. {n} = a number (keep the braces as they are)
-#, machine
-@plural	This import changes {n} setting. Check it, then choose Apply.|This import changes {n} settings. Check them, then choose Apply.	Этот импорт изменит {n} параметр. Проверьте его, затем нажмите «Применить».|Этот импорт изменит {n} параметра. Проверьте их, затем нажмите «Применить».|Этот импорт изменит {n} параметров. Проверьте их, затем нажмите «Применить».
+@plural	This import changes {n} setting. Check it, then choose Apply.|This import changes {n} settings. Check them, then choose Apply.	При импорте будет изменён {n} параметр. Проверьте список ниже и нажмите «Применить».|При импорте будут изменены {n} параметра. Проверьте список ниже и нажмите «Применить».|При импорте будет изменено {n} параметров. Проверьте список ниже и нажмите «Применить».
 #. column title in the download list in the download list
 #. past participle: when the download was added
 column	Added	Дата добавления
@@ -10129,3 +10134,9 @@ menu	Preview	Воспроизвести
 #. menu command in the main window
 #, machine
 menu	The window froze inside the graphics driver with it	Окно зависло вместе с графическим драйвером
+#. text in the browser extension
+#. button after popup_access in the toolbar button's popup: the browser then asks the user to let the extension read every web site (its access to their pages, cookies and downloads)
+extension	Allow on all sites	Разрешить на всех сайтах
+#. text in the browser extension
+#. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
+extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	Этот браузер пока не разрешает VADM читать веб-сайты, поэтому их загрузки остаются в браузере.

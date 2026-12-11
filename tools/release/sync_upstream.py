@@ -25,6 +25,26 @@ TORRENT_SUBJECT_RE = re.compile(
     r"\b(torrent|torrents|bittorrent|magnet|libtorrent|dht|tracker|trackers|rss)\b",
     re.IGNORECASE,
 )
+# Paths that are outside VADM's scope (desktop app + extension + CLI/MCP).
+# A commit is only auto-skipped when *every* file it touches is in scope
+# categories below; a mixed commit goes to manual review instead of being
+# silently dropped.
+SCOPE_PATH_RES: list[tuple[str, re.Pattern[str]]] = [
+    ("torrent/RSS", TORRENT_PATH_RE),
+    (
+        "Android",
+        re.compile(
+            r"(^crates/android/|^android/|\.gradle(\.kts)?$|(^|/)gradle/|AndroidManifest\.xml$)",
+            re.IGNORECASE,
+        ),
+    ),
+    ("CI", re.compile(r"(^\.github/(workflows|actions)/|^tools/ci/)")),
+    ("lab", re.compile(r"^tools/lab/")),
+    ("docs/website", re.compile(r"(^website/|^docs/|\.md$)", re.IGNORECASE)),
+]
+SCOPE_SUBJECT_RE = re.compile(r"^(Android|CI|Lab|Website|README)\b", re.IGNORECASE)
+# Outcomes after which the sync marker may advance past a commit.
+RESOLVED_OUTCOMES = frozenset({"applied", "already_present", "skipped_scope"})
 WORKSPACE_CRATE_RE = re.compile(
     r'(\[\[package\]\]\s+name = "(?:mdm-[^"]+|vadm)"\s+version = ")([^"]+)(")',
     re.MULTILINE,
@@ -36,17 +56,72 @@ def run(cmd: list[str], check: bool = True) -> subprocess.CompletedProcess[str]:
     return subprocess.run(cmd, text=True, capture_output=True, check=check)
 
 
-def is_torrent_commit(sha: str, subject: str) -> tuple[bool, str]:
-    """Return whether a commit is torrent/RSS-related and why."""
-    files = run(["git", "diff-tree", "--no-commit-id", "--name-only", "-r", sha]).stdout.splitlines()
-    torrent_files = [f for f in files if TORRENT_PATH_RE.search(f)]
-    if torrent_files and len(torrent_files) == len(files):
-        return True, f"only touches torrent/RSS files ({torrent_files[0]})"
-    if TORRENT_SUBJECT_RE.search(subject):
-        return True, "commit title targets torrent/RSS"
+def scope_category(path: str) -> str | None:
+    """The out-of-scope category a path belongs to, or None for core paths."""
+    for category, pattern in SCOPE_PATH_RES:
+        if pattern.search(path):
+            return category
+    return None
+
+
+def classify_commit(subject: str, files: list[str]) -> tuple[str, str]:
+    """Classify an upstream commit as ``apply``, ``skip_scope`` or ``manual``.
+
+    Only a commit whose files are *all* out of scope is auto-skipped.
+    Mixed commits (some torrent/RSS paths among core files) and commits
+    whose title mentions torrent/magnet/RSS while touching core files go
+    to manual review, so their non-torrent parts are never silently lost.
+    """
+    if not files:
+        return "apply", "empty commit"
+    categories = [scope_category(f) for f in files]
+    if all(categories):
+        unique = sorted(set(categories))
+        if len(unique) == 1:
+            return "skip_scope", f"only touches {unique[0]} files ({files[0]})"
+        return "skip_scope", f"only touches out-of-scope files ({', '.join(unique)})"
+    torrent_files = [f for f, c in zip(files, categories) if c == "torrent/RSS"]
     if torrent_files:
-        return True, f"modifies torrent/RSS paths ({', '.join(torrent_files[:3])})"
-    return False, ""
+        return (
+            "manual",
+            f"mixed commit: {len(torrent_files)} torrent/RSS path(s) among "
+            f"{len(files)} files ({', '.join(torrent_files[:3])}); "
+            "cherry-pick the non-torrent parts by hand",
+        )
+    if TORRENT_SUBJECT_RE.search(subject):
+        return (
+            "manual",
+            "title mentions torrent/magnet/RSS but files are core; review by hand",
+        )
+    scope_subject = SCOPE_SUBJECT_RE.match(subject)
+    if scope_subject and any(categories):
+        return (
+            "manual",
+            f"title targets {scope_subject.group(1)} but touches core files; "
+            "review by hand",
+        )
+    return "apply", ""
+
+
+def commit_files(sha: str) -> list[str]:
+    return run(
+        ["git", "diff-tree", "--no-commit-id", "--name-only", "-r", sha]
+    ).stdout.splitlines()
+
+
+def advance_marker(base_sha: str, outcomes: list[tuple[str, str]]) -> str:
+    """Marker after the contiguous prefix of fully resolved commits.
+
+    ``outcomes`` is (sha, outcome) in upstream order. The marker stops
+    before the first pending/conflicted commit so the next run retries it
+    instead of jumping over unresolved work.
+    """
+    marker = base_sha
+    for sha, outcome in outcomes:
+        if outcome not in RESOLVED_OUTCOMES:
+            break
+        marker = sha
+    return marker
 
 
 def set_github_output(values: dict[str, str]) -> None:
@@ -157,7 +232,14 @@ def update_changelog_for_release(
 
 
 def sync_upstream(upstream_ref: str) -> int:
-    """Cherry-pick clean non-torrent commits since STATE_FILE and classify outcomes."""
+    """Cherry-pick upstream commits since STATE_FILE, in order.
+
+    Processing stops at the first commit that conflicts or needs manual
+    review; it and everything after it are listed as pending. The sync
+    marker only advances through the contiguous prefix of resolved
+    commits (applied, already present, or skipped by scope), so pending
+    work is retried on the next run instead of being jumped over.
+    """
     base_sha = STATE_FILE.read_text(encoding="utf-8").strip()
     upstream_head = run(["git", "rev-parse", upstream_ref]).stdout.strip()
 
@@ -169,6 +251,7 @@ def sync_upstream(upstream_ref: str) -> int:
                 "applied": "0",
                 "skipped": "0",
                 "conflicted": "0",
+                "pending": "0",
             }
         )
         return 0
@@ -176,56 +259,80 @@ def sync_upstream(upstream_ref: str) -> int:
     commits_raw = run(
         ["git", "log", "--no-merges", "--reverse", "--format=%H\t%s", f"{base_sha}..{upstream_head}"]
     ).stdout.splitlines()
+    commits = [line.split("\t", 1) for line in commits_raw]
 
     applied: list[tuple[str, str]] = []
     skipped: list[tuple[str, str, str]] = []
-    conflicted: list[tuple[str, str]] = []
+    pending: list[tuple[str, str, str]] = []
     already_present: list[tuple[str, str]] = []
+    outcomes: list[tuple[str, str]] = []
+    conflicted = 0
 
-    for line in commits_raw:
-        sha, subject = line.split("\t", 1)
+    for index, (sha, subject) in enumerate(commits):
         short = sha[:8]
-        skip, reason = is_torrent_commit(sha, subject)
-        if skip:
+        action, reason = classify_commit(subject, commit_files(sha))
+        if action == "skip_scope":
             skipped.append((short, subject, reason))
+            outcomes.append((sha, "skipped_scope"))
             continue
-
-        cp = run(["git", "cherry-pick", "-x", sha], check=False)
-        if cp.returncode == 0:
-            applied.append((short, subject))
-            continue
-
-        status = run(["git", "status", "--porcelain"], check=False).stdout
-        if not status.strip():
-            run(["git", "cherry-pick", "--skip"], check=False)
-            already_present.append((short, subject))
+        if action == "manual":
+            pending.append((short, subject, reason))
+            outcomes.append((sha, "pending"))
         else:
+            cp = run(["git", "cherry-pick", "-x", sha], check=False)
+            if cp.returncode == 0:
+                applied.append((short, subject))
+                outcomes.append((sha, "applied"))
+                continue
+            status = run(["git", "status", "--porcelain"], check=False).stdout
+            if not status.strip():
+                run(["git", "cherry-pick", "--skip"], check=False)
+                already_present.append((short, subject))
+                outcomes.append((sha, "already_present"))
+                continue
             run(["git", "cherry-pick", "--abort"], check=False)
-            conflicted.append((short, subject))
+            conflicted += 1
+            pending.append((short, subject, "cherry-pick conflict; resolve by hand"))
+            outcomes.append((sha, "pending"))
+        # Stop at the first unresolved commit: later commits may depend on
+        # it, and the marker must not jump over it. List the rest as
+        # pending (not attempted) so every commit is accounted for.
+        for rest_sha, rest_subject in commits[index + 1 :]:
+            pending.append(
+                (
+                    rest_sha[:8],
+                    rest_subject,
+                    "not attempted: an earlier commit is pending",
+                )
+            )
+            outcomes.append((rest_sha, "pending"))
+        break
 
-    STATE_FILE.write_text(f"{upstream_head}\n", encoding="utf-8", newline="\n")
+    marker = advance_marker(base_sha, outcomes)
+    STATE_FILE.write_text(f"{marker}\n", encoding="utf-8", newline="\n")
 
     lines = [
         f"Upstream sync from `{base_sha[:8]}` to `{upstream_head[:8]}`.",
+        "",
+        f"Sync marker: `{base_sha[:8]}` -> `{marker[:8]}`"
+        + (" (held before pending commits)" if pending else ""),
         "",
         f"### Applied non-torrent commits ({len(applied)})",
     ]
     lines.extend([f"- `{s}` {subj}" for s, subj in applied] or ["- None"])
 
-    lines.extend(["", f"### Skipped torrent/RSS commits ({len(skipped)})"])
+    lines.extend(["", f"### Skipped by scope ({len(skipped)})"])
     lines.extend([f"- `{s}` {subj} ({why})" for s, subj, why in skipped] or ["- None"])
 
-    if already_present:
-        lines.extend(["", f"### Already present ({len(already_present)})"])
-        lines.extend([f"- `{s}` {subj}" for s, subj in already_present])
+    lines.extend(["", f"### Already present ({len(already_present)})"])
+    lines.extend([f"- `{s}` {subj}" for s, subj in already_present] or ["- None"])
 
-    if conflicted:
-        lines.extend(["", f"### Conflicted — manual cherry-pick needed ({len(conflicted)})"])
-        lines.extend([f"- `{s}` {subj}" for s, subj in conflicted])
+    lines.extend(["", f"### Pending manual review ({len(pending)})"])
+    lines.extend([f"- `{s}` {subj} ({why})" for s, subj, why in pending] or ["- None"])
 
     SUMMARY_FILE.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
 
-    if conflicted:
+    if pending:
         action = "pr"
     elif applied:
         action = "auto_verify"
@@ -237,17 +344,19 @@ def sync_upstream(upstream_ref: str) -> int:
             "action": action,
             "applied": str(len(applied)),
             "skipped": str(len(skipped)),
-            "conflicted": str(len(conflicted)),
+            "conflicted": str(conflicted),
+            "pending": str(len(pending)),
             "already_present": str(len(already_present)),
             "upstream_head": upstream_head[:8],
+            "marker": marker[:8],
         }
     )
     print(
-        f"Sync summary ({action}): {len(applied)} applied, {len(skipped)} skipped, "
-        f"{len(already_present)} already present, {len(conflicted)} conflicted"
+        f"Sync summary ({action}): {len(applied)} applied, {len(skipped)} skipped by scope, "
+        f"{len(already_present)} already present, {len(pending)} pending "
+        f"({conflicted} conflicted), marker {base_sha[:8]} -> {marker[:8]}"
     )
     return 0
-
 
 def main() -> int:
     if len(sys.argv) >= 2 and sys.argv[1] == "--bump-version":

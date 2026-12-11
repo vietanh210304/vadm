@@ -49,16 +49,20 @@ jobs:
         run: |
           git add .github/upstream-sync-sha
           if ! git diff --cached --quiet; then
-            git commit -m "chore: advance upstream sync marker (torrent-only commits skipped)"
+            git commit -m "chore: advance upstream sync marker (out-of-scope commits skipped)"
             git push origin HEAD:main
           fi
 
       - name: Push sync branch for verification or PR
         if: steps.sync.outputs.action == 'auto_verify' || steps.sync.outputs.action == 'pr'
         run: |
-          git add .github/upstream-sync-sha
+          # Commit the summary too: when the marker is held before a
+          # pending commit and nothing applied, the branch would otherwise
+          # be identical to main and no PR could be opened for the pending
+          # work. The summary is the per-commit accounting for the sync.
+          git add .github/upstream-sync-sha SYNC_SUMMARY.md
           if ! git diff --cached --quiet; then
-            git commit -m "chore: update upstream sync marker"
+            git commit -m "chore: record upstream sync summary and marker"
           fi
           git push -u origin "${{ steps.sync.outputs.branch }}"
 

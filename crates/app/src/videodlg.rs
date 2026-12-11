@@ -1251,13 +1251,9 @@ impl VideoDialog {
             winui::TEXT(),
         );
         // Look up is as wide as its label in this language (#172); the address ends 8 px before.
-        let (look_x, look_w) = winui::buttons_to_right(
-            &p,
-            width(ui.ctx()) - 11.0,
-            8.0,
-            &[("Look up", 90.0)],
-            160.0,
-        )[0];
+        let (look_x, look_w) =
+            winui::buttons_to_right(&p, width(ui.ctx()) - 11.0, 8.0, &[("Look up", 90.0)], 160.0)
+                [0];
         let edit = winui::edit(
             ui,
             r(o, 11.0, 28.0, look_x - 8.0 - 11.0, 21.0),
@@ -2198,12 +2194,7 @@ impl VideoDialog {
             .map(|l| sound_language_name(&l.code, l.original))
             .collect();
         let shown: Vec<&str> = items.iter().map(String::as_str).collect();
-        let w = winui::combo_fit_width(
-            ui.painter(),
-            &shown,
-            200.0,
-            (width(ui.ctx()) - 11.0) - bx,
-        );
+        let w = winui::combo_fit_width(ui.painter(), &shown, 200.0, (width(ui.ctx()) - 11.0) - bx);
         let pick = self.sound_pick.min(shown.len().saturating_sub(1));
         if let Some(i) = winui::combo_light(
             ui,

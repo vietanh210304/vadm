@@ -1513,6 +1513,10 @@
 #. title of the folder picker of the category dialog
 #, machine
 	Category folder	Folder kategori
+#. message or event log entry in the main window
+#. title of an error preparing the download category folders
+#, machine
+	Category folders	Folder kategori
 #. text in categories.rs
 #, machine
 	Category properties	Sifat kategori
@@ -1931,6 +1935,11 @@
 #. a helper (yt-dlp, ffmpeg) couldn't be downloaded: the proxy set in Options ({proxy}, its address) didn't let MDM connect
 #, machine
 	could not connect through the proxy {proxy}	tidak dapat menyambung melalui proksi {proxy}
+#. text in categories.rs
+#. a category folder couldn't be created; {folder} is its path, {error} is the system's explanation
+#. {error} = an error message (keep the braces as they are)
+#, machine
+	Could not create {folder}: {error}	Tidak dapat mencipta {folder}: {error}
 #. text in errors.rs
 #. a helper (yt-dlp, ffmpeg) couldn't be downloaded: its server ({host}) couldn't be reached
 #. {host} = a server name such as "example.com" (keep the braces as they are)
@@ -10933,3 +10942,9 @@ menu	Preview	Pratonton
 #. menu command in the main window
 #, machine
 menu	The window froze inside the graphics driver with it	Tetingkap membeku di dalam pemacu grafik dengannya
+#. text in the browser extension
+#. button after popup_access in the toolbar button's popup: the browser then asks the user to let the extension read every web site (its access to their pages, cookies and downloads)
+extension	Allow on all sites	Benarkan di semua tapak
+#. text in the browser extension
+#. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
+extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	Pelayar ini belum membenarkan VADM membaca tapak web, jadi muat turunnya kekal dalam pelayar.
