@@ -936,6 +936,12 @@ pub struct Item {
     /// Saved with the list, so a program asks for the same GID after a restart.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub aria2: Option<Aria2Tag>,
+    /// Imported unfinished from another computer's export (#2698, partpack.rs), and not finished
+    /// yet: when its resume finds that the file changed on the server since (`FileChanged`), it
+    /// starts again from the beginning, said in a message and its log, instead of failing.
+    /// Saved with the list, so a resume after a restart does the same.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub from_package: bool,
     #[serde(skip)]
     pub live: Option<Live>,
     /// The engine's last view of this download (segments, connections).
@@ -1929,6 +1935,7 @@ impl Item {
             file_url: None,
             own: OwnRequest::default(),
             aria2: None,
+            from_package: false,
             live: None,
             snap: None,
             login: None,

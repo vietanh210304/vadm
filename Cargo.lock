@@ -4233,6 +4233,7 @@ dependencies = [
  "winresource",
  "x11rb 0.14.0",
  "zbus",
+ "zip",
 ]
 
 [[package]]

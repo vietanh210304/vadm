@@ -60,6 +60,7 @@ mod netwatch;
 mod options;
 mod pacfetch;
 mod palette;
+mod partpack;
 mod pixels;
 mod playlistdlg;
 mod preview;
