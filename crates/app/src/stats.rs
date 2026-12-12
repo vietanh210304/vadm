@@ -34,20 +34,13 @@ pub enum Kind {
     #[default]
     File,
     Video,
-    Torrent,
     Ftp,
     Gallery,
 }
 
 impl Kind {
     /// Every kind, in the window's order.
-    pub const ALL: [Kind; 5] = [
-        Kind::File,
-        Kind::Video,
-        Kind::Torrent,
-        Kind::Ftp,
-        Kind::Gallery,
-    ];
+    pub const ALL: [Kind; 4] = [Kind::File, Kind::Video, Kind::Ftp, Kind::Gallery];
 
     /// Its name in the window.
     pub fn label(self) -> &'static str {
@@ -56,8 +49,6 @@ impl Kind {
             Kind::File => crate::i18n::t("Files"),
             // i18n: Statistics window: a kind of download: videos from a page (yt-dlp)
             Kind::Video => crate::i18n::t("Videos"),
-            // i18n: Statistics window: a kind of download: torrents and magnet links
-            Kind::Torrent => crate::i18n::t("Torrents"),
             // i18n: Statistics window: a kind of download: from an FTP server
             Kind::Ftp => crate::i18n::t("FTP"),
             // i18n: Statistics window: a kind of download: image galleries (gallery-dl)
@@ -79,8 +70,8 @@ pub struct Entry {
     /// when unknown (a download from before the time was kept).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub active_ms: Option<u64>,
-    /// Its server's host name only, never its address (addresses carry tokens); empty for a
-    /// torrent and for a download from a private browser window.
+    /// Its server's host name only, never its address (addresses carry tokens); empty for
+    /// a download from a private browser window.
     #[serde(default)]
     pub host: String,
     /// Its category's key ([`crate::model::Category::key`]).
@@ -96,9 +87,7 @@ pub struct Entry {
 impl Entry {
     /// The line for `item`, which just ended as `outcome` at `at` (Unix seconds).
     pub fn of(item: &crate::model::Item, outcome: Outcome, at: i64) -> Entry {
-        let kind = if item.torrent.is_some() || item.remote.is_some() {
-            Kind::Torrent
-        } else if item.video.is_some() {
+        let kind = if item.video.is_some() {
             Kind::Video
         } else if item.gallery.is_some() {
             Kind::Gallery
@@ -107,7 +96,7 @@ impl Entry {
         } else {
             Kind::File
         };
-        let host = if kind == Kind::Torrent || item.is_private_window() {
+        let host = if item.is_private_window() {
             String::new()
         } else {
             let h = item.url.host_str().unwrap_or_default();

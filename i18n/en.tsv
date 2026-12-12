@@ -35,9 +35,21 @@
 #. {n} = a number (keep the braces as they are)
 @plural	There is {n} more download waiting. Cancel it too?|There are {n} more downloads waiting. Cancel them too?	There is {n} more download waiting. Cancel it too?|There are {n} more downloads waiting. Cancel them too?
 #. count in a dialog box
-#. under "Also delete the files from disk", while it is ticked: how many of the downloads being deleted are finished, whose complete files are deleted from the disk too
+#. under "Also delete the files from disk", after the line saying how many files go to the Recycle Bin or Trash: how many other finished files are deleted for good, with no way to restore them (their drive has no bin, or the bin is off or too small)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good.|This also deletes {n} finished files for good.	This also deletes {n} finished file for good.|This also deletes {n} finished files for good.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked: how many of the downloads being deleted are finished, whose complete files are deleted from the disk too (for good: their drive has no Recycle Bin or Trash)
 #. {n} = a number (keep the braces as they are)
 @plural	This also deletes {n} finished file.|This also deletes {n} finished files.	This also deletes {n} finished file.|This also deletes {n} finished files.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files go to the Recycle Bin, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Recycle Bin.|This also moves {n} finished files to the Recycle Bin.	This also moves {n} finished file to the Recycle Bin.|This also moves {n} finished files to the Recycle Bin.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files go to the Trash, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Trash.|This also moves {n} finished files to the Trash.	This also moves {n} finished file to the Trash.|This also moves {n} finished files to the Trash.
 #. count in the Options window
 #. Import settings: above the list of changes; {n} is how many settings Apply changes
 #. {n} = a number (keep the braces as they are)
@@ -78,9 +90,10 @@
 #. the summary of downloads added together; after "12 downloads finished": {n} of them failed
 #. {n} = a number (keep the braces as they are)
 @plural	{n} failed|{n} failed	{n} failed|{n} failed
-#. count in the main window; count in the Batch download window; count in a dialog box; count in the Link grabber window; count in zippreview.rs
+#. count in the main window; count in the Batch download window; count in a dialog box; count in the Link grabber window; count in statswin.rs; count in zippreview.rs
 #. how many files the pattern gives in all
 #. Link grabber: a package's row: {n} is its number of links
+#. Statistics window: how many downloads finished, in a list's row
 #. {n} = a number (keep the braces as they are)
 @plural	{n} file|{n} files	{n} file|{n} files
 #. count in extracting archives (a download's log, the Archive password window)
@@ -163,6 +176,10 @@
 #. noun: button that opens the help
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 	&Help	&Help
+#. message or event log entry in the main window
+#. View menu: a check item; mini mode, a small window of the running downloads that can stay while the main window is hidden
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+	&Mini mode	&Mini mode
 #. button in the Scheduler window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 	&New queue	&New queue
@@ -223,6 +240,9 @@
 #. text in a download's progress window
 	<< Hide details	<< Hide details
 #. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the tooltip of the choice and of its box
+	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.
+#. text in the Options window
 #. Options → Accounts: what these accounts are, and the services' rule against sharing
 	A debrid service downloads a file host's link with your own paid account and gives VADM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.	A debrid service downloads a file host's link with your own paid account and gives VADM a direct link. Use only your own account: sharing an account or its links breaks the services' terms and can get it suspended. Downloads the browser already started stay as they are.
 #. text in a download's progress window
@@ -246,6 +266,9 @@
 #. text in the Download video window
 #. why Part is greyed in Download video: the page is a playlist, whose videos are downloaded whole
 	A playlist's videos are downloaded whole	A playlist's videos are downloaded whole
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the disk (full, gone, a path too long, the file in use)
+	A problem with the disk	A problem with the disk
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites: the tooltip of the profile box
 	A profile's name or its folder. Empty: the profile used last. For a browser built on Chromium that isn't listed (Helium, Thorium...), choose Chromium and its profile's folder.	A profile's name or its folder. Empty: the profile used last. For a browser built on Chromium that isn't listed (Helium, Thorium...), choose Chromium and its profile's folder.
@@ -313,6 +336,9 @@
 	Add	Add
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Add a download (Add URL)	Add a download (Add URL)
+#. text in playlistdlg.rs
+#. a menu button beside the file name template of a playlist's videos: it adds a field (the number, the title...) to the template
+	Add a field	Add a field
 #. message or event log entry in the main window
 #. title of the file dialog of View → Theme → Add a theme file
 #. title of the message when View → Theme → Add a theme file fails
@@ -450,7 +476,7 @@
 	All Downloads	All Downloads
 #. text in settingsnames.rs
 	All file types	All file types
-#. message or event log entry in the main window; text in settingsio.rs; text in standard windows
+#. message or event log entry in the main window; text in the Options window; text in settingsio.rs; text in standard windows
 	All files	All files
 #. text in helpers.rs
 	All set: on a page with a video, use Tasks → Download video from a page.	All set: on a page with a video, use Tasks → Download video from a page.
@@ -459,6 +485,9 @@
 	All the uploader's	All the uploader's
 #. text in helpers.rs
 	All three are open source. VADM gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.	All three are open source. VADM gets them from their official releases with its own downloader and checks each file's signature before it runs. About 140 MB, once.
+#. text in stats.rs
+#. Statistics window: period picker: everything recorded
+	All time	All time
 #. text in cnl.rs
 #. button in the Click'n'Load window: let this site send links (remembered)
 	Allow	Allow
@@ -681,6 +710,12 @@
 #. text in settingsnames.rs
 #. Import settings: the local automation API (status queries over MDM's command channel)
 	Automation API	Automation API
+#. text in statswin.rs
+#. Statistics window, Where from: the column of a site's average speed
+	Average speed	Average speed
+#. text in statswin.rs
+#. Statistics window, Summary: the data over the time spent downloading
+	Average speed:	Average speed:
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Azerbaijan	Azerbaijan
@@ -796,6 +831,9 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Burundi	Burundi
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the day with the most data finished
+	Busiest day:	Busiest day:
 #. text in the Link grabber window
 #. Link grabber, a link's status: the server asked to try later (429, 503)
 	Busy, try later	Busy, try later
@@ -804,6 +842,12 @@
 	Button size:	Button size:
 #. message or event log entry in the main window
 	by batch download	by batch download
+#. text in statswin.rs
+#. Statistics window, Where from: the list of categories (Video, Music...) with their data and files
+	By category	By category
+#. text in statswin.rs
+#. Statistics window, Where from: the list of kinds of download (files, videos, galleries...) with their data and files
+	By kind	By kind
 #. message or event log entry in the main window
 	by Link grabber	by Link grabber
 #. text in countries.rs
@@ -904,6 +948,9 @@
 #. text in the Options window
 #. Import settings: what a screen reader calls the list of the changes to check first (programs, folders, connections)
 	Changes to check first	Changes to check first
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's channel or uploader
+	Channel	Channel
 #. text in startcheck.rs
 #. button in the window that says what MDM found missing at its start: look again (after fixing it)
 	Check again	Check again
@@ -995,6 +1042,12 @@
 #. text in a dialog box
 #. the Columns dialog: what it is for, above its list of the download list's columns
 	Choose columns to show	Choose columns to show
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the title of the window, and the tooltip of the button, that pick the cookie file
+	Choose the cookie file	Choose the cookie file
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites: From a file chosen, no file named yet
+	Choose the cookie file: until then, no cookies are used.	Choose the cookie file: until then, no cookies are used.
 #. text in langpick.rs
 	Choose the language VADM shows its windows in:	Choose the language VADM shows its windows in:
 #. text in the Options window
@@ -1036,7 +1089,7 @@
 	Clipboard	Clipboard
 #. text in the Options window; text in settingsnames.rs
 	Clock:	Clock:
-#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; button in setup.rs; text in traypanel.rs; text in standard windows
+#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); button in crashui.rs; button in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; text in minimode.rs; button in the Options window; button in setup.rs; button in statswin.rs; text in traypanel.rs; text in standard windows
 #. both verbs: Verify = check the file now; Close = close the window
 #. tooltip of the × that closes the Categories pane
 #. verb: closes this window
@@ -1142,6 +1195,12 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Cook Islands	Cook Islands
+#. text in settingsnames.rs
+#. Import settings: Options → Sites Logins → Cookies for video sites: the cookie file chosen
+	Cookie file for video sites	Cookie file for video sites
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the file type in its window
+	Cookie files	Cookie files
 #. group box title in the Options window; text in settingsnames.rs
 #. Options → Sites Logins: group box title: yt-dlp signs in to video sites with a browser's cookies
 	Cookies for video sites	Cookies for video sites
@@ -1246,6 +1305,15 @@
 	Damaged: its archive test found errors. Right-click → Redownload downloads it again	Damaged: its archive test found errors. Right-click → Redownload downloads it again
 #. text in settingsnames.rs
 	Dark Mode support	Dark Mode support
+#. text in statswin.rs
+#. Statistics window, Summary: the data in the downloads finished in the period
+	Data downloaded:	Data downloaded:
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each day
+	Data per day	Data per day
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each month
+	Data per month	Data per month
 #. text in the Options window; text in settingsnames.rs
 	Date order:	Date order:
 #. page title in the Options window; text in settingsnames.rs
@@ -1751,8 +1819,9 @@
 #. a download's status: its archive is being extracted (#37)
 #. the trailing ... means it is still going on: keep it
 	Extracting...	Extracting...
-#. text in a dialog box
+#. text in a dialog box; text in statswin.rs
 #. label over the list of the downloads of the group that failed
+#. Statistics window, Reliability: downloads that failed in the period (each failure counts)
 	Failed:	Failed:
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -1766,11 +1835,17 @@
 #. text in the Download video window
 #. tooltip of "Quick cut, at keyframes" in Download video: what it does
 	Fast: the streams are copied as they are, so the part may start a little before From	Fast: the streams are copied as they are, so the part may start a little before From
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the highest average speed of one download
+	Fastest download:	Fastest download:
 #. text in the Scheduler window
 	February	February
 #. text in helpers.rs
 #. helper name and what it does (ffmpeg is a program's name)
 	ffmpeg: joins picture and sound	ffmpeg: joins picture and sound
+#. text in playlistdlg.rs
+#. hover text over the file name template of a playlist's videos; keep the fields in braces as they are
+	Fields: {number} {title} {channel} {date} {id}, with any text between them	Fields: {number} {title} {channel} {date} {id}, with any text between them
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Fiji	Fiji
@@ -1793,6 +1868,9 @@
 	File name	File name
 #. checkbox in the Find window
 	File name or part of the name	File name or part of the name
+#. text in the Download video window
+#. label in Download video before the template a playlist's files are named with ({number} - {title}...)
+	File names	File names
 #. window title in a download's Properties window
 	File Properties	File Properties
 #. text in a download's progress window
@@ -1805,9 +1883,15 @@
 #. text in preview.rs
 #. label in the preview pane: whether the downloaded file is still where it was saved
 	File:	File:
+#. text in stats.rs
+#. Statistics window: a kind of download: an ordinary file from a web address
+	Files	Files
 #. text in gallerydlg.rs
 #. label before the box for how many of a gallery's files to download at most
 	Files at most	Files at most
+#. text in statswin.rs
+#. Statistics window, Summary: how many downloads finished in the period
+	Files finished:	Files finished:
 #. text in the Scheduler window; tab in the Scheduler window
 	Files in the queue	Files in the queue
 #. text in the download list (sizes, speeds, status)
@@ -1837,8 +1921,9 @@
 #. adjective: the downloads that are complete
 #. remote control page (on a phone): tab: downloads finished
 	Finished	Finished
-#. text in preview.rs
+#. text in preview.rs; text in statswin.rs
 #. label in the preview pane: when the download finished
+#. Statistics window, Reliability: downloads that finished in the period
 	Finished:	Finished:
 #. text in a download's progress window
 #. a download's status: every byte is in, the file is being written out and given its name
@@ -1857,6 +1942,10 @@
 	First day of the week:	First day of the week:
 #. text in the Batch download window
 	First file:	First file:
+#. text in playlistdlg.rs
+#. under a playlist's file name template: the name the first video will be saved under; {name} is a file name
+#. {name} = a file name (keep the braces as they are)
+	First file: {name}	First file: {name}
 #. text in the Download video window
 #. a note in Download video while FLAC is chosen: FLAC keeps the site's (already lossy) sound exactly, it can't make it better, the file is only bigger
 	FLAC keeps the sound exactly, but it can't add quality the site's sound doesn't have: the file is only bigger.	FLAC keeps the sound exactly, but it can't add quality the site's sound doesn't have: the file is only bigger.
@@ -1929,6 +2018,12 @@
 	French Southern Territories	French Southern Territories
 #. text in the Scheduler window
 	Friday	Friday
+#. text in settingsnames.rs
+#. Import settings: Cookies for video sites: the cookies come from a file the person chose
+	From a file	From a file
+#. option (radio button) in the Options window
+#. Options → Sites Logins → Cookies for video sites: read the cookies of the file named in the box after it
+	From a file:	From a file:
 #. message or event log entry in the main window
 #. where a download came from, in its log: an image gallery, by gallery-dl
 	from a gallery (gallery-dl)	from a gallery (gallery-dl)
@@ -1968,6 +2063,9 @@
 	from {from} to {to}	from {from} to {to}
 #. text in the Batch download window
 	From:	From:
+#. text in stats.rs
+#. Statistics window: a kind of download: from an FTP server
+	FTP	FTP
 #. checkbox in the Options window
 	ftp	ftp
 #. tooltip (why a control is greyed) in the Options window
@@ -1979,6 +2077,9 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Gabon	Gabon
+#. text in stats.rs
+#. Statistics window: a kind of download: image galleries (gallery-dl)
+	Galleries	Galleries
 #. text in gallerydlg.rs
 #. in Download a gallery, before gallery-dl is installed
 	Galleries use gallery-dl (about 23 MB, checked against its signature).	Galleries use gallery-dl (about 23 MB, checked against its signature).
@@ -2406,6 +2507,9 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Kenya	Kenya
+#. text in statswin.rs
+#. Statistics window: a note at its foot: the statistics are kept and shown on this computer only
+	Kept on this computer only.	Kept on this computer only.
 #. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Keyboard shortcuts	Keyboard shortcuts
 #. window title in the Options window
@@ -2438,6 +2542,15 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Laos	Laos
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the largest file finished
+	Largest file:	Largest file:
+#. text in stats.rs
+#. Statistics window: period picker: today and the 29 days before
+	Last 30 days	Last 30 days
+#. text in stats.rs
+#. Statistics window: period picker: today and the 6 days before
+	Last 7 days	Last 7 days
 #. text in the Batch download window
 	Last file:	Last file:
 #. text in the Options window
@@ -2748,6 +2861,8 @@
 #. text in whereis.rs
 #. how far a download's server is, by its round trip (60 to 150 ms)
 	medium	medium
+#. text in minimode.rs
+	Menu	Menu
 #. text in the download list (sizes, speeds, status)
 #. the list's Status column while a video's picture and sound are joined into one file (ffmpeg); {percent} how far, e.g. "45%". One short word: the column is narrow
 	Merging {percent}	Merging {percent}
@@ -2773,6 +2888,9 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Micronesia	Micronesia
+#. text in minimode.rs; text in the tray icon's menu
+#. mini mode (#2689): a small window of the running downloads, its title (also the View menu's and the tray menu's item)
+	Mini mode	Mini mode
 #. text in standard windows
 #. a window's title-bar button: minimizes the window
 	Minimize	Minimize
@@ -2832,12 +2950,18 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Morocco	Morocco
+#. text in statswin.rs
+	Most common failure reasons	Most common failure reasons
 #. text in playlistdlg.rs
 #. a quality in Download video for a whole playlist: each video's best H.264 video with AAC sound, an MP4 that every video editor, TV and phone plays; keep "(H.264 + AAC)" as it is
 	Most compatible (H.264 + AAC)	Most compatible (H.264 + AAC)
 #. text in the Download video window
 #. a choice in the Download video window: the best H.264 video with AAC sound, an MP4 that every video editor, TV and phone plays; keep "(H.264 + AAC)" as it is; {height} is the resolution (1080p)
 	Most compatible (H.264 + AAC) · {height}	Most compatible (H.264 + AAC) · {height}
+#. text in statswin.rs
+#. Statistics window, Summary: beside the chart: its tallest bar's data; {size} is e.g. 1.2 GB
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	Most: {size}	Most: {size}
 #. button in a download's Properties window
 #. verb: move the file to another folder
 	Move	Move
@@ -3114,6 +3238,9 @@
 #. text in the Download video window
 #. in the Subtitles list of Download video: the video has no subtitles
 	None on this page	None on this page
+#. text in statswin.rs
+#. Statistics window: no speed to show (nothing timed in the period)
+	None yet	None yet
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Norfolk Island	Norfolk Island
@@ -3194,6 +3321,9 @@
 #. text in the Options window
 #. Options → Remote → Send to devices: nothing answered at the address
 	Nothing answers there. Check that its remote control is on, on the same network.	Nothing answers there. Check that its remote control is on, on the same network.
+#. text in statswin.rs
+#. Statistics window: nothing recorded in the period
+	Nothing recorded in this period yet. Downloads count here once they finish, fail or are removed before finishing.	Nothing recorded in this period yet. Downloads count here once they finish, fail or are removed before finishing.
 #. message or event log entry in the main window
 	Nothing to download in {item}: drop links, or a list of addresses (.txt, .ef2).	Nothing to download in {item}: drop links, or a list of addresses (.txt, .ef2).
 #. text in the Scheduler window
@@ -3203,6 +3333,9 @@
 	Now	Now
 #. text in the Options window
 	Number	Number
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's number in the list (01, 02...)
+	Number in the list	Number in the list
 #. text in requestedit.rs
 #. Site rule / a download's Connection settings: check box before the number box; unticked, the number set in Options → Connection applies
 	Number of connections:	Number of connections:
@@ -3214,6 +3347,7 @@
 #. text in the Scheduler window
 	October	October
 #. option (radio button) in the Options window; text in settingsnames.rs
+#. Options → Sites Logins → Cookies for video sites: don't read any browser's cookies (the default)
 #. Import settings: an on/off setting's value: off
 	Off	Off
 #. text in the Options window
@@ -3338,6 +3472,8 @@
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for McAfee; Firewall, Settings, Internet Connections for Programs, Add are McAfee's own names; {program} = MDM's program file
 	Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Mister Download Manager full access (or Add {program}).	Open McAfee → Firewall → Settings → Internet Connections for Programs, and give Mister Download Manager full access (or Add {program}).
+#. text in minimode.rs
+	Open Mister Download Manager	Open Mister Download Manager
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for Norton; Security, Advanced Security, Network, Smart Firewall, Program Control, Allow are Norton's own names
 	Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Mister Download Manager and set its access to Allow.	Open Norton → Security → Advanced Security → Network → Smart Firewall → Program Control, choose Mister Download Manager and set its access to Allow.
@@ -3485,6 +3621,9 @@
 #. text in a download's progress window
 #. a download's status (state it is in, not a command): stopped for now
 	Paused	Paused
+#. text in statswin.rs
+#. Statistics window: label before the period picker
+	Period:	Period:
 #. option (radio button) in the Scheduler window
 	Periodic synchronization	Periodic synchronization
 #. text in countries.rs
@@ -3505,6 +3644,9 @@
 #. button in the Options window
 #. verb: plays the sound
 	Play	Play
+#. text in settingsnames.rs
+#. Import settings: the template a playlist's videos are named with (Download video, File names)
+	Playlist file names	Playlist file names
 #. text in regional.rs; text in the Scheduler window
 #. after noon, after a time of day (12-hour clock). Its pair is "AM": write both the same way (this language's own short marks, or both kept as AM and PM)
 	PM	PM
@@ -3658,6 +3800,10 @@
 #. text in crashui.rs
 #. crash report window: shown while the crash dump is being read
 	Reading the crash data…	Reading the crash data…
+#. text in statswin.rs
+#. Statistics window: while the record is being read
+#. the trailing ... means it is still going on: keep it
+	Reading the statistics...	Reading the statistics...
 #. text in zippreview.rs
 #. Zip preview, while the ZIP's list of files is being read from its server
 #. the trailing ... means it is still going on: keep it
@@ -3690,6 +3836,9 @@
 #. a live stream's status: yt-dlp records it (it shows no progress, only the size so far)
 #. the trailing ... means it is still going on: keep it
 	Recording...	Recording...
+#. text in statswin.rs
+#. Statistics window, Reliability: the period's records (largest file, fastest download, busiest day)
+	Records	Records
 #. message or event log entry in the main window; text in archtest.rs
 #. window title, verb: download the file again from the start
 	Redownload	Redownload
@@ -3709,6 +3858,9 @@
 #. text in the Options window
 #. tab title: how dates and times are written (date order, 12- or 24-hour clock)
 	Regional	Regional
+#. text in statswin.rs
+#. Statistics window: the tab with finished, failed and cancelled downloads, failure reasons and records
+	Reliability	Reliability
 #. text in extracting archives (a download's log, the Archive password window)
 #. in Archive password: check box: keep the password typed in Options → Archives → Archive passwords, to try it on the next encrypted archives
 	Remember it for other archives	Remember it for other archives
@@ -3742,6 +3894,9 @@
 #. remote control page (on a phone): question before removing a download; {name} its file name
 #. {name} = a file name (keep the braces as they are)
 	Remove {name} from the list?	Remove {name} from the list?
+#. text in statswin.rs
+#. Statistics window, Reliability: downloads removed from the list before they finished, in the period
+	Removed before finishing:	Removed before finishing:
 #. text in a download's progress window
 #. noun: label before the deferred new file or folder name in the progress window
 	Rename	Rename
@@ -4024,6 +4179,9 @@
 #. text in the Options window
 	Show download progress dialog when a download starts	Show download progress dialog when a download starts
 #. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → Regional: every download speed shown (the list, the progress window, the tray) in Kbit/s, Mbit/s or Gbit/s instead of KB/sec and MB/sec; sizes and speed limits stay in bytes
+	Show download speeds in bits per second (Mbit/s)	Show download speeds in bits per second (Mbit/s)
+#. text in the Options window; text in settingsnames.rs
 #. checkbox: a click on MDM's icon in the notification area (system tray) shows a small panel over it with the downloads now running, their progress, Pause and Cancel; unticked, the click shows or hides the main window
 	Show downloads when the notification area icon is clicked	Show downloads when the notification area icon is clicked
 #. button in a dialog box
@@ -4191,6 +4349,9 @@
 #. text in archtest.rs
 #. why a split archive (in several files, its volumes) isn't tested yet, in "{name} isn't complete ({why})": some of its files are still downloading or waiting in the list
 	some of its volumes are still downloading	some of its volumes are still downloading
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason none of the others
+	Something else	Something else
 #. text in the Download video window
 #. label in Download video before the list of the languages a video's sound comes in (its original and the dubbed ones)
 	Sound	Sound
@@ -4318,6 +4479,9 @@
 #. text in the Options window
 #. column title: the account's state (premium, days left)
 	State	State
+#. text in statswin.rs
+#. the Statistics window's title (Downloads → Statistics...)
+	Statistics	Statistics
 #. text in the Link grabber window; group box title in the Options window; text in a download's progress window; text in the Scheduler window
 #. noun: label before the download's state
 #. column title: the download's state
@@ -4393,6 +4557,9 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Sudan	Sudan
+#. text in statswin.rs
+#. Statistics window: the tab with the totals and the chart of data per day
+	Summary	Summary
 #. text in the Options window; text in the Scheduler window; text in settingsnames.rs
 	Sunday	Sunday
 #. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
@@ -4592,6 +4759,9 @@
 	The computer will shut down in {n} seconds.	The computer will shut down in {n} seconds.
 #. text in errors.rs
 	the connection closed before the part was complete	the connection closed before the part was complete
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the connection failed (no network, a timeout, a refused connection)
+	The connection failed	The connection failed
 #. text in errors.rs
 #. a helper (yt-dlp, ffmpeg) couldn't be downloaded: the connection to its server ({host}) was cut as it opened
 #. {host} = a server name such as "example.com" (keep the braces as they are)
@@ -4655,6 +4825,9 @@
 #. text in the Refresh download address window
 #. error in the Refresh download address window when the file on the server changed (different ETag, date, or digest)
 	The file at that address has changed on the server.	The file at that address has changed on the server.
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the file on the server changed, or the server couldn't resume it
+	The file changed on the server	The file changed on the server
 #. text in errors.rs
 	the file changed on the server	the file changed on the server
 #. message or event log entry in the main window
@@ -4747,6 +4920,12 @@
 #. text in requestedit.rs
 #. Site rule: the proxy's user name or password holds a control character (a line break, a tab)
 	The proxy's user name and password can't hold line breaks or tabs	The proxy's user name and password can't hold line breaks or tabs
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin wouldn't take the file, so it stayed (Windows would have deleted it for good)
+	the Recycle Bin can't take it (it is turned off for that drive, or the file is too big for it)	the Recycle Bin can't take it (it is turned off for that drive, or the file is too big for it)
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin didn't take the file, which is still in its folder
+	the Recycle Bin didn't take it	the Recycle Bin didn't take it
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. why updates could not be checked: the newest release on the site has no number
 	the release has no version	the release has no version
@@ -4797,6 +4976,9 @@
 	the server did not send the requested part	the server did not send the requested part
 #. text in errors.rs
 	the server is busy ({status}); try again later	the server is busy ({status}); try again later
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the server answered with an error code; {code} is its number (404, 503)
+	The server refused (HTTP {code})	The server refused (HTTP {code})
 #. text in errors.rs
 	the server sent an unexpected part of the file ({detail})	the server sent an unexpected part of the file ({detail})
 #. text in errors.rs
@@ -4816,12 +4998,18 @@
 #. tooltip (why a control is greyed) in the Download video window
 #. why Part is greyed in Download video: the site doesn't say how long the video is (a live stream, for one)
 	The site doesn't say how long this video is	The site doesn't say how long this video is
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the site sent a web page, a bot check or asked to wait
+	The site held it back	The site held it back
 #. text in errors.rs
 #. why a download failed (#701): a file host answered with its own web page (a countdown before the link, a captcha, a sign-in) where the file was expected. The browser gets past it; MDM's browser extension then hands the real file back to MDM
 	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to VADM	the site sent a web page instead of the file (a waiting page, a captcha or a sign-in): open the link in your browser, finish there, and the download comes back to VADM
 #. text in the Download video window
 #. the Download video window: the site's page came cut short or the connection dropped while yt-dlp read it (asked twice already)
 	The site stopped sending the page partway through. Check the connection and look the page up again in a moment.	The site stopped sending the page partway through. Check the connection and look the page up again in a moment.
+#. text in the Download video window
+#. the Download video window: the site asked for a sign-in; Options → Sites Logins → Cookies for video sites is From a file, and that file gave no working sign-in for the site
+	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
 	The site wants you signed in, even with your browser's cookies for this page. Sign in to it in your browser, then try again.	The site wants you signed in, even with your browser's cookies for this page. Sign in to it in your browser, then try again.
@@ -4866,6 +5054,10 @@
 #. text in errors.rs
 #. why a download failed: the issuer of the site's security certificate took it back
 	the site's security certificate was revoked by its issuer, so VADM won't trust it	the site's security certificate was revoked by its issuer, so VADM won't trust it
+#. text in statswin.rs
+#. Statistics window: the record couldn't be read; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be read: {error}	The statistics couldn't be read: {error}
 #. text in crashui.rs
 #. crash report window: the symbols couldn't be downloaded; the report still works
 	The symbols couldn't be fetched: some lines of the report show addresses instead of names (the developers can still read them).	The symbols couldn't be fetched: some lines of the report show addresses instead of names (the developers can still read them).
@@ -4887,6 +5079,9 @@
 #. text in whereis.rs
 #. the tooltip of where a download's server is: how the time shown is measured
 	The time is a round trip, measured as this download's own connections opened.	The time is a round trip, measured as this download's own connections opened.
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Trash (macOS, Linux) wouldn't take the file, so it stayed
+	the Trash can't take it	the Trash can't take it
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. {error} = an error message (keep the braces as they are)
 	The update couldn't be installed: {error}	The update couldn't be installed: {error}
@@ -5075,6 +5270,9 @@
 #. text in the Download video window
 #. the Download video window: the video needs the user to be signed in
 	This video needs you to be signed in. Use the Download video button over it in your browser, which passes your sign-in on, or choose your browser in Options → Sites Logins → Cookies for video sites.	This video needs you to be signed in. Use the Download video button over it in your browser, which passes your sign-in on, or choose your browser in Options → Sites Logins → Cookies for video sites.
+#. text in stats.rs
+#. Statistics window: period picker: since January 1
+	This year	This year
 #. text in errors.rs
 #. Zip preview (#1775): a ZIP split over several files (volumes): its files can't be fetched one by one
 	this ZIP is split over several files, so its files can't be downloaded one by one: download every part	this ZIP is split over several files, so its files can't be downloaded one by one: download every part
@@ -5114,9 +5312,15 @@
 	Ticked: {files}, {size}	Ticked: {files}, {size}
 #. text in a download's progress window; text in the Scheduler window
 	Time left	Time left
+#. text in statswin.rs
+#. Statistics window, Summary: the time downloads were receiving data (paused, queued or waiting doesn't count)
+	Time spent downloading:	Time spent downloading:
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Timor-Leste	Timor-Leste
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's title
+	Title	Title
 #. text in unix.rs
 #. Linux, after a missing library's name: {command} = the terminal command that installs it ("sudo apt install libxkbcommon-x11-0"), left as it is
 	To install what's missing: {command}	To install what's missing: {command}
@@ -5128,6 +5332,9 @@
 	To must come after From	To must come after From
 #. text in the Batch download window
 	To:	To:
+#. text in stats.rs
+#. Statistics window: period picker: since midnight
+	Today	Today
 #. text in the Scheduler window
 #. link under the calendar: {date} = today's date
 	Today: {date}	Today: {date}
@@ -5142,6 +5349,9 @@
 	Tonga	Tonga
 #. text in errors.rs
 	too many redirects	too many redirects
+#. text in statswin.rs
+#. Statistics window, Where from: the sites MDM downloaded the most data from (host names only)
+	Top sites	Top sites
 #. text in settingsnames.rs
 #. Import settings: Speed Limiter: the top speed of all downloads together
 	Top speed for all downloads together	Top speed for all downloads together
@@ -5342,6 +5552,9 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. {error} = an error message (keep the braces as they are)
 	Updates could not be checked: {error}	Updates could not be checked: {error}
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the day the video was uploaded
+	Upload date	Upload date
 #. text in a dialog box
 	URL	URL
 #. text in countries.rs
@@ -5558,10 +5771,14 @@
 #. text in setup.rs
 #. a step of the first start's setup window: yt-dlp, ffmpeg and Node.js, the programs that download videos
 	Video helpers	Video helpers
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's id on its site
+	Video id	Video id
 #. text in the Download video window
 	Video lookups use yt-dlp (about 23 MB, checked against its signature).	Video lookups use yt-dlp (about 23 MB, checked against its signature).
-#. text in playlistdlg.rs
+#. text in playlistdlg.rs; text in stats.rs
 #. what a screen reader calls the list of a playlist's videos
+#. Statistics window: a kind of download: videos from a page (yt-dlp)
 	Videos	Videos
 #. group box title in the Options window; text in settingsnames.rs
 #. Options → Regional: group box title: the language of a video's sound, for videos that come with several (dubbed ones)
@@ -5657,6 +5874,9 @@
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (the categories' folders)
 	Where downloads are saved	Where downloads are saved
+#. text in statswin.rs
+#. Statistics window: the tab with data by category, by kind of download and by site
+	Where from	Where from
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (the proxy, DNS, site rules)
 	Where MDM's connections go	Where MDM's connections go
@@ -5686,6 +5906,9 @@
 #. text in the Options window
 #. Options → Accounts: Windows Credential Manager didn't answer, so the sign-ins stay in MDM's settings, encrypted so that only this Windows account can read them
 	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in VADM's settings, encrypted for your Windows account.	Windows Credential Manager didn't answer, so sign-ins and passwords are kept in VADM's settings, encrypted for your Windows account.
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the file was meant for the Recycle Bin, but Windows erased it instead (it can't be restored)
+	Windows deleted it for good instead of moving it to the Recycle Bin	Windows deleted it for good instead of moving it to the Recycle Bin
 #. text in winupdate.rs
 #. Windows 7: Windows' own installer is installing the update (its window and the administrator prompt are Windows'); {kb} = its number
 	Windows is installing {kb}: follow its window.	Windows is installing {kb}: follow its window.
@@ -6047,6 +6270,10 @@
 #. a number of connections the app learned by itself for a server
 #. {n} = a number (keep the braces as they are)
 	{n} (auto)	{n} (auto)
+#. text in statswin.rs
+#. Statistics window: lines of the record that couldn't be read (cut short, edited); {n} is how many
+#. {n} = a number (keep the braces as they are)
+	{n} lines of the record couldn't be read and are left out.	{n} lines of the record couldn't be read and are left out.
 #. text in zippreview.rs
 #. Zip preview, under the list: {n} files of the ZIP aren't listed because MDM can't take them out on their own: encrypted ones, ones packed in a way MDM can't unpack from the server, links, or names that would leave their folder; the whole archive still downloads
 #. {n} = a number (keep the braces as they are)
@@ -7037,6 +7264,14 @@ menu	&Automatic	&Automatic
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Classic	&Classic
 #. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close	&Close
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): closes the small window of downloads (MDM keeps running)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close mini mode	&Close mini mode
+#. menu command in the main window
 #. header menu: opens the dialog that chooses the list's columns
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
@@ -7100,6 +7335,10 @@ menu	&Report a problem	&Report a problem
 #. header menu: put the columns back as they first were (order, widths, all shown)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Reset columns	&Reset columns
+#. menu command in the main window
+#. the window menu (a right-click on the title bar): the window back to its size before it was maximized
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Restore	&Restore
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Scheduler and queues	&Scheduler and queues
@@ -7333,6 +7572,10 @@ menu	Its last start ended before its first frame	Its last start ended before its
 #. View → Theme: a style theme's name (Windows XP's look), a name: keep "Luna" as written
 menu	Luna	Luna
 #. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Ma&ximize	Ma&ximize
+#. menu command in the main window
 #. View → Draw with: a graphics system's name (Apple's), usually kept as is
 menu	Metal	Metal
 #. menu command in the main window
@@ -7344,6 +7587,10 @@ menu	Metal draws with a software renderer	Metal draws with a software renderer
 #. menu command in the main window
 #. View → Theme: a style theme's name (Windows 8's flat look); keep "Metro" unless your language writes it otherwise
 menu	Metro	Metro
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Mi&nimize	Mi&nimize
 #. menu command in the main window
 menu	Move/Rename (Ctrl-M)	Move/Rename (Ctrl-M)
 #. menu command in the main window
@@ -7465,6 +7712,15 @@ menu	Start &queue	Start &queue
 #. menu command in the main window
 menu	Start now	Start now
 #. menu command in the main window
+#. menu item: opens the Statistics window (how much, how fast and from where MDM downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	Stat&istics...	Stat&istics...
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): a check item; its window stays over other windows
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Stay on &top	Stay on &top
+#. menu command in the main window
 #. verb: stops the queue
 menu	Stop	Stop
 #. menu command in the main window
@@ -7580,190 +7836,22 @@ toolbar	Stop Queue	Stop Queue
 unit	{n} GB	{n} GB
 #. unit after a number in the download list (sizes, speeds, status)
 #. {n} = a number (keep the braces as they are)
+unit	{n} Gbit/s	{n} Gbit/s
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
 unit	{n} KB	{n} KB
 #. unit after a number in the download list (sizes, speeds, status)
 #. {n} = a number (keep the braces as they are)
 unit	{n} KB/sec	{n} KB/sec
 #. unit after a number in the download list (sizes, speeds, status)
 #. {n} = a number (keep the braces as they are)
+unit	{n} Kbit/s	{n} Kbit/s
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
 unit	{n} MB	{n} MB
 #. unit after a number in the download list (sizes, speeds, status)
 #. {n} = a number (keep the braces as they are)
 unit	{n} MB/sec	{n} MB/sec
-#. the window menu (a right-click on the title bar)
-menu	&Close	&Close
-#. the window menu (a right-click on the title bar): the window back to its size before it was maximized
-menu	&Restore	&Restore
-menu	Ma&ximize	Ma&ximize
-menu	Mi&nimize	Mi&nimize
-#. under "Also delete the files from disk", after the line saying how many files go to the Recycle Bin or Trash: how many other finished files are deleted for good, with no way to restore them (their drive has no bin, or the bin is off or too small)
-@plural	This also deletes {n} finished file for good.|This also deletes {n} finished files for good.	This also deletes {n} finished file for good.|This also deletes {n} finished files for good.
-#. under "Also delete the files from disk", while it is ticked: how many of the downloads being deleted are finished, whose complete files are deleted from the disk too (for good: their drive has no Recycle Bin or Trash)
-#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files go to the Recycle Bin, where they can be restored from
-@plural	This also moves {n} finished file to the Recycle Bin.|This also moves {n} finished files to the Recycle Bin.	This also moves {n} finished file to the Recycle Bin.|This also moves {n} finished files to the Recycle Bin.
-#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files go to the Trash, where they can be restored from
-@plural	This also moves {n} finished file to the Trash.|This also moves {n} finished files to the Trash.	This also moves {n} finished file to the Trash.|This also moves {n} finished files to the Trash.
-#. text in trash.rs
-#. after "{file} could not be deleted from the disk: ": the Recycle Bin wouldn't take the file, so it stayed (Windows would have deleted it for good)
-	the Recycle Bin can't take it (it is turned off for that drive, or the file is too big for it)	the Recycle Bin can't take it (it is turned off for that drive, or the file is too big for it)
-#. after "{file} could not be deleted from the disk: ": the Recycle Bin didn't take the file, which is still in its folder
-	the Recycle Bin didn't take it	the Recycle Bin didn't take it
-#. after "{file} could not be deleted from the disk: ": the Trash (macOS, Linux) wouldn't take the file, so it stayed
-	the Trash can't take it	the Trash can't take it
-#. after "{file} could not be deleted from the disk: ": the file was meant for the Recycle Bin, but Windows erased it instead (it can't be restored)
-	Windows deleted it for good instead of moving it to the Recycle Bin	Windows deleted it for good instead of moving it to the Recycle Bin
-#. Options → Sites Logins → Cookies for video sites → From a file: the tooltip of the choice and of its box
-	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.
-#. message or event log entry in the main window; text in the Options window; text in settingsio.rs; text in standard windows
-#. Options → Sites Logins → Cookies for video sites → From a file: the title of the window, and the tooltip of the button, that pick the cookie file
-	Choose the cookie file	Choose the cookie file
-#. Options → Sites Logins → Cookies for video sites: From a file chosen, no file named yet
-	Choose the cookie file: until then, no cookies are used.	Choose the cookie file: until then, no cookies are used.
-#. Import settings: Options → Sites Logins → Cookies for video sites: the cookie file chosen
-	Cookie file for video sites	Cookie file for video sites
-#. Options → Sites Logins → Cookies for video sites → From a file: the file type in its window
-	Cookie files	Cookie files
-#. Import settings: Cookies for video sites: the cookies come from a file the person chose
-	From a file	From a file
-#. Options → Sites Logins → Cookies for video sites: read the cookies of the file named in the box after it
-	From a file:	From a file:
-#. Options → Sites Logins → Cookies for video sites: don't read any browser's cookies (the default)
-#. the Download video window: the site asked for a sign-in; Options → Sites Logins → Cookies for video sites is From a file, and that file gave no working sign-in for the site
-	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.
-#. count in the main window; count in the Batch download window; count in batchphone.rs; count in a dialog box; count in the Link grabber window; count in statswin.rs; count in the Add torrent window; count in torrentfiles.rs; count in torrentphone.rs; count in zipphone.rs; count in zippreview.rs
-#. Statistics window: how many downloads finished, in a list's row
-#. text in stats.rs
-#. Statistics window, Reliability: a failure reason: the disk (full, gone, a path too long, the file in use)
-	A problem with the disk	A problem with the disk
-#. Statistics window: period picker: everything recorded
-	All time	All time
-#. text in statswin.rs
-#. Statistics window, Where from: the column of a site's average speed
-	Average speed	Average speed
-#. Statistics window, Summary: the data over the time spent downloading
-	Average speed:	Average speed:
-#. Statistics window, Reliability → Records: the day with the most data finished
-	Busiest day:	Busiest day:
-#. Statistics window, Where from: the list of categories (Video, Music...) with their data and files
-	By category	By category
-#. Statistics window, Where from: the list of kinds of download (files, videos, torrents...) with their data and files
-	By kind	By kind
-#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); text in crashui.rs; button in a dialog box; text in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; button in the Options window; text in phone.rs; text in phonebrowser.rs; text in phonekit.rs; button in rssdlg.rs; button in setup.rs; button in statswin.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
-#. Statistics window, Summary: the data in the downloads finished in the period
-	Data downloaded:	Data downloaded:
-#. Statistics window, Summary: the chart's title: data finished each day
-	Data per day	Data per day
-#. Statistics window, Summary: the chart's title: data finished each month
-	Data per month	Data per month
-#. text in a dialog box; text in statswin.rs
-#. Statistics window, Reliability: downloads that failed in the period (each failure counts)
-#. Statistics window, Reliability → Records: the highest average speed of one download
-	Fastest download:	Fastest download:
-#. text in batchphone.rs; text in filetreeview.rs; text in phonefiletree.rs; text in phonetorrent.rs; text in a download's progress window; text in stats.rs; text in torrentphone.rs
-#. Statistics window: a kind of download: an ordinary file from a web address
-#. Statistics window, Summary: how many downloads finished in the period
-	Files finished:	Files finished:
-#. text in preview.rs; text in statswin.rs
-#. Statistics window, Reliability: downloads that finished in the period
-#. Statistics window: a kind of download: from an FTP server
-	FTP	FTP
-#. Statistics window: a kind of download: image galleries (gallery-dl)
-	Galleries	Galleries
-#. Statistics window: a note at its foot: the statistics are kept and shown on this computer only
-	Kept on this computer only.	Kept on this computer only.
-#. Statistics window, Reliability → Records: the largest file finished
-	Largest file:	Largest file:
-#. Statistics window: period picker: today and the 29 days before
-	Last 30 days	Last 30 days
-#. Statistics window: period picker: today and the 6 days before
-	Last 7 days	Last 7 days
-	Most common failure reasons	Most common failure reasons
-#. Statistics window, Summary: beside the chart: its tallest bar's data; {size} is e.g. 1.2 GB
-	Most: {size}	Most: {size}
-#. Statistics window: no speed to show (nothing timed in the period)
-	None yet	None yet
-#. Statistics window: nothing recorded in the period
-	Nothing recorded in this period yet. Downloads count here once they finish, fail or are removed before finishing.	Nothing recorded in this period yet. Downloads count here once they finish, fail or are removed before finishing.
-#. Statistics window: label before the period picker
-	Period:	Period:
-#. Statistics window: while the record is being read
-	Reading the statistics...	Reading the statistics...
-#. Statistics window, Reliability: the period's records (largest file, fastest download, busiest day)
-	Records	Records
-#. Statistics window: the tab with finished, failed and cancelled downloads, failure reasons and records
-	Reliability	Reliability
-#. Statistics window, Reliability: downloads removed from the list before they finished, in the period
-	Removed before finishing:	Removed before finishing:
-#. Statistics window, Reliability: a failure reason none of the others
-	Something else	Something else
-#. the Statistics window's title (Downloads → Statistics...)
-	Statistics	Statistics
-#. Statistics window: the tab with the totals and the chart of data per day
-	Summary	Summary
-#. Statistics window, Reliability: a failure reason: the connection failed (no network, a timeout, a refused connection)
-	The connection failed	The connection failed
-#. Statistics window, Reliability: a failure reason: the file on the server changed, or the server couldn't resume it
-	The file changed on the server	The file changed on the server
-#. Statistics window, Reliability: a failure reason: the server answered with an error code; {code} is its number (404, 503)
-	The server refused (HTTP {code})	The server refused (HTTP {code})
-#. Statistics window, Reliability: a failure reason: the site sent a web page, a bot check or asked to wait
-	The site held it back	The site held it back
-#. Statistics window: the record couldn't be read; {error} is the system's reason
-	The statistics couldn't be read: {error}	The statistics couldn't be read: {error}
-#. Statistics window: period picker: since January 1
-	This year	This year
-#. Statistics window, Summary: the time downloads were receiving data (paused, queued or waiting doesn't count)
-	Time spent downloading:	Time spent downloading:
-#. Statistics window: period picker: since midnight
-	Today	Today
-#. Statistics window, Where from: the sites MDM downloaded the most data from (host names only)
-	Top sites	Top sites
-#. text in the download list (sizes, speeds, status); text in phonesettings.rs; text in stats.rs
-#. Statistics window: a kind of download: torrents and magnet links
-#. text in phonesettings.rs; text in playlistdlg.rs; text in stats.rs
-#. Statistics window: a kind of download: videos from a page (yt-dlp)
-#. Statistics window: the tab with data by category, by kind of download and by site
-	Where from	Where from
-#. Statistics window: lines of the record that couldn't be read (cut short, edited); {n} is how many
-	{n} lines of the record couldn't be read and are left out.	{n} lines of the record couldn't be read and are left out.
-#. menu item: opens the Statistics window (how much, how fast and from where MDM downloaded)
-menu	Stat&istics...	Stat&istics...
-#. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
-#. checkbox, Options → Regional: every download speed shown (the list, the progress window, the tray) in Kbit/s, Mbit/s or Gbit/s instead of KB/sec and MB/sec; sizes and speed limits stay in bytes
-	Show download speeds in bits per second (Mbit/s)	Show download speeds in bits per second (Mbit/s)
-unit	{n} Gbit/s	{n} Gbit/s
-unit	{n} Kbit/s	{n} Kbit/s
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
 unit	{n} Mbit/s	{n} Mbit/s
-#. a menu button beside the file name template of a playlist's videos: it adds a field (the number, the title...) to the template
-	Add a field	Add a field
-#. a field of a playlist's file name template: the video's channel or uploader
-	Channel	Channel
-#. hover text over the file name template of a playlist's videos; keep the fields in braces as they are
-	Fields: {number} {title} {channel} {date} {id}, with any text between them	Fields: {number} {title} {channel} {date} {id}, with any text between them
-#. label in Download video before the template a playlist's files are named with ({number} - {title}...)
-	File names	File names
-#. under a playlist's file name template: the name the first video will be saved under; {name} is a file name
-	First file: {name}	First file: {name}
-#. a field of a playlist's file name template: the video's number in the list (01, 02...)
-	Number in the list	Number in the list
-#. Import settings: the template a playlist's videos are named with (Download video, File names)
-	Playlist file names	Playlist file names
-#. a field of a playlist's file name template: the video's title
-	Title	Title
-#. a field of a playlist's file name template: the day the video was uploaded
-	Upload date	Upload date
-#. a field of a playlist's file name template: the video's id on its site
-	Video id	Video id
-#. View menu: a check item; mini mode, a small window of the running downloads that can stay while the main window is hidden
-	&Mini mode	&Mini mode
-#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); text in crashui.rs; button in a dialog box; text in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; text in minimode.rs; button in the Options window; text in phone.rs; text in phonebrowser.rs; text in phonekit.rs; button in rssdlg.rs; button in setup.rs; button in statswin.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
-#. text in minimode.rs; text in phonebrowser.rs
-#. text in minimode.rs; text in the tray icon's menu
-#. mini mode (#2689): a small window of the running downloads, its title (also the View menu's and the tray menu's item)
-	Mini mode	Mini mode
-#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
-#. menu command in minimode.rs
-#. mini mode's menu (#2689): closes the small window of downloads (MDM keeps running)
-menu	&Close mini mode	&Close mini mode
-#. mini mode's menu (#2689): a check item; its window stays over other windows
-menu	Stay on &top	Stay on &top

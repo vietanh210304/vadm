@@ -585,7 +585,7 @@ Connection: close
         let out = dir.path().join("out");
         unzip(&file, &out).unwrap();
         assert_eq!(
-            std::fs::read(single_folder(&out).join("vadm.exe")).unwrap(),
+            std::fs::read(single_folder(&out).join("misterdownloadmanager.exe")).unwrap(),
             b"new program"
         );
         // A file that isn't the one the signed list names is refused, and not kept.
@@ -948,7 +948,6 @@ Connection: close
     fn an_update_replaces_its_files_and_the_next_start_removes_only_those() {
         let root = tempfile::tempdir().unwrap();
         let (new, target) = (root.path().join("new"), root.path().join("app"));
-=======
         write(
             &new,
             &[
@@ -961,7 +960,7 @@ Connection: close
         write(
             &target,
             &[("vadm.exe", "old"), ("extension/manifest.json", "old")],
-        );>>>>>>> cffa9b18 (Update: a start removes only the files an update replaced, and a failed update puts them back (#3039))
+        );
         replace_files(&new, &target, &["data"]).unwrap();
         let updated = [("extension/manifest.json", "new"), ("vadm.exe", "new")];
         let aside = [
@@ -969,9 +968,8 @@ Connection: close
             (".mdm-replaced/vadm.exe", "old"),
         ];
         assert_eq!(
-=======
             files(&target),
-            expect(&[&THEIRS[..], &updated, &aside].concat())>>>>>>> cffa9b18 (Update: a start removes only the files an update replaced, and a failed update puts them back (#3039))
+            expect(&[&THEIRS[..], &updated, &aside].concat())
         );
         clear_replaced(&target);
         assert_eq!(files(&target), expect(&[&THEIRS[..], &updated].concat()));
@@ -1029,13 +1027,12 @@ Connection: close
         std::fs::create_dir(target.join("extension")).unwrap();
         clear_replaced(target);
         assert_eq!(
-=======
             files(target),
             expect(&[
                 ("extension/background.js", "old"),
                 ("vadm-nmhost.exe", "old"),
                 ("vadm.exe", "new"),
-            ])>>>>>>> cffa9b18 (Update: a start removes only the files an update replaced, and a failed update puts them back (#3039))
+            ])
         );
         assert!(!target.join(REPLACED).exists());
     }
@@ -1133,7 +1130,7 @@ Connection: close
         assert!(sh.contains(&format!("programs=({})", OWN_FILES[6..10].join(" "))));
         assert!(sh.contains(r#""$plain/extension-chromium""#));
         assert!(sh.contains(r#"vadm-firefox.xpi" "$plain/""#));
-        assert!(sh.contains(r#"cp "$root/LICENSE" "$root/ATTRIBUTION.md" "$plain/""#));>>>>>>> cffa9b18 (Update: a start removes only the files an update replaced, and a failed update puts them back (#3039))
+        assert!(sh.contains(r#"cp "$root/LICENSE" "$root/ATTRIBUTION.md" "$plain/""#));
     }
 
     #[test]

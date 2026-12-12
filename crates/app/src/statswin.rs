@@ -305,7 +305,7 @@ fn summary_page(ui: &mut Ui, o: Pos2, s: &Summary, period: Period) {
 fn sources_page(ui: &mut Ui, o: Pos2, s: &Summary) {
     // i18n: Statistics window, Where from: the list of categories (Video, Music...) with their data and files
     heading(ui, o, 24.0, 82.0, crate::i18n::t("By category"));
-    // i18n: Statistics window, Where from: the list of kinds of download (files, videos, torrents...) with their data and files
+    // i18n: Statistics window, Where from: the list of kinds of download (files, videos, galleries...) with their data and files
     heading(ui, o, 292.0, 82.0, crate::i18n::t("By kind"));
     let cats: Vec<(String, u64, u64)> = s
         .categories

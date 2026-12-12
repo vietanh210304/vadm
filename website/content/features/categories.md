@@ -94,4 +94,3 @@ it came from. More file types are sorted for you too.
 categories, and how reliably, for today, the last 7 or 30 days, this year or all time, with a
 chart of the data per day. Removing downloads from the list keeps their statistics, and they stay
 on your computer: MDM never sends them anywhere.
->>>>>>> c9cc4914 (Statistics window: how much, how fast, from where and how reliably MDM downloaded (#2434) (#3055))

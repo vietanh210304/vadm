@@ -823,11 +823,12 @@ impl BinChoice {
     fn goes_to_bin(&mut self, item: &Item) -> bool {
         match &self.asked {
             Some((weighed, to_bin)) if weighed.contains(&item.id) => to_bin.contains(&item.id),
-            _ => self.bins.take(&item.dest, item.size.unwrap_or(item.downloaded)),
+            _ => self
+                .bins
+                .take(&item.dest, item.size.unwrap_or(item.downloaded)),
         }
     }
 }
->>>>>>> f3680757 (Delete: finished files go to the Recycle Bin / Trash (#2661) (#2946))
 /// What is said when a download that was to replace the file `old` as it completed (a
 /// Redownload, #1698) couldn't, and was saved beside it as `new`: both names, both kept.
 fn not_replaced_text(old: &std::path::Path, new: &std::path::Path) -> String {
@@ -5474,7 +5475,6 @@ impl App {
         files: bool,
         bin: &mut BinChoice,
     ) -> Option<crate::deleter::Doomed> {
->>>>>>> f3680757 (Delete: finished files go to the Recycle Bin / Trash (#2661) (#2946))
         // Not while it runs, nor while its files are being moved (#1739, `mover.rs`).
         if self.mover.is_moving(id)
             || !self
@@ -5492,7 +5492,6 @@ impl App {
             let line = crate::stats::Entry::of(i, crate::stats::Outcome::Cancelled, unix_now());
             crate::stats::record(&self.rt, vec![line]);
         }
-        let protected = self.claimed_paths(Some(id));>>>>>>> c9cc4914 (Statistics window: how much, how fast, from where and how reliably MDM downloaded (#2434) (#3055))
         self.release_link(id);
         let mut doomed = None;
         if files
@@ -11361,7 +11360,6 @@ impl App {
                 Sep,
                 I("Stat&istics...", Cmd::Statistics, true, false),
                 I("&About VADM", Cmd::About, true, false),
->>>>>>> c9cc4914 (Statistics window: how much, how fast, from where and how reliably MDM downloaded (#2434) (#3055))
                 I("Tell a &friend", Cmd::TellFriend, true, false),
                 // MDM's, not IDM's: the creator's GitHub Sponsors page, asked for only.
                 I("Support VAD&M", Cmd::Support, true, false),
@@ -13718,8 +13716,7 @@ impl App {
     /// Mini mode while it's on (#2689): the small window of the running downloads, where it was
     /// left; what was asked in it.
     fn mini_mode(&mut self, ctx: &egui::Context) {
-        // A phone has no desktop to keep it on (phone.rs; nor is it offered there).
-        if !self.settings.mini_mode || phone::active(ctx) {
+        if !self.settings.mini_mode {
             self.mini = None;
             return;
         }

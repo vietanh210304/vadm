@@ -871,7 +871,7 @@ mod tests {
             names,
             [
                 "02 - Resuming a broken download (2026-11-07)",
-                "03 - Torrents and magnet links (2026-11-12)",
+                "03 - Browser integration and link capture (2026-11-12)",
                 "05 - Queues and the scheduler (2026-11-22)",
                 "06 - Video pages and subtitles (2026-11-27)",
             ]

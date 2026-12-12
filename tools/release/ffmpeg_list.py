@@ -282,8 +282,53 @@ def own_version(name, build):
     return f"{m[1]}.{m[2]}.{m[3]}" if m else None
 
 
-def own(args):
+def own_from_dist(args):
+    """VADM's release publish step: name this release's own ffmpeg zips, already in
+    `--dist`, at this release's download addresses (`--repo`/`--tag`), in `--list`:
+    the builds ffmpeg.yml made and tested, published with the release itself, rather
+    than downloaded from MDM_REPO's release as `own <tag>` does."""
     tag = args.tag
+    if not tag:
+        sys.exit("own --dist needs --tag (this release's tag)")
+    repo = args.repo or MDM_REPO
+    dist = Path(args.dist)
+    lines = []
+    for os_name, arch, build in OWN_BUILDS:
+        names = sorted(p.name for p in dist.glob(f"mdm-ffmpeg-*-{build}.zip")
+                       if own_version(p.name, build))
+        if not names:
+            sys.exit(f"{dist} has no mdm-ffmpeg build for {build}: "
+                     f"{repo} {tag} would name a file that is not in it")
+        if len(names) > 1:
+            sys.exit(f"{dist} has several mdm-ffmpeg builds for {build}: {', '.join(names)}")
+        name = names[0]
+        path = dist / name
+        sha = hashlib.sha256(path.read_bytes()).hexdigest()
+        url = f"https://github.com/{repo}/releases/download/{tag}/{name}"
+        print(f"{os_name} {arch}: {name} ({path.stat().st_size / 1e6:.1f} MB)")
+        lines.append(f"own {os_name} {arch} {own_version(name, build)} {sha} {url}")
+    sequence = args.sequence or int(datetime.datetime.now(datetime.UTC).strftime("%Y%m%d%H%M"))
+    out = Path(args.list)
+    kinds = existing(out)
+    if not kinds["build"]:
+        sys.exit(f"{out} has no BtbN builds (what MDMs from before their own take): make it first")
+    kinds["own"] = lines
+    kinds["from-own"] = [f"# MDM's own from {repo}, release {tag}."]
+    write_list(out, kinds, sequence)
+    print(f"wrote {out} (sequence {sequence}); review it, then sign it: ffmpeg_list.py sign")
+
+
+def own(args):
+    if getattr(args, "tag_flag", None) and args.tag:
+        sys.exit("own: give the tag once, as the argument or with --tag")
+    if getattr(args, "tag_flag", None):
+        args.tag = args.tag_flag
+    if args.dist:
+        own_from_dist(args)
+        return
+    tag = args.tag
+    if not tag:
+        sys.exit(f"own needs a tag: {OWN_REPO}'s release, <ffmpeg major.minor>-<YYYYMMDD>")
     if not re.fullmatch(r"\d+\.\d+-\d{8}", tag):
         sys.exit(f"{tag}: not a release of {OWN_REPO} (<ffmpeg major.minor>-<YYYYMMDD>)")
     token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN")
@@ -625,7 +670,11 @@ def main():
     w.add_argument("--work", help="keep the downloaded files in this folder")
     w.set_defaults(run=ytdlp_win7)
     o = sub.add_parser("own", help=f"the list's lines for MDM's own ffmpeg, from {OWN_REPO}")
-    o.add_argument("tag", help=f"{OWN_REPO}'s release, <ffmpeg major.minor>-<YYYYMMDD>")
+    o.add_argument("tag", nargs="?", help=f"{OWN_REPO}'s release, <ffmpeg major.minor>-<YYYYMMDD>")
+    o.add_argument("--dist", help="VADM's publish step: name this release's mdm-ffmpeg zips in "
+                                  "this folder instead of downloading them from the tag's release")
+    o.add_argument("--tag", dest="tag_flag", help="with --dist: this release's tag (its download addresses)")
+    o.add_argument("--repo", help=f"with --dist: the repository publishing them (default {MDM_REPO})")
     o.add_argument("--list", default=str(LIST), help="the list to write them in")
     o.add_argument("--sequence", type=int, help="its sequence number (default: now, UTC)")
     o.add_argument("--work", help="keep the downloaded zips in this folder")

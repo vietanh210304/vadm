@@ -2743,7 +2743,6 @@ pub fn size3(b: u64) -> String {
     }
 }
 
-=======
 /// Options → Regional → "Show download speeds in bits per second" (#2674): every speed MDM
 /// shows (the list, the progress window, the status bar and tray tip, the phone, the remote
 /// page, the import review) in Kbit/s, Mbit/s or Gbit/s instead of bytes. Sizes stay in bytes,
@@ -2785,42 +2784,6 @@ fn bits_in(n: f64, decimals: usize, template: &str) -> String {
     }
 }
 
-/// A speed as the phone writes it everywhere (rows, the card, notifications): `487 KB/s`,
-/// `1.4 MB/s`, no decimals under a megabyte and one above, in the interface language's digits
-/// and unit words ("/sec" shortened to "/s" where the words have it). In bits: `950 Kbit/s`,
-/// `11.7 Mbit/s`.
-pub fn phone_speed(bps: f64) -> String {
-    phone_speed_in(bps, speed_bits())
-}
-
-fn phone_speed_in(bps: f64, bits: bool) -> String {
-    let bps = if bps > 0.0 { bps } else { 0.0 };
-    if bits {
-        // Whole Kbit/s under a megabit (as it shows), then one decimal.
-        let bits = bps * 8.0;
-        return if shown(bits, 1000.0, 0) < 1000.0 {
-            bits_in(bits / 1e3, 0, "{n} Kbit/s")
-        } else if shown(bits, 1_000_000.0, 1) < 1000.0 {
-            bits_in(bits / 1e6, 1, "{n} Mbit/s")
-        } else {
-            bits_in(bits / 1e9, 1, "{n} Gbit/s")
-        };
-    }
-    let mb = shown(bps, 1024.0, 0) >= 1024.0;
-    let text = if !english() {
-        if mb {
-            unit(bps / (1024.0 * 1024.0), 1, "{n} MB/sec")
-        } else {
-            unit(bps / 1024.0, 0, "{n} KB/sec")
-        }
-    } else if mb {
-        format!("{:.1} MB/sec", bps / (1024.0 * 1024.0)) // not translated: English path
-    } else {
-        format!("{:.0} KB/sec", bps / 1024.0) // not translated: English path
-    };
-    text.replace("/sec", "/s")
-}
-
 /// `11.623 MB/sec`, `512.000 KB/sec` (IDM's progress dialog uses three decimals); in bits
 /// `97.502 Mbit/s`. No speed (negative zero, which an empty sum of speeds is, or not a number)
 /// is `0.000 KB/sec` (`0.000 Kbit/s`).
@@ -2832,7 +2795,7 @@ fn rate_in(bps: f64, bits: bool) -> String {
     let bps = if bps > 0.0 { bps } else { 0.0 };
     if bits {
         return bits_text(bps, 3);
-    }>>>>>>> f5fc9751 (Options: show download speeds in bits per second (Mbit/s) (#3053))
+    }
     let mb = shown(bps, 1024.0, 3) >= 1024.0;
     if !english() {
         return if mb {
@@ -4122,7 +4085,7 @@ mod speed_tests {
 /// Which speed limit a download's Transfer rate names, and how (#1191).
 #[cfg(test)]
 mod limit_tests {
-    use super::{Limit, limit_rate, limiter_hint, phone_speed_in, rate_in};
+    use super::{Limit, limit_rate, limiter_hint, rate_in};
     use std::path::Path;
 
     const KB: u64 = 1024;
@@ -4191,11 +4154,6 @@ mod limit_tests {
         // No speed, in bits too.
         assert_eq!(rate_in(-0.0, true), "0.000 Kbit/s");
         assert_eq!(rate_in(f64::NAN, true), "0.000 Kbit/s");
-        // The phone: no decimals under a megabit, one above.
-        assert_eq!(phone_speed_in(64_000.0, true), "512 Kbit/s");
-        assert_eq!(phone_speed_in(1_462_500.0, true), "11.7 Mbit/s");
-        assert_eq!(phone_speed_in(1_462_500.0, false), "1.4 MB/s");
-        assert_eq!(phone_speed_in(250_000_000.0, true), "2.0 Gbit/s");
     }
 
     /// A number that would print as 1000 of a unit is written in the next one (as bytes do at
@@ -4205,12 +4163,10 @@ mod limit_tests {
         assert_eq!(rate_in(999_999.6 / 8.0, true), "1.000 Mbit/s");
         assert_eq!(rate_in(999_999.0 / 8.0, true), "999.999 Kbit/s");
         assert_eq!(rate_in(999_999_999.6 / 8.0, true), "1.000 Gbit/s");
-        assert_eq!(phone_speed_in(999_600.0 / 8.0, true), "1.0 Mbit/s");
-        assert_eq!(phone_speed_in(999_400.0 / 8.0, true), "999 Kbit/s");
     }
 
-    /// #2674's guard: every speed MDM shows goes through the formatters above (`rate`,
-    /// `phone_speed`), which follow the bits option. A speed unit written anywhere else in the
+    /// #2674's guard: every speed MDM shows goes through the formatter above (`rate`),
+    /// which follows the bits option. A speed unit written anywhere else in the
     /// app's code would show bytes with the option on. Speed limits are the exception, by the
     /// owner's choice: they stay in KBytes/sec, shown (`limit_rate`) and typed (the Speed
     /// Limiter's boxes, listed below one by one).

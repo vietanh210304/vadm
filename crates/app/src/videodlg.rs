@@ -1008,7 +1008,6 @@ impl VideoDialog {
                 self.body(ui, o, rt)
             },
         );
->>>>>>> c6cabec0 (Playlists: file names from a template (number, title, channel, date, id) (#3057))
         // A playlist's quality chosen, a list or a video looked up: Save to follows (#611).
         self.follow_sound();
         // Helpers... open: on Close, the helpers are read again (another program, or MDM's own).
@@ -2913,12 +2912,9 @@ pub(crate) fn lookup_error(
         if sent {
             // i18n: the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
             "The site wants you signed in, even with your browser's cookies for this page. Sign in to it in your browser, then try again."
-
-=======
         } else if mdm_tools::cookiefile::chosen().is_some() {
             // i18n: the Download video window: the site asked for a sign-in; Options → Sites Logins → Cookies for video sites is From a file, and that file gave no working sign-in for the site
             "The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again."
->>>>>>> 7f9d890d (Video sites: cookies from a cookie file (Options → Sites Logins → Cookies for video sites → From a file) (#3054))
         } else {
             // i18n: the Download video window: the video needs the user to be signed in
             "This video needs you to be signed in. Use the Download video button over it in your browser, which passes your sign-in on, or choose your browser in Options → Sites Logins → Cookies for video sites."

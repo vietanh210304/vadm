@@ -482,7 +482,7 @@ impl Native {
         };
         add(&menu, crate::i18n::mark("Open VADM"), TrayCmd::Show);
         // Mini mode (#2689): the small window of the running downloads (minimode.rs).
-        add(&menu, crate::i18n::mark("Mini mode"), TrayCmd::MiniMode);>>>>>>> 513b4129 (Mini mode: a small window of the running downloads (View → Mini mode, the tray menu) (#3056))
+        add(&menu, crate::i18n::mark("Mini mode"), TrayCmd::MiniMode);
         menu.append(&PredefinedMenuItem::separator()).ok();
         let mark = crate::i18n::mark;
         add(&menu, mark("Add new download"), TrayCmd::AddUrl);

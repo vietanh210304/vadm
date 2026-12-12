@@ -72,7 +72,6 @@ do most Linux desktops (KDE, GNOME with its AppIndicator extension, waybar's tra
 without one, MDM starts minimized instead, closing the window quits MDM, and **Minimize to the
 notification area** is greyed. In a Wayland session the main window stays minimized in the dock,
 because Wayland can't hide a window.
-=======
 
 <!--@coming 0.6.0-->
 
@@ -105,4 +104,4 @@ Mac, not on Linux.
 
 ## Drag finished files out
 
-On Windows, drag finished downloads from the list into a folder, a player or a chat.>>>>>>> 513b4129 (Mini mode: a small window of the running downloads (View → Mini mode, the tray menu) (#3056))
+On Windows, drag finished downloads from the list into a folder, a player or a chat.
