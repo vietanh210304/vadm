@@ -1654,7 +1654,7 @@ pub fn dialog_size(b: u64) -> String {
     model::size(b).replacen(' ', "  ", 1)
 }
 
-// ---- Enter new address to download (client 560 × 93) ---------------------------------------
+// ---- Enter new address to download (client 560 × 115) --------------------------------------
 
 #[derive(Default)]
 pub struct AddUrl {
@@ -1672,6 +1672,9 @@ pub struct AddUrl {
     filled: Option<(String, String)>,
     /// The clipboard's link, read off the window's thread (#661).
     clip: crate::clipboard::Prefill,
+    /// "Add the page's files instead of the page" (`crate::pagefiles`): OK reads a web page's
+    /// address for its files, to pick from in Link grabber. As it was last left.
+    pub page_files: bool,
 }
 
 pub struct NewUrl {
@@ -1683,10 +1686,12 @@ impl AddUrl {
     /// Opens like IDM's: pre-filled with the clipboard's text when it is an http(s) URL.
     /// The clipboard is read off the window's thread, and the address put in the box on the frame
     /// it comes ([`AddUrl::fill_from_clipboard`]).
-    pub fn from_clipboard(history: &[String]) -> Self {
+    /// `page_files`: "Add the page's files instead of the page" as it was last left.
+    pub fn from_clipboard(history: &[String], page_files: bool) -> Self {
         AddUrl {
             history: history.to_vec(),
             clip: crate::clipboard::Prefill::ask(),
+            page_files,
             ..AddUrl::default()
         }
     }
@@ -1861,6 +1866,14 @@ impl AddUrl {
                     r(o, 342.0, 55.0, 113.0, 23.0),
                     &mut self.password,
                     self.auth,
+                    true,
+                );
+                // A web page's files to pick from, instead of the page (`crate::pagefiles`).
+                winui::checkbox(
+                    ui,
+                    o + at.page_files,
+                    &mut self.page_files,
+                    crate::pagefiles::TICK_LABEL,
                     true,
                 );
 

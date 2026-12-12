@@ -9,17 +9,19 @@ There are several ways to give MDM something to download. Most of them end in th
 1. Copy the file's address (in a browser: right-click the link → **Copy link**).
 2. Click **Add URL** on the toolbar, choose **Tasks → Add new download**, or press **Ctrl+N**.
 3. **Enter new address to download** opens. If the clipboard holds a web address, it is already filled in. The arrow at the end of **Address** lists the last 20 addresses you entered; pick one to use it again. Right-click the box for **Cut**, **Copy**, **Paste**, **Delete** and **Select all**.
-4. If the server needs a user name and password, tick **Use authorization** and type them.
+4. If the server needs a user name and password, tick **Use authorization** and type them. On a phone, if a file returns HTTP 401, tap the shield on its failed row. **Sign in** shows the server, asks for the user name and password, and **Retry** resumes the same download.
 5. Click **OK**.
 
-MDM takes `http://`, `https://`, `ftp://`, `ftps://` and `ftpes://` addresses. Anything else gets **Invalid address**.
+MDM takes `http://`, `https://`, `ftp://`, `ftps://`, `ftpes://` and `magnet:` addresses. Anything else gets **Invalid address**.
 
 A `thunder://`, `flashget://` or `qqdl://` link is one of those addresses wrapped in base64, as download pages made for Thunder (Xunlei), FlashGet and QQ's downloader write them. MDM unwraps it and downloads from the address inside, here, from the clipboard and in **Link grabber**; the download is listed under that address. A link that wraps anything else, or that can't be read, gets **Invalid address** too.
 
 ![Enter new address to download, with the Address box, Use authorization and OK](images/help/add-url.webp)
 *The numbers are the steps above: 3 the address, 4 a login if the server needs one, 5 OK.*
 
-If the address is a video's page (YouTube, Vimeo, TikTok and others), the video window opens instead. See [Video downloads](video.md).
+**Add the page's files instead of the page**, under the sign-in, is for a web page that links to files (`https://example.com/downloads/`): MDM reads the page and opens **Link grabber** with the files it links to, all ticked, so you pick the ones you want before any becomes a download. A page without files, or an address that isn't a web page, is added as any address is, and a message says so. MDM keeps the box as you left it. See [Link grabber](link-grabber.md#where-links-come-from).
+
+If the address is a video's page (YouTube, Vimeo, TikTok and others), the video window opens instead. See [Video downloads](video.md). A magnet link opens **Add torrent**; see [Torrents](torrents.md).
 
 ## FTP and FTPS
 
@@ -171,14 +173,14 @@ More about queues in [Queues and the Scheduler](queues-and-scheduler.md).
 
 With **Options → General → Offer to download links copied to the clipboard** ticked (it is, unless you turned it off), when you copy a link to a file type in **Options → File types** (ZIP, EXE, MP4, PDF and many more), **Download File Info** opens with it filled in, ready for **Start Download**. Links to other pages are left alone. With **Options → Downloads → Show start download dialog** off, the download starts at once instead. Only links copied while MDM runs are taken, never one that was already there.
 
-Copied several links at once, a list or a whole forum post? Choose **Tasks → Add batch download from clipboard** (**Ctrl+B**, also in the tray icon's menu). MDM reads the clipboard then, and only then, and finds every download link in the text: `http`, `https` and `ftp` links, one per line or among other words, in Markdown (`[name](link)`) or between `<` and `>`. Each one is listed once in **Link grabber**, ticked and sorted into packages: pick a folder for each package, then **Start** or **Add to queue**. Downloads added together end with one **Downloads complete** summary. `thunder://`, `flashget://` and `qqdl://` links count as the address wrapped in them, here and for a single copied link. A copied address with a number in its name, such as `https://example.com/show/ep01.mp4`, opens **Batch download** instead (below). If the clipboard holds no text, or no link, MDM says so.
+Copied several links at once, a list or a whole forum post? Choose **Tasks → Add batch download from clipboard** (**Ctrl+B**, also in the tray icon's menu). MDM reads the clipboard then, and only then, and finds every download link in the text: `http`, `https`, `ftp` and magnet links, one per line or among other words, in Markdown (`[name](link)`) or between `<` and `>`. Each one is listed once in **Link grabber**, ticked and sorted into packages: pick a folder for each package, then **Start** or **Add to queue**. Downloads added together end with one **Downloads complete** summary. Magnet links are added as torrents with all their files once their files are known. `thunder://`, `flashget://` and `qqdl://` links count as the address wrapped in them, here and for a single copied link. A copied address with a number in its name, such as `https://example.com/show/ep01.mp4`, opens **Batch download** instead (below). If the clipboard holds no text, or no link, MDM says so.
 
 ## Drag and drop
 
 1. Choose **Tasks → Show drop target**. A small box with the MDM icon appears and stays on top of other windows.
 2. Drag a link from your browser onto it. MDM adds it as if you had used **Add URL**.
 
-You can also drop Windows Internet Shortcut (`.url`) files on it. Drag the box to move it, and double-click it to bring the main window back. Right-click it for **Show Mister Download Manager**, **Add new download** and **Hide drop target**.
+You can also drop magnet links, `.torrent` files and Windows Internet Shortcut (`.url`) files on it. Drag the box to move it, and double-click it to bring the main window back. Right-click it for **Show Mister Download Manager**, **Add new download** and **Hide drop target**.
 
 ## Batch download: many numbered files
 
