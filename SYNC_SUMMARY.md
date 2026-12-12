@@ -1,34 +1,40 @@
-Upstream sync from `415f0b86` to `513b4129`.
+Upstream sync from `513b4129` to `045d5eec`.
 
-Sync marker: `415f0b86` -> `513b4129`
+Sync marker: `513b4129` -> `513b4129` (held before pending commits)
 
-### Applied non-torrent commits (19)
-- `a3fbb23a` Themes: each window's frame and corners from its theme on Windows (theme API step 7) (#3016)
-- `17150026` Browser add-on: the video button fades in full screen after a key on the player (#3015) (#3032)
-- `301e77f0` Comment guard: hide "paste this into PowerShell" lures in issues and discussions (#3031)
-- `11b81f65` Themes on Linux: the theme's title bar and frame on the main window (theme API step 8) (#3017)
-- `2feaaf6e` Themes on macOS: the theme's title bar on the main window (theme API step 9, experimental) (#3018)
-- `f3680757` Delete: finished files go to the Recycle Bin / Trash (#2661) (#2946)
-- `b75cd733` Release: builds and CI use Cargo.lock as it is (#3035)
-- `d5022054` macOS before 14: Add MDM to your browser no longer offers Safari (#2735) (#3046)
-- `ba4b541c` macOS: helpers installed with pip's user install are found (#2735) (#3047)
-- `15017e1b` Engine: a server that serves its file only in pieces is asked in pieces (Bilibili, #2996) (#3048)
-- `7f9d890d` Video sites: cookies from a cookie file (Options → Sites Logins → Cookies for video sites → From a file) (#3054)
-- `c9cc4914` Statistics window: how much, how fast, from where and how reliably MDM downloaded (#2434) (#3055)
-- `f5fc9751` Options: show download speeds in bits per second (Mbit/s) (#3053)
-- `c463a9d7` Downloads: a server that is down is waited out for up to 10 minutes (#3049)
-- `c6cabec0` Playlists: file names from a template (number, title, channel, date, id) (#3057)
-- `3114e5d4` List: a list that doesn't parse no longer costs the saved sign-ins (#3038)
-- `cffa9b18` Update: a start removes only the files an update replaced, and a failed update puts them back (#3039)
-- `a9a73647` Linux and macOS: finished downloads drag out of the list onto the desktop, a folder or an app (#2742) (#3062)
-- `513b4129` Mini mode: a small window of the running downloads (View → Mini mode, the tray menu) (#3056)
+### Applied non-torrent commits (0)
+- None
 
-### Skipped by scope (2)
-- `38996fc2` Docs: what to do when a VPN extension switches off MDM's extension (#3050) (only touches docs files (docs/browser-integration.md))
-- `32ef8ce9` Tools: docs-shots.ps1 finds the Arabic progress window by its title (#3066) (only touches lab files (tools/lab/docs-shots.ps1))
+### Skipped by scope (0)
+- None
 
 ### Already present (0)
 - None
 
-### Pending manual review (0)
-- None
+### Pending manual review (26)
+- `725c1556` Video: Subtitles only saves the chosen subtitles alone, without the video (#3059) (cherry-pick conflict; resolve by hand)
+- `ee41677a` Download list backup: export the whole list to one file and import it back (#3051) (not attempted: an earlier commit is pending)
+- `e93b3730` Linux: AppStream metadata and desktop entry for a Flatpak; Flatpak copies leave updates to Flatpak (#3063) (not attempted: an earlier commit is pending)
+- `2391ee48` Statistics: Reset statistics... and a way to turn the record off (#2434) (#3060) (not attempted: an earlier commit is pending)
+- `35353d82` Add URL: add a web page's files instead of the page (#3044) (not attempted: an earlier commit is pending)
+- `5c1dfe57` Revert "Add URL: add a web page's files instead of the page" (#3044) (#3075) (not attempted: an earlier commit is pending)
+- `2bf1d151` Contributing: screenshots before and after for every visible change, an issue first for features, and the AI Rulebook for AI work (#3078) (not attempted: an earlier commit is pending)
+- `febb7be4` CI: a change people see must show screenshots (pr-screenshots check) (#3076) (not attempted: an earlier commit is pending)
+- `f43fddf4` Browser add-on: Pause on this site, until the browser closes (#2741) (#3058) (not attempted: an earlier commit is pending)
+- `369230bb` Add URL: a web page's files instead of the page, picked in Link grabber first (#3082) (not attempted: an earlier commit is pending)
+- `858838a0` Video: save a video as MKV, every stream copied as it comes (#2667) (#3068) (not attempted: an earlier commit is pending)
+- `f1a3a066` Torrents: rename a file or folder inside a torrent, on the disk too, while it runs (#2738) (#3069) (not attempted: an earlier commit is pending)
+- `04b3b694` Torrents: add a peer by address, ban one, and a magnet's named peers (#2738) (#3071) (not attempted: an earlier commit is pending)
+- `30683cf8` Tests: the Android smoke test waits for Home to take the app away instead of sleeping 3 s (#3081) (not attempted: an earlier commit is pending)
+- `0842ee74` Playlists: a Subtitles row, as a single video has (#2670) (#3070) (not attempted: an earlier commit is pending)
+- `783a419d` Torrents: a watched folder for .torrent files, and Open torrent file takes several (#3077) (not attempted: an earlier commit is pending)
+- `06346053` Downloads: change a running download's number of connections; the clipboard skips links already in the list (#3093) (not attempted: an earlier commit is pending)
+- `388d0eea` CI: the description check runs at once for forks, drafts an outside pull request without screenshots, and says plainly what is required (#3095) (not attempted: an earlier commit is pending)
+- `b7bed237` Torrents: excluded file names start unticked in Add torrent, and RSS rules leave them out (#3080) (not attempted: an earlier commit is pending)
+- `ad947b41` Tray: Minimize and Close ask the icon the same tested question (#2609, #2928) (#3099) (not attempted: an earlier commit is pending)
+- `335b38c7` Download video: opens at the size it was left at; an Arabic file name keeps its extension after it (#2848, #2685) (#3100) (not attempted: an earlier commit is pending)
+- `6e91fce1` Downloads: a failed download names its server and what happened; a silent server fails in a minute (#3102) (not attempted: an earlier commit is pending)
+- `ae95e02f` Torrents: edit and remove a torrent's trackers in its Trackers tab (#2738) (#3073) (not attempted: an earlier commit is pending)
+- `40788ab4` Download list: stays fast with thousands of downloads (only the rows on the screen are made) (#3097) (not attempted: an earlier commit is pending)
+- `b410b1d5` Torrents: Add torrent remembers "Create a folder for this torrent" (#3083) (not attempted: an earlier commit is pending)
+- `045d5eec` Retries when a download fails; Exit when done counts down 10 s first (#2694, #2487) (#3110) (not attempted: an earlier commit is pending)
