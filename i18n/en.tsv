@@ -7754,3 +7754,16 @@ unit	{n} Mbit/s	{n} Mbit/s
 	Upload date	Upload date
 #. a field of a playlist's file name template: the video's id on its site
 	Video id	Video id
+#. View menu: a check item; mini mode, a small window of the running downloads that can stay while the main window is hidden
+	&Mini mode	&Mini mode
+#. text in archtest.rs; text in the Checksum window; text in the main window (menus, toolbar, Categories pane); text in crashui.rs; button in a dialog box; text in a dialog box; button in extension.rs; button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in helpers.rs; button in the download list; text in minimode.rs; button in the Options window; text in phone.rs; text in phonebrowser.rs; text in phonekit.rs; button in rssdlg.rs; button in setup.rs; button in statswin.rs; button in torrentfiles.rs; text in traypanel.rs; text in standard windows
+#. text in minimode.rs; text in phonebrowser.rs
+#. text in minimode.rs; text in the tray icon's menu
+#. mini mode (#2689): a small window of the running downloads, its title (also the View menu's and the tray menu's item)
+	Mini mode	Mini mode
+#. text in minimode.rs; text in the tray icon's menu; text in traypanel.rs
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): closes the small window of downloads (MDM keeps running)
+menu	&Close mini mode	&Close mini mode
+#. mini mode's menu (#2689): a check item; its window stays over other windows
+menu	Stay on &top	Stay on &top

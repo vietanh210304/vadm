@@ -2594,6 +2594,11 @@ Everything below ships together, in version 0.6.0, the next release.
 - ✅ After an update, only the files that update set aside are removed from the program's folder: a
   `notes.old` or a `backup.old` folder kept beside MDM stays
   ([#3037](https://github.com/anefzaoui/misterdownloadmanager/issues/3037))
+- ✅ Mini mode: a small window of the running downloads (progress, share, speed, time left,
+  Pause, Resume and Cancel) from **View → Mini mode** or the tray icon's menu, that stays open
+  while the main window is hidden, opens again where it was left at its size, and stays on top
+  unless its menu says otherwise; the tray icon's panel shows each download's share too
+  ([#2741](https://github.com/anefzaoui/misterdownloadmanager/issues/2741))
 
 ## Being worked on
 

@@ -47,6 +47,8 @@ pub enum TrayCmd {
     StopQueue,
     Options,
     Exit,
+    /// Mini mode (#2689): opened, or brought to the front when open.
+    MiniMode,
     /// "Downloads in progress" → a download: its progress window, shown again (#63).
     ShowDownload(u64),
 }
@@ -479,6 +481,8 @@ impl Native {
             item
         };
         add(&menu, crate::i18n::mark("Open VADM"), TrayCmd::Show);
+        // Mini mode (#2689): the small window of the running downloads (minimode.rs).
+        add(&menu, crate::i18n::mark("Mini mode"), TrayCmd::MiniMode);>>>>>>> 513b4129 (Mini mode: a small window of the running downloads (View → Mini mode, the tray menu) (#3056))
         menu.append(&PredefinedMenuItem::separator()).ok();
         let mark = crate::i18n::mark;
         add(&menu, mark("Add new download"), TrayCmd::AddUrl);
