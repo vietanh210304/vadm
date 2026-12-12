@@ -1471,15 +1471,23 @@ impl Progress {
                                 .iter()
                                 .any(|c| matches!(c.status, ConnStatus::Connecting)))
                 });
-                if completing {
+                // Nothing arriving and the first connection failed and tries again (#2546,
+                // #2730): why, rather than "Connecting..." until the download ends.
+                let retrying = snap
+                    .filter(|_| !receiving && !completing)
+                    .and_then(|s| s.connections.first())
+                    .filter(|c| matches!(c.status, ConnStatus::Retrying(_)))
+                    .map(|c| conn_status(&c.status));
+                if let Some(retrying) = retrying {
+                    retrying
+                } else if completing {
                     // i18n: a download's status: every byte is in, the file is being written out and given its name
-                    crate::i18n::t("Finishing...")
+                    crate::i18n::t("Finishing...").to_owned()
                 } else if receiving {
-                    crate::i18n::t("Receiving data...")
+                    crate::i18n::t("Receiving data...").to_owned()
                 } else {
-                    crate::i18n::t("Connecting...")
+                    crate::i18n::t("Connecting...").to_owned()
                 }
-                .to_owned()
             }
             // i18n: a download's status (state it is in, not a command): finished
             Status::Complete => crate::i18n::t("Complete").to_owned(),
