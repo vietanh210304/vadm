@@ -405,6 +405,10 @@ pub struct OptionsDialog {
     cat_edit: Option<crate::categories::CategoryDialog>,
     /// Save to → Restore the built-in categories: its question (#93).
     restore_ask: Option<crate::dialogs::Confirm>,
+    /// General → Keep download statistics unticked: whether to delete what is kept (#2434).
+    stats_ask: Option<crate::dialogs::Confirm>,
+    /// Its answer was Yes: the record is deleted when OK closes Options with it off.
+    delete_stats: bool,
     /// Connection caps the engine learned, shown as "(auto)" rows under Exceptions.
     learned: Vec<(String, u32)>,
     /// 7-Zip's program (Archives: RAR goes through it): the one chosen there, else the one
@@ -467,6 +471,12 @@ pub struct OptionsDialog {
 }
 
 impl OptionsDialog {
+    /// Whether Keep download statistics was unticked and its question answered Yes: the
+    /// record is to be deleted, as Options closes with OK (#2434).
+    pub fn take_delete_stats(&mut self) -> bool {
+        std::mem::take(&mut self.delete_stats)
+    }
+
     /// True while the user is recording a new global shortcut in General (#558).
     pub fn is_recording_hotkey(&self) -> bool {
         self.recording_hotkey
@@ -637,6 +647,8 @@ impl OptionsDialog {
             sub: None,
             cat_edit: None,
             restore_ask: None,
+            stats_ask: None,
+            delete_stats: false,
             learned,
             seven_zip: None,
             checking_7zip: None,
@@ -700,7 +712,10 @@ impl OptionsDialog {
     /// `Done(settings)` on OK.
     pub fn show(&mut self, ctx: &egui::Context, downloads: &std::path::Path) -> Outcome<Settings> {
         self.take_found(ctx);
-        let modal = self.sub.is_some() || self.cat_edit.is_some() || self.restore_ask.is_some();
+        let modal = self.sub.is_some()
+            || self.cat_edit.is_some()
+            || self.restore_ask.is_some()
+            || self.stats_ask.is_some();
         if modal || self.page != 0 {
             self.recording_hotkey = false;
         }
@@ -803,6 +818,20 @@ impl OptionsDialog {
                         self.category = i;
                     }
                     self.cat_dir = display_dir(&self.s.category_dir(cat, downloads));
+                }
+            }
+        }
+        // Keep download statistics unticked: Yes deletes the record on OK, No keeps it.
+        if let Some(d) = &mut self.stats_ask {
+            match d.show(ctx) {
+                Outcome::Open => {}
+                Outcome::Closed => {
+                    self.stats_ask = None;
+                    self.delete_stats = false;
+                }
+                Outcome::Done(()) => {
+                    self.stats_ask = None;
+                    self.delete_stats = true;
                 }
             }
         }
@@ -1374,6 +1403,7 @@ impl OptionsDialog {
             405.0,
         );
         let portable = mdm_ipc::portable_dir().is_some();
+        let was_on = self.s.stats_record;
         let s = &mut self.s;
         if portable {
             s.launch_on_startup = false;
@@ -1387,24 +1417,24 @@ impl OptionsDialog {
                 crate::i18n::mark("Launch VADM on startup"),
             ),
             (
-                112.0,
+                110.0,
                 &mut s.clipboard_autostart,
                 crate::i18n::mark("Offer to download links copied to the clipboard"),
             ),
             (
-                130.0,
+                126.0,
                 &mut s.mv2_extensions,
                 crate::i18n::mark("Extend the availability of Manifest 2 Chrome extensions"),
             ),
             (
-                148.0,
+                142.0,
                 &mut s.advanced_integration,
                 crate::i18n::mark("Use advanced browser integration"),
             ),
             // MDM's: turns back on the delete confirmation that "Don't show this dialog again"
             // turned off. The browsers' group below starts a row lower for it.
             (
-                166.0,
+                158.0,
                 &mut s.confirm_delete,
                 crate::i18n::mark("Confirm before deleting downloads"),
             ),
@@ -1412,22 +1442,32 @@ impl OptionsDialog {
             // only, gone when MDM closes). The rows below, and the browsers' group, a row lower,
             // its list a row shorter again (it scrolls).
             (
-                184.0,
+                174.0,
                 &mut s.keep_private_downloads,
                 // i18n: checkbox: downloads started from a browser's private (incognito) window are saved in MDM's download list like any other, so they are still there after MDM restarts
                 crate::i18n::mark("Keep private-window downloads in the list"),
             ),
+            // MDM's (#2434): the statistics record (stats.rs) kept, or not: beside the private
+            // window's, the other setting about what VADM keeps of past downloads. Turning it
+            // off asks whether to delete what is kept (`stats_ask`). The rows are 16 apart
+            // since (were 18), 14 on macOS by the `y - i * 2` below, to end where they did.
+            (
+                190.0,
+                &mut s.stats_record,
+                // i18n: checkbox, Options → General: VADM keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+                crate::i18n::mark("Keep download statistics"),
+            ),
             // MDM's (#63): Minimize hides the main window and progress windows in the tray too.
             // The browsers' group starts a row lower again, its list a row shorter (it scrolls).
             (
-                202.0,
+                206.0,
                 &mut s.minimize_to_tray,
                 // i18n: checkbox: the Minimize button hides MDM's windows to the notification area (system tray) instead of the taskbar
                 crate::i18n::mark("Minimize to the notification area"),
             ),
             // MDM's: the × hides the window in the notification area, or quits.
             (
-                220.0,
+                222.0,
                 &mut s.close_to_tray,
                 // i18n: checkbox: closing keeps MDM running, in the notification area when available or else the taskbar, instead of quitting
                 crate::i18n::mark("Keep running when closing the window"),
@@ -1443,7 +1483,7 @@ impl OptionsDialog {
             ),
             #[cfg(target_os = "macos")]
             (
-                256.0,
+                254.0,
                 &mut s.hide_dock_on_close,
                 // i18n: General checkbox on macOS: closing the main window also hides its Dock icon; downloads continue in the menu bar
                 crate::i18n::mark("Hide the Dock icon when closing the main window"),
@@ -1456,9 +1496,9 @@ impl OptionsDialog {
             // Portable: nothing is written to the registry, so no start with Windows. Manifest 2
             // extensions: an IDM-era Chrome policy with no meaning for MDM's extension (MV3):
             // shown as IDM has it, greyed (D-021).
-            let enabled = !(portable && i == 0) && i != 2 && (i < 6 || tray);
+            let enabled = !(portable && i == 0) && i != 2 && (i < 7 || tray);
             #[cfg(target_os = "macos")]
-            let enabled = enabled && (i != 9 || can_hide_dock);
+            let enabled = enabled && (i != 10 || can_hide_dock);
             #[cfg(target_os = "macos")]
             let y = y - i as f32 * 2.0;
             let check = winui::checkbox_light(ui, o + vec2(30.0, y), v, label, enabled);
@@ -1478,17 +1518,36 @@ impl OptionsDialog {
                 check.on_hover_text(crate::i18n::t(
                     "Checked, downloads from a browser's private window are saved in the list and are still there when VADM restarts; unchecked, they are kept in memory only and are gone when VADM closes. Their cookies are never saved",
                 ));
-            } else if i == 8 && check.hovered() {
+            } else if i == 6 && check.hovered() {
+                // i18n: tooltip of "Keep download statistics": what the statistics record keeps and what happens when it is unticked
+                check.on_hover_text(crate::i18n::t(
+                    "Checked, each download that finishes, fails or is removed before finishing is counted in Downloads → Statistics: its size, time, site name and outcome, kept on this computer only. Unchecked, nothing is counted",
+                ));
+            } else if i == 9 && check.hovered() {
                 // i18n: tooltip of "Show downloads when the notification area icon is clicked": what the click on MDM's tray icon does when it is ticked and when not
                 check.on_hover_text(crate::i18n::t(
                     "Checked, a click on VADM's icon shows what is downloading, with Pause and Cancel, and a double click opens the window; unchecked, a click shows or hides the window",
                 ));
-            } else if i == 7 && check.hovered() {
+            } else if i == 8 && check.hovered() {
                 // i18n: tooltip of the close-setting: checked keeps MDM running when the window closes, in the notification area when available or else the taskbar; downloads continue; unchecked closing quits
                 check.on_hover_text(crate::i18n::t(
                     "Checked, closing the window keeps VADM running: it hides in the notification area when available, or minimizes to the taskbar otherwise, and downloads continue; unchecked, closing quits VADM",
                 ));
             }
+        }
+        // Unticked: whether the statistics kept so far go too (they do on OK, if so).
+        if was_on && !s.stats_record {
+            self.stats_ask = Some(crate::dialogs::Confirm::new(
+                // i18n: the title of the question that comes when "Keep download statistics" is unticked in Options → General
+                crate::i18n::mark("Download statistics"),
+                // i18n: the question when "Keep download statistics" is unticked: Yes deletes the statistics record now kept (when OK closes Options), No keeps it
+                crate::i18n::t(
+                    "New downloads won't be counted any more. Delete the statistics kept so far as well? Yes deletes them when you press OK; No keeps them.",
+                )
+                .to_owned(),
+            ));
+        } else if s.stats_record {
+            self.delete_stats = false;
         }
         // MDM's (#558): global keyboard shortcut (2-key or 3-key combination) to show or hide
         // the main window (Windows and macOS).
@@ -8782,14 +8841,14 @@ mod tests {
         let settings = Settings::default();
         let mut dlg = OptionsDialog::new(&settings, std::path::Path::new("."), Vec::new());
         frame(&ctx, Vec::new(), |ui| dlg.general(ui, Pos2::ZERO));
-        click(&ctx, pos2(36.0, 244.0), |ui| dlg.general(ui, Pos2::ZERO));
+        click(&ctx, pos2(36.0, 240.0), |ui| dlg.general(ui, Pos2::ZERO));
         assert!(dlg.s.hide_dock_on_close);
         assert!(dlg.s.tray_panel);
-        click(&ctx, pos2(36.0, 228.0), |ui| dlg.general(ui, Pos2::ZERO));
+        click(&ctx, pos2(36.0, 226.0), |ui| dlg.general(ui, Pos2::ZERO));
         assert!(!dlg.s.tray_panel);
         assert!(dlg.s.hide_dock_on_close);
         dlg.s.close_to_tray = false;
-        click(&ctx, pos2(36.0, 244.0), |ui| dlg.general(ui, Pos2::ZERO));
+        click(&ctx, pos2(36.0, 240.0), |ui| dlg.general(ui, Pos2::ZERO));
         assert!(dlg.s.hide_dock_on_close, "disabled while closing quits");
     }
 
