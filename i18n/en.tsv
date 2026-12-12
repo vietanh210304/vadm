@@ -7734,3 +7734,23 @@ menu	Stat&istics...	Stat&istics...
 unit	{n} Gbit/s	{n} Gbit/s
 unit	{n} Kbit/s	{n} Kbit/s
 unit	{n} Mbit/s	{n} Mbit/s
+#. a menu button beside the file name template of a playlist's videos: it adds a field (the number, the title...) to the template
+	Add a field	Add a field
+#. a field of a playlist's file name template: the video's channel or uploader
+	Channel	Channel
+#. hover text over the file name template of a playlist's videos; keep the fields in braces as they are
+	Fields: {number} {title} {channel} {date} {id}, with any text between them	Fields: {number} {title} {channel} {date} {id}, with any text between them
+#. label in Download video before the template a playlist's files are named with ({number} - {title}...)
+	File names	File names
+#. under a playlist's file name template: the name the first video will be saved under; {name} is a file name
+	First file: {name}	First file: {name}
+#. a field of a playlist's file name template: the video's number in the list (01, 02...)
+	Number in the list	Number in the list
+#. Import settings: the template a playlist's videos are named with (Download video, File names)
+	Playlist file names	Playlist file names
+#. a field of a playlist's file name template: the video's title
+	Title	Title
+#. a field of a playlist's file name template: the day the video was uploaded
+	Upload date	Upload date
+#. a field of a playlist's file name template: the video's id on its site
+	Video id	Video id

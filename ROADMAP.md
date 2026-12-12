@@ -2579,6 +2579,12 @@ Everything below ships together, in version 0.6.0, the next release.
 - ✅ **Options → Regional → Show download speeds in bits per second (Mbit/s)**: every speed in
   Kbit/s, Mbit/s or Gbit/s, as internet lines are sold, instead of bytes; off by default
   ([#2674](https://github.com/anefzaoui/misterdownloadmanager/issues/2674))
+- ✅ A playlist's file names from a template: **File names** in the playlist window takes the
+  video's number in the list (with leading zeros, so the files sort in order), its title, channel,
+  upload date and id, with any text between them, and shows the first file's name under it; the
+  last template is remembered, and the title alone stays the default
+  ([#2653](https://github.com/anefzaoui/misterdownloadmanager/issues/2653), in
+  [#2737](https://github.com/anefzaoui/misterdownloadmanager/issues/2737))
 
 ## Being worked on
 
