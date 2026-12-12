@@ -429,6 +429,9 @@
   "popup_video_hide_fullscreen": {
     "message": "Peida allalaadimisnupp täisekraanil"
   },
+  "popup_video_miniplayer": {
+    "message": "Näita allalaadimisnuppu YouTube'i minipleieri kohal"
+  },
   "popup_video_hide_fullscreen_title": {
     "message": "Kui leht on täisekraanil, ei kuvata selle videote kohal nuppu „Laadi video alla”"
   },
@@ -851,6 +854,9 @@
   "video_filter_audio": {
     "message": "Ainult heli"
   },
+  "video_filter_silent": {
+    "message": "Ainult video, ilma helita"
+  },
   "video_filter_kind": {
     "message": "Näita"
   },
@@ -950,5 +956,8 @@
   },
   "video_sub_none": {
     "message": "Puudub"
+  },
+  "popup_video_qualities": {
+    "message": "Video sellel lehel"
   }
 }
