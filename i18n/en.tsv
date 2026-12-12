@@ -7728,3 +7728,9 @@ menu	Mi&nimize	Mi&nimize
 	{n} lines of the record couldn't be read and are left out.	{n} lines of the record couldn't be read and are left out.
 #. menu item: opens the Statistics window (how much, how fast and from where MDM downloaded)
 menu	Stat&istics...	Stat&istics...
+#. text in the Options window; text in phoneoptions.rs; text in settingsnames.rs
+#. checkbox, Options → Regional: every download speed shown (the list, the progress window, the tray) in Kbit/s, Mbit/s or Gbit/s instead of KB/sec and MB/sec; sizes and speed limits stay in bytes
+	Show download speeds in bits per second (Mbit/s)	Show download speeds in bits per second (Mbit/s)
+unit	{n} Gbit/s	{n} Gbit/s
+unit	{n} Kbit/s	{n} Kbit/s
+unit	{n} Mbit/s	{n} Mbit/s

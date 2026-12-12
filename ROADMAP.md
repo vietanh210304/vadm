@@ -2576,6 +2576,9 @@ Everything below ships together, in version 0.6.0, the next release.
   for today, the last 7 or 30 days, this year or all time, from MDM's own record of finished,
   failed and removed downloads, kept on the computer only; the phone's page comes later
   ([#2434](https://github.com/anefzaoui/misterdownloadmanager/issues/2434))
+- ✅ **Options → Regional → Show download speeds in bits per second (Mbit/s)**: every speed in
+  Kbit/s, Mbit/s or Gbit/s, as internet lines are sold, instead of bytes; off by default
+  ([#2674](https://github.com/anefzaoui/misterdownloadmanager/issues/2674))
 
 ## Being worked on
 
