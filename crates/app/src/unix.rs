@@ -4624,10 +4624,10 @@ fn icon_lookup() -> &'static (crate::xdgicons::MimeDb, crate::xdgicons::Icons) {
 
 /// MDM's one-colour tray icon, by its name in the icon themes (#2665): MDM's artwork in one
 /// colour (`crates/app/assets/icons/app/mdm-symbolic.svg`), which the packages install as
-/// hicolor's `scalable/apps/misterdownloadmanager-symbolic.svg` (tools/installer/build-linux.sh).
+/// hicolor's `scalable/apps/vadm-symbolic.svg` (tools/installer/build-linux.sh).
 /// Linux only: macOS's menu bar draws its own template image, not a themed icon by name.
 #[cfg(target_os = "linux")]
-pub const TRAY_SYMBOLIC: &str = "misterdownloadmanager-symbolic";
+pub const TRAY_SYMBOLIC: &str = "vadm-symbolic";
 
 /// The icon name the tray icon is given instead of MDM's colour picture (#2665): [`TRAY_SYMBOLIC`],
 /// which the desktop's tray draws in the panel's own colour, light or dark, as it draws the

@@ -74,7 +74,7 @@ EOF
 # MDM finds it by name in the icon themes (unix.rs TRAY_SYMBOLIC), so it goes where the desktop's
 # tray looks for icons (hicolor, any size). The AppImage carries the same file in its tree.
 install -D -m 644 "$root/crates/app/assets/icons/app/mdm-symbolic.svg" \
-  "$tree/usr/share/icons/hicolor/scalable/apps/misterdownloadmanager-symbolic.svg"
+  "$tree/usr/share/icons/hicolor/scalable/apps/vadm-symbolic.svg"
 # StartupWMClass: the class every window of MDM carries (lib.rs APP_ID), so a window pinned to
 # the taskbar or the dock is this entry's, whatever name an AppImage manager gives the entry (#940).
 cat > "$tree/usr/share/applications/vadm.desktop" <<EOF
@@ -99,7 +99,7 @@ cp "$tree/usr/share/vadm/vadm-firefox.xpi" "$plain/"
 cp "$root/LICENSE" "$root/ATTRIBUTION.md" "$plain/"
 # The one-colour tray icon, for those who copy the programs by hand: the tray uses it once it is in
 # ~/.local/share/icons/hicolor/scalable/apps/ (the colour icon until then).
-cp "$tree/usr/share/icons/hicolor/scalable/apps/misterdownloadmanager-symbolic.svg" "$plain/"
+cp "$tree/usr/share/icons/hicolor/scalable/apps/vadm-symbolic.svg" "$plain/"
 tar -C "$stage" -czf "$dist/$name.tar.gz" "$name"
 
 # .deb. Its dependencies, and the .rpm's: the libraries the window loads at run time. Without
@@ -173,7 +173,7 @@ cp "$rpm"/RPMS/$pkg_arch/*.rpm "$dist/$name.rpm"
 # AppImage: the same tree as an AppDir.
 appdir="$stage/AppDir"
 cp -r "$tree" "$appdir"
-ln -s usr/bin/misterdownloadmanager "$appdir/AppRun"
+ln -s usr/bin/vadm "$appdir/AppRun"
 cp "$tree/usr/share/applications/vadm.desktop" "$appdir/"
 cp "$tree/usr/share/icons/hicolor/256x256/apps/vadm.png" "$appdir/"
 # appimagetool and the runtime it puts at the front of every AppImage, each at a fixed release and
