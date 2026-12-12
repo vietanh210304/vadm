@@ -2585,6 +2585,9 @@ Everything below ships together, in version 0.6.0, the next release.
   last template is remembered, and the title alone stays the default
   ([#2653](https://github.com/anefzaoui/misterdownloadmanager/issues/2653), in
   [#2737](https://github.com/anefzaoui/misterdownloadmanager/issues/2737))
+- ✅ A download list that can't be read no longer costs the saved sign-ins: they stay in the system's
+  keychain while a copy of it put aside is there, and no copy that doesn't read is written over
+  ([#3036](https://github.com/anefzaoui/misterdownloadmanager/issues/3036))
 
 ## Being worked on
 
