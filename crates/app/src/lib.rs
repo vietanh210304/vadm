@@ -49,6 +49,7 @@ mod launch;
 mod linkparts;
 mod list;
 mod listbackup;
+mod listbench;
 mod lookwatch;
 mod metered;
 mod model;
