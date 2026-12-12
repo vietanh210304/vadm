@@ -87,3 +87,11 @@ outside its folder.
 - Browsers built on Firefox or Chromium, such as Zen, LibreWolf, Floorp, Waterfox and Helium,
   reach MDM. Flatpak browsers on Linux can't start MDM's helper.
 - **Test browser integration...** in **Options → General** checks MDM's side.
+
+## Pause one site, for now
+
+Some sites only let a browser download: a bot check, a one-time link. Switch on **Pause on**
+the site at the top of the add-on's popup, and that site's downloads go to the browser's own
+download manager straight away, without reloading the page. The toolbar button shows **II** on
+that site's tabs. Click again to resume; closing the browser ends the pause too, and the site
+never lands on MDM's excluded sites.

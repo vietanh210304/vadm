@@ -9055,6 +9055,10 @@ extension	It's a torrent, and Open magnet links and .torrent files with VADM is 
 #, machine
 extension	Its address is in Options → File types, addresses left to the browser.	ഓപ്ഷനുകൾ → ഫയൽ തരങ്ങൾ, ബ്രൗസറിനായി വിട്ട വിലാസങ്ങൾ എന്നിവയിൽ ഇതിന്റെ വിലാസമുണ്ട്.
 #. text in the browser extension
+#. under the switch Pause on (site) at the top of the toolbar button's popup: what the switch does and how long it lasts
+#, machine
+extension	Its downloads go to the browser until you turn this off or close the browser	നിങ്ങൾ ഇത് ഓഫാക്കുകയോ ബ്രൗസർ അടയ്ക്കുകയോ ചെയ്യുന്നതുവരെ അതിന്റെ ഡൗൺലോഡുകൾ ബ്രൗസറിലേക്ക് പോകും
+#. text in the browser extension
 #. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a download's file can't be opened, copied or shared
 #, machine
 extension	Its file is no longer where it was saved (moved or deleted).	അതിന്റെ ഫയൽ സംരക്ഷിച്ച സ്ഥലത്ത് ഇപ്പോൾ ഇല്ല (നീക്കുകയോ ഇല്ലാതാക്കുകയോ ചെയ്തു).
@@ -9262,6 +9266,15 @@ extension	Pairing code	ജോടിയാക്കൽ കോഡ്
 #, machine
 extension	Pause	താൽക്കാലികമായി നിർത്തുക
 #. text in the browser extension
+#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a running download can't be removed or downloaded again
+#, machine
+extension	Pause it first.	ആദ്യം താൽക്കാലികമായി നിർത്തുക.
+#. text in the browser extension
+#. switch at the top of the toolbar button's popup: on, this web site's downloads go to the browser's own download manager for now (until the switch is turned off or the browser is closed); the site name follows
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+extension	Pause on {site}	{site} ൽ താൽക്കാലികമായി നിർത്തുക
+#. text in the browser extension
 #. screen readers' name of a running download's Pause button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
 #, machine
 extension	Pause {file}	{file} താൽക്കാലികമായി നിർത്തുക
@@ -9274,6 +9287,10 @@ extension	Pause it first.	ആദ്യം താൽക്കാലികമാ�
 #. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): stopped by the user, can be resumed; short
 #, machine
 extension	Paused	താൽക്കാലികമായി നിർത്തി
+#. text in the browser extension
+#. tooltip of the extension's toolbar button on a tab whose site the user paused with the popup's Pause on (site) switch
+#, machine
+extension	Paused on this site: its downloads stay with the browser	ഈ സൈറ്റിൽ താൽക്കാലികമായി നിർത്തി: അതിന്റെ ഡൗൺലോഡുകൾ ബ്രൗസറിൽ തുടരും
 #. text in the browser extension
 #. status when the user switched off taking downloads in the toolbar button's popup
 #, machine
