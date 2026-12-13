@@ -5674,7 +5674,8 @@ const ask = (listeners) => (m, sender) => new Promise((r) => listeners.message(m
   await sendFf({ type: "pause-site", host: "files.test", paused: true }, popup);
   assert.deepEqual(await held(ff.listeners, answer("https://files.test/g.zip", { "Content-Type": "application/zip" })), {});
   const magnetFrom = { id: "ours", frameId: 0, url: "https://files.test/", tab: { id: 4, url: "https://files.test/list", incognito: false } };
-  assert.deepEqual(await sendFf({ type: "magnet", url: "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567" }, magnetFrom), { taken: false });
+  // VADM has no magnet handler: magnet links go to the OS default torrent client, never to the app.
+  assert.deepEqual(await sendFf({ type: "magnet", url: "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567" }, magnetFrom), { ok: false });
   assert.deepEqual(natives(ff.calls), []);
   assert.deepEqual(JSON.parse(JSON.stringify(await held(ff.listeners, answer("https://other.test/h.zip", { "Content-Type": "application/zip" }, { requestId: "r2" })))), { cancel: true });
   ok("#2741 Pause on this site: its downloads stay the browser's at once, II on its tabs, for the session only, undone by another click");
