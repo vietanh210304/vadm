@@ -483,6 +483,38 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.15] - 2026-12-13
+
+### Synced Changes (Non-Torrent)
+
+- `725c1556` Video: Subtitles only saves the chosen subtitles alone, without the video (#3059)
+- `ee41677a` Download list backup: export the whole list to one file and import it back (#3051)
+- `e93b3730` Linux: AppStream metadata and desktop entry for a Flatpak; Flatpak copies leave updates to Flatpak (#3063)
+- `2391ee48` Statistics: Reset statistics... and a way to turn the record off (#2434) (#3060)
+- `f43fddf4` Browser add-on: Pause on this site, until the browser closes (#2741) (#3058)
+- `369230bb` Add URL: a web page's files instead of the page, picked in Link grabber first (#3082)
+- `858838a0` Video: save a video as MKV, every stream copied as it comes (#2667) (#3068)
+- `0842ee74` Playlists: a Subtitles row, as a single video has (#2670) (#3070)
+- `06346053` Downloads: change a running download's number of connections; the clipboard skips links already in the list (#3093)
+- `ad947b41` Tray: Minimize and Close ask the icon the same tested question (#2609, #2928) (#3099)
+- `335b38c7` Download video: opens at the size it was left at; an Arabic file name keeps its extension after it (#2848, #2685) (#3100)
+- `6e91fce1` Downloads: a failed download names its server and what happened; a silent server fails in a minute (#3102)
+- `40788ab4` Download list: stays fast with thousands of downloads (only the rows on the screen are made) (#3097)
+- `045d5eec` Retries when a download fails; Exit when done counts down 10 s first (#2694, #2487) (#3110)
+- `78f1d368` Downloads: time taken and average speed in Download complete and Properties (#2433) (#3114)
+- `918ede12` Queues: drag downloads onto a queue; shortcut files add their address (#2692, #2684) (#3116)
+- `f2a03044` View → Draw with → Software, and --software-drawing (part of #2729) (#3109)
+- `a41749b9` Downloads: take an unfinished download to another computer (#2698) (#3117)
+- `e1b16cc3` Tests: the browser e2e sees IDM's network driver, not only its program (#3119)
+- `0ecaa8d0` Browser add-on: Video only, no sound, the qualities in the popup, and no button over YouTube's miniplayer (#3118)
+- `c8c6f1d6` Main window: follow a resolution or display-scale change (#3111)
+- `a182038c` Linux: Show in folder follows the chosen file manager; tray icon in the panel's colour (#2673, #2665) (#3120)
+- `94031257` No file reads on the window thread as a download starts or a shortcut is dropped (#3122)
+- `5330cd57` Helpers: MDM's own ffmpeg on Linux and macOS, as on Windows (#3072)
+- `b4ae99e3` Download File Info: the same file under a new signed address opens no second window (#3107) (#3126)
+- `b38b3342` Preview plays a streamed video (HLS, DASH) while it downloads (#3124)
+
+
 ## [0.6.14] - 2026-12-12
 
 ### Synced Changes (Non-Torrent)
