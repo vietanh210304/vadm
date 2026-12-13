@@ -1338,41 +1338,6 @@ fn file_manager_running() -> Option<String> {
         .map(|b| b.to_string_lossy().to_lowercase())
 }
 
-/// Torrent settings → open magnet links and .torrent files with Mister Download Manager: Linux
-/// records it with xdg-mime for the desktop entry the packages install, macOS with Launch
-/// Services for the app (`open_events::make_default`, #698). Turning it off leaves the choice to
-/// the desktop's settings (macOS: Finder's Get Info → Open with).
-pub fn set_torrent_handlers(on: bool) {
-    if !on {
-        return;
-    }
-    #[cfg(target_os = "macos")]
-    open_events::make_default();
-    #[cfg(not(target_os = "macos"))]
-    spawn(Command::new("xdg-mime").args([
-        "default",
-        "misterdownloadmanager.desktop",
-        "x-scheme-handler/magnet",
-        "application/x-bittorrent",
-    ]));
-}
-
-/// `win32::torrent_handler_is_ours`: is MDM what the desktop opens .torrent files with? Linux:
-/// xdg-mime's default app for them is the packages' desktop entry; macOS: Launch Services'
-/// default for the type is this app (`open_events::is_default`). Asked once, to settle Torrent
-/// settings' switch (#1058).
-pub fn torrent_handler_is_ours() -> bool {
-    #[cfg(target_os = "macos")]
-    return open_events::is_default();
-    #[cfg(not(target_os = "macos"))]
-    Command::new("xdg-mime")
-        .args(["query", "default", "application/x-bittorrent"])
-        .stdin(Stdio::null())
-        .stderr(Stdio::null())
-        .output()
-        .is_ok_and(|o| String::from_utf8_lossy(&o.stdout).trim() == "misterdownloadmanager.desktop")
-}
-
 /// `win32::assistive_technology_listening`: Linux's AT-SPI adapter answers a screen reader with
 /// the first tree a frame produces (no placeholder to replace), and macOS has no such cheap
 /// question; there, as on Windows, a window's tree is ready at once for any window read after

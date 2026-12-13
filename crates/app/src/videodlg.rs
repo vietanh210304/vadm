@@ -800,6 +800,22 @@ impl VideoDialog {
             .then_some(crate::i18n::mark("Choose the subtitles to save"))
     }
 
+    /// Download Now's conditions, as the page's button has them: a choice and a name, nothing
+    /// being looked up or installed, the choices those of the address shown, a part that can be.
+    #[cfg(test)]
+    fn ready(&self) -> bool {
+        let busy = self.lookup.is_some() || self.install.is_some();
+        let stale = self.video.is_some() && self.page.trim() != self.looked_up;
+        self.list.is_none()
+            && self.video.as_ref().is_some_and(|(_, c)| !c.is_empty())
+            && !self.name.trim().is_empty()
+            && !busy
+            && !stale
+            && self.part().is_ok()
+            && self.name_problem().is_none()
+            && self.subtitles_problem().is_none()
+    }
+
     /// The part as typed (#1662): none while Part isn't ticked; why it can't be, else.
     pub fn part(&self) -> Result<Option<mdm_tools::part::Part>, mdm_tools::part::Problem> {
         if !self.part_on || self.list.is_some() || self.subtitles_only() {

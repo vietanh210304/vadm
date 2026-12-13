@@ -515,7 +515,7 @@ impl Properties {
         // A finished download: how long it took and how fast on average (#2433), in the Last try
         // and Result lines' places (it has none). Nothing for one from before the time was kept.
         if complete && let Some(time) = item.time_taken() {
-            let x1 = o.x + if phone { w - 11.0 } else { 250.0 };
+            let x1 = o.x + 250.0;
             let lines = [
                 Some(crate::i18n::fmt(
                     // i18n: Properties of a finished download, a line in the place of "Last try": how long it took (only the time it was receiving data: pauses, queues and waits to retry don't count). {duration} like "6 min 12 sec"

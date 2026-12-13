@@ -2216,7 +2216,7 @@ impl Item {
                 // player Preview opened, before a Stop or not, or any other program): copied to
                 // the stream's file, they are Preview's leftovers, removed once it lets go. Taken
                 // as the run ends, whatever ended it, so none is missed.
-                if let Some(Job::Video { job, .. }) = self.live.as_ref().map(|l| &*l.dl) {
+                if let Some(Job::Video { job, .. }) = self.live.as_ref().map(|l| &l.dl) {
                     keep_leftovers(&mut self.preview_made, job.preview_kept());
                 }
                 if status == Status::Complete {
@@ -2369,7 +2369,7 @@ impl Item {
     /// What Preview plays of this running video now (#2541): its stream under way in pieces,
     /// joined so far from its start; or why nothing (nothing runs: not yet).
     pub fn video_preview(&self) -> Result<mdm_tools::pieces::Growing, mdm_tools::video::NoPreview> {
-        match self.live.as_ref().map(|l| &*l.dl) {
+        match self.live.as_ref().map(|l| &l.dl) {
             Some(Job::Video { job, .. }) => job.preview(),
             _ => Err(mdm_tools::video::NoPreview::NotYet),
         }

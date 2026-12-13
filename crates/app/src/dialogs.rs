@@ -1765,7 +1765,7 @@ impl AddUrl {
             ctx,
             "add-url",
             "Enter new address to download",
-            [560.0, 93.0],
+            [560.0, 115.0],
             false,
             winui::BG(),
             |ui, o| {
@@ -1871,7 +1871,7 @@ impl AddUrl {
                 // A web page's files to pick from, instead of the page (`crate::pagefiles`).
                 winui::checkbox(
                     ui,
-                    o + at.page_files,
+                    o + vec2(20.0, 94.0),
                     &mut self.page_files,
                     crate::pagefiles::TICK_LABEL,
                     true,
@@ -5196,14 +5196,6 @@ impl WhenDoneCountdown {
     pub fn show(&mut self, ctx: &egui::Context, busy: usize) -> Outcome<()> {
         let step = self.step(busy, std::time::Instant::now());
         if step == WhenDoneStep::Act {
-            return Outcome::Done(());
-        }
-        // A phone's "Close the app" (only a queue's) closes it once its downloads are done, as
-        // before: a desktop window isn't drawn there.
-        if crate::app::phone::active(ctx)
-            && self.w.turn_off.is_none()
-            && matches!(step, WhenDoneStep::Counting(_))
-        {
             return Outcome::Done(());
         }
         ctx.request_repaint_after(std::time::Duration::from_millis(250));

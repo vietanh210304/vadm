@@ -2278,8 +2278,7 @@ fn read_shortcut(s: &str) -> Shortcut {
     // `file://` link, `javascript:`, a path on this computer) is refused, saying why: a shortcut
     // never stands in for a local file nobody dropped, nor for a script.
     let parsed = url::Url::parse(&url);
-    if parsed.as_ref().is_ok_and(mdm_engine::supported)
-        || mdm_torrent::Source::magnet(&url).is_some()
+    if parsed.as_ref().is_ok_and(mdm_engine::supported) || crate::model::magnet_link(&url).is_some()
     {
         return Shortcut::Address(url);
     }
@@ -3313,6 +3312,7 @@ impl App {
 
     /// The rows the list draws ([`Self::shown_ids`]), every one made with its cells (the
     /// phone's list; the desktop's makes only those it draws, [`ListRows`]).
+    #[cfg(test)]
     fn list_rows(&self) -> (Vec<u64>, Vec<list::Row>) {
         let queued = self.queued_ids();
         let running = self.running();
@@ -3492,9 +3492,7 @@ impl App {
         };
         let shown = self.items.iter().enumerate().filter(|(_, i)| match &queue {
             // As `in_view` decides a queue's: hidden while its phone Undo is offered.
-            Some(ids) => {
-                ids.contains(&i.id) && !(self.phone_trash.is_some() && self.in_trash(i.id))
-            }
+            Some(ids) => ids.contains(&i.id),
             None => self.in_view(self.view, i),
         });
         let Some((col, asc)) = self.list.sort else {
@@ -5639,7 +5637,7 @@ impl App {
             || item
                 .live
                 .as_ref()
-                .is_some_and(|l| !matches!(*l.dl, model::Job::File(_)))
+                .is_some_and(|l| !matches!(&l.dl, model::Job::File(_)))
         {
             return None;
         }
@@ -12722,7 +12720,7 @@ impl App {
         // running video from a page (#2541), whose stream in pieces plays as it comes (or which
         // says why it can't).
         let previewable = it.is_some_and(|i| !done && previewable_item(i));
-        let mut entries = vec![
+        let entries = vec![
             // i18n: verb: opens the downloaded file
             I("Open", Cmd::Open, done, false),
             I("Open with...", Cmd::OpenWith, done, false),
@@ -16646,14 +16644,12 @@ impl App {
             let out = d.show(ctx, |url| self.settings.site_login(url));
             // "Add the page's files instead of the page" (`crate::pagefiles`). Not on a phone:
             // its sheet has no such box (a pasted link goes on at once, with no OK to press).
-            let page_files = d.page_files && !phone::active(ctx);
+            let page_files = d.page_files;
             // Every address that goes on is remembered for the Address drop list, and the box
             // as it was left.
             if let Outcome::Done(new) = &out {
                 crate::settings::remember(&mut self.settings.url_history, new.url.as_str());
-                if !phone::active(ctx) {
-                    self.settings.add_url_page_files = d.page_files;
-                }
+                self.settings.add_url_page_files = d.page_files;
                 self.dirty = true;
             }
             match out {
@@ -16916,7 +16912,7 @@ impl App {
             // The size the user gives the window (#2848), for its next opening; kept as it
             // changes (saved at most once a second), as Link grabber's is. Not on a phone, whose
             // page has no size of its own.
-            if !phone::active(ctx) && self.settings.video_size != Some(v.size()) {
+            if self.settings.video_size != Some(v.size()) {
                 self.settings.video_size = Some(v.size());
                 self.dirty = true;
             }
@@ -25369,6 +25365,27 @@ fn save_preview_leftovers(list: &[PathBuf]) {
 
 /// The file a download's Preview opens: the engine's own name for it once it knows it (a
 /// server-named one), else where it is to be saved.
+fn preview_link_for(i: &mut Item, file: &std::path::Path) -> (Option<PathBuf>, bool) {
+    let link = dialogs::preview_link_of(file).filter(|l| i.preview_made.contains(l) || !l.exists());
+    let mut changed = false;
+    if let Some(l) = &link
+        && !i.preview_made.contains(l)
+    {
+        i.preview_made.push(l.clone());
+        changed = true;
+    }
+    (link, changed)
+}
+
+/// What download `i`'s Preview opens now, to tell when it is over: its part file's name for a
+/// file (`preview_file`), the part of the stream under way for a video from a page (#2541).
+fn previewed_now(i: &Item) -> Option<PathBuf> {
+    if i.video.is_some() {
+        return i.video_preview().ok().map(|g| g.part);
+    }
+    Some(preview_file(i))
+}
+
 fn preview_file(i: &Item) -> PathBuf {
     i.live
         .as_ref()

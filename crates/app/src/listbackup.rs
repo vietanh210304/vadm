@@ -521,41 +521,12 @@ fn settle(
     if !plain(&i.rename_on_complete) {
         i.rename_on_complete = None;
     }
-    if let Some(r) = &mut i.remote
-        && !plain(&r.renamed)
-    {
-        r.renamed = None;
-    }
-    // A torrent's or a debrid download's folder is a place too.
-    let folders = i
-        .torrent
-        .as_ref()
-        .map(|t| &t.folder)
-        .into_iter()
-        .chain(i.remote.as_ref().map(|r| &r.folder));
     let gone = here.is_some_and(|h| i.dest.parent().is_none_or(|d| !h.contains(d)));
-    let away = gone || !(shut.allows(&i.dest) && folders.into_iter().all(|f| shut.allows(f)));
+    let away = gone || !shut.allows(&i.dest);
     if away {
         let name = fallback_name(i);
         let dir = home(i.category);
-        let old = std::mem::take(&mut i.dest);
         i.dest = dir.join(&name);
-        // Its folder: the category's, or its own there when it was its place (a torrent's
-        // outer folder).
-        if let Some(t) = &mut i.torrent {
-            t.folder = if t.folder == old {
-                i.dest.clone()
-            } else {
-                dir.clone()
-            };
-        }
-        if let Some(r) = &mut i.remote {
-            r.folder = if r.folder == old {
-                i.dest.clone()
-            } else {
-                dir.clone()
-            };
-        }
         if !plain_file_name(&i.file_name) {
             i.file_name = name;
         }
@@ -1500,7 +1471,7 @@ mod tests {
             at(10, dl("fine").join("done.mp4"), Status::Complete),
             at(11, dl("fine").join("remote"), Status::Queued),
         ];
-        let mut moved = vec![1, 2, 3, 4, 5, 6, 7, 8, 11];
+        let mut moved = vec![1, 2, 3, 4, 5, 6, 7, 8];
         if cfg!(windows) {
             for (id, dest) in [
                 (12, r"C:\PROGRA~1\App\x.exe"),
@@ -1534,12 +1505,6 @@ mod tests {
         done.video = Some(crate::model::VideoSpec {
             parts: vec![dl("fine").join("done.f1.mp4"), system().join("done.f2.mp4")],
             chapter_files: vec![startup().join("done - 1.mp4")],
-            ..Default::default()
-        });
-        // A debrid download's folder in a system folder: moved with it.
-        rows[10].remote = Some(crate::model::RemoteSpec {
-            folder: system(),
-            renamed: Some("../x".into()),
             ..Default::default()
         });
         let mut night = Queue::new("Night", false);
@@ -1639,10 +1604,6 @@ mod tests {
         assert_eq!(plan.new_categories, 1);
         assert_eq!(plan.categories[0].folder, None);
         assert_eq!(by(1).category, Category::Custom(9));
-        // A debrid download's folder moves with it; its name stays plain.
-        let remote = by(11).remote.as_ref().unwrap();
-        assert_eq!(remote.folder, fallback(Category::General));
-        assert_eq!(remote.renamed, None);
         // A video keeps only the streams beside it.
         let video = by(10).video.as_ref().unwrap();
         assert_eq!(video.parts, vec![dl("fine").join("done.f1.mp4")]);
