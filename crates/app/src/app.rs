@@ -27016,7 +27016,10 @@ mod list_rows_tests {
             (1, list::Filter::Values(vec!["In a queue"])),
             (3, list::Filter::Values(vec!["Complete", "Error"])),
             (7, list::Filter::Text("refused".into())),
-            (list::SAVE_TO, list::Filter::Text("mdm-list-rows-test".into())),
+            (
+                list::SAVE_TO,
+                list::Filter::Text("mdm-list-rows-test".into()),
+            ),
         ];
         for sort in [None, Some((0, true)), Some((2, false))] {
             app.list.sort = sort;
@@ -27070,7 +27073,6 @@ mod list_rows_tests {
         }
     }
 }
-
 
 #[cfg(test)]
 mod unfinished_tests {
