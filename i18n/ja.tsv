@@ -9299,10 +9299,6 @@ extension	Pause on {site}	{site} で一時停止
 #, machine
 extension	Pause {file}	{file} を一時停止
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a running download can't be removed or downloaded again
-#, machine
-extension	Pause it first.	まず一時停止してください。
-#. text in the browser extension
 #. under the extension's name in the toolbar button's popup: taking downloads from this browser is paused; short
 #. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): stopped by the user, can be resumed; short
 #, machine
@@ -9427,10 +9423,6 @@ extension	Show in folder	フォルダーに表示
 #. Option in the toolbar button's popup, off by default: the Download video button also shows over YouTube's miniplayer (the small player in a corner of the page while you browse other videos)
 #, machine
 extension	Show the download button over YouTube's miniplayer	YouTube のミニプレーヤーにもダウンロード ボタンを表示する
-#. text in the browser extension
-#. screen readers' name of a download's Show in folder button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
-#, machine
-extension	Show {file} in folder	{file} をフォルダーに表示
 #. text in the browser extension
 #. in the This page tab of the toolbar button's popup, while a smallest width or height is set: how many of the selected pictures the page gives no size for (they are kept, not left out)
 #. {n} = a number (keep the braces as they are)

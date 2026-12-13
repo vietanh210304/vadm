@@ -6150,8 +6150,6 @@
 #. Import unfinished download: the folder typed or picked isn't there
 #, machine
 	The folder isn't there.	المجلد غير موجود.
-#. text in errors.rs
-	the folder {path} is not available (drive removed or network share offline?)	المجلد {path} غير متوفر (هل أزيل القرص أو انقطعت مشاركة الشبكة؟)
 #. text in crashui.rs
 #. crash report window: after Send opened the browser
 	The form opened in your browser. Drag the report's file (and the .dmp, if you chose to) into it, then submit.	تم فتح النموذج في مستعرضك. اسحب ملف التقرير (وملف .dmp، إذا اخترت ذلك) إليه، ثم أرسله.
@@ -7550,80 +7548,20 @@
 #. count in the download list (sizes, speeds, status)
 #. {n} = a number (keep the braces as they are)
 @plural	{n} byte|{n} bytes	{n} بايت|{n} بايت|{n} بايت|{n} بايت|{n} بايت|{n} بايت
-#. count in the Download video window
-#. the phone's Download video page: how many qualities and sounds the video offers
-#. text in the Options window
-#. Options → Network adapter: an adapter with no address now (a VPN switched off, a cable out); {adapter} its name
-	{adapter} (not connected)	{adapter} (غير متصل)
-#. text in the Options window
-#. Options → Network adapter: the chosen adapter has no address now; nothing is sent until it's back; {adapter} its name
-	{adapter} is not connected: nothing is downloaded until it is back.	{adapter} غير متصل: لن يتم تنزيل أي شيء حتى يعود.
-#. text in the Checksum window
-#. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
-	{algorithm} checksum	بصمة {algorithm}
-#. text in the Checksum window
-#. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
-	{algorithm}: checked when the download finishes	{algorithm}: يتم التحقق عند انتهاء التنزيل
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend); text in phoneoptions.rs
 #. About on Android: who makes MDM; {author} is the maintainer's name and {contributors} the word "contributors", both shown as links (keep both placeholders)
 #, machine
 	{author} and {contributors}	{author} و{contributors}
-#. text in the Download video window
-#. the Download video window: Chrome 127 and later (and Edge, Brave) on Windows encrypt their cookies so only they can read them; {browser} = its name
-	{browser} keeps its cookies locked to itself on Windows, so yt-dlp can't read them. Choose Firefox in Options → Sites Logins, or use the Download video button over the video in {browser}.	يحتفظ {browser} بملفات تعريف الارتباط الخاصة به مقفلة على Windows، لذلك لا يمكن لـ yt-dlp قراءتها. اختر Firefox في الخيارات ← تسجيلات دخول المواقع، أو استخدم زر تنزيل الفيديو الموجود فوق الفيديو في {browser}.
-#. text in extension.rs
-#. a check of Test browser integration: {browser} is a browser's name
-	{browser}: the extension connected	{browser}: اتصل الملحق
-#. text in extension.rs
-#. a check of Test browser integration: {browser} is a browser's name, {version} the extension's version number
-#. {version} = a version number (keep the braces as they are)
-	{browser}: the extension {version} connected	{browser}: اتصل الملحق {version}
-#. text in whereis.rs
-#. the tooltip of where a download's server is: {cdn} is a content delivery network's name (Cloudflare…)
-	{cdn} serves this file: the place is its server's, often near you, not the site owner's.	{cdn} يقدم هذا الملف: المكان مكان خادمها، وغالبا ما يكون قريبا منك لا مكان مالك الموقع.
-#. text in the download list
-#. {column} = a column title (keep the braces as they are)
-	{column} contains	{column} يحتوي على
 #. text in phone.rs
 #. a count on the phone's Home page, and what is counted: "3 downloading"
 #. {count} = a number (keep the braces as they are)
 #, machine
 	{count} {label}	{count} {label}
-#. text in android/notices.rs; message or event log entry in the main window
-#. {count} = "2 downloading"; {speed} = all of them together, like "1.25 MB/sec"
-#. {count} = a number (keep the braces as they are)
-	{count}, {speed}	{count}، {speed}
-#. text in the Options window
-#. Options → Remote → Pair a device: done; {device} = the name it was given
-#, machine
-	{device} is paired. It can control MDM now.	تم إقران {device}. يمكنه التحكم في MDM الآن.
-#. text in the Options window
-#. Options → Remote → Send to devices: paired; {device} = its name
-#, machine
-	{device} is paired. Right-click a download, then Send to.	تم إقران {device}. انقر بزر الفأرة الأيمن على تنزيل، ثم إرسال إلى.
-#. text in phone.rs; text in phonetorrent.rs; text in remote.rs; text in softgl.rs; text in traypanel.rs
-#. how much of a download (or of several) is in: "5.6 GB of 10.7 GB"
-#. remote control page (on a phone): progress; {done} and {size} are sizes ("1.2 MB of 7.5 MB")
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#, machine
-	{done} of {size}	{done} من {size}
 #. text in partpack.rs
 #. how much of an unfinished download is on the disk; {done} and {size} are sizes like 1.20 GB, {percent} like 60%
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
 	{done} of {size} ({percent})	{done} من {size} ({percent})
-#. text in preview.rs
-#. the preview pane: how much of a download has come; {done} and {total} sizes, e.g. "12.5 MB of 40.0 MB"
-#, machine
-	{done} of {total}	{done} من {total}
-#. text in deferred_rename.rs
-#. appended to an OS error when a case-only rename could not move the temporary file back to its original name; {error} = first OS error, {path} = temporary path left on disk, {rollback_error} = second OS error
-#. {error} = an error message (keep the braces as they are)
-#, machine
-	{error} (left as {path}: {rollback_error})	{error} (ترك باسم {path}: {rollback_error})
-#. text in a download's Properties window
-#. a kind of file, by its extension: {ext} = "ZIP", "PDF"…
-	{ext} File	ملف {ext}
 #. text in a dialog box
 #. Preview of an unfinished download on a drive (FAT32, exFAT) where it can't be opened under its own name
 #, machine
@@ -7632,35 +7570,10 @@
 #. an imported unfinished download's file changed on the server since it was exported, so its data can't be used: MDM downloads it again from the start; {file} = its name
 #, machine
 	{file} changed on the server since it was exported, so the data brought with it can't be used: it is downloading again from the beginning.	تغيّر {file} على الخادم منذ تصديره، لذا لا يمكن استخدام البيانات التي جاءت معه: يُنزَّل من جديد من البداية.
-#. text in the main window's messages (deleting downloads' files); text in torrent downloads
-#. a message: a deleted download's file stayed on the disk; {file} = its name
-#. error dialog when a torrent's files could not be deleted; {file} is the download's name, {error} why
-#. {error} = an error message (keep the braces as they are)
-	{file} could not be deleted from the disk: {error}	تعذر حذف {file} من القرص: {error}
-#. text in a dialog box
-#. {error} = an error message (keep the braces as they are)
-	{file} could not be opened: {error}	تعذر فتح {file}: {error}
-#. text in the Checksum window
-	{file} could not be read to check it	تعذر قراءة {file} للتحقق منه
-#. message or event log entry in the main window
-#. a message after a download (Redownload) was to replace the file it had: {file} = that file's name, still there; {new} = the name the new copy was saved under, in the same folder
-#, machine
-	{file} could not be replaced: another program may have it open. The new download is saved beside it as {new}, and both files are kept.	تعذر استبدال {file}: قد يكون برنامج آخر يفتحه. تم حفظ التنزيل الجديد بجانبه باسم {new}، وتم الاحتفاظ بالملفين.
-#. text in relocate.rs
-#. why a download could not be moved (after "The file could not be moved: "): a file of that name came into the new folder meanwhile; {file} is its name
-#, machine
-	{file} is already there	{file} موجود بالفعل
 #. text in partpack.rs
 #. Import unfinished download is done; {file} = the download's name; {percent} = how much of it was downloaded, like 78%
 #, machine
 	{file} is in the list, stopped at {percent}: Resume goes on from there.	{file} في القائمة، متوقف عند {percent}: «استئناف» يكمل من هناك.
-#. text in a dialog box
-	{file} is no longer where it was saved (moved or deleted). Redownload, in its right-click menu, gets it again.	{file} لم يعد في مكانه المحفوظ (نقل أو حذف). «إعادة التنزيل» في قائمة النقر بزر الماوس الأيمن تجلبه من جديد.
-#. message or event log entry in the main window
-#. Import refused a file; {size} = its size and {limit} = the largest Import reads, like "4.50 GB" and "64.00 MB"
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-#, machine
-	{file} is too large to be a list of addresses ({size}). Import reads text files, web pages and .ef2 exports of up to {limit}.	حجم {file} كبير جدا ليكون قائمة عناوين ({size}). يستورد البرنامج الملفات النصية وصفحات الويب وملفات التصدير بصيغة .ef2 التي يصل حجمها إلى {limit}.
 #. text in a dialog box
 #. Preview of a download with no data on the disk yet (or already finished)
 #, machine
@@ -7669,19 +7582,6 @@
 #. the phone's dialog: {file} leaves the queue but stays in the downloads
 #, machine
 	{file} leaves this queue. It stays in Downloads, where you can start it yourself.	{file} يغادر قائمة الانتظار هذه. يبقى في التنزيلات، حيث يمكنك بدء تشغيله بنفسك.
-#. text in a dialog box
-#, machine
-	{file} was moved elsewhere by dragging it out of MDM, and MDM couldn't learn where. Look for it where you dropped it.	تم نقل {file} إلى مكان آخر بسحبه من MDM، ولم يتمكن MDM من معرفة مكانه. ابحث عنه حيث أسقطته.
-#. text in the Checksum window
-#. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
-	{file}: the file does NOT match its checksum ({algorithm})	{file}: الملف لا يطابق بصمته ({algorithm})
-#. text in the Checksum window
-#. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
-	{file}: the file matches its checksum ({algorithm})	{file}: الملف يطابق بصمته ({algorithm})
-#. text in torrent downloads
-#. said after Delete with files when some files stayed on the disk; {file} is the download's name; the files' paths follow it
-#, machine
-	{file}: these files stayed on the disk, because MDM didn't create them or another download uses them:	{file}: بقيت هذه الملفات على القرص، لأن MDM لم ينشئها أو لأن تنزيلا آخر يستخدمها:
 #. text in partpack.rs
 #. Import unfinished download: what the file holds; {file} = the download's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"; {site} = the site it comes from (like example.com); {version} = the MDM that exported it (like 0.6.0)
 #. {site} = a web site's name such as "example.com"; {version} = a version number (keep the braces as they are)
@@ -8492,10 +8392,6 @@ extension	Pause on {site}	إيقاف مؤقت على {site}
 #, machine
 extension	Pause {file}	إيقاف {file} مؤقتا
 #. text in the browser extension
-#. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a running download can't be removed or downloaded again
-#, machine
-extension	Pause it first.	أوقفه مؤقتا أولا.
-#. text in the browser extension
 #. under the extension's name in the toolbar button's popup: taking downloads from this browser is paused; short
 #. a download's line in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): stopped by the user, can be resumed; short
 #, machine
@@ -8616,10 +8512,6 @@ extension	Show in folder	إظهار في المجلد
 #. Option in the toolbar button's popup, off by default: the Download video button also shows over YouTube's miniplayer (the small player in a corner of the page while you browse other videos)
 #, machine
 extension	Show the download button over YouTube's miniplayer	إظهار زر التنزيل فوق المشغل المصغر في YouTube
-#. text in the browser extension
-#. screen readers' name of a download's Show in folder button in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads)
-#, machine
-extension	Show {file} in folder	إظهار {file} في المجلد
 #. text in the browser extension
 #. in the This page tab of the toolbar button's popup, while a smallest width or height is set: how many of the selected pictures the page gives no size for (they are kept, not left out)
 #. {n} = a number (keep the braces as they are)
@@ -9901,15 +9793,6 @@ unit	{n} MB/sec	{n} ميغابايت/ثانية
 #. error in the Refresh download address window when the file on the server changed (different ETag, date, or digest)
 #, machine
 	The file at that address has changed on the server.	تغير الملف الموجود في هذا العنوان على الخادم.
-#. text in a dialog box
-#. why Start Download is greyed in Download File Info (and Save As is red): the name typed, with the temporary files saved beside it while it downloads, is longer than the system allows in that folder
-#, machine
-	The file name is too long for this folder: shorten it	اسم الملف طويل جدا بالنسبة لهذا المجلد: قم بتقصيره
-#. text in the Download video window
-#. why Download Now is greyed in Download video (and the File name box is red): the name, with the temporary files saved beside it while it downloads, is longer than the system allows in this folder; {count} = how many characters to remove
-#. {count} = a number (keep the braces as they are)
-#, machine
-	The file name is too long for this folder: shorten it by {count} characters	اسم الملف طويل جدا بالنسبة لهذا المجلد: قم بتقصيره بمقدار {count} من الأحرف
 #. text in moving downloads to another folder
 #. why a download could not be moved (after "The file could not be moved: "): MDM's own thread for moves failed; the user can try the move again
 #, machine
@@ -9936,14 +9819,6 @@ unit	{n} MB/sec	{n} ميغابايت/ثانية
 #. the trailing ... means it is still going on: keep it
 #, machine
 	Waiting for a new address from the browser or clipboard...	في انتظار عنوان جديد من المستعرض أو الحافظة...
-#. text in a dialog box
-#. Preview of an unfinished download on a drive (FAT32, exFAT) where it can't be opened under its own name
-#, machine
-	{file} can't be previewed on this drive.	لا يمكن معاينة {file} على هذا القرص.
-#. text in a dialog box
-#. Preview of a download with no data on the disk yet (or already finished)
-#, machine
-	{file} isn't there: nothing of it is on the disk yet.	{file} غير موجود: لا يوجد أي شيء منه على القرص بعد.
 #. menu command in the main window
 #. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation

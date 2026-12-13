@@ -166,7 +166,7 @@ fn an_import_never_replaces_what_is_in_the_folder() {
     exported(&src, false, &pkg);
     std::fs::write(there.path().join("report.bin"), b"the person's own file").unwrap();
     std::fs::write(
-        there.path().join("report (2).bin.mdm.part"),
+        there.path().join("report (2).bin.vadm.part"),
         b"another's part",
     )
     .unwrap();
@@ -178,7 +178,7 @@ fn an_import_never_replaces_what_is_in_the_folder() {
         b"the person's own file"
     );
     assert_eq!(
-        std::fs::read(there.path().join("report (2).bin.mdm.part")).unwrap(),
+        std::fs::read(there.path().join("report (2).bin.vadm.part")).unwrap(),
         b"another's part"
     );
 }
