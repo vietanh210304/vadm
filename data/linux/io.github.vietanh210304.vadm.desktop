@@ -2,10 +2,10 @@
 Type=Application
 Name=Mister Download Manager
 Comment=Download manager
-Exec=misterdownloadmanager %U
-Icon=io.github.anefzaoui.misterdownloadmanager
+Exec=vadm %U
+Icon=io.github.vietanh210304.vadm
 Terminal=false
 Categories=Network;FileTransfer;
-StartupWMClass=misterdownloadmanager
+StartupWMClass=vadm
 MimeType=x-scheme-handler/magnet;application/x-bittorrent;
 Keywords=mdm;download manager;downloader;torrent;

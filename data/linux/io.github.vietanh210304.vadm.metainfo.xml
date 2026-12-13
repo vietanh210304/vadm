@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- AppStream metadata for software centres (GNOME Software, KDE Discover, Flathub). -->
+<component type="desktop-application">
+  <id>io.github.vietanh210304.vadm</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>GPL-3.0-or-later</project_license>
+  <name>Mister Download Manager</name>
+  <summary>Download files faster and resume them</summary>
+  <developer id="io.github.vietanh210304">
+    <name>Ahmed Nefzaoui</name>
+  </developer>
+  <description>
+    <p>
+      Mister Download Manager (MDM) downloads each file over several connections at once, so it
+      finishes sooner, and picks a broken download up where it stopped.
+    </p>
+    <p>
+      Downloads wait in queues and start on a schedule, the speed limiter keeps the connection
+      usable for everything else, and the browser extension for Firefox and Chromium hands
+      downloads over to MDM. Videos from pages and torrents go through the same list.
+    </p>
+    <p>
+      MDM is free and open source, with no ads and no account.
+    </p>
+  </description>
+  <launchable type="desktop-id">io.github.vietanh210304.vadm.desktop</launchable>
+  <provides>
+    <binary>vadm</binary>
+  </provides>
+  <url type="homepage">https://github.com/vietanh210304/vadm</url>
+  <url type="bugtracker">https://github.com/vietanh210304/vadm/issues</url>
+  <url type="vcs-browser">https://github.com/vietanh210304/vadm</url>
+  <url type="help">https://github.com/vietanh210304/vadm/blob/main/docs/getting-started.md</url>
+  
+  <content_rating type="oars-1.1"/>
+  
+  <keywords>
+    <keyword>download manager</keyword>
+    <keyword>downloader</keyword>
+    <keyword>accelerator</keyword>
+    <keyword>torrent</keyword>
+    <keyword>resume</keyword>
+  </keywords>
+  <categories>
+    <category>Network</category>
+    <category>FileTransfer</category>
+  </categories>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+</component>
