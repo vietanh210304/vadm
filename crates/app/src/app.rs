@@ -11349,12 +11349,8 @@ impl App {
 
     fn toolbar_buttons(&self) -> [(Icon, &'static str, bool, Cmd); 11] {
         let picked = self.chosen(None);
-<<<<<<< HEAD
-        let running = picked.iter().any(|i| i.live.is_some());
-=======
         // So does a failed one waiting to start again by itself (#2694).
         let running = picked.iter().any(|i| i.live.is_some() || i.retry.is_some());
->>>>>>> 045d5eec (Retries when a download fails; Exit when done counts down 10 s first (#2694, #2487) (#3110))
         let resumable = picked.iter().any(|i| i.can_start());
         let deletable = picked.iter().any(|i| i.live.is_none());
         let can_stop_all = self.can_stop_all();
@@ -11408,12 +11404,8 @@ impl App {
         use MenuEntry::{Item as I, Sep, Sub};
         let sel = self.selected_item();
         let picked = self.chosen(None);
-<<<<<<< HEAD
-        let running = picked.iter().any(|i| i.live.is_some());
-=======
         // So does a failed one waiting to start again by itself (#2694).
         let running = picked.iter().any(|i| i.live.is_some() || i.retry.is_some());
->>>>>>> 045d5eec (Retries when a download fails; Exit when done counts down 10 s first (#2694, #2487) (#3110))
         let resumable = picked.iter().any(|i| i.can_start());
         let deletable = picked.iter().any(|i| i.live.is_none());
         let can_stop_all = self.can_stop_all();
