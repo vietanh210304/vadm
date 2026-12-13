@@ -363,6 +363,11 @@ pub const NAMES: &[(&str, &str, How)] = &[
         How::Plain,
     ),
     (
+        "delete_for_good",
+        crate::i18n::mark("Delete files for good, without the Recycle Bin"),
+        How::Plain,
+    ),
+    (
         "preview_pane",
         // i18n: Import settings: View → Preview pane, shown or not
         crate::i18n::mark("Preview pane"),
