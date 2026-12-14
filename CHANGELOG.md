@@ -483,6 +483,22 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.16] - 2026-12-14
+
+### Synced Changes (Non-Torrent)
+
+- `3da7978f` Download File Info: the folder and the file name in two boxes, and its size kept per scale (#3127)
+- `94de069d` Delete: an Options box to delete files for good, and the question says why (#2661) (#3125)
+- `f0417a6f` YouTube: a Look up that finds no format for want of a JavaScript runtime says so and offers Node.js (#3108) (#3128)
+- `771c2b6b` Windows: ffmpeg comes in the installer and the zips, placed at the first start (#2350) (#3143)
+- `d822e274` Dialogs: Enter on a focused check box, radio button or tab presses OK only, as in Windows (#3182)
+- `927a5cb0` Setup and uninstall: wait for every copy of VADM's program to end, its crash monitor included (#3174)
+
+### Fixed
+
+- The release job's publish step named the ffmpeg builds to upload with options `tools/release/ffmpeg_list.py` doesn't take, so no release was published since v0.6.10. It now names exactly the builds the run made in `dist`, and fails only when there is none.
+- VADM-side fixes for the synced code: the bundled-ffmpeg check reads `tools/installer/vadm.iss`, and the torrent settings helper the upstream conflict union carried is not back.
+
 ## [0.6.15] - 2026-12-13
 
 ### Synced Changes (Non-Torrent)
