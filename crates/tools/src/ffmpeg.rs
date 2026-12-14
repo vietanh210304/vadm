@@ -1573,7 +1573,7 @@ mod tests {
 
     /// #2350: the list this MDM is built with names MDM's own build for each Windows processor
     /// its installers are made for, and the installer and the zips put that build where
-    /// [`BUNDLED`] looks for it (tools/installer/build.ps1, mdm.iss).
+    /// [`BUNDLED`] looks for it (tools/installer/build.ps1, vadm.iss).
     #[test]
     fn the_installer_brings_the_build_the_list_names() {
         let list = parse(BUILT_WITH).unwrap();
@@ -1587,12 +1587,12 @@ mod tests {
             ps1.contains(&format!("(Join-Path $stage \"{folder}\\{file}\")")),
             "build.ps1's zips"
         );
-        let iss = include_str!("../../../tools/installer/mdm.iss").replace("\r\n", "\n");
+        let iss = include_str!("../../../tools/installer/vadm.iss").replace("\r\n", "\n");
         assert!(
             iss.contains(&format!(
                 "DestDir: \"{{app}}\\{folder}\"; DestName: \"{file}\""
             )),
-            "mdm.iss"
+            "vadm.iss"
         );
     }
 }

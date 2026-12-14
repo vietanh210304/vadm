@@ -975,26 +975,6 @@ impl Settings {
 }
 
 impl Settings {
-    /// #1058: Torrent settings' switch as the user chose it, for a list that never decided it
-    /// (None): ticked in an earlier version (a saved true was the user's), else what the
-    /// installer's task left (`installer`: ticked or not; None for a portable copy or no
-    /// installer), else whether this program is what the system opens .torrent files with now
-    /// (`registered`, asked only then). Once decided, the box and the browser's hand-off follow
-    /// the saved value only: a later look at the system would tick it again after the user
-    /// unticked it while everyone's association (HKLM) stays. True when it changed (to save).
-    pub fn settle_torrent_handler(
-        &mut self,
-        installer: Option<bool>,
-        registered: impl FnOnce() -> bool,
-    ) -> bool {
-        if self.torrent_associations.is_some() {
-            return false;
-        }
-        let on = self.torrent_associations_before || installer.unwrap_or_else(registered);
-        self.torrent_associations = Some(on);
-        true
-    }
-
     /// The settings as the list file writes them (#44, secrets.rs): each secret's field holds
     /// its keychain reference once the keychain holds it, else the secret sealed as before
     /// (and the keychain is asked to take it). Serialized inside `secrets::prepared`, where these
