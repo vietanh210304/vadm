@@ -92,5 +92,72 @@ class OwnBuilds(unittest.TestCase):
         self.assertEqual(named, {(o, a) for o, a, _ in ffmpeg_list.OWN_BUILDS})
 
 
+class OwnFromDist(unittest.TestCase):
+    """VADM's publish step (`own --dist`): this release's ffmpeg builds are named at this
+    release's addresses. VADM publishes Windows builds only, so a dist with just those
+    (and a Linux build as .tar.xz when one is there) names exactly what it holds."""
+
+    def args(self, dist, out):
+        import argparse
+
+        return argparse.Namespace(
+            dist=str(dist), tag="v0.6.16", tag_flag=None,
+            repo=None, list=str(out),  # repo None: MDM_REPO default
+            sequence=42, work=None, attestation=True,
+        )
+
+    def test_windows_only_dist_names_windows_builds(self):
+        with tempfile.TemporaryDirectory() as d:
+            dist = Path(d) / "dist"
+            dist.mkdir()
+            for build in ("win64", "winarm64", "win32"):
+                (dist / f"mdm-ffmpeg-9.1-20261203-{build}.zip").write_bytes(build.encode())
+            out = Path(d) / "list.txt"
+            out.write_text(
+                "# header\nmdm-ffmpeg-builds 1\nsequence 1\n"
+                "build windows x86_64 9.0.1 aa https://x/a.zip\n",
+                encoding="ascii",
+            )
+            ffmpeg_list.own_from_dist(self.args(dist, out))
+            kinds = ffmpeg_list.existing(out)
+            named = {tuple(l.split()[1:3]) for l in kinds["own"]}
+            self.assertEqual(
+                named,
+                {("windows", "x86_64"), ("windows", "aarch64"), ("windows", "x86")},
+            )
+            self.assertIn("releases/download/v0.6.16/mdm-ffmpeg-9.1-20261203-win64.zip",
+                          kinds["own"][0])
+            self.assertEqual(len(kinds["build"]), 1)  # the BtbN lines stay
+
+    def test_a_linux_build_is_found_as_tar_xz(self):
+        with tempfile.TemporaryDirectory() as d:
+            dist = Path(d) / "dist"
+            dist.mkdir()
+            (dist / "mdm-ffmpeg-9.1-20261203-linux-x86_64.tar.xz").write_bytes(b"x")
+            out = Path(d) / "list.txt"
+            out.write_text(
+                "# header\nmdm-ffmpeg-builds 1\nsequence 1\n"
+                "build windows x86_64 9.0.1 aa https://x/a.zip\n",
+                encoding="ascii",
+            )
+            ffmpeg_list.own_from_dist(self.args(dist, out))
+            kinds = ffmpeg_list.existing(out)
+            self.assertEqual([tuple(l.split()[1:3]) for l in kinds["own"]],
+                             [("linux", "x86_64")])
+
+    def test_an_empty_dist_is_an_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            dist = Path(d) / "dist"
+            dist.mkdir()
+            out = Path(d) / "list.txt"
+            out.write_text(
+                "# header\nmdm-ffmpeg-builds 1\nsequence 1\n"
+                "build windows x86_64 9.0.1 aa https://x/a.zip\n",
+                encoding="ascii",
+            )
+            with self.assertRaises(SystemExit):
+                ffmpeg_list.own_from_dist(self.args(dist, out))
+
+
 if __name__ == "__main__":
     unittest.main()

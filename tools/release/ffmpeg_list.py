@@ -304,11 +304,13 @@ def own_from_dist(args):
     dist = Path(args.dist)
     lines = []
     for os_name, arch, build in OWN_BUILDS:
-        names = sorted(p.name for p in dist.glob(f"mdm-ffmpeg-*-{build}.zip")
+        names = sorted(p.name for p in dist.glob(f"mdm-ffmpeg-*-{build}{own_archive(build)}")
                        if own_version(p.name, build))
         if not names:
-            sys.exit(f"{dist} has no mdm-ffmpeg build for {build}: "
-                     f"{repo} {tag} would name a file that is not in it")
+            # VADM's release publishes Windows builds only (ffmpeg.yml makes each Windows
+            # build and tests it on that processor): a build this release didn't make
+            # simply isn't named, and its copies keep taking the `build` lines.
+            continue
         if len(names) > 1:
             sys.exit(f"{dist} has several mdm-ffmpeg builds for {build}: {', '.join(names)}")
         name = names[0]
@@ -317,6 +319,8 @@ def own_from_dist(args):
         url = f"https://github.com/{repo}/releases/download/{tag}/{name}"
         print(f"{os_name} {arch}: {name} ({path.stat().st_size / 1e6:.1f} MB)")
         lines.append(f"own {os_name} {arch} {own_version(name, build)} {sha} {url}")
+    if not lines:
+        sys.exit(f"{dist} has no mdm-ffmpeg build at all: {repo} {tag} would name a file that is not in it")
     sequence = args.sequence or int(datetime.datetime.now(datetime.UTC).strftime("%Y%m%d%H%M"))
     out = Path(args.list)
     kinds = existing(out)
