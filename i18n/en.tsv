@@ -435,6 +435,9 @@
 #. text in pagefiles.rs
 #. Add URL window: the check box under the address; when ticked, OK reads the web page at the address and lists the files linked from it to pick from, instead of downloading the page itself
 	Add the page's files instead of the page	Add the page's files instead of the page
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+	Add to list	Add to list
 #. message or event log entry in the main window; text in the Link grabber window
 #. Link grabber button: add the ticked links to the download queue without starting them (IDM's OK)
 	Add to queue	Add to queue
@@ -795,7 +798,7 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Barbados	Barbados
-#. window title in the Batch download window
+#. message or event log entry in the main window; window title in the Batch download window; text in the Link grabber window
 	Batch download	Batch download
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -1593,6 +1596,9 @@
 #. text in settingsnames.rs
 #. Import settings: Scheduler → Download limits: how many hours the limit counts over
 	Download limits: every	Download limits: every
+#. message or event log entry in the main window
+#. title of the notice at the start when the download list was damaged
+	Download list	Download list
 #. text in the Scheduler's download limits
 #. {mb} and {hours} are input boxes, drawn where they stand in the translation; keep the one line break: the second line sits under the first box
 #. {mb} = a number of megabytes; {hours} = a number of hours (keep the braces as they are)
@@ -2343,8 +2349,10 @@
 #. text in the Scheduler window
 #. link after why the computer can't be woken (Linux, macOS): opens the guide's page that shows how an administrator can allow it
 	How to allow it	How to allow it
-#. button in the Options window
+#. button in the Options window; text in the Download video window; text in videolookup.rs
 #. button in Test browser integration: open the help page's section for the problem
+#. link after the note that a failed video look-up used the system's yt-dlp: opens the help page that explains how MDM updates its own helpers
+#. link in the browser's video menu, after the note that a failed look-up used the system's yt-dlp: opens the help page that explains how MDM updates its own helpers
 	How to fix it	How to fix it
 #. text in the Download video window; text in videolookup.rs
 #. link after the note that YouTube needs a JavaScript runtime: opens the help page that says how to install Node.js or Deno
@@ -2768,6 +2776,7 @@
 #. Options → Archives: group box title
 	Link grabber	Link grabber
 #. text in the Link grabber window
+#. Link grabber's first tab: the list of links to tick
 #. what a screen reader calls Link grabber's list
 	Links	Links
 #. message or event log entry in the main window; text in the Link grabber window
@@ -3056,6 +3065,11 @@
 #. Windows 7: a message box when Mister Download Manager can't draw its windows at all: Windows 7 has only OpenGL for it, and this computer's graphics driver has no OpenGL 2.1 or later (a PC without its graphics card's driver, a virtual machine, Remote Desktop); {details} = the system's error, in English
 #. \\n starts a new line: break lines where they fit the translation
 	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}	Mister Download Manager can't open its windows: on Windows 7 it needs a graphics driver with OpenGL 2.1 or later, and this computer's has none. Install your graphics card's driver (from its maker or Windows Update), then start Mister Download Manager again.\n\n{details}
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Mister Download Manager can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+	Mister Download Manager can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Mister Download Manager can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}
 #. text in setup.rs
 #. the first start's setup window, under "Choose a language"
 	Mister Download Manager shows every window in it. View → Language changes it later.	Mister Download Manager shows every window in it. View → Language changes it later.
@@ -3961,6 +3975,9 @@
 	Queue processing started	Queue processing started
 #. text in the Options window
 	Queue processing stopped/finished	Queue processing stopped/finished
+#. text in the Link grabber window
+#. Link grabber: label before the list of queues the downloads go to
+	Queue:	Queue:
 #. text in remote.rs
 #. remote control page (on a phone): a download's state: added, waiting to start
 	Queued	Queued
@@ -4903,11 +4920,11 @@
 #. in a download's log (Linux and macOS): the downloaded archive, after it was extracted
 	The archive was moved to the Trash	The archive was moved to the Trash
 #. text in the Download video window
-	The best qualities, MP3, Opus and FLAC need ffmpeg (about 80 MB).	The best qualities, MP3, Opus and FLAC need ffmpeg (about 80 MB).
+	The best qualities, MP3, Opus and FLAC need ffmpeg (about 7 MB).	The best qualities, MP3, Opus and FLAC need ffmpeg (about 7 MB).
 #. text in the Download video window
 #. in Download video, on 32-bit Windows (no button: no ffmpeg build MDM can check exists for it); Helpers... is the button below
 #. the trailing ... means it is still going on: keep it
-	The best qualities, MP3, Opus and FLAC need ffmpeg, which VADM has no copy of for 32-bit Windows: choose your own with Helpers...	The best qualities, MP3, Opus and FLAC need ffmpeg, which VADM has no copy of for 32-bit Windows: choose your own with Helpers...
+	The best qualities, MP3, Opus and FLAC need ffmpeg, which MDM has no copy of for 32-bit Windows: choose your own with Helpers...	The best qualities, MP3, Opus and FLAC need ffmpeg, which MDM has no copy of for 32-bit Windows: choose your own with Helpers...
 #. text in the Download video window
 #. in Download video, on macOS and Linux (no button: the system installs it)
 	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).	The best qualities, MP3, Opus and FLAC need ffmpeg: install it with your system's package manager (or Homebrew).
@@ -5021,9 +5038,17 @@
 	The download limit ({mb} MBytes every {hours} hours) has been reached.	The download limit ({mb} MBytes every {hours} hours) has been reached.
 #. text in errors.rs
 	the download link has expired (refresh the download address)	the download link has expired (refresh the download address)
+#. text in store.rs
+	The download list can't be read. An earlier copy is open; changes aren't saved until it can be.	The download list can't be read. An earlier copy is open; changes aren't saved until it can be.
+#. text in store.rs
+	The download list can't be read. MDM starts with an empty list and doesn't save over the real one.	The download list can't be read. MDM starts with an empty list and doesn't save over the real one.
 #. message or event log entry in the main window
 #. {error} = an error message (keep the braces as they are)
 	The download list could not be saved: {error}. Changes are kept while VADM runs.	The download list could not be saved: {error}. Changes are kept while VADM runs.
+#. text in store.rs
+	The download list was damaged and no earlier copy could be read. MDM starts with an empty list; the damaged one is kept as {file}.	The download list was damaged and no earlier copy could be read. MDM starts with an empty list; the damaged one is kept as {file}.
+#. text in store.rs
+	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.
 #. text in errors.rs
 #. error installing ffmpeg: the file downloaded isn't the build named in the list of builds MDM accepts (its checksum differs), so it was thrown away
 	the downloaded ffmpeg isn't the build VADM's list of checked builds names, so it wasn't installed	the downloaded ffmpeg isn't the build VADM's list of checked builds names, so it wasn't installed
@@ -5879,6 +5904,9 @@
 	Use automatic configuration script	Use automatic configuration script
 #. checkbox in the Options window; text in settingsnames.rs
 	Use FTP in PASV mode	Use FTP in PASV mode
+#. text in the Download video window
+#. button in Download video: install MDM's own yt-dlp instead of the system's copy
+	Use MDM's own copy	Use MDM's own copy
 #. checkbox in the Options window; text in settingsnames.rs
 #. Options → Sites Logins: checkbox under Cookies for video sites: yt-dlp also reads the person's own yt-dlp config file
 	Use my yt-dlp config file	Use my yt-dlp config file
@@ -6292,6 +6320,9 @@
 #. Video helpers: {path} = the program the person chose, {version} = its version
 #. {version} = a version number (keep the braces as they are)
 	Your own program: {path} ({version})	Your own program: {path} ({version})
+#. text in the Download video window
+#. in Download video and the browser's video menu: the look-up failed with an error typical of an outdated yt-dlp, and MDM ran the computer's own copy (not MDM's auto-updated copy); yt-dlp is a program name
+	Your system's yt-dlp may be out of date; MDM updates its own copy.	Your system's yt-dlp may be out of date; MDM updates its own copy.
 #. text in helpers.rs
 #. Video helpers: {path} = the system's yt-dlp, ffmpeg or gallery-dl
 	Your system's: {path}	Your system's: {path}
@@ -6325,6 +6356,9 @@
 #. text in a download's progress window
 #. progress window, a video's line: the stream is copy-protected (DRM), left to the helper program yt-dlp, which refuses it
 	yt-dlp downloads it itself: protected (DRM)	yt-dlp downloads it itself: protected (DRM)
+#. text in a download's progress window
+#. progress window, a video's line: the video site's bot check refused MDM's own downloader (and its browser-like connection), so the helper program yt-dlp downloads the video itself
+	yt-dlp downloads it itself: the site refused MDM's connection	yt-dlp downloads it itself: the site refused MDM's connection
 #. text in a download's progress window
 #. progress window, a video's line: {protocol} = a streaming protocol's short name (rtmp, rtsp, mms); MDM's own downloader doesn't speak it, so the helper program yt-dlp downloads it
 	yt-dlp downloads it itself: {protocol}	yt-dlp downloads it itself: {protocol}
@@ -7340,6 +7374,9 @@ extension	Starting...	Starting...
 #. text in the browser extension
 #. video overlay menu filter label for subtitle track selection
 extension	Subtitles	Subtitles
+#. text in the browser extension
+#. command in the menu of the download button over a video, shown when the video has subtitles: downloads only the video's subtitles (as .srt files), no video and no sound, without opening the app's window; also the short name of that download shown on the button afterwards
+extension	Subtitles only	Subtitles only
 #. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 extension	Support VADM	Support VADM
