@@ -59,13 +59,6 @@ impl Batch {
         }
     }
 
-    /// Options → Save to → one folder for every download (#1973): `general` is General's
-    /// folder, which the empty Save to box names (else "Each file's category folder").
-    pub fn with_one_folder(mut self, general: Option<String>) -> Self {
-        self.one_folder = general;
-        self
-    }
-
     /// Add batch download from clipboard (#709): the copied address with its number as the
     /// `*`, From that number and To too, the keys in To (its number selected) for the last one.
     pub fn with_pattern(p: crate::clipbatch::Pattern) -> Self {
@@ -159,8 +152,9 @@ impl Batch {
         Ok(urls)
     }
 
-    pub fn show(&mut self, ctx: &egui::Context) -> Outcome<Added> {
-        // Worked out again only when the pattern changes (up to 100,000 addresses).
+    /// The pattern's addresses worked out again, only when the pattern changed (up to 100,000
+    /// addresses).
+    fn refresh(&mut self) {
         let key = (
             self.address.clone(),
             self.letters,
@@ -172,6 +166,70 @@ impl Batch {
             let made = self.pattern();
             self.cached = Some((key, made));
         }
+    }
+
+    /// What the pattern adds as it stands: its addresses, the login and the folder; `None`
+    /// while it makes none.
+    pub fn added(&mut self) -> Option<Added> {
+        self.refresh();
+        match self.cached.as_ref().map(|(_, r)| r) {
+            Some(Ok(urls)) if !urls.is_empty() => Some(Added {
+                urls: urls.clone(),
+                login: self
+                    .auth
+                    .then(|| (self.login.clone(), self.password.clone())),
+                folder: self.save_to(),
+            }),
+            _ => None,
+        }
+    }
+
+    /// Whether the pattern makes addresses (each frame: nothing copied).
+    pub fn ready(&mut self) -> bool {
+        self.refresh();
+        matches!(self.cached.as_ref().map(|(_, r)| r), Some(Ok(urls)) if !urls.is_empty())
+    }
+
+    /// Why the pattern makes no addresses (English, marked), if it makes none.
+    pub fn why(&mut self) -> Option<&'static str> {
+        self.refresh();
+        match self.cached.as_ref().map(|(_, r)| r) {
+            Some(Err(e)) => Some(*e),
+            _ => None,
+        }
+    }
+
+    /// The address as typed, with its `*`: the name of the package its addresses make in Link
+    /// grabber's list.
+    pub fn pattern_text(&self) -> String {
+        self.address.trim().to_owned()
+    }
+
+    /// Options → Save to → one folder for every download (#1973), as it is when the window
+    /// opens: General's folder, which the empty Save to box names.
+    pub fn set_one_folder(&mut self, general: Option<String>) {
+        self.one_folder = general;
+    }
+
+    /// Batch download as Link grabber's tab (#2676), in `w` points from `o`: the same fields,
+    /// with Add to list instead of OK and Cancel (the window's own buttons add or close).
+    /// `true` when Add to list was clicked with a pattern that makes addresses.
+    pub fn tab(&mut self, ui: &mut Ui, o: Pos2, w: f32) -> bool {
+        self.refresh();
+        let cached = self.cached.take();
+        let (urls, why): (&[url::Url], Option<&'static str>) = match cached.as_ref().map(|(_, r)| r)
+        {
+            Some(Ok(u)) => (u, None),
+            Some(Err(e)) => (&[], Some(*e)),
+            None => (&[], None),
+        };
+        let out = self.body(ui, o, w, urls, why, true);
+        self.cached = cached;
+        matches!(out, Outcome::Done(()))
+    }
+
+    pub fn show(&mut self, ctx: &egui::Context) -> Outcome<Added> {
+        self.refresh();
         // Lent to the body (not copied each frame), put back after.
         let cached = self.cached.take();
         let (urls, why): (&[url::Url], Option<&'static str>) = match cached.as_ref().map(|(_, r)| r)
@@ -187,7 +245,7 @@ impl Batch {
             [474.0, 420.0],
             false,
             LIGHT_BG(),
-            |ui, o| self.body(ui, o, urls, why),
+            |ui, o| self.body(ui, o, 474.0, urls, why, false),
         );
         let out = match outcome {
             Outcome::Done(()) => Outcome::Done(Added {
@@ -204,13 +262,16 @@ impl Batch {
         out
     }
 
-    /// `why`: why the pattern makes no addresses (OK's tooltip).
+    /// `w` points wide; `why`: why the pattern makes no addresses (OK's tooltip). In Link
+    /// grabber (`tab`, #2676): Add to list in place of OK and Cancel, `Done` when it is clicked.
     fn body(
         &mut self,
         ui: &mut Ui,
         o: Pos2,
+        w: f32,
         urls: &[url::Url],
         why: Option<&'static str>,
+        tab: bool,
     ) -> Outcome<()> {
         let p = ui.painter().clone();
         let lines = winui::paragraph(
@@ -443,6 +504,28 @@ impl Batch {
         );
 
         let valid = !urls.is_empty();
+        if tab {
+            // i18n: Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+            let label = crate::i18n::mark("Add to list");
+            let bw = winui::button_width(&p, label, 73.0);
+            let add = winui::button_light(
+                ui,
+                r(o, w - 11.0 - bw, 387.0, bw, 21.0),
+                label,
+                if valid {
+                    ButtonKind::Normal
+                } else {
+                    ButtonKind::Disabled
+                },
+                false,
+            );
+            let add = winui::why_disabled(add, !valid, why.unwrap_or("")).clicked();
+            return if valid && add {
+                Outcome::Done(())
+            } else {
+                Outcome::Open
+            };
+        }
         let ok = winui::button_light(
             ui,
             r(o, 274.0, 387.0, 73.0, 21.0),
