@@ -411,6 +411,9 @@
   "video_part": {
     "message": "Prenesi del od tukaj..."
   },
+  "video_subs_only": {
+    "message": "Samo podnapisi"
+  },
   "video_failed": {
     "message": "VADM ni nameščen ali se ni zagnal"
   },

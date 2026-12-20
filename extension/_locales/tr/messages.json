@@ -411,6 +411,9 @@
   "video_part": {
     "message": "Buradan bir bölüm indir..."
   },
+  "video_subs_only": {
+    "message": "Yalnızca altyazılar"
+  },
   "video_failed": {
     "message": "VADM yüklü değil veya başlatılamadı"
   },

@@ -411,6 +411,9 @@
   "video_part": {
     "message": "Unduh sebagian dari sini..."
   },
+  "video_subs_only": {
+    "message": "Hanya subtitel"
+  },
   "video_failed": {
     "message": "VADM tidak terinstal atau tidak dimulai"
   },

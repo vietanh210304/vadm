@@ -411,6 +411,9 @@
   "video_part": {
     "message": "I-download ang isang bahagi mula dito..."
   },
+  "video_subs_only": {
+    "message": "Mga subtitle lang"
+  },
   "video_failed": {
     "message": "Hindi naka-install ang VADM o hindi nagsimula"
   },

@@ -411,6 +411,9 @@
   "video_part": {
     "message": "Rész letöltése innen..."
   },
+  "video_subs_only": {
+    "message": "Csak feliratok"
+  },
   "video_failed": {
     "message": "Az VADM nincs telepítve, vagy nem indult el"
   },
