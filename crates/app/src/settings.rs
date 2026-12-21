@@ -2269,7 +2269,7 @@ mod tests {
     /// #1616 with the box unticked too: its helpers now go direct as well), and the choice is
     /// kept across a save. Another mode is that mode's proxy; a manual one with no address typed
     /// is none (the system's with the browser box ticked), as before.
-
+    ///
     /// #1616: "No proxy/socks" chosen on purpose is told apart from the untouched default: only
     /// the choice keeps yt-dlp and gallery-dl direct (`Proxy::Direct`). A list from before (no
     /// such key) reads as before, and the choice is kept across a save.
