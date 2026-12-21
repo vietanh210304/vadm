@@ -9463,6 +9463,10 @@ extension	Starting...	தொடங்குகிறது...
 #, machine
 extension	Subtitles	வசனங்கள்
 #. text in the browser extension
+#. command in the menu of the download button over a video, shown when the video has subtitles: downloads only the video's subtitles (as .srt files), no video and no sound, without opening the app's window; also the short name of that download shown on the button afterwards
+#, machine
+extension	Subtitles only	துணைத்தலைப்புகள் மட்டும்
+#. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
 extension	Support VADM	VADM-ஐ ஆதரிக்கவும்
@@ -11162,3 +11166,681 @@ extension	Allow on all sites	எல்லா தளங்களிலும் �
 #. text in the browser extension
 #. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
 extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	இந்த உலாவி இன்னும் VADM-ஐ இணையதளங்களைப் படிக்க அனுமதிக்கவில்லை, எனவே அவற்றின் பதிவிறக்கங்கள் உலாவியிலேயே இருக்கும்.
+#. count in a download's progress window
+#. a connection closed because the user lowered the download's number of connections while it ran (what it received is kept)
+#. {n} = a number (keep the braces as they are)
+@plural	Closed: {n} connection wanted|Closed: {n} connections wanted	மூடப்பட்டது: {n} தேவையான இணைப்பு|மூடப்பட்டன: {n} தேவையான இணைப்புகள்
+#. count in listbackup.rs
+#. Import download list: how many downloads Import adds to the list
+#. {n} = a number (keep the braces as they are)
+@plural	Import adds {n} download to the list.|Import adds {n} downloads to the list.	இறக்குமதி பட்டியலில் {n} பதிவிறக்கத்தைச் சேர்க்கிறது.|இறக்குமதி பட்டியலில் {n} பதிவிறக்கங்களைச் சேர்க்கிறது.
+#. count in the main window
+#. tip beside the pointer while downloads are dragged onto a queue in the Categories pane: what letting go does; {queue} is the queue's name
+#. {n} = a number; {queue} = a queue name such as "Main queue" (keep the braces as they are)
+@plural	Move {n} download to {queue}|Move {n} downloads to {queue}	{n} பதிவிறக்கத்தை {queue}-க்கு நகர்த்தவும்|{n} பதிவிறக்கங்களை {queue}-க்கு நகர்த்தவும்
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked: how many finished files are deleted for good, with no way to restore them (Options → General → "Delete files for good" is ticked)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good.|This also deletes {n} finished files for good.	இது முடிந்த {n} கோப்பையும் நிரந்தரமாக நீக்கும்.|இது முடிந்த {n} கோப்புகளையும் நிரந்தரமாக நீக்கும்.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files are deleted for good, with no way to restore them, because the Recycle Bin can't take them (their drive has none, such as a network share or a USB stick, or the bin is turned off or too small for them)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good: the Recycle Bin can't take it.|This also deletes {n} finished files for good: the Recycle Bin can't take them.	இது முடிந்த {n} கோப்பையும் நிரந்தரமாக நீக்கும்: அதை Recycle Bin-க்கு நகர்த்த முடியாது.|இது முடிந்த {n} கோப்புகளையும் நிரந்தரமாக நீக்கும்: அவற்றை Recycle Bin-க்கு நகர்த்த முடியாது.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files are deleted for good, with no way to restore them, because the Trash can't take them (their drive has none, such as a network drive or one other than the home folder's)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good: the Trash can't take it.|This also deletes {n} finished files for good: the Trash can't take them.	இது முடிந்த {n} கோப்பையும் நிரந்தரமாக நீக்கும்: அதை Trash-க்கு நகர்த்த முடியாது.|இது முடிந்த {n} கோப்புகளையும் நிரந்தரமாக நீக்கும்: அவற்றை Trash-க்கு நகர்த்த முடியாது.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files go to the Recycle Bin, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Recycle Bin.|This also moves {n} finished files to the Recycle Bin.	இது முடிந்த {n} கோப்பை Recycle Bin-க்கு நகர்த்தும்.|இது முடிந்த {n} கோப்புகளை Recycle Bin-க்கு நகர்த்தும்.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files go to the Trash, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Trash.|This also moves {n} finished files to the Trash.	இது முடிந்த {n} கோப்பை Trash-க்கு நகர்த்தும்.|இது முடிந்த {n} கோப்புகளை Trash-க்கு நகர்த்தும்.
+#. count in listbackup.rs
+#. Import download list: what the file holds; {file} = its name; {version} = the MDM that saved it (like 0.6.0); {n} = how many downloads
+#. {version} = a version number; {n} = a number (keep the braces as they are)
+@plural	{file} was saved by Mister Download Manager {version} and holds {n} download.|{file} was saved by Mister Download Manager {version} and holds {n} downloads.	{file} என்பது Mister Download Manager {version} மூலம் சேமிக்கப்பட்டது, இதில் {n} பதிவிறக்கம் உள்ளது.|{file} என்பது Mister Download Manager {version} மூலம் சேமிக்கப்பட்டது, இதில் {n} பதிவிறக்கங்கள் உள்ளன.
+#. count in listbackup.rs
+#. Import download list is done: how many downloads were added to the list
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download added to the list.|{n} downloads added to the list.	பட்டியலில் {n} பதிவிறக்கம் சேர்க்கப்பட்டது.|பட்டியலில் {n} பதிவிறக்கங்கள் சேர்க்கப்பட்டன.
+#. count in listbackup.rs
+#. Import download list: downloads of the file that are already in the list (same address, same file): not added again
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download is in the list already and stays as it is.|{n} downloads are in the list already and stay as they are.	{n} பதிவிறக்கம் ஏற்கனவே பட்டியலில் உள்ளது, மாற்றமின்றி வைக்கப்படுகிறது.|{n} பதிவிறக்கங்கள் ஏற்கனவே பட்டியலில் உள்ளன, மாற்றமின்றி வைக்கப்படுகின்றன.
+#. count in listbackup.rs
+#. Export download list saved the file; {n} = how many downloads; {file} = the file's name
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download saved to {file}, with the queues, categories and settings (no passwords or sign-ins).|{n} downloads saved to {file}, with the queues, categories and settings (no passwords or sign-ins).	{n} பதிவிறக்கம் வரிசைகள், வகைகள் மற்றும் அமைப்புகளுடன் {file}-இல் சேமிக்கப்பட்டது (கடவுச்சொற்கள் அல்லது உள்நுழைவுகள் இல்லை).|{n} பதிவிறக்கங்கள் வரிசைகள், வகைகள் மற்றும் அமைப்புகளுடன் {file}-இல் சேமிக்கப்பட்டன (கடவுச்சொற்கள் அல்லது உள்நுழைவுகள் இல்லை).
+#. count in listbackup.rs
+#. Import download list: rows of a newer MDM's list this version can't read: left out
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download was saved by a newer MDM in a way this version can't read: it is left out.|{n} downloads were saved by a newer MDM in a way this version can't read: they are left out.	{n} பதிவிறக்கம் புதிய MDM மூலம் இந்த பதிப்பால் படிக்க முடியாத வகையில் சேமிக்கப்பட்டது: அது தவிர்க்கப்பட்டது.|{n} பதிவிறக்கங்கள் புதிய MDM மூலம் இந்த பதிப்பால் படிக்க முடியாத வகையில் சேமிக்கப்பட்டன: அவை தவிர்க்கப்பட்டன.
+#. count in listbackup.rs
+#. Import download list: downloads whose folder in the file isn't on this computer or is a system folder or a startup folder: they save to their category's folder on this computer instead
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download will save to its category's folder on this computer instead: its folder in the file isn't here or isn't one downloads may go to.|{n} downloads will save to their category's folder on this computer instead: their folders in the file aren't here or aren't ones downloads may go to.	{n} பதிவிறக்கம் அதற்குப் பதிலாக இந்தக் கணினியில் உள்ள அதன் வகையின் கோப்புறையில் சேமிக்கப்படும்: கோப்பில் உள்ள அதன் கோப்புறை இங்கு இல்லை அல்லது பதிவிறக்கங்கள் சேமிக்க அனுமதிக்கப்படாத கோப்புறையாகும்.|{n} பதிவிறக்கங்கள் அதற்குப் பதிலாக இந்தக் கணினியில் உள்ள அவற்றின் வகையின் கோப்புறையில் சேமிக்கப்படும்: கோப்பில் உள்ள அவற்றின் கோப்புறைகள் இங்கு இல்லை அல்லது பதிவிறக்கங்கள் சேமிக்க அனுமதிக்கப்படாத கோப்புறைகளாகும்.
+#. count in listbackup.rs
+#. Import download list is done: how many of the file's downloads were in the list already (not added twice)
+#. {n} = a number (keep the braces as they are)
+@plural	{n} was in the list already.|{n} were in the list already.	{n} ஏற்கனவே பட்டியலில் இருந்தது.|{n} ஏற்கனவே பட்டியலில் இருந்தன.
+#. message or event log entry in the main window
+#. View menu: a check item; mini mode, a small window of the running downloads that can stay while the main window is hidden
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+	&Mini mode	&சிறிய பயன்முறை
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the tooltip of the choice and of its box
+	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.	உங்கள் உலாவியில் இருந்து நீங்கள் ஏற்றுமதி செய்த குக்கீ கோப்பு (cookies.txt, அல்லது ஒரு JSON ஏற்றுமதி). MDM இதை ஒவ்வொரு முறையும் மீண்டும் படிக்கும், மேலும் ஒவ்வொரு வீடியோ தளத்திற்கும் அந்த தளத்தின் குக்கீகளை மட்டுமே வழங்கும். பக்கத்தின் சொந்த குக்கீகளை உலாவி நீட்டிப்பு அனுப்பாதபோது பயன்படுத்தப்படும்.
+#. text in the Options window
+#. tooltip of Options → Connection's "Retries when a download fails:" (#2694)
+	A download that fails because of the network, a busy or unreachable server or a timeout starts again by itself this many times, a short wait apart, and goes on from where it stopped. It keeps its place in its queue meanwhile. Never for a missing file, a refused password or a full disk. 0: off	பிணையப் பிரச்சினை, சேவையகம் பிஸியாக இருப்பது அல்லது அணுக முடியாதது, அல்லது காலக்கெடு முடிவது போன்ற காரணங்களால் தோல்வியடையும் பதிவிறக்கம், சிறிது நேர இடைவெளிக்குப் பிறகு இத்தனை முறை தானாகவே மீண்டும் தொடங்கி, நின்ற இடத்திலிருந்து தொடரும். இதற்கிடையில் வரிசையில் அதன் இடம் தக்கவைக்கப்படும். கோப்பு இல்லாதபோது, கடவுச்சொல் மறுக்கப்படும்போது அல்லது வட்டு நிரம்பியிருக்கும்போது மீண்டும் தொடங்காது. 0: முடக்கப்பட்டது
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the disk (full, gone, a path too long, the file in use)
+	A problem with the disk	வட்டில் ஒரு சிக்கல் உள்ளது
+#. text in playlistdlg.rs
+#. a menu button beside the file name template of a playlist's videos: it adds a field (the number, the title...) to the template
+	Add a field	புலத்தைச் சேர்க்கவும்
+#. text in pagefiles.rs
+#. Add URL window: the check box under the address; when ticked, OK reads the web page at the address and lists the files linked from it to pick from, instead of downloading the page itself
+	Add the page's files instead of the page	பக்கத்திற்குப் பதிலாக பக்கத்தின் கோப்புகளைச் சேர்க்கவும்
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+	Add to list	பட்டியலில் சேர்க்கவும்
+#. text in stats.rs
+#. Statistics window: period picker: everything recorded
+	All time	முழு காலம்
+#. text in listbackup.rs
+#. Import download list: tick to bring the file's settings too; Options' import review then shows each change before it is made
+	Also import the settings (you see each change before it is made)	அமைப்புகளையும் இறக்குமதி செய் (ஒவ்வொரு மாற்றமும் செய்வதற்கு முன் காட்டப்படும்)
+#. text in statswin.rs
+#. Statistics window, Where from: the column of a site's average speed
+	Average speed	சராசரி வேகம்
+#. text in a download's Properties window
+#. Properties of a finished download, under "Time taken": its average speed over the time it took. {rate} like "11.300 MB/sec"
+#. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
+	Average speed  {rate}	சராசரி வேகம்  {rate}
+#. text in statswin.rs
+#. Statistics window, Summary: the data over the time spent downloading
+	Average speed:	சராசரி வேகம்:
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the day with the most data finished
+	Busiest day:	அதிக செயல்பாடுள்ள நாள்:
+#. text in statswin.rs
+#. Statistics window, Where from: the list of categories (Video, Music...) with their data and files
+	By category	வகையின்படி
+#. text in statswin.rs
+#. Statistics window, Where from: the list of kinds of download (files, videos, galleries...) with their data and files
+	By kind	வகையின்படி
+#. text in partpack.rs
+#. Export or Import unfinished download was stopped with Cancel while it copied
+	Cancelled	ரத்துசெய்யப்பட்டது
+#. text in errors.rs
+#. a download failed: MDM couldn't open a connection to its server ({host})
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	cannot connect to {host}	{host} உடன் இணைக்க முடியவில்லை
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's channel or uploader
+	Channel	சேனல்
+#. text in the Options window
+#. tooltip of "Delete files for good, without the Recycle Bin" (Windows)
+	Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Recycle Bin where its drive has one. The question before deleting says which	தேர்ந்தெடுத்தால், பதிவிறக்கத்துடன் நீக்கப்படும் முடிந்த கோப்பு நிரந்தரமாக நீக்கப்பட்டு மீட்டெடுக்க முடியாது; தேர்வுநீக்கினால், இயக்ககத்தில் Recycle Bin இருந்தால் கோப்பு அதற்குச் செல்லும். நீக்குவதற்கு முந்தைய கேள்வி, கோப்பு எங்கு செல்லும் என்பதைக் கூறும்
+#. text in the Options window
+#. tooltip of "Delete files for good, without the Trash" (macOS, Linux)
+	Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Trash where its drive has one. The question before deleting says which	தேர்ந்தெடுத்தால், பதிவிறக்கத்துடன் நீக்கப்படும் முடிந்த கோப்பு நிரந்தரமாக நீக்கப்பட்டு மீட்டெடுக்க முடியாது; தேர்வுநீக்கினால், இயக்ககத்தில் Trash இருந்தால் கோப்பு அதற்குச் செல்லும். நீக்குவதற்கு முந்தைய கேள்வி, கோப்பு எங்கு செல்லும் என்பதைக் கூறும்
+#. text in the Options window
+#. tooltip of "Keep download statistics": what the statistics record keeps and what happens when it is unticked
+	Checked, each download that finishes, fails or is removed before finishing is counted in Downloads → Statistics: its size, time, site name and outcome, kept on this computer only. Unchecked, nothing is counted	தேர்ந்தெடுத்தால், முடிவடையும், தோல்வியடையும் அல்லது முடிவடைவதற்கு முன் அகற்றப்படும் ஒவ்வொரு பதிவிறக்கமும் பதிவிறக்கங்கள் → புள்ளிவிவரங்கள் என்பதில் கணக்கிடப்படும்: அதன் அளவு, நேரம், தளத்தின் பெயர் மற்றும் முடிவு ஆகியவை இந்தக் கணினியில் மட்டுமே வைக்கப்படும். தேர்வுநீக்கினால் எதுவும் கணக்கிடப்படாது
+#. text in gallerydlg.rs; text in the Download video window
+#. Download video: MDM is still looking for its helper programs (yt-dlp, ffmpeg) on this computer; shown for a moment where a missing helper would be offered
+#. the trailing ... means it is still going on: keep it
+	Checking helpers...	உதவி நிரல்கள் சரிபார்க்கப்படுகின்றன...
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the title of the window, and the tooltip of the button, that pick the cookie file
+	Choose the cookie file	குக்கீ கோப்பைத் தேர்ந்தெடுக்கவும்
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites: From a file chosen, no file named yet
+	Choose the cookie file: until then, no cookies are used.	குக்கீ கோப்பைத் தேர்ந்தெடுக்கவும்: அதுவரை குக்கீகள் எதுவும் பயன்படுத்தப்படாது.
+#. text in the Download video window
+#. why Download Now is greyed in Download video: "Subtitles only" is chosen, and no subtitles are chosen in the Subtitles list
+	Choose the subtitles to save	சேமிக்க வேண்டிய வசன வரிகளைத் தேர்ந்தெடுக்கவும்
+#. text in settingsnames.rs
+#. Import settings: Options → Sites Logins → Cookies for video sites: the cookie file chosen
+	Cookie file for video sites	வீடியோ தளங்களுக்கான குக்கீ கோப்பு
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the file type in its window
+	Cookie files	குக்கீ கோப்புகள்
+#. text in the Refresh download address window
+#. in the Refresh download address window, when MDM couldn't read the video's page to look for its new address; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+	Could not read its page: {error}	இதன் பக்கத்தைப் படிக்க முடியவில்லை: {error}
+#. text in statswin.rs
+#. Statistics window, Summary: the data in the downloads finished in the period
+	Data downloaded:	பதிவிறக்கப்பட்ட தரவு:
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each day
+	Data per day	நாளொன்றுக்கான தரவு
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each month
+	Data per month	மாதாந்திர தரவு
+#. text in statswin.rs
+#. Statistics → Reset statistics...: the question before the statistics record is deleted
+	Delete every download counted in the statistics, for all periods? This can't be undone. The downloads in the list and their files stay as they are.	எல்லாக் காலங்களிலும், புள்ளிவிவரங்களில் கணக்கிடப்பட்ட ஒவ்வொரு பதிவிறக்கத்தையும் நீக்க வேண்டுமா? இதைச் செயல்தவிர்க்க முடியாது. பட்டியலில் உள்ள பதிவிறக்கங்களும் அவற்றின் கோப்புகளும் அப்படியே இருக்கும்.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General (Windows): a finished file deleted with its download is deleted for good, not moved to the Recycle Bin (unticked: it goes to the Recycle Bin where its drive has one)
+	Delete files for good, without the Recycle Bin	Recycle Bin-க்கு அனுப்பாமல் கோப்புகளை நிரந்தரமாக நீக்கு
+#. text in the Options window
+#. checkbox, Options → General (macOS, Linux): a finished file deleted with its download is deleted for good, not moved to the Trash (unticked: it goes to the Trash where its drive has one)
+	Delete files for good, without the Trash	Trash-க்கு அனுப்பாமல் கோப்புகளை நிரந்தரமாக நீக்கு
+#. text in settingsnames.rs
+#. Import settings: a download's progress window opens with its details (connections, segments) shown, as Show details / Hide details last left it
+	Download progress: show details	பதிவிறக்க முன்னேற்றம்: விவரங்களைக் காட்டு
+#. text in settingsnames.rs
+#. Import settings: download windows (progress, Download complete) open stacked in a corner of the screen
+	Download progress: stack in a corner	பதிவிறக்க முன்னேற்றம்: ஒரு மூலையில் அடுக்கவும்
+#. text in the Options window
+#. the title of the question that comes when "Keep download statistics" is unticked in Options → General
+	Download statistics	பதிவிறக்கப் புள்ளிவிவரங்கள்
+#. text in listbackup.rs
+#. Import download list: every download of the file is in the list already (same address, same file), so there is nothing to add
+	Every download in this file is in your list already.	இந்தக் கோப்பிலுள்ள ஒவ்வொரு பதிவிறக்கமும் ஏற்கனவே உங்கள் பட்டியலில் உள்ளது.
+#. text in a dialog box
+#. button, the Exit when done window's countdown (#2487): MDM exits at once
+	Exit now	இப்போதே வெளியேறு
+#. message or event log entry in the main window
+#. title of the Save dialog of Tasks → Export → Download list backup...
+	Export download list	பதிவிறக்கப் பட்டியலை ஏற்றுமதி செய்யவும்
+#. message or event log entry in the main window; text in partpack.rs
+#. title of the Save dialog of Export unfinished download
+#. title of the window that exports a stopped download (its data so far) to one file, to go on with it on another computer
+	Export unfinished download	முடிவடையாத பதிவிறக்கத்தை ஏற்றுமதி செய்யவும்
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the highest average speed of one download
+	Fastest download:	மிக வேகமான பதிவிறக்கம்:
+#. text in playlistdlg.rs
+#. hover text over the file name template of a playlist's videos; keep the fields in braces as they are
+	Fields: {number} {title} {channel} {date} {id}, with any text between them	புலங்கள்: {number} {title} {channel} {date} {id}, அவற்றுக்கிடையே ஏதேனும் உரையுடன்
+#. text in the Download video window
+#. label in Download video before the template a playlist's files are named with ({number} - {title}...)
+	File names	கோப்புப் பெயர்கள்
+#. text in the Download video window
+#. the name screen readers give the drop-down after File name in Download video: the file type the video is saved in (MP4 or MKV)
+	File type	கோப்பு வகை
+#. text in statswin.rs
+#. Statistics window, Summary: how many downloads finished in the period
+	Files finished:	முடிவடைந்த கோப்புகள்:
+#. text in playlistdlg.rs
+#. under a playlist's file name template: the name the first video will be saved under; {name} is a file name
+#. {name} = a file name (keep the braces as they are)
+	First file: {name}	முதல் கோப்பு: {name}
+#. text in settingsnames.rs
+#. Import settings: Cookies for video sites: the cookies come from a file the person chose
+	From a file	ஒரு கோப்பிலிருந்து
+#. option (radio button) in the Options window
+#. Options → Sites Logins → Cookies for video sites: read the cookies of the file named in the box after it
+	From a file:	ஒரு கோப்பிலிருந்து:
+#. text in stats.rs
+#. Statistics window: a kind of download: from an FTP server
+	FTP	FTP
+#. text in stats.rs
+#. Statistics window: a kind of download: image galleries (gallery-dl)
+	Galleries	கேலரிகள்
+#. message or event log entry in the main window; text in listbackup.rs
+#. title of the window that shows what a download list file holds before it is imported
+	Import download list	பதிவிறக்கப் பட்டியலை இறக்குமதி செய்யவும்
+#. message or event log entry in the main window; text in partpack.rs
+#. title of the window that imports an unfinished download exported on another computer, to go on with it here
+	Import unfinished download	முடிவடையாத பதிவிறக்கத்தை இறக்குமதி செய்யவும்
+#. text in partpack.rs
+#. Export unfinished download: tick to put the download's request headers and cookies in the file too
+	Include request headers and cookies	கோரிக்கைத் தலைப்புகள் மற்றும் குக்கீகளைச் சேர்க்கவும்
+#. text in partpack.rs
+#. Import unfinished download: what happens after Import
+	It comes into the list stopped: Resume goes on from where it stopped. If the file changed on the server since, it starts again from the beginning.	இது பட்டியலில் நிறுத்தப்பட்ட நிலையில் வரும்: தொடரவும் என்பதை அழுத்தினால், அது நின்ற இடத்திலிருந்து தொடரும். கோப்பு சேவையகத்தில் மாற்றப்பட்டிருந்தால், அது தொடக்கத்திலிருந்தே மீண்டும் தொடங்கும்.
+#. text in partpack.rs
+#. Import unfinished download: the file carries request headers or cookies (sign-ins) from the computer it was exported on
+	It holds request headers or cookies (private data, sign-ins) from the computer it was exported on: they are used for this download only.	இது ஏற்றுமதி செய்யப்பட்ட கணினியிலிருந்து கோரிக்கைத் தலைப்புகள் அல்லது குக்கீகளைக் (தனிப்பட்ட தரவு, உள்நுழைவுகள்) கொண்டுள்ளது: அவை இந்தப் பதிவிறக்கத்திற்கு மட்டுமே பயன்படுத்தப்படும்.
+#. text in partpack.rs
+#. Import unfinished download refuses the file: its address isn't http, https or ftp (a file: or javascript: address, for example)
+	Its address isn't a web or FTP address (http, https, ftp), so it isn't imported.	இதன் முகவரி இணைய அல்லது FTP முகவரி (http, https, ftp) இல்லை, எனவே இது இறக்குமதி செய்யப்படவில்லை.
+#. text in partpack.rs
+#. Import unfinished download: the file's data didn't read back as it was written (damaged on the drive or cut short); nothing of it was kept
+	Its data is damaged (it doesn't read back as it was written), so it isn't imported.	இதன் தரவு சேதமடைந்துள்ளது (எழுதப்பட்டபடி வாசிக்க முடியவில்லை), எனவே இது இறக்குமதி செய்யப்படவில்லை.
+#. text in the Refresh download address window
+#. in the Refresh download address window, after MDM looked on the video's page for its new address by itself and found none
+	Its page has no new link for it. Open the page and pick it again, or copy the new link.	இதன் பக்கத்தில் புதிய இணைப்பு எதுவும் இல்லை. பக்கத்தைத் திறந்து அதை மீண்டும் தேர்வுசெய்யவும், அல்லது புதிய இணைப்பை நகலெடுக்கவும்.
+#. text in partpack.rs
+#. Import unfinished download refuses the file: the parts it lists don't match its data (outside the file, overlapping, or more or less data than they say)
+	Its sizes don't add up (the parts it lists don't match the data in it), so it isn't imported.	இதன் அளவுகள் பொருந்தவில்லை (இதில் பட்டியலிடப்பட்ட பகுதிகள் உள்ளிருக்கும் தரவோடு பொருந்தவில்லை), எனவே இது இறக்குமதி செய்யப்படவில்லை.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: VADM keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+	Keep download statistics	பதிவிறக்கப் புள்ளிவிவரங்களை வைத்திருக்கவும்
+#. text in statswin.rs
+#. Statistics window: a note at its foot: the statistics are kept and shown on this computer only
+	Kept on this computer only.	இந்தக் கணினியில் மட்டுமே வைக்கப்படும்.
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the largest file finished
+	Largest file:	மிகப்பெரிய கோப்பு:
+#. text in stats.rs
+#. Statistics window: period picker: today and the 29 days before
+	Last 30 days	கடந்த 30 நாட்கள்
+#. text in stats.rs
+#. Statistics window: period picker: today and the 6 days before
+	Last 7 days	கடந்த 7 நாட்கள்
+#. text in videolookup.rs
+#. the browser's video menu, when MDM had just started and couldn't find out in time whether yt-dlp is installed
+	MDM couldn't check its helpers in time. Try again in a moment.	MDM அதன் உதவிகளை சரியான நேரத்தில் சரிபார்க்க முடியவில்லை. சிறிது நேரத்தில் மீண்டும் முயற்சிக்கவும்.
+#. text in minimode.rs; text in the tray icon's menu
+#. mini mode (#2689): a small window of the running downloads, its title (also the View menu's and the tray menu's item)
+	Mini mode	மினி பயன்முறை
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Mister Download Manager can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+	Mister Download Manager can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Mister Download Manager அதன் சாளரங்களைத் திறக்க முடியவில்லை: இந்த கணினியில் கிராபிக்ஸ் இயக்கி இல்லை, மேலும் 32-பிட் Windows இல், Windows இன் சொந்த மென்பொருள் ரெண்டரராலும் இவற்றை வரைய முடியாது.\n\nMesa இன் மென்பொருள் ரெண்டரரால் (llvmpipe) இயக்கி இல்லாமலேயே இவற்றை வரைய முடியும். இப்போது பதிவிறக்கவா (GitHub இல் உள்ள Mesa இன் உருவாக்கங்களிலிருந்து, {size})? பின்னர் Mister Download Manager மீண்டும் தொடங்கி அதைக் கொண்டு வரையும்.\n\nஅல்லது 'இல்லை' என்பதைத் தேர்ந்தெடுத்து, உங்கள் கிராபிக்ஸ் அட்டையின் இயக்கியை (அதன் தயாரிப்பாளரிடமிருந்து அல்லது Windows Update இலிருந்து) நிறுவி, Mister Download Manager ஐ மீண்டும் தொடங்கவும்.\n\n{details}
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps MDM open
+#. {n} = a number (keep the braces as they are)
+	Mister Download Manager will exit in {n} seconds.	Mister Download Manager இன்னும் {n} விநாடிகளில் வெளியேறும்.
+#. text in the Download video window
+#. tooltip of the file type drop-down in Download video (MP4 or MKV); keep MKV and MP4 as they are
+	MKV keeps every sound and subtitle track as it comes, without converting; MP4 plays on more devices	MKV மாற்றமின்றி ஒவ்வொரு ஒலித் தடத்தையும் வசனத் தடத்தையும் அப்படியே வைத்திருக்கும்; MP4 அதிக சாதனங்களில் இயங்கும்
+#. text in statswin.rs
+	Most common failure reasons	மிகப் பொதுவான தோல்விக்கான காரணங்கள்
+#. text in statswin.rs
+#. Statistics window, Summary: beside the chart: its tallest bar's data; {size} is e.g. 1.2 GB
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	Most: {size}	அதிகபட்சம்: {size}
+#. message or event log entry in the main window
+#. event log: MDM read the page a video was picked on and found its stream's new address there by itself; it goes on from it; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	New address found on its page ({host}): going on from it	அதன் பக்கத்தில் புதிய முகவரி கண்டறியப்பட்டது ({host}): அதிலிருந்து தொடர்கிறது
+#. text in the Options window
+#. the question when "Keep download statistics" is unticked: Yes deletes the statistics record now kept (when OK closes Options), No keeps it
+	New downloads won't be counted any more. Delete the statistics kept so far as well? Yes deletes them when you press OK; No keeps them.	புதிய பதிவிறக்கங்கள் இனி கணக்கிடப்படாது. இதுவரை சேமிக்கப்பட்ட புள்ளிவிவரங்களையும் நீக்கவா? 'ஆம்' என்பது நீங்கள் சரி என்பதை அழுத்தும் போது அவற்றை நீக்கும்; 'இல்லை' என்பது அவற்றை வைத்திருக்கும்.
+#. text in listbackup.rs
+#. Import download list: the queues and categories Import adds; {queues} and {categories} are counts
+	New queues: {queues}. New categories: {categories}.	புதிய வரிசைகள்: {queues}. புதிய வகைகள்: {categories}.
+#. message or event log entry in the main window
+#. message after Add URL was given a web page's address with "Add the page's files instead of the page" ticked, when no file was found (or the address wasn't a web page): the address is then added as a download as usual
+	No files were found on this page, or the address isn't a web page. The address itself is added instead.	இந்தப் பக்கத்தில் கோப்புகள் எதுவும் கிடைக்கவில்லை, அல்லது இந்த முகவரி வலைப்பக்கம் அல்ல. அதற்குப் பதிலாக முகவரியே சேர்க்கப்படுகிறது.
+#. text in statswin.rs
+#. Statistics window: no speed to show (nothing timed in the period)
+	None yet	இன்னும் இல்லை
+#. message or event log entry in the main window
+#. a dropped internet shortcut's address isn't a web address at all; {item} is its file name
+	Not added: the shortcut {item} doesn't point to a web address. MDM downloads only http, https, ftp and magnet links.	சேர்க்கப்படவில்லை: {item} குறுக்குவழி வலை முகவரியைக் குறிக்கவில்லை. MDM ஆனது http, https, ftp மற்றும் magnet இணைப்புகளை மட்டுமே பதிவிறக்கும்.
+#. message or event log entry in the main window
+#. a dropped internet shortcut (.url or .desktop file) has no address in it; {item} is its file name
+	Not added: the shortcut {item} has no address in it.	சேர்க்கப்படவில்லை: {item} குறுக்குவழியில் முகவரி எதுவும் இல்லை.
+#. message or event log entry in the main window
+#. a dropped internet shortcut points to an address MDM won't download; {item} is its file name, {scheme} the address's kind as written ("file:", "javascript:")
+	Not added: the shortcut {item} points to a {scheme} address. MDM downloads only http, https, ftp and magnet links.	சேர்க்கப்படவில்லை: {item} குறுக்குவழி {scheme} முகவரியைக் குறிக்கிறது. MDM ஆனது http, https, ftp மற்றும் magnet இணைப்புகளை மட்டுமே பதிவிறக்கும்.
+#. message or event log entry in the main window
+#. a file dropped on MDM ends in .url or .desktop but is far bigger than a shortcut; {item} is its file name
+	Not added: {item} is too large to be an internet shortcut.	சேர்க்கப்படவில்லை: {item} இணையக் குறுக்குவழியாக இருக்க முடியாத அளவுக்குப் பெரிதாக உள்ளது.
+#. text in listbackup.rs
+#. Import download list: imported downloads come in stopped and imported queues with their schedule off; the user turns a schedule on in Scheduler (the queue's settings)
+	Nothing imported starts by itself: unfinished downloads come in stopped and new queues with their schedule off (turn it on in the queue's settings).	இறக்குமதி செய்யப்பட்ட எதுவும் தானாகத் தொடங்காது: முடிக்கப்படாத பதிவிறக்கங்கள் நிறுத்தப்பட்ட நிலையிலும், புதிய வரிசைகள் அவற்றின் அட்டவணை முடக்கப்பட்ட நிலையிலும் வரும் (வரிசையின் அமைப்புகளில் அதை இயக்கவும்).
+#. text in listbackup.rs
+#. Import download list: what an import never does
+	Nothing in your list is changed or removed. Passwords and sign-ins are never in the file.	உங்கள் பட்டியலில் எதுவும் மாற்றப்படவோ அகற்றப்படவோ இல்லை. கடவுச்சொற்களும் உள்நுழைவுகளும் ஒருபோதும் கோப்பில் இருக்காது.
+#. text in statswin.rs
+#. Statistics window: nothing recorded in the period
+	Nothing recorded in this period yet. Downloads count here once they finish, fail or are removed before finishing.	இந்தக் காலத்தில் இன்னும் எதுவும் பதிவு செய்யப்படவில்லை. பதிவிறக்கங்கள் முடிவடைந்ததும், தோல்வியுற்றதும் அல்லது முடிவடைவதற்குள் அகற்றப்பட்டதும் இங்கு கணக்கிடப்படும்.
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's number in the list (01, 02...)
+	Number in the list	பட்டியலில் உள்ள எண்
+#. text in the Download video window
+#. why the file type (MP4 or MKV) is greyed in Download video: the choice is a sound alone or the subtitles alone, which keep their own file types
+	Only a video can be saved as MKV: a sound alone and subtitles keep their own files	வீடியோவை மட்டுமே MKV ஆகச் சேமிக்க முடியும்: தனி ஆடியோ மற்றும் வசனங்கள் அவற்றின் சொந்தக் கோப்புகளை வைத்திருக்கும்
+#. text in statswin.rs
+#. Statistics window: label before the period picker
+	Period:	கால அளவு:
+#. text in settingsnames.rs
+#. Import settings: the template a playlist's videos are named with (Download video, File names)
+	Playlist file names	இயக்கப் பட்டியல் கோப்புப் பெயர்கள்
+#. text in the Link grabber window
+#. Link grabber: label before the list of queues the downloads go to
+	Queue:	வரிசை:
+#. text in statswin.rs
+#. Statistics window: while the record is being read
+#. the trailing ... means it is still going on: keep it
+	Reading the statistics...	புள்ளிவிவரங்களைப் படிக்கிறது...
+#. text in statswin.rs
+#. Statistics window, Reliability: the period's records (largest file, fastest download, busiest day)
+	Records	பதிவுகள்
+#. text in statswin.rs
+#. Statistics window: the tab with finished, failed and cancelled downloads, failure reasons and records
+	Reliability	நம்பகத்தன்மை
+#. text in statswin.rs
+#. Statistics window, Reliability: downloads removed from the list before they finished, in the period
+	Removed before finishing:	முடிவதற்குள் நீக்கப்பட்டவை:
+#. text in statswin.rs
+#. the title of the question Statistics → Reset statistics... asks
+	Reset statistics	புள்ளிவிவரங்களை மீட்டமை
+#. text in statswin.rs; button in statswin.rs
+#. Statistics window: a button: deletes the statistics record, after a question
+#. the trailing ... means it opens a window: keep it
+	Reset statistics...	புள்ளிவிவரங்களை மீட்டமை...
+#. text in the Options window; text in settingsnames.rs
+#. Options → Connection (#2694): label before a number box: how many times a download that failed for a reason that may pass (the network, a busy server) starts again by itself; 0 = never
+	Retries when a download fails:	பதிவிறக்கம் தோல்வியடையும் போது மீண்டும் முயற்சிக்கும் எண்ணிக்கை:
+#. text in the download list (sizes, speeds, status)
+#. a download's status (#2694): it failed for a reason that may pass (the network, a busy server) and starts again by itself in {n} seconds; this is try {try} of the {of} set in Options → Connection
+#. {n} = a number (keep the braces as they are)
+	Retrying in {n} s ({try} of {of})	{n} வினாடிகளில் மீண்டும் முயற்சிக்கப்படுகிறது ({try}/{of})
+#. text in partpack.rs
+#. title of the folder picker of Import unfinished download
+	Save the unfinished download to	முடிக்கப்படாத பதிவிறக்கத்தைச் சேமிக்கும் இடம்
+#. text in partpack.rs
+#. Export unfinished download is done; {file} = the package's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"
+#. the trailing ... means it is still going on: keep it
+	Saved to {file}, with {so_far} downloaded. Import it on the other computer with Tasks → Import → Unfinished download...	{file} இல் சேமிக்கப்பட்டது; {so_far} பதிவிறக்கப்பட்டுள்ளது. மற்ற கணினியில் இதை இறக்குமதி செய்ய, பணிகள் → இறக்குமதி → முடிக்கப்படாத பதிவிறக்கம்...
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → Regional: every download speed shown (the list, the progress window, the tray) in Kbit/s, Mbit/s or Gbit/s instead of KB/sec and MB/sec; sizes and speed limits stay in bytes
+	Show download speeds in bits per second (Mbit/s)	பதிவிறக்க வேகத்தை வினாடிக்கு பிட்களில் காட்டு (Mbit/s)
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason none of the others
+	Something else	பிற காரணங்கள்
+#. checkbox in the Options window
+#. Options → Downloads → Edit...: progress and Download complete windows open one beside the other in the bottom corner of the screen, not over the main window
+	Stack download windows in a corner of the screen	திரையின் மூலையில் பதிவிறக்கச் சாளரங்களை அடுக்கி வைத்தல்
+#. text in statswin.rs
+#. the Statistics window's title (Downloads → Statistics...)
+	Statistics	புள்ளிவிவரங்கள்
+#. text in statswin.rs
+#. Statistics window, at the right of the period: the statistics record is turned off (Options → General → Keep download statistics), so downloads that end now aren't counted
+	Statistics are off: new downloads aren't counted.	புள்ளிவிவரங்கள் முடக்கப்பட்டுள்ளன: புதிய பதிவிறக்கங்கள் கணக்கிடப்படாது.
+#. text in the Download video window
+#. a choice in the Download video window, after the "Audio only" ones: only the subtitles chosen in the Subtitles list, saved as files (.srt), without the video
+	Subtitles only	துணை வசனங்கள் மட்டும்
+#. text in the Download video window
+#. why Part (and the chapters) are greyed in Download video: "Subtitles only" is chosen, which downloads no video
+	Subtitles only downloads no video	துணை வசனங்கள் மட்டும் வீடியோவைப் பதிவிறக்காது
+#. text in the Download video window
+#. why "Put them into the video" is greyed in Download video: "Subtitles only" is chosen, which saves them as files without the video
+	Subtitles only saves them as files, without the video	துணை வசனங்கள் மட்டும் வீடியோ இல்லாமல் கோப்புகளாகச் சேமிக்கும்
+#. text in statswin.rs
+#. Statistics window: the tab with the totals and the chart of data per day
+	Summary	சுருக்கம்
+#. message or event log entry in the main window
+#. error in the Refresh download address window when a video download gets a link that is neither its stream's new address nor its page
+	That link is not this video's stream or page.	அந்த இணைப்பு இந்த வீடியோவின் ஸ்ட்ரீம் அல்லது பக்கம் அல்ல.
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the connection failed (no network, a timeout, a refused connection)
+	The connection failed	இணைப்பு தோல்வியடைந்தது
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) failed, for the reason in brackets after it
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} failed	{host} உடனான இணைப்பு தோல்வியடைந்தது
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) broke while the file was arriving
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} was lost while receiving data	தரவைப் பெறும்போது {host} உடனான இணைப்பு துண்டிக்கப்பட்டது
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) was reset (cut by the server or something on the way) before the answer came
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} was reset	{host} உடனான இணைப்பு மீட்டமைக்கப்பட்டது
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the file on the server changed, or the server couldn't resume it
+	The file changed on the server	சேவையகத்தில் கோப்பு மாறியது
+#. text in partpack.rs
+#. Export or Import unfinished download couldn't read or write a file; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The file could not be read or written: {error}	கோப்பைப் படிக்க அல்லது எழுத முடியவில்லை: {error}
+#. text in partpack.rs
+#. Export unfinished download: what the file holds and how it is used on the other computer (Tasks → Import → Unfinished download...)
+	The file holds the data downloaded so far, its address, referrer and file name. On another computer, Tasks → Import → Unfinished download... goes on from where it stopped.	இதுவரை பதிவிறக்கப்பட்ட தரவு, அதன் முகவரி, பரிந்துரைத்த பக்கம் மற்றும் கோப்புப் பெயர் ஆகியவற்றை இந்தக் கோப்பு கொண்டுள்ளது. மற்றொரு கணினியில், பணிகள் → இறக்குமதி → முடிக்கப்படாத பதிவிறக்கம்... என்பதைத் தேர்ந்தெடுத்தால், நிறுத்தப்பட்ட இடத்திலிருந்து தொடரலாம்.
+#. text in partpack.rs
+#. Import unfinished download: another download of MDM is saving to the same place right now
+	The file is in use	கோப்பு பயன்பாட்டில் உள்ளது
+#. text in partpack.rs
+#. Import unfinished download refuses the file: the file name in it has a folder, .. or a device name in it
+	The file name in it isn't a plain file name (it has a folder or .. in it), so it isn't imported.	இதில் உள்ள கோப்புப் பெயர் எளிய கோப்புப் பெயர் அல்ல (இதில் கோப்புறை அல்லது .. உள்ளது), எனவே இறக்குமதி செய்யப்படவில்லை.
+#. text in partpack.rs
+#. Import unfinished download: the folder typed or picked isn't there
+	The folder isn't there.	கோப்புறை அங்கு இல்லை.
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin wouldn't take the file, so it stayed (Windows would have deleted it for good)
+	the Recycle Bin can't take it (it is turned off for that drive, or the file is too big for it)	Recycle Bin-க்கு இதை நகர்த்த முடியாது (அந்த இயக்ககத்திற்கு இது முடக்கப்பட்டுள்ளது அல்லது கோப்பு மிக பெரிதாக உள்ளது)
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin didn't take the file, which is still in its folder
+	the Recycle Bin didn't take it	Recycle Bin இதை ஏற்கவில்லை
+#. text in errors.rs
+#. a download failed: the secure (HTTPS) connection to its server ({host}) failed
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the secure connection to {host} failed	{host}-க்கான பாதுகாப்பான இணைப்பு தோல்வியடைந்தது
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the server answered with an error code; {code} is its number (404, 503)
+	The server refused (HTTP {code})	சேவையகம் மறுத்துவிட்டது (HTTP {code})
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the site sent a web page, a bot check or asked to wait
+	The site held it back	தளம் இதைத் தடுத்து நிறுத்தியது
+#. text in the Download video window
+#. the Download video window: the site asked for a sign-in; Options → Sites Logins → Cookies for video sites is From a file, and that file gave no working sign-in for the site
+	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.	தளம் நீங்கள் உள்நுழைய வேண்டும் என்று கேட்கிறது, ஆனால் உங்கள் குக்கீ கோப்பில் அதற்கான சரியான உள்நுழைவு இல்லை. உங்கள் உலாவியில் தளத்தில் உள்நுழைந்து, அதன் குக்கீகளை மீண்டும் அந்தக் கோப்பிற்கு ஏற்றுமதி செய்து, பின்னர் மீண்டும் முயற்சிக்கவும்.
+#. text in statswin.rs
+#. Statistics window: the record couldn't be read; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be read: {error}	புள்ளிவிவரங்களைப் படிக்க முடியவில்லை: {error}
+#. text in statswin.rs
+#. Statistics window: a note at its foot: Reset statistics... failed; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be reset: {error}	புள்ளிவிவரங்களை மீட்டமைக்க முடியவில்லை: {error}
+#. text in statswin.rs
+#. Statistics window: a note at its foot after Reset statistics...: the record was emptied
+	The statistics were reset.	புள்ளிவிவரங்கள் மீட்டமைக்கப்பட்டன.
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Trash (macOS, Linux) wouldn't take the file, so it stayed
+	the Trash can't take it	Trash-க்கு இதை நகர்த்த முடியாது
+#. text in listbackup.rs
+#. Import download list: the file picked is empty
+	There is nothing to import: the file is empty.	இறக்குமதி செய்ய எதுவும் இல்லை: கோப்பு காலியாக உள்ளது.
+#. text in partpack.rs
+#. Export unfinished download, under "Include request headers and cookies": why they are left out unless ticked
+	They hold private data: whoever has the file can use your sign-ins on that site.	அவற்றில் தனிப்பட்ட தரவு உள்ளது: கோப்பை வைத்திருக்கும் எவரும் அந்தத் தளத்தில் உங்கள் உள்நுழைவுகளைப் பயன்படுத்தலாம்.
+#. text in partpack.rs
+#. Export unfinished download: the download has nothing on the disk to go on from (its server can't resume, or its unfinished file was removed)
+	This download can't go on from where it stopped (its unfinished file isn't there), so there is nothing to export.	இந்தப் பதிவிறக்கத்தை நிறுத்தப்பட்ட இடத்திலிருந்து தொடர முடியாது (முடிக்கப்படாத கோப்பு இல்லை), எனவே ஏற்றுமதி செய்ய எதுவும் இல்லை.
+#. text in partpack.rs
+#. Export unfinished download, under "Include request headers and cookies" when the download has none
+	This download has no request headers or cookies of its own.	இந்தப் பதிவிறக்கத்திற்கெனக் கோரிக்கைத் தலைப்புகளோ குக்கீகளோ இல்லை.
+#. text in listbackup.rs
+#. Import download list: the file was saved by a newer version of MDM whose list this one can't read; {version} = that version, like 0.9.0
+#. {version} = a version number (keep the braces as they are)
+	This download list was saved by a newer Mister Download Manager ({version}), and this version can't read its downloads. Update MDM, then import it again.	இந்தப் பதிவிறக்கப் பட்டியல் புதிய Mister Download Manager ({version}) பதிப்பால் சேமிக்கப்பட்டது, மேலும் இந்தப் பதிப்பால் அதிலுள்ள பதிவிறக்கங்களைப் படிக்க முடியாது. MDM-ஐப் புதுப்பித்து, பின்னர் மீண்டும் இறக்குமதி செய்யவும்.
+#. text in listbackup.rs
+	This file is too large to be a download list.	இந்தக் கோப்பு பதிவிறக்கப் பட்டியலாக இருப்பதற்கு மிகவும் பெரியது.
+#. text in listbackup.rs
+#. Import download list: the file picked is something else than a download list saved with Tasks → Export → Download list backup...
+	This file isn't a Mister Download Manager download list. Save one with Tasks → Export → Download list backup... in the other MDM.	இந்தக் கோப்பு Mister Download Manager பதிவிறக்கப் பட்டியல் அல்ல. மற்ற MDM-இல் பணிகள் → ஏற்றுமதி → பதிவிறக்கப் பட்டியல் காப்புப் பிரதி... மூலம் ஒன்றைச் சேமிக்கவும்.
+#. text in partpack.rs
+#. Import unfinished download: the file picked isn't one (not made by Export unfinished download, or cut short while it was copied)
+	This file isn't an unfinished download exported by Mister Download Manager, or it is cut short.	இந்தக் கோப்பு Mister Download Manager மூலம் ஏற்றுமதி செய்யப்பட்ட முடிக்கப்படாத பதிவிறக்கம் அல்ல, அல்லது இது முழுமையடையாமல் துண்டிக்கப்பட்டுள்ளது.
+#. text in partpack.rs
+#. Import unfinished download: the file was made by a newer MDM; {version} is its version number (like 0.7.0)
+#. {version} = a version number (keep the braces as they are)
+	This file was exported by a newer Mister Download Manager ({version}): update this one to import it.	இந்தக் கோப்பு புதிய Mister Download Manager ({version}) பதிப்பால் ஏற்றுமதி செய்யப்பட்டது: இதை இறக்குமதி செய்ய இந்தப் பதிப்பைப் புதுப்பிக்கவும்.
+#. text in stats.rs
+#. Statistics window: period picker: since January 1
+	This year	இந்த ஆண்டு
+#. text in statswin.rs
+#. Statistics window, Summary: the time downloads were receiving data (paused, queued or waiting doesn't count)
+	Time spent downloading:	பதிவிறக்கத்திற்கு எடுத்துக்கொண்ட நேரம்:
+#. text in a download's Properties window
+#. Properties of a finished download, a line in the place of "Last try": how long it took (only the time it was receiving data: pauses, queues and waits to retry don't count). {duration} like "6 min 12 sec"
+	Time taken  {duration}	எடுத்துக்கொண்ட நேரம்  {duration}
+#. text in a dialog box
+#. Download complete, under the size: how long the download took (only the time it was receiving data), when no average speed can be given. {duration} like "6 min 12 sec"
+	Time taken: {duration}	எடுத்துக்கொண்ட நேரம்: {duration}
+#. text in a dialog box
+#. Download complete, under the size: how long the download took (only the time it was receiving data: pauses, queues and waits to retry don't count) and its average speed over that time. {duration} like "6 min 12 sec", {rate} like "11.300 MB/sec"
+#. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
+	Time taken: {duration}, average speed: {rate}	எடுத்துக்கொண்ட நேரம்: {duration}, சராசரி வேகம்: {rate}
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's title
+	Title	தலைப்பு
+#. text in stats.rs
+#. Statistics window: period picker: since midnight
+	Today	இன்று
+#. text in statswin.rs
+#. Statistics window, Where from: the sites MDM downloaded the most data from (host names only)
+	Top sites	முக்கிய தளங்கள்
+#. message or event log entry in the main window
+#. the file type of an unfinished download's package in the Save and Open dialogs
+	Unfinished download	முழுமையடையாத பதிவிறக்கம்
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the day the video was uploaded
+	Upload date	பதிவேற்றிய தேதி
+#. text in settingsnames.rs
+#. Import settings: the file type videos are saved in (Download video: MP4 or MKV)
+	Video file type	வீடியோ கோப்பு வகை
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's id on its site
+	Video id	வீடியோ ID
+#. text in statswin.rs
+#. Statistics window: the tab with data by category, by kind of download and by site
+	Where from	எங்கிருந்து
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the file was meant for the Recycle Bin, but Windows erased it instead (it can't be restored)
+	Windows deleted it for good instead of moving it to the Recycle Bin	மறுசுழற்சித் தொட்டிக்கு நகர்த்துவதற்குப் பதிலாக Windows அதை நிரந்தரமாக நீக்கிவிட்டது
+#. text in partpack.rs
+#. how much of an unfinished download is on the disk; {done} and {size} are sizes like 1.20 GB, {percent} like 60%
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	{done} of {size} ({percent})	{size}-இல் {done} ({percent})
+#. text in a dialog box
+#. Preview of a video whose pieces are of a kind no player opens before they are made into a file
+	{file} can't be played while it downloads: its pieces are of a kind players don't open before they are made into a file.	{file} பதிவிறக்கப்படும்போது அதை இயக்க முடியாது: இதன் துண்டுகள் ஒரு கோப்பாக மாற்றப்படும் வரை மீடியா பிளேயர்களால் திறக்க முடியாத வகையைச் சேர்ந்தவை.
+#. text in a dialog box
+#. Preview of a video that comes as one file rather than in pieces (HLS, DASH): only a stream in pieces is put together from its start as it downloads
+	{file} can't be played while it downloads: only a video that comes in pieces (HLS or DASH) is put together from its start as it comes.	{file} பதிவிறக்கப்படும்போது அதை இயக்க முடியாது: துண்டுகளாக வரும் வீடியோ மட்டுமே (HLS அல்லது DASH) பதிவிறக்கப்படும்போதே தொடக்கத்திலிருந்து இணைக்கப்படுகிறது.
+#. text in partpack.rs
+#. an imported unfinished download's file changed on the server since it was exported, so its data can't be used: MDM downloads it again from the start; {file} = its name
+	{file} changed on the server since it was exported, so the data brought with it can't be used: it is downloading again from the beginning.	{file} ஏற்றுமதி செய்யப்பட்ட பிறகு சேவையகத்தில் மாற்றப்பட்டுள்ளது, எனவே அதனுடன் கொண்டுவரப்பட்ட தரவைப் பயன்படுத்த முடியாது: இது மீண்டும் தொடக்கத்திலிருந்து பதிவிறக்கப்படுகிறது.
+#. text in a dialog box
+#. Preview of a live stream being recorded: the video tool records it, and its file can't be opened before the recording ends
+	{file} is a live stream being recorded: it can be played once the recording ends.	{file} என்பது பதிவுசெய்யப்படும் ஒரு நேரலை ஸ்ட்ரீம்: பதிவு முடிந்ததும் இதை இயக்கலாம்.
+#. text in a dialog box
+#. Preview of a video whose every byte is in, while its file is being made (joined, remade)
+	{file} is being finished: it can be played once it is done.	{file} முடிக்கப்படுகிறது: இது முடிந்ததும் இயக்கலாம்.
+#. text in a dialog box
+#. Preview of a video the video tool (yt-dlp) downloads by itself (a protected stream, another protocol): its file can't be opened before it ends
+	{file} is downloaded by the video tool itself: it can be played once it is done.	{file} வீடியோ கருவியாலேயே பதிவிறக்கப்படுகிறது: இது முடிந்ததும் இயக்கலாம்.
+#. text in partpack.rs
+#. Import unfinished download is done; {file} = the download's name; {percent} = how much of it was downloaded, like 78%
+	{file} is in the list, stopped at {percent}: Resume goes on from there.	{file} பட்டியலில் உள்ளது; {percent}-இல் நிறுத்தப்பட்டது: மீண்டும் தொடங்கினால் அங்கிருந்து தொடரும்.
+#. text in partpack.rs
+#. Import unfinished download: what the file holds; {file} = the download's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"; {site} = the site it comes from (like example.com); {version} = the MDM that exported it (like 0.6.0)
+#. {site} = a web site's name such as "example.com"; {version} = a version number (keep the braces as they are)
+	{file}: {so_far} downloaded from {site}, exported by Mister Download Manager {version}.	{file}: {site}-இலிருந்து {so_far} பதிவிறக்கப்பட்டது, Mister Download Manager {version} மூலம் ஏற்றுமதி செய்யப்பட்டது.
+#. text in partpack.rs
+#. Export unfinished download: the download and how much of it is on the disk; {file} = its name; {so_far} = like "1.20 GB of 2.00 GB (60%)"
+	{file}: {so_far} downloaded.	{file}: {so_far} பதிவிறக்கப்பட்டது.
+#. text in errors.rs
+#. a download failed: its server's name ({host}, such as cdn.example.com) has no address (not found by the DNS)
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} could not be found	{host}-ஐக் கண்டறிய முடியவில்லை
+#. text in errors.rs
+#. a download failed: there is no way to its server ({host}); the network may be down
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} could not be reached	{host}-ஐ அணுக முடியவில்லை
+#. text in errors.rs
+#. a download failed: its server ({host}) or something on the way refused the connection
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} refused the connection	{host} இணைப்பை நிராகரித்துவிட்டது
+#. text in statswin.rs
+#. Statistics window: lines of the record that couldn't be read (cut short, edited); {n} is how many
+#. {n} = a number (keep the braces as they are)
+	{n} lines of the record couldn't be read and are left out.	பதிவேட்டின் {n} வரிகளைப் படிக்க முடியவில்லை, எனவே அவை தவிர்க்கப்பட்டன.
+#. column title in the download list in the download list
+#. column title: the download's average speed over the time it was active (what came in, divided by its Download duration)
+column	Average speed	சராசரி வேகம்
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close	&மூடு
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): closes the small window of downloads (MDM keeps running)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close mini mode	மினி பயன்முறையை &மூடு
+#. menu command in the main window
+#. Tasks → Export submenu: save the whole download list (downloads, queues, categories, settings) to one file, to restore it here or on another computer
+#. Tasks → Import submenu: read a download list backup (saved with Tasks → Export → Download list backup...) and add its downloads to the list
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Download list backup...	&பதிவிறக்கப் பட்டியல் காப்புப் பிரதி...
+#. menu command in the main window
+#. the window menu (a right-click on the title bar): the window back to its size before it was maximized
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Restore	&மீட்டமை
+#. menu command in the main window
+#. Tasks → Export submenu: save the selected stopped download's data so far to one file, to go on with it on another computer
+#. Tasks → Import submenu: read an unfinished download exported on another computer (Export unfinished download...) and go on with it here
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Unfinished download...	&முடிக்கப்படாத பதிவிறக்கம்...
+#. menu command in the main window
+#. right-click menu: save this stopped download's data so far to one file, to go on with it on another computer (Tasks → Import → Unfinished download... there)
+#. the trailing ... means it opens a window: keep it
+menu	Export unfinished download...	முடிக்கப்படாத பதிவிறக்கத்தை ஏற்றுமதி செய்யவும்...
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Ma&ximize	&பெரிதாக்கு
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Mi&nimize	&சிறிதாக்கு
+#. menu command in the main window
+#. View → Draw with: a greyed note under Software; no software renderer could start on this computer, so the graphics card draws MDM's windows (the log says why)
+menu	No software renderer started here: the graphics card draws	இங்கு மென்பொருள் ரெண்டரர் எதுவும் தொடங்கப்படவில்லை: கிராபிக்ஸ் அட்டை வரைகிறது
+#. menu command in the main window
+#. View → Draw with: a choice; the processor draws MDM's windows (a software renderer) instead of the graphics card, for a graphics driver that draws them wrongly
+menu	Software	மென்பொருள்
+#. menu command in the main window
+#. View → Draw with: a greyed note under Software; Mesa's software renderer, llvmpipe (keep the name), draws MDM's windows now
+menu	Software (llvmpipe) draws	மென்பொருள் (llvmpipe) வரைகிறது
+#. menu command in the main window
+#. menu item: opens the Statistics window (how much, how fast and from where MDM downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	Stat&istics...	&புள்ளிவிவரங்கள்...
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): a check item; its window stays over other windows
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Stay on &top	&மேலேயே வைத்திரு
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Gbit/s	{n} ஜிபிட்/வி
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Kbit/s	{n} கேபிட்/வி
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Mbit/s	{n} எம்பிட்/வி
+#. message or event log entry in the main window
+#. title of the notice at the start when the download list was damaged
+#, machine
+	Download list	பதிவிறக்கப் பட்டியல்
+#. text in store.rs
+#, machine
+	The download list can't be read. An earlier copy is open; changes aren't saved until it can be.	பதிவிறக்கப் பட்டியலைப் படிக்க முடியவில்லை. முந்தைய நகல் திறக்கப்பட்டுள்ளது; படிக்க முடிந்த பின்னரே மாற்றங்கள் சேமிக்கப்படும்.
+#. text in store.rs
+#, machine
+	The download list can't be read. MDM starts with an empty list and doesn't save over the real one.	பதிவிறக்கப் பட்டியலைப் படிக்க முடியவில்லை. MDM வெற்றுப் பட்டியலுடன் தொடங்குகிறது; உண்மையான பட்டியலை மேலெழுதாது.
+#. text in store.rs
+#, machine
+	The download list was damaged and no earlier copy could be read. MDM starts with an empty list; the damaged one is kept as {file}.	பதிவிறக்கப் பட்டியல் சேதமடைந்துள்ளது; முந்தைய நகலைப் படிக்க முடியவில்லை. MDM வெற்றுப் பட்டியலுடன் தொடங்குகிறது; சேதமடைந்த பட்டியல் {file} என்ற பெயரில் வைக்கப்பட்டுள்ளது.
+#. text in store.rs
+#, machine
+	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	பதிவிறக்கப் பட்டியல் சேதமடைந்துள்ளது. முந்தைய நகல் திறக்கப்பட்டுள்ளது; சேதமடைந்த பட்டியல் {file} என்ற பெயரில் வைக்கப்பட்டுள்ளது.
+#. text in the Download video window
+#. in Download video and the browser's video menu: the look-up failed with an error typical of an outdated yt-dlp, and MDM ran the computer's own copy (not MDM's auto-updated copy); yt-dlp is a program name
+#, machine
+	Your system's yt-dlp may be out of date; MDM updates its own copy.	உங்கள் கணினியின் yt-dlp காலாவதியாகியிருக்கலாம்; MDM தனது சொந்த நகலைப் புதுப்பித்துக்கொள்கிறது.
+#. text in a download's progress window
+#. progress window, a video's line: the video site's bot check refused MDM's own downloader (and its browser-like connection), so the helper program yt-dlp downloads the video itself
+#, machine
+	yt-dlp downloads it itself: the site refused MDM's connection	yt-dlp இதைத் தானே பதிவிறக்குகிறது: தளம் MDM-இன் இணைப்பை நிராகரித்தது
