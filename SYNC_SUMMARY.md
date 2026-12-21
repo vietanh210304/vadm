@@ -120,3 +120,21 @@ Sync marker: `a353dd3f` -> `8583b667` (every commit in range accounted for below
 
 ### Pending manual review (0)
 - None
+
+## Third range: `8583b667` to `214b1356` (9 commits)
+
+### Adapted (2)
+- `30f68fcd` Videos: a pasted link to a video in a playlist asks, this video or the whole playlist (#2737) (#3545) (desktop dialog kept; phone sheet, docs/website and the unused Choice dialog dropped; winui FitRow/button_shown helpers ported; i18n rows filtered to VADM catalog)
+- `9ef77b26` Download video: say "Starting the video's download…" until the first byte (#2731) (#3550) (desktop list/progress kept; phone/phonekit/torrentdlg dropped, spinner via winui; i18n rows filtered to VADM catalog)
+
+### Skipped by scope (7)
+- `da4bf385` Website: Guides in the menu, 0.6.1 wording, and the newer features findable (#3544) (docs/website/help only)
+- `8798d892` Help: let the browser extension work on every site and in private windows (#3547) (docs/website/help only)
+- `b1f0c678` Help: install pages per Linux distribution, and which video sites work (#3549) (docs/website/help only)
+- `b6f49392` Android: one universal APK for the full edition, and the website rebuilt whenever it is attached (#3543) (Android/phone only)
+- `808e2210` Torrent settings: tabs as in Options instead of one long page (#3546) (pure torrent)
+- `d573c2de` Website: one Is it safe? page, installing on a Mac, three comparisons (#3551) (docs/website/help only)
+- `214b1356` Website: today's English in the 21 other languages, and three ROADMAP statuses (#3553) (docs/website/help only)
+
+### Pending manual review (0)
+- None

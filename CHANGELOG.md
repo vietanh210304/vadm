@@ -524,10 +524,12 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - `98875f4b` Videos: Subtitles only in one click, from the window and the browser's video button (#2731) (#3502)
 - `8548a5bf` Browser add-on: the video menu shows the video's subtitles again (#3507)
 - `e103fb28` Browser add-on: the copy from Microsoft Edge Add-ons reaches MDM (#3517)
+- `30f68fcd` Videos: a pasted link to a video in a playlist asks, this video or the whole playlist (#2737) (#3545)
+- `9ef77b26` Download video: say "Starting the video's download…" until the first byte (#2731) (#3550)
 
 ### Fixed
 
-- Upstream sync marker advanced to `8583b667`: all 97 commits since `a353dd3f` accounted for in SYNC_SUMMARY.md (19 applied, 18 adapted, 3 already present, 57 skipped by scope, none pending), so the sync bot no longer reopens the same pending list.
+- Upstream sync marker advanced to `214b1356`: all 106 commits since `a353dd3f` accounted for in SYNC_SUMMARY.md (19 applied, 20 adapted, 3 already present, 64 skipped by scope, none pending), so the sync bot no longer reopens the same pending list.
 
 ## [0.6.16] - 2026-12-14
 

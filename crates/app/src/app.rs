@@ -1878,6 +1878,9 @@ pub struct App {
     checksums: Vec<crate::checksum::ChecksumDialog>,
     batch: Option<crate::batch::Batch>,
     video_dlg: Option<crate::videodlg::VideoDialog>,
+    /// A YouTube link naming a video and its playlist, asked about before Download video opens
+    /// for it (#2737, [`App::open_video_page`]).
+    video_or_playlist: Option<dialogs::VideoOrPlaylist>,
     /// The browser's quality menu's look-ups (videolookup.rs), shared with the command channel,
     /// which answers the look-ups and the questions about them itself ([`App::share_lookups`]).
     lookups: crate::videolookup::Menu,
@@ -2980,6 +2983,7 @@ impl App {
             checksums: Vec::new(),
             batch: None,
             video_dlg: None,
+            video_or_playlist: None,
             lookups: Default::default(),
             gallery_dlg: None,
             global_cap: None,
@@ -3374,6 +3378,8 @@ impl App {
             },
             // Its server's checksum didn't match the file kept (#2064).
             warned: !extracting && it.checksum_warning_text(true).is_some(),
+            // A video before its first byte ("Starting..."): a turning ring, not a still icon.
+            busy: !extracting && it.video_start().is_some() && it.list_downloaded() == 0,
             icon: file_icon(&it.file_name),
             queued: queued.contains(&it.id),
             // A progress bar only while the download is in flight: a finished file is whole, and
@@ -3387,6 +3393,11 @@ impl App {
                     it.finishing(false)
                         .or_else(|| it.damaged_text(false))
                         .or_else(|| it.checksum_warning_text(false))
+                        .or_else(|| {
+                            it.video_start()
+                                .filter(|_| it.list_downloaded() == 0)
+                                .map(str::to_owned)
+                        })
                 })
                 .flatten(),
             // The limit holding it back (#1191), in the Transfer rate cell's tip.
@@ -3419,6 +3430,8 @@ impl App {
                 }
             }
             4 => it.time_left(),
+            // A video before its first byte ("Starting..."): nothing to measure, no 0 for it.
+            list::RATE if it.video_start().is_some() && it.list_downloaded() == 0 => String::new(),
             // Every byte in (#736): no rate, as once it is complete.
             list::RATE if it.live.is_some() && !it.past_last_byte() => model::rate(it.rate()),
             list::RATE => String::new(),
@@ -4422,6 +4435,9 @@ impl App {
                 self.video_dlg = Some(self.video_dialog(Some((tab, cmd))));
             }
             "video-page" => self.run(Cmd::VideoPage, None, ctx),
+            // `video-link:<address>`: an address as Add URL takes a video's page, asking first
+            // when it names a video and its playlist (#2737; the question's screenshots).
+            "video-link" if !tab.is_empty() => self.open_video_page(tab, Default::default()),
             // Download video from a page → Helpers... (#51).
             "video-helpers" => {
                 self.run(Cmd::VideoPage, None, ctx);
@@ -8271,6 +8287,38 @@ impl App {
                 ))
             }
         }
+    }
+
+    /// Download video for a video's page given by Add URL or a phone's Share (`context`),
+    /// looked up at once. A YouTube link that names a video and the playlist it was opened from
+    /// (`pages::video_in_playlist`) asks first, before anything is looked up, which one is
+    /// wanted (#2737); a playlist's own link is the playlist and asks nothing.
+    fn open_video_page(&mut self, page: &str, context: mdm_ipc::Command) {
+        let found = url::Url::parse(page)
+            .ok()
+            .and_then(|u| mdm_tools::pages::video_in_playlist(&u));
+        if let Some(found) = found {
+            tracing::info!("video or playlist: the link names a video and a playlist, asked which");
+            self.video_or_playlist = Some(dialogs::VideoOrPlaylist::new(page, found, context));
+            return;
+        }
+        self.video_dlg = Some(self.video_dialog(Some((page, context))));
+    }
+
+    /// [`App::open_video_page`]'s question answered: the video's link as it was given (looked
+    /// up as one video, as before the question), or the playlist's own page, which goes as a
+    /// link to the playlist alone does (its look-up finds a list, and Download video lists it).
+    fn video_or_playlist_answered(&mut self, d: dialogs::VideoOrPlaylist, whole: bool) {
+        tracing::info!(
+            "video or playlist: {}",
+            if whole {
+                "the whole playlist"
+            } else {
+                "this video"
+            }
+        );
+        let page = if whole { d.playlist } else { d.page };
+        self.video_dlg = Some(self.video_dialog(Some((&page, d.context))));
     }
 
     /// Download video from a page, opened for a page (looked up at once) or from the menu: Save
@@ -16868,8 +16916,7 @@ impl App {
                 // A video's page, not a file (YouTube, Vimeo…): the video window looks it up.
                 Outcome::Done(new) if mdm_tools::pages::is_video_page(&new.url) => {
                     self.add_url = None;
-                    self.video_dlg =
-                        Some(self.video_dialog(Some((new.url.as_str(), Default::default()))));
+                    self.open_video_page(new.url.as_str(), Default::default());
                 }
                 // An image gallery's page (Wikimedia Commons, Flickr…): gallery-dl (#58).
                 Outcome::Done(new) if mdm_tools::pages::is_gallery_page(&new.url) => {
@@ -16889,6 +16936,22 @@ impl App {
                 Outcome::Done(new) => {
                     self.add_url = None;
                     self.open_added_url(new, ctx);
+                }
+            }
+        }
+        // A YouTube link naming a video and its playlist (#2737): the one asked for opens in
+        // Download video, looked up there as any video's or playlist's page is.
+        if let Some(d) = &mut self.video_or_playlist {
+            match d.show(ctx) {
+                Outcome::Open => {}
+                Outcome::Closed => {
+                    tracing::info!("video or playlist: closed unanswered, nothing added");
+                    self.video_or_playlist = None;
+                }
+                Outcome::Done(whole) => {
+                    if let Some(d) = self.video_or_playlist.take() {
+                        self.video_or_playlist_answered(d, whole);
+                    }
                 }
             }
         }
