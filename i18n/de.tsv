@@ -6708,6 +6708,9 @@
 #. the first start's video helpers: a helper's download has started, its size not known yet
 #. the trailing ... means it is still going on: keep it
 #, machine
+#. text in the download list (sizes, speeds, status)
+#. a video download's status once its page is read, while the video tool chooses its streams and the first connection is made, before any byte comes
+	Starting the video's download…	Video-Download wird gestartet…
 	Starting...	Starte...
 #. text in the Download video window
 #. tooltip of "Exact cut, encoded again" in Download video: what it does
@@ -7558,6 +7561,9 @@
 #. text in errors.rs
 #. why a file can't be taken out of a ZIP on its server (#1775): the ZIP was replaced on the server after its files were listed; Zip preview is the window that lists them
 #, machine
+#. text in a dialog box
+#. button: download every video of the playlist the pasted link names
+	The whole playlist	Die ganze Wiedergabeliste
 	the ZIP changed on the server since its files were listed: open its Zip preview again	Das ZIP-Archiv wurde auf dem Server geändert, seit seine Dateien aufgelistet wurden: Öffnen Sie die ZIP-Vorschau erneut
 #. text in settingsnames.rs
 #, machine
@@ -7778,6 +7784,9 @@
 #. text in playlistdlg.rs
 #. in Download video, a playlist or channel that lists no video
 #, machine
+#. text in a dialog box
+#. asked when a pasted YouTube link names a video and the playlist it was opened from: download the one video or every video of the playlist
+	This link opens a video in a playlist. Download only this video, or every video of the playlist?	Dieser Link öffnet ein Video in einer Wiedergabeliste. Nur dieses Video herunterladen oder jedes Video der Wiedergabeliste?
 	This list has no videos	Diese Liste enthält keine Videos
 #. text in the Add torrent window
 #. a magnet link's lookup, after 30 seconds: it can't find any peer at all
@@ -7863,6 +7872,9 @@
 #. text in the Download video window
 #. the Download video window: the page's video is copy-protected
 #, machine
+#. text in a dialog box
+#. button: download only the video the pasted link opens, not its playlist
+	This video	Dieses Video
 	This video is protected (DRM): no tool can save it.	Dieses Video ist geschützt (DRM): Kein Tool kann es speichern.
 #. text in the Download video window
 #. the Download video window: the video needs the user to be signed in
@@ -8486,6 +8498,9 @@
 	Video helpers	Video-Helfer
 #. text in the Download video window
 #, machine
+#. text in a dialog box
+#. title of the question asked when a pasted YouTube link names a video and its playlist
+	Video in a playlist	Video in einer Wiedergabeliste
 	Video lookups use yt-dlp (about 23 MB, checked against its signature).	Videosuchen verwenden yt-dlp (ca. 23 MB, anhand der Signatur überprüft).
 #. text in playlistdlg.rs
 #. what a screen reader calls the list of a playlist's videos
