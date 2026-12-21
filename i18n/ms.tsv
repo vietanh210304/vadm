@@ -9457,6 +9457,10 @@ extension	Starting...	Memulakan...
 #, machine
 extension	Subtitles	Sari kata
 #. text in the browser extension
+#. command in the menu of the download button over a video, shown when the video has subtitles: downloads only the video's subtitles (as .srt files), no video and no sound, without opening the app's window; also the short name of that download shown on the button afterwards
+#, machine
+extension	Subtitles only	Sari kata sahaja
+#. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
 extension	Support VADM	Sokong VADM
@@ -10973,3 +10977,681 @@ extension	Allow on all sites	Benarkan di semua tapak
 #. text in the browser extension
 #. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
 extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	Pelayar ini belum membenarkan VADM membaca tapak web, jadi muat turunnya kekal dalam pelayar.
+#. count in a download's progress window
+#. a connection closed because the user lowered the download's number of connections while it ran (what it received is kept)
+#. {n} = a number (keep the braces as they are)
+@plural	Closed: {n} connection wanted|Closed: {n} connections wanted	Ditutup: {n} sambungan dikehendaki
+#. count in listbackup.rs
+#. Import download list: how many downloads Import adds to the list
+#. {n} = a number (keep the braces as they are)
+@plural	Import adds {n} download to the list.|Import adds {n} downloads to the list.	Import menambah {n} muat turun pada senarai.
+#. count in the main window
+#. tip beside the pointer while downloads are dragged onto a queue in the Categories pane: what letting go does; {queue} is the queue's name
+#. {n} = a number; {queue} = a queue name such as "Main queue" (keep the braces as they are)
+@plural	Move {n} download to {queue}|Move {n} downloads to {queue}	Alihkan {n} muat turun ke {queue}
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked: how many finished files are deleted for good, with no way to restore them (Options → General → "Delete files for good" is ticked)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good.|This also deletes {n} finished files for good.	Tindakan ini juga memadam {n} fail yang selesai secara kekal.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files are deleted for good, with no way to restore them, because the Recycle Bin can't take them (their drive has none, such as a network share or a USB stick, or the bin is turned off or too small for them)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good: the Recycle Bin can't take it.|This also deletes {n} finished files for good: the Recycle Bin can't take them.	Tindakan ini juga memadam {n} fail yang selesai secara kekal: Tong Kitar Semula tidak dapat menampungnya.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files are deleted for good, with no way to restore them, because the Trash can't take them (their drive has none, such as a network drive or one other than the home folder's)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good: the Trash can't take it.|This also deletes {n} finished files for good: the Trash can't take them.	Tindakan ini juga memadam {n} fail yang selesai secara kekal: Tong Sampah tidak dapat menampungnya.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files go to the Recycle Bin, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Recycle Bin.|This also moves {n} finished files to the Recycle Bin.	Tindakan ini juga mengalihkan {n} fail yang selesai ke Tong Kitar Semula.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files go to the Trash, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Trash.|This also moves {n} finished files to the Trash.	Tindakan ini juga mengalihkan {n} fail yang selesai ke Tong Sampah.
+#. count in listbackup.rs
+#. Import download list: what the file holds; {file} = its name; {version} = the MDM that saved it (like 0.6.0); {n} = how many downloads
+#. {version} = a version number; {n} = a number (keep the braces as they are)
+@plural	{file} was saved by Mister Download Manager {version} and holds {n} download.|{file} was saved by Mister Download Manager {version} and holds {n} downloads.	{file} telah disimpan oleh Mister Download Manager {version} dan mengandungi {n} muat turun.
+#. count in listbackup.rs
+#. Import download list is done: how many downloads were added to the list
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download added to the list.|{n} downloads added to the list.	{n} muat turun ditambah pada senarai.
+#. count in listbackup.rs
+#. Import download list: downloads of the file that are already in the list (same address, same file): not added again
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download is in the list already and stays as it is.|{n} downloads are in the list already and stay as they are.	{n} muat turun sudah ada dalam senarai dan kekal seperti sedia ada.
+#. count in listbackup.rs
+#. Export download list saved the file; {n} = how many downloads; {file} = the file's name
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download saved to {file}, with the queues, categories and settings (no passwords or sign-ins).|{n} downloads saved to {file}, with the queues, categories and settings (no passwords or sign-ins).	{n} muat turun disimpan ke {file}, bersama baris gilir, kategori dan tetapan (tanpa kata laluan atau log masuk).
+#. count in listbackup.rs
+#. Import download list: rows of a newer MDM's list this version can't read: left out
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download was saved by a newer MDM in a way this version can't read: it is left out.|{n} downloads were saved by a newer MDM in a way this version can't read: they are left out.	{n} muat turun telah disimpan oleh MDM yang lebih baharu dalam format yang tidak dapat dibaca oleh versi ini: muat turun ini ditinggalkan.
+#. count in listbackup.rs
+#. Import download list: downloads whose folder in the file isn't on this computer or is a system folder or a startup folder: they save to their category's folder on this computer instead
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download will save to its category's folder on this computer instead: its folder in the file isn't here or isn't one downloads may go to.|{n} downloads will save to their category's folder on this computer instead: their folders in the file aren't here or aren't ones downloads may go to.	{n} muat turun akan disimpan ke folder kategorinya pada komputer ini: foldernya dalam fail tiada di sini atau bukan folder yang dibenarkan untuk muat turun.
+#. count in listbackup.rs
+#. Import download list is done: how many of the file's downloads were in the list already (not added twice)
+#. {n} = a number (keep the braces as they are)
+@plural	{n} was in the list already.|{n} were in the list already.	{n} sudah ada dalam senarai.
+#. message or event log entry in the main window
+#. View menu: a check item; mini mode, a small window of the running downloads that can stay while the main window is hidden
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+	&Mini mode	Mod &mini
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the tooltip of the choice and of its box
+	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.	Fail kuki yang anda eksport daripada pelayar anda (cookies.txt, atau eksport JSON). MDM hanya membacanya semula setiap kali dan memberikan setiap tapak video kuki untuk tapak tersebut sahaja. Digunakan apabila sambungan pelayar tidak menghantar kuki halaman itu sendiri.
+#. text in the Options window
+#. tooltip of Options → Connection's "Retries when a download fails:" (#2694)
+	A download that fails because of the network, a busy or unreachable server or a timeout starts again by itself this many times, a short wait apart, and goes on from where it stopped. It keeps its place in its queue meanwhile. Never for a missing file, a refused password or a full disk. 0: off	Muat turun yang gagal disebabkan rangkaian, pelayan sibuk atau tidak dapat dihubungi, atau tamat masa akan dimulakan semula secara automatik sebanyak bilangan kali yang ditetapkan, dengan sela masa menunggu yang singkat, dan bersambung dari tempat ia berhenti. Muat turun mengekalkan kedudukannya dalam baris gilir sementara itu. Tidak terpakai untuk fail yang tiada, kata laluan yang ditolak atau cakera penuh. 0: dimatikan
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the disk (full, gone, a path too long, the file in use)
+	A problem with the disk	Masalah pada cakera
+#. text in playlistdlg.rs
+#. a menu button beside the file name template of a playlist's videos: it adds a field (the number, the title...) to the template
+	Add a field	Tambah medan
+#. text in pagefiles.rs
+#. Add URL window: the check box under the address; when ticked, OK reads the web page at the address and lists the files linked from it to pick from, instead of downloading the page itself
+	Add the page's files instead of the page	Tambah fail yang dipautkan pada halaman dan bukannya halaman itu sendiri
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+	Add to list	Tambah pada senarai
+#. text in stats.rs
+#. Statistics window: period picker: everything recorded
+	All time	Sepanjang masa
+#. text in listbackup.rs
+#. Import download list: tick to bring the file's settings too; Options' import review then shows each change before it is made
+	Also import the settings (you see each change before it is made)	Import juga tetapan (anda melihat setiap perubahan sebelum ia dibuat)
+#. text in statswin.rs
+#. Statistics window, Where from: the column of a site's average speed
+	Average speed	Kelajuan purata
+#. text in a download's Properties window
+#. Properties of a finished download, under "Time taken": its average speed over the time it took. {rate} like "11.300 MB/sec"
+#. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
+	Average speed  {rate}	Kelajuan purata  {rate}
+#. text in statswin.rs
+#. Statistics window, Summary: the data over the time spent downloading
+	Average speed:	Kelajuan purata:
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the day with the most data finished
+	Busiest day:	Hari paling sibuk:
+#. text in statswin.rs
+#. Statistics window, Where from: the list of categories (Video, Music...) with their data and files
+	By category	Mengikut kategori
+#. text in statswin.rs
+#. Statistics window, Where from: the list of kinds of download (files, videos, galleries...) with their data and files
+	By kind	Mengikut jenis
+#. text in partpack.rs
+#. Export or Import unfinished download was stopped with Cancel while it copied
+	Cancelled	Dibatalkan
+#. text in errors.rs
+#. a download failed: MDM couldn't open a connection to its server ({host})
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	cannot connect to {host}	tidak dapat menyambung ke {host}
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's channel or uploader
+	Channel	Saluran
+#. text in the Options window
+#. tooltip of "Delete files for good, without the Recycle Bin" (Windows)
+	Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Recycle Bin where its drive has one. The question before deleting says which	Jika ditandakan, fail selesai yang dipadamkan bersama muat turunnya akan dipadamkan secara kekal dan tidak dapat dipulihkan; jika tidak ditandakan, ia dialihkan ke Tong Kitar Semula jika pemacunya memilikinya. Soalan sebelum pemadaman menyatakan tindakan yang akan berlaku
+#. text in the Options window
+#. tooltip of "Delete files for good, without the Trash" (macOS, Linux)
+	Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Trash where its drive has one. The question before deleting says which	Jika ditandakan, fail selesai yang dipadamkan bersama muat turunnya akan dipadamkan secara kekal dan tidak dapat dipulihkan; jika tidak ditandakan, ia dialihkan ke Tong Sampah jika pemacunya memilikinya. Soalan sebelum pemadaman menyatakan tindakan yang akan berlaku
+#. text in the Options window
+#. tooltip of "Keep download statistics": what the statistics record keeps and what happens when it is unticked
+	Checked, each download that finishes, fails or is removed before finishing is counted in Downloads → Statistics: its size, time, site name and outcome, kept on this computer only. Unchecked, nothing is counted	Jika ditandakan, setiap muat turun yang selesai, gagal atau dialih keluar sebelum selesai akan dikira dalam Muat Turun → Statistik: saiz, masa, nama tapak dan hasilnya, disimpan pada komputer ini sahaja. Jika tidak ditandakan, tiada apa-apa yang dikira
+#. text in gallerydlg.rs; text in the Download video window
+#. Download video: MDM is still looking for its helper programs (yt-dlp, ffmpeg) on this computer; shown for a moment where a missing helper would be offered
+#. the trailing ... means it is still going on: keep it
+	Checking helpers...	Sedang menyemak pembantu...
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the title of the window, and the tooltip of the button, that pick the cookie file
+	Choose the cookie file	Pilih fail kuki
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites: From a file chosen, no file named yet
+	Choose the cookie file: until then, no cookies are used.	Pilih fail kuki: sebelum itu, tiada kuki digunakan.
+#. text in the Download video window
+#. why Download Now is greyed in Download video: "Subtitles only" is chosen, and no subtitles are chosen in the Subtitles list
+	Choose the subtitles to save	Pilih sari kata untuk disimpan
+#. text in settingsnames.rs
+#. Import settings: Options → Sites Logins → Cookies for video sites: the cookie file chosen
+	Cookie file for video sites	Fail kuki untuk tapak video
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the file type in its window
+	Cookie files	Fail kuki
+#. text in the Refresh download address window
+#. in the Refresh download address window, when MDM couldn't read the video's page to look for its new address; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+	Could not read its page: {error}	Tidak dapat membaca halamannya: {error}
+#. text in statswin.rs
+#. Statistics window, Summary: the data in the downloads finished in the period
+	Data downloaded:	Data dimuat turun:
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each day
+	Data per day	Data setiap hari
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each month
+	Data per month	Data setiap bulan
+#. text in statswin.rs
+#. Statistics → Reset statistics...: the question before the statistics record is deleted
+	Delete every download counted in the statistics, for all periods? This can't be undone. The downloads in the list and their files stay as they are.	Adakah anda mahu memadam setiap muat turun yang dikira dalam statistik untuk semua tempoh? Tindakan ini tidak boleh dibuat asal. Muat turun dalam senarai dan failnya akan kekal seperti sedia ada.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General (Windows): a finished file deleted with its download is deleted for good, not moved to the Recycle Bin (unticked: it goes to the Recycle Bin where its drive has one)
+	Delete files for good, without the Recycle Bin	Padam fail secara kekal, tanpa Tong Kitar Semula
+#. text in the Options window
+#. checkbox, Options → General (macOS, Linux): a finished file deleted with its download is deleted for good, not moved to the Trash (unticked: it goes to the Trash where its drive has one)
+	Delete files for good, without the Trash	Padam fail secara kekal, tanpa Tong Sampah
+#. text in settingsnames.rs
+#. Import settings: a download's progress window opens with its details (connections, segments) shown, as Show details / Hide details last left it
+	Download progress: show details	Kemajuan muat turun: tunjukkan butiran
+#. text in settingsnames.rs
+#. Import settings: download windows (progress, Download complete) open stacked in a corner of the screen
+	Download progress: stack in a corner	Kemajuan muat turun: susun bertindih di penjuru
+#. text in the Options window
+#. the title of the question that comes when "Keep download statistics" is unticked in Options → General
+	Download statistics	Statistik muat turun
+#. text in listbackup.rs
+#. Import download list: every download of the file is in the list already (same address, same file), so there is nothing to add
+	Every download in this file is in your list already.	Setiap muat turun dalam fail ini sudah berada dalam senarai anda.
+#. text in a dialog box
+#. button, the Exit when done window's countdown (#2487): MDM exits at once
+	Exit now	Keluar sekarang
+#. message or event log entry in the main window
+#. title of the Save dialog of Tasks → Export → Download list backup...
+	Export download list	Eksport senarai muat turun
+#. message or event log entry in the main window; text in partpack.rs
+#. title of the Save dialog of Export unfinished download
+#. title of the window that exports a stopped download (its data so far) to one file, to go on with it on another computer
+	Export unfinished download	Eksport muat turun yang belum selesai
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the highest average speed of one download
+	Fastest download:	Muat turun terpantas:
+#. text in playlistdlg.rs
+#. hover text over the file name template of a playlist's videos; keep the fields in braces as they are
+	Fields: {number} {title} {channel} {date} {id}, with any text between them	Medan: {number} {title} {channel} {date} {id}, dengan sebarang teks di antaranya
+#. text in the Download video window
+#. label in Download video before the template a playlist's files are named with ({number} - {title}...)
+	File names	Nama fail
+#. text in the Download video window
+#. the name screen readers give the drop-down after File name in Download video: the file type the video is saved in (MP4 or MKV)
+	File type	Jenis fail
+#. text in statswin.rs
+#. Statistics window, Summary: how many downloads finished in the period
+	Files finished:	Fail yang selesai:
+#. text in playlistdlg.rs
+#. under a playlist's file name template: the name the first video will be saved under; {name} is a file name
+#. {name} = a file name (keep the braces as they are)
+	First file: {name}	Fail pertama: {name}
+#. text in settingsnames.rs
+#. Import settings: Cookies for video sites: the cookies come from a file the person chose
+	From a file	Daripada fail
+#. option (radio button) in the Options window
+#. Options → Sites Logins → Cookies for video sites: read the cookies of the file named in the box after it
+	From a file:	Daripada fail:
+#. text in stats.rs
+#. Statistics window: a kind of download: from an FTP server
+	FTP	FTP
+#. text in stats.rs
+#. Statistics window: a kind of download: image galleries (gallery-dl)
+	Galleries	Galeri
+#. message or event log entry in the main window; text in listbackup.rs
+#. title of the window that shows what a download list file holds before it is imported
+	Import download list	Import senarai muat turun
+#. message or event log entry in the main window; text in partpack.rs
+#. title of the window that imports an unfinished download exported on another computer, to go on with it here
+	Import unfinished download	Import muat turun yang belum selesai
+#. text in partpack.rs
+#. Export unfinished download: tick to put the download's request headers and cookies in the file too
+	Include request headers and cookies	Sertakan pengepala permintaan dan kuki
+#. text in partpack.rs
+#. Import unfinished download: what happens after Import
+	It comes into the list stopped: Resume goes on from where it stopped. If the file changed on the server since, it starts again from the beginning.	Ia dimasukkan ke dalam senarai dalam keadaan dihentikan: Sambung semula meneruskan dari tempat ia berhenti. Jika fail telah berubah pada pelayan sejak itu, ia bermula semula dari awal.
+#. text in partpack.rs
+#. Import unfinished download: the file carries request headers or cookies (sign-ins) from the computer it was exported on
+	It holds request headers or cookies (private data, sign-ins) from the computer it was exported on: they are used for this download only.	Ia mengandungi pengepala permintaan atau kuki (data peribadi, log masuk) daripada komputer tempat ia dieksport: ia digunakan untuk muat turun ini sahaja.
+#. text in partpack.rs
+#. Import unfinished download refuses the file: its address isn't http, https or ftp (a file: or javascript: address, for example)
+	Its address isn't a web or FTP address (http, https, ftp), so it isn't imported.	Alamatnya bukan alamat web atau FTP (http, https, ftp), jadi ia tidak diimport.
+#. text in partpack.rs
+#. Import unfinished download: the file's data didn't read back as it was written (damaged on the drive or cut short); nothing of it was kept
+	Its data is damaged (it doesn't read back as it was written), so it isn't imported.	Datanya rosak (ia tidak dapat dibaca kembali seperti yang ditulis), jadi ia tidak diimport.
+#. text in the Refresh download address window
+#. in the Refresh download address window, after MDM looked on the video's page for its new address by itself and found none
+	Its page has no new link for it. Open the page and pick it again, or copy the new link.	Halaman ini tidak mempunyai pautan baharu untuk video tersebut. Buka halaman dan pilih video itu semula, atau salin pautan baharu.
+#. text in partpack.rs
+#. Import unfinished download refuses the file: the parts it lists don't match its data (outside the file, overlapping, or more or less data than they say)
+	Its sizes don't add up (the parts it lists don't match the data in it), so it isn't imported.	Saiznya tidak sepadan (bahagian yang disenaraikan tidak sepadan dengan data di dalamnya), jadi ia tidak diimport.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: VADM keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+	Keep download statistics	Simpan statistik muat turun
+#. text in statswin.rs
+#. Statistics window: a note at its foot: the statistics are kept and shown on this computer only
+	Kept on this computer only.	Disimpan pada komputer ini sahaja.
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the largest file finished
+	Largest file:	Fail terbesar:
+#. text in stats.rs
+#. Statistics window: period picker: today and the 29 days before
+	Last 30 days	30 hari terakhir
+#. text in stats.rs
+#. Statistics window: period picker: today and the 6 days before
+	Last 7 days	7 hari terakhir
+#. text in videolookup.rs
+#. the browser's video menu, when MDM had just started and couldn't find out in time whether yt-dlp is installed
+	MDM couldn't check its helpers in time. Try again in a moment.	MDM tidak dapat menyemak pembantunya tepat pada masanya. Cuba lagi sebentar lagi.
+#. text in minimode.rs; text in the tray icon's menu
+#. mini mode (#2689): a small window of the running downloads, its title (also the View menu's and the tray menu's item)
+	Mini mode	Mod mini
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Mister Download Manager can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+	Mister Download Manager can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Mister Download Manager tidak dapat membuka tetingkapnya: komputer ini tidak mempunyai pemacu grafik untuk melukisnya, dan pada Windows 32-bit, pemapar perisian Windows sendiri juga tidak dapat melukisnya.\n\nPemapar perisian Mesa (llvmpipe) boleh melukisnya tanpa pemacu grafik. Muat turun sekarang ({size}, daripada binaan Mesa di GitHub)? Mister Download Manager kemudiannya akan bermula semula dan melukis dengannya.\n\nAtau pilih Tidak, pasang pemacu kad grafik anda (daripada pengeluar atau Windows Update), dan mulakan Mister Download Manager semula.\n\n{details}
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps MDM open
+#. {n} = a number (keep the braces as they are)
+	Mister Download Manager will exit in {n} seconds.	Mister Download Manager akan keluar dalam masa {n} saat.
+#. text in the Download video window
+#. tooltip of the file type drop-down in Download video (MP4 or MKV); keep MKV and MP4 as they are
+	MKV keeps every sound and subtitle track as it comes, without converting; MP4 plays on more devices	MKV mengekalkan setiap trek bunyi dan sari kata seperti asal, tanpa menukar format; MP4 boleh dimainkan pada lebih banyak peranti
+#. text in statswin.rs
+	Most common failure reasons	Sebab kegagalan paling lazim
+#. text in statswin.rs
+#. Statistics window, Summary: beside the chart: its tallest bar's data; {size} is e.g. 1.2 GB
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	Most: {size}	Paling banyak: {size}
+#. message or event log entry in the main window
+#. event log: MDM read the page a video was picked on and found its stream's new address there by itself; it goes on from it; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	New address found on its page ({host}): going on from it	Alamat baharu ditemui pada halamannya ({host}): meneruskan muat turun daripadanya
+#. text in the Options window
+#. the question when "Keep download statistics" is unticked: Yes deletes the statistics record now kept (when OK closes Options), No keeps it
+	New downloads won't be counted any more. Delete the statistics kept so far as well? Yes deletes them when you press OK; No keeps them.	Muat turun baharu tidak akan dikira lagi. Padamkan statistik yang disimpan setakat ini juga? Ya akan memadamkannya apabila anda menekan OK; Tidak akan mengekalkannya.
+#. text in listbackup.rs
+#. Import download list: the queues and categories Import adds; {queues} and {categories} are counts
+	New queues: {queues}. New categories: {categories}.	Baris gilir baharu: {queues}. Kategori baharu: {categories}.
+#. message or event log entry in the main window
+#. message after Add URL was given a web page's address with "Add the page's files instead of the page" ticked, when no file was found (or the address wasn't a web page): the address is then added as a download as usual
+	No files were found on this page, or the address isn't a web page. The address itself is added instead.	Tiada fail ditemui pada halaman ini, atau alamat tersebut bukan halaman web. Sebaliknya, alamat itu sendiri telah ditambah.
+#. text in statswin.rs
+#. Statistics window: no speed to show (nothing timed in the period)
+	None yet	Belum ada
+#. message or event log entry in the main window
+#. a dropped internet shortcut's address isn't a web address at all; {item} is its file name
+	Not added: the shortcut {item} doesn't point to a web address. MDM downloads only http, https, ftp and magnet links.	Tidak ditambah: pintasan {item} tidak menghala ke alamat web. MDM hanya memuat turun pautan http, https, ftp dan magnet.
+#. message or event log entry in the main window
+#. a dropped internet shortcut (.url or .desktop file) has no address in it; {item} is its file name
+	Not added: the shortcut {item} has no address in it.	Tidak ditambah: pintasan {item} tidak mengandungi sebarang alamat.
+#. message or event log entry in the main window
+#. a dropped internet shortcut points to an address MDM won't download; {item} is its file name, {scheme} the address's kind as written ("file:", "javascript:")
+	Not added: the shortcut {item} points to a {scheme} address. MDM downloads only http, https, ftp and magnet links.	Tidak ditambah: pintasan {item} menghala ke alamat {scheme}. MDM hanya memuat turun pautan http, https, ftp dan magnet.
+#. message or event log entry in the main window
+#. a file dropped on MDM ends in .url or .desktop but is far bigger than a shortcut; {item} is its file name
+	Not added: {item} is too large to be an internet shortcut.	Tidak ditambah: {item} terlalu besar untuk menjadi pintasan internet.
+#. text in listbackup.rs
+#. Import download list: imported downloads come in stopped and imported queues with their schedule off; the user turns a schedule on in Scheduler (the queue's settings)
+	Nothing imported starts by itself: unfinished downloads come in stopped and new queues with their schedule off (turn it on in the queue's settings).	Tiada item yang diimport akan bermula dengan sendiri: muat turun yang belum selesai akan dimasukkan dalam keadaan dihentikan dan baris gilir baharu dengan jadualnya dimatikan (hidupkannya dalam tetapan baris gilir).
+#. text in listbackup.rs
+#. Import download list: what an import never does
+	Nothing in your list is changed or removed. Passwords and sign-ins are never in the file.	Tiada apa-apa dalam senarai anda yang diubah atau dialih keluar. Kata laluan dan log masuk tidak sekali-kali disertakan dalam fail.
+#. text in statswin.rs
+#. Statistics window: nothing recorded in the period
+	Nothing recorded in this period yet. Downloads count here once they finish, fail or are removed before finishing.	Belum ada apa-apa yang direkodkan dalam tempoh ini. Muat turun akan dikira di sini selepas selesai, gagal atau dialih keluar sebelum selesai.
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's number in the list (01, 02...)
+	Number in the list	Nombor dalam senarai
+#. text in the Download video window
+#. why the file type (MP4 or MKV) is greyed in Download video: the choice is a sound alone or the subtitles alone, which keep their own file types
+	Only a video can be saved as MKV: a sound alone and subtitles keep their own files	Hanya video boleh disimpan sebagai MKV: bunyi sahaja dan sari kata mengekalkan format fail masing-masing
+#. text in statswin.rs
+#. Statistics window: label before the period picker
+	Period:	Tempoh:
+#. text in settingsnames.rs
+#. Import settings: the template a playlist's videos are named with (Download video, File names)
+	Playlist file names	Nama fail senarai main
+#. text in the Link grabber window
+#. Link grabber: label before the list of queues the downloads go to
+	Queue:	Baris Gilir:
+#. text in statswin.rs
+#. Statistics window: while the record is being read
+#. the trailing ... means it is still going on: keep it
+	Reading the statistics...	Sedang membaca statistik...
+#. text in statswin.rs
+#. Statistics window, Reliability: the period's records (largest file, fastest download, busiest day)
+	Records	Rekod
+#. text in statswin.rs
+#. Statistics window: the tab with finished, failed and cancelled downloads, failure reasons and records
+	Reliability	Kebolehpercayaan
+#. text in statswin.rs
+#. Statistics window, Reliability: downloads removed from the list before they finished, in the period
+	Removed before finishing:	Dialih keluar sebelum selesai:
+#. text in statswin.rs
+#. the title of the question Statistics → Reset statistics... asks
+	Reset statistics	Set semula statistik
+#. text in statswin.rs; button in statswin.rs
+#. Statistics window: a button: deletes the statistics record, after a question
+#. the trailing ... means it opens a window: keep it
+	Reset statistics...	Set semula statistik...
+#. text in the Options window; text in settingsnames.rs
+#. Options → Connection (#2694): label before a number box: how many times a download that failed for a reason that may pass (the network, a busy server) starts again by itself; 0 = never
+	Retries when a download fails:	Cubaan semula apabila muat turun gagal:
+#. text in the download list (sizes, speeds, status)
+#. a download's status (#2694): it failed for a reason that may pass (the network, a busy server) and starts again by itself in {n} seconds; this is try {try} of the {of} set in Options → Connection
+#. {n} = a number (keep the braces as they are)
+	Retrying in {n} s ({try} of {of})	Mencuba semula dalam {n} s ({try} daripada {of})
+#. text in partpack.rs
+#. title of the folder picker of Import unfinished download
+	Save the unfinished download to	Simpan muat turun yang belum selesai ke
+#. text in partpack.rs
+#. Export unfinished download is done; {file} = the package's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"
+#. the trailing ... means it is still going on: keep it
+	Saved to {file}, with {so_far} downloaded. Import it on the other computer with Tasks → Import → Unfinished download...	Disimpan ke {file}, dengan {so_far} dimuat turun. Import pada komputer lain menggunakan Tugas → Import → Muat turun belum selesai...
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → Regional: every download speed shown (the list, the progress window, the tray) in Kbit/s, Mbit/s or Gbit/s instead of KB/sec and MB/sec; sizes and speed limits stay in bytes
+	Show download speeds in bits per second (Mbit/s)	Tunjukkan kelajuan muat turun dalam bit sesaat (Mbit/s)
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason none of the others
+	Something else	Lain-lain
+#. checkbox in the Options window
+#. Options → Downloads → Edit...: progress and Download complete windows open one beside the other in the bottom corner of the screen, not over the main window
+	Stack download windows in a corner of the screen	Susun tetingkap muat turun di sudut skrin
+#. text in statswin.rs
+#. the Statistics window's title (Downloads → Statistics...)
+	Statistics	Statistik
+#. text in statswin.rs
+#. Statistics window, at the right of the period: the statistics record is turned off (Options → General → Keep download statistics), so downloads that end now aren't counted
+	Statistics are off: new downloads aren't counted.	Statistik dimatikan: muat turun baharu tidak dikira.
+#. text in the Download video window
+#. a choice in the Download video window, after the "Audio only" ones: only the subtitles chosen in the Subtitles list, saved as files (.srt), without the video
+	Subtitles only	Sari kata sahaja
+#. text in the Download video window
+#. why Part (and the chapters) are greyed in Download video: "Subtitles only" is chosen, which downloads no video
+	Subtitles only downloads no video	Sari kata sahaja tidak memuat turun video
+#. text in the Download video window
+#. why "Put them into the video" is greyed in Download video: "Subtitles only" is chosen, which saves them as files without the video
+	Subtitles only saves them as files, without the video	Sari kata sahaja menyimpannya sebagai fail, tanpa video
+#. text in statswin.rs
+#. Statistics window: the tab with the totals and the chart of data per day
+	Summary	Ringkasan
+#. message or event log entry in the main window
+#. error in the Refresh download address window when a video download gets a link that is neither its stream's new address nor its page
+	That link is not this video's stream or page.	Pautan tersebut bukan penstriman atau halaman video ini.
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the connection failed (no network, a timeout, a refused connection)
+	The connection failed	Sambungan gagal
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) failed, for the reason in brackets after it
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} failed	sambungan ke {host} gagal
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) broke while the file was arriving
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} was lost while receiving data	sambungan ke {host} terputus semasa menerima data
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) was reset (cut by the server or something on the way) before the answer came
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} was reset	sambungan ke {host} telah diset semula
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the file on the server changed, or the server couldn't resume it
+	The file changed on the server	Fail telah berubah pada pelayan
+#. text in partpack.rs
+#. Export or Import unfinished download couldn't read or write a file; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The file could not be read or written: {error}	Fail tidak dapat dibaca atau ditulis: {error}
+#. text in partpack.rs
+#. Export unfinished download: what the file holds and how it is used on the other computer (Tasks → Import → Unfinished download...)
+	The file holds the data downloaded so far, its address, referrer and file name. On another computer, Tasks → Import → Unfinished download... goes on from where it stopped.	Fail ini mengandungi data yang dimuat turun setakat ini, alamatnya, perujuknya dan nama failnya. Pada komputer lain, pilih Tugas → Import → Muat turun belum selesai... untuk menyambung semula dari tempat muat turun terhenti.
+#. text in partpack.rs
+#. Import unfinished download: another download of MDM is saving to the same place right now
+	The file is in use	Fail sedang digunakan
+#. text in partpack.rs
+#. Import unfinished download refuses the file: the file name in it has a folder, .. or a device name in it
+	The file name in it isn't a plain file name (it has a folder or .. in it), so it isn't imported.	Nama fail di dalamnya bukan nama fail biasa (mengandungi folder atau ..), jadi ia tidak diimport.
+#. text in partpack.rs
+#. Import unfinished download: the folder typed or picked isn't there
+	The folder isn't there.	Folder tersebut tidak wujud.
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin wouldn't take the file, so it stayed (Windows would have deleted it for good)
+	the Recycle Bin can't take it (it is turned off for that drive, or the file is too big for it)	Tong Kitar Semula tidak dapat menerimanya (dilumpuhkan untuk pemacu tersebut, atau fail terlalu besar untuknya)
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin didn't take the file, which is still in its folder
+	the Recycle Bin didn't take it	Tong Kitar Semula tidak menerimanya
+#. text in errors.rs
+#. a download failed: the secure (HTTPS) connection to its server ({host}) failed
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the secure connection to {host} failed	sambungan selamat ke {host} gagal
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the server answered with an error code; {code} is its number (404, 503)
+	The server refused (HTTP {code})	Pelayan menolak (HTTP {code})
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the site sent a web page, a bot check or asked to wait
+	The site held it back	Laman menahannya
+#. text in the Download video window
+#. the Download video window: the site asked for a sign-in; Options → Sites Logins → Cookies for video sites is From a file, and that file gave no working sign-in for the site
+	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.	Laman memerlukan anda log masuk, dan fail kuki anda tidak mempunyai log masuk yang sah untuknya. Log masuk ke laman tersebut dalam pelayar anda, eksport kukinya ke fail itu sekali lagi, kemudian cuba lagi.
+#. text in statswin.rs
+#. Statistics window: the record couldn't be read; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be read: {error}	Statistik tidak dapat dibaca: {error}
+#. text in statswin.rs
+#. Statistics window: a note at its foot: Reset statistics... failed; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be reset: {error}	Statistik tidak dapat diset semula: {error}
+#. text in statswin.rs
+#. Statistics window: a note at its foot after Reset statistics...: the record was emptied
+	The statistics were reset.	Statistik telah diset semula.
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Trash (macOS, Linux) wouldn't take the file, so it stayed
+	the Trash can't take it	Tong Sampah tidak dapat menerimanya
+#. text in listbackup.rs
+#. Import download list: the file picked is empty
+	There is nothing to import: the file is empty.	Tiada apa-apa untuk diimport: fail adalah kosong.
+#. text in partpack.rs
+#. Export unfinished download, under "Include request headers and cookies": why they are left out unless ticked
+	They hold private data: whoever has the file can use your sign-ins on that site.	Ia mengandungi data peribadi: sesiapa sahaja yang mempunyai fail ini boleh menggunakan log masuk anda pada laman tersebut.
+#. text in partpack.rs
+#. Export unfinished download: the download has nothing on the disk to go on from (its server can't resume, or its unfinished file was removed)
+	This download can't go on from where it stopped (its unfinished file isn't there), so there is nothing to export.	Muat turun ini tidak dapat diteruskan dari tempat ia berhenti (fail belum selesainya tiada), jadi tiada apa-apa untuk dieksport.
+#. text in partpack.rs
+#. Export unfinished download, under "Include request headers and cookies" when the download has none
+	This download has no request headers or cookies of its own.	Muat turun ini tidak mempunyai pengepala permintaan atau kukinya sendiri.
+#. text in listbackup.rs
+#. Import download list: the file was saved by a newer version of MDM whose list this one can't read; {version} = that version, like 0.9.0
+#. {version} = a version number (keep the braces as they are)
+	This download list was saved by a newer Mister Download Manager ({version}), and this version can't read its downloads. Update MDM, then import it again.	Senarai muat turun ini disimpan oleh Mister Download Manager yang lebih baharu ({version}), dan versi ini tidak dapat membaca muat turunnya. Kemas kini MDM, kemudian import semula.
+#. text in listbackup.rs
+	This file is too large to be a download list.	Fail ini terlalu besar untuk menjadi senarai muat turun.
+#. text in listbackup.rs
+#. Import download list: the file picked is something else than a download list saved with Tasks → Export → Download list backup...
+	This file isn't a Mister Download Manager download list. Save one with Tasks → Export → Download list backup... in the other MDM.	Fail ini bukan senarai muat turun Mister Download Manager. Simpan satu senarai melalui Tugas → Eksport → Sandaran senarai muat turun... dalam MDM yang satu lagi.
+#. text in partpack.rs
+#. Import unfinished download: the file picked isn't one (not made by Export unfinished download, or cut short while it was copied)
+	This file isn't an unfinished download exported by Mister Download Manager, or it is cut short.	Fail ini bukan muat turun belum selesai yang dieksport oleh Mister Download Manager, atau ia terpotong.
+#. text in partpack.rs
+#. Import unfinished download: the file was made by a newer MDM; {version} is its version number (like 0.7.0)
+#. {version} = a version number (keep the braces as they are)
+	This file was exported by a newer Mister Download Manager ({version}): update this one to import it.	Fail ini dieksport oleh Mister Download Manager yang lebih baharu ({version}): kemas kini versi ini untuk mengimportnya.
+#. text in stats.rs
+#. Statistics window: period picker: since January 1
+	This year	Tahun ini
+#. text in statswin.rs
+#. Statistics window, Summary: the time downloads were receiving data (paused, queued or waiting doesn't count)
+	Time spent downloading:	Masa yang diluangkan untuk memuat turun:
+#. text in a download's Properties window
+#. Properties of a finished download, a line in the place of "Last try": how long it took (only the time it was receiving data: pauses, queues and waits to retry don't count). {duration} like "6 min 12 sec"
+	Time taken  {duration}	Masa diambil  {duration}
+#. text in a dialog box
+#. Download complete, under the size: how long the download took (only the time it was receiving data), when no average speed can be given. {duration} like "6 min 12 sec"
+	Time taken: {duration}	Masa diambil: {duration}
+#. text in a dialog box
+#. Download complete, under the size: how long the download took (only the time it was receiving data: pauses, queues and waits to retry don't count) and its average speed over that time. {duration} like "6 min 12 sec", {rate} like "11.300 MB/sec"
+#. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
+	Time taken: {duration}, average speed: {rate}	Masa diambil: {duration}, kelajuan purata: {rate}
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's title
+	Title	Tajuk
+#. text in stats.rs
+#. Statistics window: period picker: since midnight
+	Today	Hari ini
+#. text in statswin.rs
+#. Statistics window, Where from: the sites MDM downloaded the most data from (host names only)
+	Top sites	Laman teratas
+#. message or event log entry in the main window
+#. the file type of an unfinished download's package in the Save and Open dialogs
+	Unfinished download	Muat turun yang belum selesai
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the day the video was uploaded
+	Upload date	Tarikh muat naik
+#. text in settingsnames.rs
+#. Import settings: the file type videos are saved in (Download video: MP4 or MKV)
+	Video file type	Jenis fail video
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's id on its site
+	Video id	ID video
+#. text in statswin.rs
+#. Statistics window: the tab with data by category, by kind of download and by site
+	Where from	Dari mana
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the file was meant for the Recycle Bin, but Windows erased it instead (it can't be restored)
+	Windows deleted it for good instead of moving it to the Recycle Bin	Windows memadamkannya secara kekal dan bukannya mengalihkannya ke Tong Kitar Semula
+#. text in partpack.rs
+#. how much of an unfinished download is on the disk; {done} and {size} are sizes like 1.20 GB, {percent} like 60%
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	{done} of {size} ({percent})	{done} daripada {size} ({percent})
+#. text in a dialog box
+#. Preview of a video whose pieces are of a kind no player opens before they are made into a file
+	{file} can't be played while it downloads: its pieces are of a kind players don't open before they are made into a file.	{file} tidak boleh dimainkan semasa dimuat turun: cebisannya daripada jenis yang tidak dibuka oleh pemain sebelum dijadikan fail.
+#. text in a dialog box
+#. Preview of a video that comes as one file rather than in pieces (HLS, DASH): only a stream in pieces is put together from its start as it downloads
+	{file} can't be played while it downloads: only a video that comes in pieces (HLS or DASH) is put together from its start as it comes.	{file} tidak boleh dimainkan semasa dimuat turun: hanya video dalam bentuk cebisan (HLS atau DASH) yang dicantumkan dari awal semasa diterima.
+#. text in partpack.rs
+#. an imported unfinished download's file changed on the server since it was exported, so its data can't be used: MDM downloads it again from the start; {file} = its name
+	{file} changed on the server since it was exported, so the data brought with it can't be used: it is downloading again from the beginning.	{file} telah berubah pada pelayan sejak dieksport, jadi data yang dibawa bersamanya tidak boleh digunakan: ia sedang dimuat turun semula dari awal.
+#. text in a dialog box
+#. Preview of a live stream being recorded: the video tool records it, and its file can't be opened before the recording ends
+	{file} is a live stream being recorded: it can be played once the recording ends.	{file} ialah strim langsung yang sedang dirakam: ia boleh dimainkan sebaik sahaja rakaman tamat.
+#. text in a dialog box
+#. Preview of a video whose every byte is in, while its file is being made (joined, remade)
+	{file} is being finished: it can be played once it is done.	{file} sedang disiapkan: ia boleh dimainkan sebaik sahaja selesai.
+#. text in a dialog box
+#. Preview of a video the video tool (yt-dlp) downloads by itself (a protected stream, another protocol): its file can't be opened before it ends
+	{file} is downloaded by the video tool itself: it can be played once it is done.	{file} dimuat turun oleh alat video itu sendiri: ia boleh dimainkan sebaik sahaja selesai.
+#. text in partpack.rs
+#. Import unfinished download is done; {file} = the download's name; {percent} = how much of it was downloaded, like 78%
+	{file} is in the list, stopped at {percent}: Resume goes on from there.	{file} ada dalam senarai, dihentikan pada {percent}: Sambung semula diteruskan dari situ.
+#. text in partpack.rs
+#. Import unfinished download: what the file holds; {file} = the download's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"; {site} = the site it comes from (like example.com); {version} = the MDM that exported it (like 0.6.0)
+#. {site} = a web site's name such as "example.com"; {version} = a version number (keep the braces as they are)
+	{file}: {so_far} downloaded from {site}, exported by Mister Download Manager {version}.	{file}: {so_far} dimuat turun daripada {site}, dieksport oleh Mister Download Manager {version}.
+#. text in partpack.rs
+#. Export unfinished download: the download and how much of it is on the disk; {file} = its name; {so_far} = like "1.20 GB of 2.00 GB (60%)"
+	{file}: {so_far} downloaded.	{file}: {so_far} dimuat turun.
+#. text in errors.rs
+#. a download failed: its server's name ({host}, such as cdn.example.com) has no address (not found by the DNS)
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} could not be found	{host} tidak dapat ditemui
+#. text in errors.rs
+#. a download failed: there is no way to its server ({host}); the network may be down
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} could not be reached	{host} tidak dapat dihubungi
+#. text in errors.rs
+#. a download failed: its server ({host}) or something on the way refused the connection
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} refused the connection	{host} menolak sambungan
+#. text in statswin.rs
+#. Statistics window: lines of the record that couldn't be read (cut short, edited); {n} is how many
+#. {n} = a number (keep the braces as they are)
+	{n} lines of the record couldn't be read and are left out.	{n} baris rekod tidak dapat dibaca dan ditinggalkan.
+#. column title in the download list in the download list
+#. column title: the download's average speed over the time it was active (what came in, divided by its Download duration)
+column	Average speed	Kelajuan purata
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close	&Tutup
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): closes the small window of downloads (MDM keeps running)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close mini mode	&Tutup mod mini
+#. menu command in the main window
+#. Tasks → Export submenu: save the whole download list (downloads, queues, categories, settings) to one file, to restore it here or on another computer
+#. Tasks → Import submenu: read a download list backup (saved with Tasks → Export → Download list backup...) and add its downloads to the list
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Download list backup...	&Sandaran senarai muat turun...
+#. menu command in the main window
+#. the window menu (a right-click on the title bar): the window back to its size before it was maximized
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Restore	&Pulihkan
+#. menu command in the main window
+#. Tasks → Export submenu: save the selected stopped download's data so far to one file, to go on with it on another computer
+#. Tasks → Import submenu: read an unfinished download exported on another computer (Export unfinished download...) and go on with it here
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Unfinished download...	Muat turun belum &selesai...
+#. menu command in the main window
+#. right-click menu: save this stopped download's data so far to one file, to go on with it on another computer (Tasks → Import → Unfinished download... there)
+#. the trailing ... means it opens a window: keep it
+menu	Export unfinished download...	Eksport muat turun belum selesai...
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Ma&ximize	&Maksimumkan
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Mi&nimize	M&inimumkan
+#. menu command in the main window
+#. View → Draw with: a greyed note under Software; no software renderer could start on this computer, so the graphics card draws MDM's windows (the log says why)
+menu	No software renderer started here: the graphics card draws	Tiada perender perisian yang dimulakan di sini: kad grafik melukis
+#. menu command in the main window
+#. View → Draw with: a choice; the processor draws MDM's windows (a software renderer) instead of the graphics card, for a graphics driver that draws them wrongly
+menu	Software	Perisian
+#. menu command in the main window
+#. View → Draw with: a greyed note under Software; Mesa's software renderer, llvmpipe (keep the name), draws MDM's windows now
+menu	Software (llvmpipe) draws	Perisian (llvmpipe) melukis
+#. menu command in the main window
+#. menu item: opens the Statistics window (how much, how fast and from where MDM downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	Stat&istics...	Stat&istik...
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): a check item; its window stays over other windows
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Stay on &top	Kekal di a&tas
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Gbit/s	{n} Gbit/s
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Kbit/s	{n} Kbit/s
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Mbit/s	{n} Mbit/s
+#. message or event log entry in the main window
+#. title of the notice at the start when the download list was damaged
+#, machine
+	Download list	Senarai muat turun
+#. text in store.rs
+#, machine
+	The download list can't be read. An earlier copy is open; changes aren't saved until it can be.	Senarai muat turun tidak dapat dibaca. Salinan terdahulu dibuka; perubahan tidak disimpan sehingga senarai itu boleh dibaca.
+#. text in store.rs
+#, machine
+	The download list can't be read. MDM starts with an empty list and doesn't save over the real one.	Senarai muat turun tidak dapat dibaca. MDM bermula dengan senarai kosong dan tidak menimpa senarai sebenar.
+#. text in store.rs
+#, machine
+	The download list was damaged and no earlier copy could be read. MDM starts with an empty list; the damaged one is kept as {file}.	Senarai muat turun telah rosak dan tiada salinan terdahulu yang dapat dibaca. MDM bermula dengan senarai kosong; senarai yang rosak disimpan sebagai {file}.
+#. text in store.rs
+#, machine
+	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	Senarai muat turun telah rosak. Salinan terdahulu dibuka; senarai yang rosak disimpan sebagai {file}.
+#. text in the Download video window
+#. in Download video and the browser's video menu: the look-up failed with an error typical of an outdated yt-dlp, and MDM ran the computer's own copy (not MDM's auto-updated copy); yt-dlp is a program name
+#, machine
+	Your system's yt-dlp may be out of date; MDM updates its own copy.	Salinan yt-dlp pada sistem anda mungkin sudah lapuk; MDM mengemas kini salinannya sendiri.
+#. text in a download's progress window
+#. progress window, a video's line: the video site's bot check refused MDM's own downloader (and its browser-like connection), so the helper program yt-dlp downloads the video itself
+#, machine
+	yt-dlp downloads it itself: the site refused MDM's connection	yt-dlp memuat turunnya sendiri: tapak web menolak sambungan MDM
