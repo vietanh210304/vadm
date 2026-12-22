@@ -411,6 +411,9 @@
   "video_part": {
     "message": "Een deel vanaf hier downloaden..."
   },
+  "video_subs_only": {
+    "message": "Alleen ondertiteling"
+  },
   "video_failed": {
     "message": "VADM is niet geïnstalleerd of is niet gestart"
   },

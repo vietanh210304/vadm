@@ -411,6 +411,9 @@
   "video_part": {
     "message": "Einen Teil ab hier herunterladen..."
   },
+  "video_subs_only": {
+    "message": "Nur Untertitel"
+  },
   "video_failed": {
     "message": "VADM ist nicht installiert oder wurde nicht gestartet"
   },

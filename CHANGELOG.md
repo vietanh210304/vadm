@@ -483,6 +483,54 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.17] - 2026-12-20
+
+### Synced Changes (Non-Torrent)
+
+- `7e2b1ce6` Link grabber: magnet links, a queue to choose, Batch download as a tab (#2676, #2678) (#3130)
+- `8c664048` Windows, 32-bit: offer Mesa's software drawing when nothing can draw, as Windows 7's build does (#3175)
+- `4b57cd24` Downloads: the list's backups made from the list last saved, not read again: no more anti-ransomware suspensions (#2606) (#3207)
+- `bc0153a5` Help: every category inside one folder, rename or move, many links at once (#3203)
+- `f50479ca` Release tests: keep the fake token from changing the Windows process environment (#3192)
+- `8fbf15a4` Translate the texts added for 0.6 into every language (#3267)
+- `7f90172d` Video: recognise "The page needs to be reloaded" and offer MDM's own yt-dlp (#3296)
+- `f8f341e4` i18n: Chinese: the extension's take-downloads switch no longer reads backwards (#3307)
+- `c2d65f83` Queues: downloads paused by hand stay paused when a playlist or new links start (#3426)
+- `29e313bc` Disk check: downloads started together count the space the others still need (#3427)
+- `ffa69076` Video helpers: MDM's own yt-dlp, ffmpeg and gallery-dl, not whatever is on the PATH (#3451)
+- `8cb9ede4` "Why MDM can't connect" no longer opens at start when nothing is downloading (#3335) (#3452)
+- `8ce8c1d0` No freeze when a new window opens while the graphics card is busy (Download complete, #3345) (#3457)
+- `5327d7ff` The list: going back to an older MDM and forward again keeps it (#3458)
+- `46fd9d86` Videos: a stream's key, pieces or playlist sent compressed are uncompressed first (#3430) (#3463)
+- `7baf274a` MCP: add_download opens Download video for a video's page (#3163) (#3184)
+- `f41f186d` Video pieces: a piece gone for good is skipped, as yt-dlp skips it (#3285) (#3455)
+- `a28fef72` MCP: a download_video tool for any page's video, beside add_download's video pages (from #3180) (#3467)
+- `eb4871da` A damaged download list is told at the start (#3443)
+- `cbd9902c` Firefox: respect the minimum download size for identity responses (#3193)
+- `5f234576` Safari: respect file type settings for percent-encoded links (#3195)
+- `90a03ad9` Browser add-on: avoid resubmitting a previous form when downloading from the same URL (#3197)
+- `322249c4` Browser add-on: honor wildcard file types for inline PDFs and media (#3198)
+- `b53860bb` Browser add-on: respect paused and excluded sites on links without a referrer (#3276)
+- `7f622331` Browser host: start MDM without the browser's preloaded libraries (#3212) (#3320)
+- `6e79de04` Archives: an archive downloaded again under the same name is extracted again (#3389) (#3414)
+- `d55484e8` Free connections help the part that would finish last (#3440)
+- `4dbb0e55` Log: the FTP library's dropped-stream notice stays out (#3441)
+- `461bd694` Playlists: a list yt-dlp ends short without an error says why (#2731) (#3479)
+- `86b91c61` Videos behind a site's bot check: playlist and first pieces asked as a browser, else yt-dlp (#3370) (#3477)
+- `27ab3272` No proxy/socks connects directly; the default is Use system settings (#2730) (#3481)
+- `55600217` Download windows open where you last moved one of their kind (#2728) (#3464)
+- `34639201` Translations for 0.6.1 (#3483)
+- `101ad7ef` Disk check: a download refused for space is never counted by another one's check (#2730) (#3487)
+- `98875f4b` Videos: Subtitles only in one click, from the window and the browser's video button (#2731) (#3502)
+- `8548a5bf` Browser add-on: the video menu shows the video's subtitles again (#3507)
+- `e103fb28` Browser add-on: the copy from Microsoft Edge Add-ons reaches MDM (#3517)
+- `30f68fcd` Videos: a pasted link to a video in a playlist asks, this video or the whole playlist (#2737) (#3545)
+- `9ef77b26` Download video: say "Starting the video's download…" until the first byte (#2731) (#3550)
+
+### Fixed
+
+- Upstream sync marker advanced to `214b1356`: all 106 commits since `a353dd3f` accounted for in SYNC_SUMMARY.md (19 applied, 20 adapted, 3 already present, 64 skipped by scope, none pending), so the sync bot no longer reopens the same pending list.
+
 ## [0.6.16] - 2026-12-14
 
 ### Synced Changes (Non-Torrent)

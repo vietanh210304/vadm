@@ -411,6 +411,9 @@
   "video_part": {
     "message": "Изтегляне на част оттук..."
   },
+  "video_subs_only": {
+    "message": "Само субтитри"
+  },
   "video_failed": {
     "message": "VADM не е инсталиран или не е стартиран"
   },

@@ -411,6 +411,9 @@
   "video_part": {
     "message": "Descărcați o parte de aici..."
   },
+  "video_subs_only": {
+    "message": "Doar subtitrări"
+  },
   "video_failed": {
     "message": "VADM nu este instalat sau nu a pornit"
   },

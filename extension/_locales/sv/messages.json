@@ -411,6 +411,9 @@
   "video_part": {
     "message": "Hämta en del härifrån..."
   },
+  "video_subs_only": {
+    "message": "Endast undertexter"
+  },
   "video_failed": {
     "message": "VADM är inte installerad eller startade inte"
   },

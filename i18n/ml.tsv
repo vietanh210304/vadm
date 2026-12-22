@@ -9438,6 +9438,10 @@ extension	Starting...	ആരംഭിക്കുന്നു...
 #, machine
 extension	Subtitles	സബ്‌ടൈറ്റിലുകൾ
 #. text in the browser extension
+#. command in the menu of the download button over a video, shown when the video has subtitles: downloads only the video's subtitles (as .srt files), no video and no sound, without opening the app's window; also the short name of that download shown on the button afterwards
+#, machine
+extension	Subtitles only	സബ്‌ടൈറ്റിലുകൾ മാത്രം
+#. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
 extension	Support VADM	VADM-നെ പിന്തുണയ്ക്കുക
@@ -11162,3 +11166,681 @@ extension	Allow on all sites	എല്ലാ സൈറ്റുകളിലു�
 #. text in the browser extension
 #. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
 extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	ഈ ബ്രൗസർ ഇതുവരെ VADM-നെ വെബ്സൈറ്റുകൾ വായിക്കാൻ അനുവദിക്കുന്നില്ല, അതിനാൽ അവയുടെ ഡൗൺലോഡുകൾ ബ്രൗസറിൽത്തന്നെ നിൽക്കുന്നു.
+#. count in a download's progress window
+#. a connection closed because the user lowered the download's number of connections while it ran (what it received is kept)
+#. {n} = a number (keep the braces as they are)
+@plural	Closed: {n} connection wanted|Closed: {n} connections wanted	അടച്ചത്: {n} കണക്ഷൻ ആവശ്യപ്പെട്ടു|അടച്ചത്: {n} കണക്ഷനുകൾ ആവശ്യപ്പെട്ടു
+#. count in listbackup.rs
+#. Import download list: how many downloads Import adds to the list
+#. {n} = a number (keep the braces as they are)
+@plural	Import adds {n} download to the list.|Import adds {n} downloads to the list.	ഇമ്പോർട്ട് ചെയ്യുമ്പോൾ ലിസ്റ്റിലേക്ക് {n} ഡൗൺലോഡ് ചേർക്കും.|ഇമ്പോർട്ട് ചെയ്യുമ്പോൾ ലിസ്റ്റിലേക്ക് {n} ഡൗൺലോഡുകൾ ചേർക്കും.
+#. count in the main window
+#. tip beside the pointer while downloads are dragged onto a queue in the Categories pane: what letting go does; {queue} is the queue's name
+#. {n} = a number; {queue} = a queue name such as "Main queue" (keep the braces as they are)
+@plural	Move {n} download to {queue}|Move {n} downloads to {queue}	{n} ഡൗൺലോഡ് {queue}-ലേക്ക് മാറ്റുക|{n} ഡൗൺലോഡുകൾ {queue}-ലേക്ക് മാറ്റുക
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked: how many finished files are deleted for good, with no way to restore them (Options → General → "Delete files for good" is ticked)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good.|This also deletes {n} finished files for good.	ഇത് പൂർത്തിയായ {n} ഫയൽ ശാശ്വതമായി ഇല്ലാതാക്കുകയും ചെയ്യും.|ഇത് പൂർത്തിയായ {n} ഫയലുകൾ ശാശ്വതമായി ഇല്ലാതാക്കുകയും ചെയ്യും.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files are deleted for good, with no way to restore them, because the Recycle Bin can't take them (their drive has none, such as a network share or a USB stick, or the bin is turned off or too small for them)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good: the Recycle Bin can't take it.|This also deletes {n} finished files for good: the Recycle Bin can't take them.	ഇത് പൂർത്തിയായ {n} ഫയൽ ശാശ്വതമായി ഇല്ലാതാക്കുകയും ചെയ്യും: Recycle Bin-ലേക്ക് നീക്കാനാവില്ല.|ഇത് പൂർത്തിയായ {n} ഫയലുകൾ ശാശ്വതമായി ഇല്ലാതാക്കുകയും ചെയ്യും: Recycle Bin-ലേക്ക് നീക്കാനാവില്ല.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files are deleted for good, with no way to restore them, because the Trash can't take them (their drive has none, such as a network drive or one other than the home folder's)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good: the Trash can't take it.|This also deletes {n} finished files for good: the Trash can't take them.	ഇത് പൂർത്തിയായ {n} ഫയൽ ശാശ്വതമായി ഇല്ലാതാക്കുകയും ചെയ്യും: Trash-ലേക്ക് നീക്കാനാവില്ല.|ഇത് പൂർത്തിയായ {n} ഫയലുകൾ ശാശ്വതമായി ഇല്ലാതാക്കുകയും ചെയ്യും: Trash-ലേക്ക് നീക്കാനാവില്ല.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files go to the Recycle Bin, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Recycle Bin.|This also moves {n} finished files to the Recycle Bin.	ഇത് പൂർത്തിയായ {n} ഫയൽ Recycle Bin-ലേക്ക് മാറ്റുകയും ചെയ്യും.|ഇത് പൂർത്തിയായ {n} ഫയലുകൾ Recycle Bin-ലേക്ക് മാറ്റുകയും ചെയ്യും.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files go to the Trash, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Trash.|This also moves {n} finished files to the Trash.	ഇത് പൂർത്തിയായ {n} ഫയൽ Trash-ലേക്ക് മാറ്റുകയും ചെയ്യും.|ഇത് പൂർത്തിയായ {n} ഫയലുകൾ Trash-ലേക്ക് മാറ്റുകയും ചെയ്യും.
+#. count in listbackup.rs
+#. Import download list: what the file holds; {file} = its name; {version} = the MDM that saved it (like 0.6.0); {n} = how many downloads
+#. {version} = a version number; {n} = a number (keep the braces as they are)
+@plural	{file} was saved by Mister Download Manager {version} and holds {n} download.|{file} was saved by Mister Download Manager {version} and holds {n} downloads.	{file} സേവ് ചെയ്തത് Mister Download Manager {version} ആണ്, ഇതിൽ {n} ഡൗൺലോഡ് അടങ്ങിയിരിക്കുന്നു.|{file} സേവ് ചെയ്തത് Mister Download Manager {version} ആണ്, ഇതിൽ {n} ഡൗൺലോഡുകൾ അടങ്ങിയിരിക്കുന്നു.
+#. count in listbackup.rs
+#. Import download list is done: how many downloads were added to the list
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download added to the list.|{n} downloads added to the list.	{n} ഡൗൺലോഡ് ലിസ്റ്റിലേക്ക് ചേർത്തു.|{n} ഡൗൺലോഡുകൾ ലിസ്റ്റിലേക്ക് ചേർത്തു.
+#. count in listbackup.rs
+#. Import download list: downloads of the file that are already in the list (same address, same file): not added again
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download is in the list already and stays as it is.|{n} downloads are in the list already and stay as they are.	{n} ഡൗൺലോഡ് ഇതിനകം ലിസ്റ്റിലുണ്ട്, മാറ്റമില്ലാതെ തുടരും.|{n} ഡൗൺലോഡുകൾ ഇതിനകം ലിസ്റ്റിലുണ്ട്, മാറ്റമില്ലാതെ തുടരും.
+#. count in listbackup.rs
+#. Export download list saved the file; {n} = how many downloads; {file} = the file's name
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download saved to {file}, with the queues, categories and settings (no passwords or sign-ins).|{n} downloads saved to {file}, with the queues, categories and settings (no passwords or sign-ins).	{n} ഡൗൺലോഡ് ക്യൂകൾ, വിഭാഗങ്ങൾ, ക്രമീകരണങ്ങൾ എന്നിവയോടൊപ്പം {file}-ൽ സേവ് ചെയ്തു (പാസ്‌വേഡുകളോ ലോഗിനുകളോ ഇല്ലാതെ).|{n} ഡൗൺലോഡുകൾ ക്യൂകൾ, വിഭാഗങ്ങൾ, ക്രമീകരണങ്ങൾ എന്നിവയോടൊപ്പം {file}-ൽ സേവ് ചെയ്തു (പാസ്‌വേഡുകളോ ലോഗിനുകളോ ഇല്ലാതെ).
+#. count in listbackup.rs
+#. Import download list: rows of a newer MDM's list this version can't read: left out
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download was saved by a newer MDM in a way this version can't read: it is left out.|{n} downloads were saved by a newer MDM in a way this version can't read: they are left out.	{n} ഡൗൺലോഡ് ഒരു പുതിയ MDM പതിപ്പിൽ സേവ് ചെയ്തതാണ്, ഈ പതിപ്പിന് ഇത് വായിക്കാനാകില്ല: ഇത് ഒഴിവാക്കുന്നു.|{n} ഡൗൺലോഡുകൾ ഒരു പുതിയ MDM പതിപ്പിൽ സേവ് ചെയ്തതാണ്, ഈ പതിപ്പിന് ഇത് വായിക്കാനാകില്ല: അവ ഒഴിവാക്കുന്നു.
+#. count in listbackup.rs
+#. Import download list: downloads whose folder in the file isn't on this computer or is a system folder or a startup folder: they save to their category's folder on this computer instead
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download will save to its category's folder on this computer instead: its folder in the file isn't here or isn't one downloads may go to.|{n} downloads will save to their category's folder on this computer instead: their folders in the file aren't here or aren't ones downloads may go to.	{n} ഡൗൺലോഡ് ഈ കമ്പ്യൂട്ടറിലെ അതിന്റെ വിഭാഗത്തിനുള്ള ഫോൾഡറിലേക്ക് സേവ് ചെയ്യും: ഫയലിലെ ഇതിന്റെ ഫോൾഡർ ലഭ്യമല്ല അല്ലെങ്കിൽ ഡൗൺലോഡുകൾ സൂക്ഷിക്കാൻ അനുവദിച്ചതല്ല.|{n} ഡൗൺലോഡുകൾ ഈ കമ്പ്യൂട്ടറിലെ അവയുടെ വിഭാഗത്തിനുള്ള ഫോൾഡറിലേക്ക് സേവ് ചെയ്യും: ഫയലിലെ അവയുടെ ഫോൾഡറുകൾ ലഭ്യമല്ല അല്ലെങ്കിൽ ഡൗൺലോഡുകൾ സൂക്ഷിക്കാൻ അനുവദിച്ചവയല്ല.
+#. count in listbackup.rs
+#. Import download list is done: how many of the file's downloads were in the list already (not added twice)
+#. {n} = a number (keep the braces as they are)
+@plural	{n} was in the list already.|{n} were in the list already.	{n} എണ്ണം ഇതിനകം ലിസ്റ്റിലുണ്ടായിരുന്നു.|{n} എണ്ണം ഇതിനകം ലിസ്റ്റിലുണ്ടായിരുന്നു.
+#. message or event log entry in the main window
+#. View menu: a check item; mini mode, a small window of the running downloads that can stay while the main window is hidden
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+	&Mini mode	&മിനി മോഡ്
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the tooltip of the choice and of its box
+	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.	നിങ്ങളുടെ ബ്രൗസറിൽ നിന്ന് എക്‌സ്‌പോർട്ട് ചെയ്ത കുക്കി ഫയൽ (cookies.txt, അല്ലെങ്കിൽ ഒരു JSON എക്സ്പോർട്ട്). MDM ഇത് ഓരോ തവണയും വായിക്കുകയും, ഓരോ വീഡിയോ സൈറ്റിനും ആ സൈറ്റിന്റെ കുക്കികൾ മാത്രം നൽകുകയും ചെയ്യുന്നു. ബ്രൗസർ എക്സ്റ്റൻഷൻ പേജിന്റെ സ്വന്തം കുക്കികൾ നൽകാതിരിക്കുമ്പോൾ ഉപയോഗിക്കുന്നു.
+#. text in the Options window
+#. tooltip of Options → Connection's "Retries when a download fails:" (#2694)
+	A download that fails because of the network, a busy or unreachable server or a timeout starts again by itself this many times, a short wait apart, and goes on from where it stopped. It keeps its place in its queue meanwhile. Never for a missing file, a refused password or a full disk. 0: off	നെറ്റ്‌വർക്ക്, തിരക്കുള്ളതോ ലഭ്യമല്ലാത്തതോ ആയ സെർവർ, അല്ലെങ്കിൽ ടൈംഔട്ട് എന്നിവ കാരണം പരാജയപ്പെടുന്ന ഒരു ഡൗൺലോഡ്, കുറഞ്ഞ ഇടവേളകളിൽ ഇത്രയും തവണ സ്വയം വീണ്ടും ആരംഭിക്കുകയും നിർത്തിയിടത്തുനിന്ന് തുടരുകയും ചെയ്യും. ഈ സമയത്ത് ക്യൂവിലെ അതിന്റെ സ്ഥാനം നിലനിർത്തുന്നു. ലഭ്യമല്ലാത്ത ഫയൽ, നിരസിച്ച പാസ്‌വേഡ്, അല്ലെങ്കിൽ ഡിസ്ക് നിറഞ്ഞ അവസ്ഥ എന്നിവയ്ക്ക് ഇത് ബാധകമല്ല. 0: ഓഫ്
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the disk (full, gone, a path too long, the file in use)
+	A problem with the disk	ഡിസ്കിലെ ഒരു പ്രശ്നം
+#. text in playlistdlg.rs
+#. a menu button beside the file name template of a playlist's videos: it adds a field (the number, the title...) to the template
+	Add a field	ഒരു ഫീൽഡ് ചേർക്കുക
+#. text in pagefiles.rs
+#. Add URL window: the check box under the address; when ticked, OK reads the web page at the address and lists the files linked from it to pick from, instead of downloading the page itself
+	Add the page's files instead of the page	പേജിന് പകരം പേജിലെ ഫയലുകൾ ചേർക്കുക
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+	Add to list	ലിസ്റ്റിലേക്ക് ചേർക്കുക
+#. text in stats.rs
+#. Statistics window: period picker: everything recorded
+	All time	എക്കാലത്തെയും
+#. text in listbackup.rs
+#. Import download list: tick to bring the file's settings too; Options' import review then shows each change before it is made
+	Also import the settings (you see each change before it is made)	ക്രമീകരണങ്ങളും ഇമ്പോർട്ടുചെയ്യുക (മാറ്റങ്ങൾ വരുത്തുന്നതിന് മുമ്പ് ഓരോന്നും നിങ്ങൾക്ക് കാണാം)
+#. text in statswin.rs
+#. Statistics window, Where from: the column of a site's average speed
+	Average speed	ശരാശരി വേഗത
+#. text in a download's Properties window
+#. Properties of a finished download, under "Time taken": its average speed over the time it took. {rate} like "11.300 MB/sec"
+#. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
+	Average speed  {rate}	ശരാശരി വേഗത  {rate}
+#. text in statswin.rs
+#. Statistics window, Summary: the data over the time spent downloading
+	Average speed:	ശരാശരി വേഗത:
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the day with the most data finished
+	Busiest day:	ഏറ്റവും തിരക്കുള്ള ദിവസം:
+#. text in statswin.rs
+#. Statistics window, Where from: the list of categories (Video, Music...) with their data and files
+	By category	വിഭാഗം അനുസരിച്ച്
+#. text in statswin.rs
+#. Statistics window, Where from: the list of kinds of download (files, videos, galleries...) with their data and files
+	By kind	തരം അനുസരിച്ച്
+#. text in partpack.rs
+#. Export or Import unfinished download was stopped with Cancel while it copied
+	Cancelled	റദ്ദാക്കി
+#. text in errors.rs
+#. a download failed: MDM couldn't open a connection to its server ({host})
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	cannot connect to {host}	{host}-ലേക്ക് കണക്റ്റുചെയ്യാനായില്ല
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's channel or uploader
+	Channel	ചാനൽ
+#. text in the Options window
+#. tooltip of "Delete files for good, without the Recycle Bin" (Windows)
+	Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Recycle Bin where its drive has one. The question before deleting says which	തിരഞ്ഞെടുത്താൽ, ഡൗൺലോഡിനൊപ്പം ഇല്ലാതാക്കുന്ന പൂർത്തിയായ ഫയൽ ശാശ്വതമായി ഇല്ലാതാക്കപ്പെടും, വീണ്ടെടുക്കാനാവില്ല; തിരഞ്ഞെടുത്തില്ലെങ്കിൽ, ഡ്രൈവിൽ റീസൈക്കിൾ ബിൻ ഉണ്ടെങ്കിൽ അതിലേക്ക് പോകും. ഇല്ലാതാക്കുന്നതിന് മുമ്പുള്ള സ്ഥിരീകരണം ഇത് വ്യക്തമാക്കും
+#. text in the Options window
+#. tooltip of "Delete files for good, without the Trash" (macOS, Linux)
+	Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Trash where its drive has one. The question before deleting says which	തിരഞ്ഞെടുത്താൽ, ഡൗൺലോഡിനൊപ്പം ഇല്ലാതാക്കുന്ന പൂർത്തിയായ ഫയൽ ശാശ്വതമായി ഇല്ലാതാക്കപ്പെടും, വീണ്ടെടുക്കാനാവില്ല; തിരഞ്ഞെടുത്തില്ലെങ്കിൽ, ഡ്രൈവിൽ ട്രാഷ് ഉണ്ടെങ്കിൽ അതിലേക്ക് പോകും. ഇല്ലാതാക്കുന്നതിന് മുമ്പുള്ള സ്ഥിരീകരണം ഇത് വ്യക്തമാക്കും
+#. text in the Options window
+#. tooltip of "Keep download statistics": what the statistics record keeps and what happens when it is unticked
+	Checked, each download that finishes, fails or is removed before finishing is counted in Downloads → Statistics: its size, time, site name and outcome, kept on this computer only. Unchecked, nothing is counted	തിരഞ്ഞെടുത്താൽ, പൂർത്തിയായതോ പരാജയപ്പെട്ടതോ പൂർത്തിയാകുന്നതിന് മുമ്പ് നീക്കം ചെയ്തതോ ആയ ഓരോ ഡൗൺലോഡും ഡൗൺലോഡുകൾ → സ്ഥിതിവിവരക്കണക്കുകൾ എന്നതിൽ കണക്കാക്കും: വലുപ്പം, സമയം, സൈറ്റ് പേര്, ഫലം എന്നിവ ഈ കമ്പ്യൂട്ടറിൽ മാത്രം സൂക്ഷിക്കും. തിരഞ്ഞെടുത്തില്ലെങ്കിൽ, ഒന്നും കണക്കാക്കില്ല
+#. text in gallerydlg.rs; text in the Download video window
+#. Download video: MDM is still looking for its helper programs (yt-dlp, ffmpeg) on this computer; shown for a moment where a missing helper would be offered
+#. the trailing ... means it is still going on: keep it
+	Checking helpers...	സഹായ പ്രോഗ്രാമുകൾ പരിശോധിക്കുന്നു...
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the title of the window, and the tooltip of the button, that pick the cookie file
+	Choose the cookie file	കുക്കി ഫയൽ തിരഞ്ഞെടുക്കുക
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites: From a file chosen, no file named yet
+	Choose the cookie file: until then, no cookies are used.	കുക്കി ഫയൽ തിരഞ്ഞെടുക്കുക: അതുവരെ, കുക്കികളൊന്നും ഉപയോഗിക്കില്ല.
+#. text in the Download video window
+#. why Download Now is greyed in Download video: "Subtitles only" is chosen, and no subtitles are chosen in the Subtitles list
+	Choose the subtitles to save	സംരക്ഷിക്കാൻ സബ്‌ടൈറ്റിലുകൾ തിരഞ്ഞെടുക്കുക
+#. text in settingsnames.rs
+#. Import settings: Options → Sites Logins → Cookies for video sites: the cookie file chosen
+	Cookie file for video sites	വീഡിയോ സൈറ്റുകൾക്കുള്ള കുക്കി ഫയൽ
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the file type in its window
+	Cookie files	കുക്കി ഫയലുകൾ
+#. text in the Refresh download address window
+#. in the Refresh download address window, when MDM couldn't read the video's page to look for its new address; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+	Could not read its page: {error}	ഇതിന്റെ പേജ് വായിക്കാനായില്ല: {error}
+#. text in statswin.rs
+#. Statistics window, Summary: the data in the downloads finished in the period
+	Data downloaded:	ഡൗൺലോഡ് ചെയ്ത ഡാറ്റ:
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each day
+	Data per day	ദിവസേനയുള്ള ഡാറ്റ
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each month
+	Data per month	പ്രതിമാസ ഡാറ്റ
+#. text in statswin.rs
+#. Statistics → Reset statistics...: the question before the statistics record is deleted
+	Delete every download counted in the statistics, for all periods? This can't be undone. The downloads in the list and their files stay as they are.	എല്ലാ കാലയളവുകളിലെയും സ്ഥിതിവിവരക്കണക്കുകളിൽ ഉൾപ്പെടുത്തിയ ഓരോ ഡൗൺലോഡും ഇല്ലാതാക്കണോ? ഇത് പഴയപടിയാക്കാനാകില്ല. ലിസ്റ്റിലെ ഡൗൺലോഡുകളും അവയുടെ ഫയലുകളും മാറ്റമില്ലാതെ തുടരും.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General (Windows): a finished file deleted with its download is deleted for good, not moved to the Recycle Bin (unticked: it goes to the Recycle Bin where its drive has one)
+	Delete files for good, without the Recycle Bin	റീസൈക്കിൾ ബിൻ ഇല്ലാതെ, ഫയലുകൾ ശാശ്വതമായി ഇല്ലാതാക്കുക
+#. text in the Options window
+#. checkbox, Options → General (macOS, Linux): a finished file deleted with its download is deleted for good, not moved to the Trash (unticked: it goes to the Trash where its drive has one)
+	Delete files for good, without the Trash	ട്രാഷ് ഇല്ലാതെ, ഫയലുകൾ ശാശ്വതമായി ഇല്ലാതാക്കുക
+#. text in settingsnames.rs
+#. Import settings: a download's progress window opens with its details (connections, segments) shown, as Show details / Hide details last left it
+	Download progress: show details	ഡൗൺലോഡ് പുരോഗതി: വിശദാംശങ്ങൾ കാണിക്കുക
+#. text in settingsnames.rs
+#. Import settings: download windows (progress, Download complete) open stacked in a corner of the screen
+	Download progress: stack in a corner	ഡൗൺലോഡ് പുരോഗതി: ഒരു മൂലയിൽ അടുക്കിവെക്കുക
+#. text in the Options window
+#. the title of the question that comes when "Keep download statistics" is unticked in Options → General
+	Download statistics	ഡൗൺലോഡ് സ്ഥിതിവിവരക്കണക്കുകൾ
+#. text in listbackup.rs
+#. Import download list: every download of the file is in the list already (same address, same file), so there is nothing to add
+	Every download in this file is in your list already.	ഈ ഫയലിലുള്ള എല്ലാ ഡൗൺലോഡുകളും ഇതിനകം നിങ്ങളുടെ ലിസ്റ്റിലുണ്ട്.
+#. text in a dialog box
+#. button, the Exit when done window's countdown (#2487): MDM exits at once
+	Exit now	ഉടൻ പുറത്തുകടക്കുക
+#. message or event log entry in the main window
+#. title of the Save dialog of Tasks → Export → Download list backup...
+	Export download list	ഡൗൺലോഡ് ലിസ്റ്റ് എക്സ്പോർട്ട് ചെയ്യുക
+#. message or event log entry in the main window; text in partpack.rs
+#. title of the Save dialog of Export unfinished download
+#. title of the window that exports a stopped download (its data so far) to one file, to go on with it on another computer
+	Export unfinished download	പൂർത്തിയാകാത്ത ഡൗൺലോഡ് എക്സ്പോർട്ട് ചെയ്യുക
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the highest average speed of one download
+	Fastest download:	ഏറ്റവും വേഗമേറിയ ഡൗൺലോഡ്:
+#. text in playlistdlg.rs
+#. hover text over the file name template of a playlist's videos; keep the fields in braces as they are
+	Fields: {number} {title} {channel} {date} {id}, with any text between them	ഫീൽഡുകൾ: {number} {title} {channel} {date} {id}, അവയ്ക്കിടയിൽ നൽകുന്ന വാചകങ്ങൾക്കൊപ്പം
+#. text in the Download video window
+#. label in Download video before the template a playlist's files are named with ({number} - {title}...)
+	File names	ഫയൽ നാമങ്ങൾ
+#. text in the Download video window
+#. the name screen readers give the drop-down after File name in Download video: the file type the video is saved in (MP4 or MKV)
+	File type	ഫയൽ തരം
+#. text in statswin.rs
+#. Statistics window, Summary: how many downloads finished in the period
+	Files finished:	പൂർത്തിയായ ഫയലുകൾ:
+#. text in playlistdlg.rs
+#. under a playlist's file name template: the name the first video will be saved under; {name} is a file name
+#. {name} = a file name (keep the braces as they are)
+	First file: {name}	ആദ്യ ഫയൽ: {name}
+#. text in settingsnames.rs
+#. Import settings: Cookies for video sites: the cookies come from a file the person chose
+	From a file	ഒരു ഫയലിൽ നിന്ന്
+#. option (radio button) in the Options window
+#. Options → Sites Logins → Cookies for video sites: read the cookies of the file named in the box after it
+	From a file:	ഒരു ഫയലിൽ നിന്ന്:
+#. text in stats.rs
+#. Statistics window: a kind of download: from an FTP server
+	FTP	FTP
+#. text in stats.rs
+#. Statistics window: a kind of download: image galleries (gallery-dl)
+	Galleries	ഗ്യാലറികൾ
+#. message or event log entry in the main window; text in listbackup.rs
+#. title of the window that shows what a download list file holds before it is imported
+	Import download list	ഡൗൺലോഡ് ലിസ്റ്റ് ഇംപോർട്ട് ചെയ്യുക
+#. message or event log entry in the main window; text in partpack.rs
+#. title of the window that imports an unfinished download exported on another computer, to go on with it here
+	Import unfinished download	പൂർത്തിയാകാത്ത ഡൗൺലോഡ് ഇംപോർട്ട് ചെയ്യുക
+#. text in partpack.rs
+#. Export unfinished download: tick to put the download's request headers and cookies in the file too
+	Include request headers and cookies	അഭ്യർത്ഥന ഹെഡറുകളും കുക്കികളും ഉൾപ്പെടുത്തുക
+#. text in partpack.rs
+#. Import unfinished download: what happens after Import
+	It comes into the list stopped: Resume goes on from where it stopped. If the file changed on the server since, it starts again from the beginning.	നിർത്തിയ നിലയിൽ ഇത് ലിസ്റ്റിൽ വരും: പുനരാരംഭിച്ചാൽ നിർത്തിയിടത്തുനിന്ന് തുടരും. അതിനിടെ സെർവറിലെ ഫയലിൽ മാറ്റം വന്നിട്ടുണ്ടെങ്കിൽ, ആദ്യം മുതൽ വീണ്ടും ഡൗൺലോഡ് ചെയ്യും.
+#. text in partpack.rs
+#. Import unfinished download: the file carries request headers or cookies (sign-ins) from the computer it was exported on
+	It holds request headers or cookies (private data, sign-ins) from the computer it was exported on: they are used for this download only.	ഇത് എക്സ്പോർട്ട് ചെയ്ത കമ്പ്യൂട്ടറിലെ അഭ്യർത്ഥന ഹെഡറുകളോ കുക്കികളോ (സ്വകാര്യ വിവരങ്ങൾ, സൈൻ-ഇന്നുകൾ) അടങ്ങിയിരിക്കുന്നു: അവ ഈ ഡൗൺലോഡിനായി മാത്രം ഉപയോഗിക്കും.
+#. text in partpack.rs
+#. Import unfinished download refuses the file: its address isn't http, https or ftp (a file: or javascript: address, for example)
+	Its address isn't a web or FTP address (http, https, ftp), so it isn't imported.	ഇതിന്റെ വിലാസം ഒരു വെബ് അല്ലെങ്കിൽ FTP വിലാസമല്ല (http, https, ftp), അതിനാൽ ഇത് ഇംപോർട്ട് ചെയ്തില്ല.
+#. text in partpack.rs
+#. Import unfinished download: the file's data didn't read back as it was written (damaged on the drive or cut short); nothing of it was kept
+	Its data is damaged (it doesn't read back as it was written), so it isn't imported.	ഇതിലെ ഡാറ്റ കേടായതാണ് (എഴുതിയതുപോലെ വായിക്കാനാകുന്നില്ല), അതിനാൽ ഇത് ഇംപോർട്ട് ചെയ്തില്ല.
+#. text in the Refresh download address window
+#. in the Refresh download address window, after MDM looked on the video's page for its new address by itself and found none
+	Its page has no new link for it. Open the page and pick it again, or copy the new link.	ഇതിന്റെ പേജിൽ പുതിയ ലിങ്കില്ല. പേജ് തുറന്ന് ഇത് വീണ്ടും തിരഞ്ഞെടുക്കുക, അല്ലെങ്കിൽ പുതിയ ലിങ്ക് പകർത്തുക.
+#. text in partpack.rs
+#. Import unfinished download refuses the file: the parts it lists don't match its data (outside the file, overlapping, or more or less data than they say)
+	Its sizes don't add up (the parts it lists don't match the data in it), so it isn't imported.	ഇതിന്റെ വലുപ്പങ്ങൾ പൊരുത്തപ്പെടുന്നില്ല (പട്ടികയിലുള്ള ഭാഗങ്ങളും അതിലെ ഡാറ്റയും തമ്മിൽ ചേരുന്നില്ല), അതിനാൽ ഇത് ഇംപോർട്ട് ചെയ്തില്ല.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: VADM keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+	Keep download statistics	ഡൗൺലോഡ് സ്ഥിതിവിവരക്കണക്കുകൾ സൂക്ഷിക്കുക
+#. text in statswin.rs
+#. Statistics window: a note at its foot: the statistics are kept and shown on this computer only
+	Kept on this computer only.	ഈ കമ്പ്യൂട്ടറിൽ മാത്രം സൂക്ഷിക്കുന്നത്.
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the largest file finished
+	Largest file:	ഏറ്റവും വലിയ ഫയൽ:
+#. text in stats.rs
+#. Statistics window: period picker: today and the 29 days before
+	Last 30 days	കഴിഞ്ഞ 30 ദിവസം
+#. text in stats.rs
+#. Statistics window: period picker: today and the 6 days before
+	Last 7 days	കഴിഞ്ഞ 7 ദിവസം
+#. text in videolookup.rs
+#. the browser's video menu, when MDM had just started and couldn't find out in time whether yt-dlp is installed
+	MDM couldn't check its helpers in time. Try again in a moment.	സഹായഘടകങ്ങൾ കൃത്യസമയത്ത് പരിശോധിക്കാൻ MDM-ന് കഴിഞ്ഞില്ല. അൽപസമയത്തിന് ശേഷം വീണ്ടും ശ്രമിക്കുക.
+#. text in minimode.rs; text in the tray icon's menu
+#. mini mode (#2689): a small window of the running downloads, its title (also the View menu's and the tray menu's item)
+	Mini mode	മിനി മോഡ്
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Mister Download Manager can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+	Mister Download Manager can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Mister Download Manager-ന് വിൻഡോകൾ തുറക്കാൻ കഴിയില്ല: റെൻഡർ ചെയ്യാൻ സാധിക്കുന്ന ഗ്രാഫിക്സ് ഡ്രൈവർ ഈ കമ്പ്യൂട്ടറിലില്ല, കൂടാതെ 32-ബിറ്റ് Windows-ൽ Windows-ന്റെ സ്വന്തം സോഫ്റ്റ്‌വെയർ റെൻഡറർ ഉപയോഗിക്കാനും കഴിയില്ല.\n\nMesa-യുടെ സോഫ്റ്റ്‌വെയർ റെൻഡറർ (llvmpipe) ഉപയോഗിച്ച് ഇത് തുറക്കാൻ കഴിയും. അത് ഇപ്പോൾ ഡൗൺലോഡ് ചെയ്യണോ (GitHub-ലെ Mesa ബിൽഡുകളിൽ നിന്ന്, {size})? തുടർന്ന് Mister Download Manager വീണ്ടും ആരംഭിച്ച് അത് ഉപയോഗിക്കും.\n\nഅല്ലെങ്കിൽ 'ഇല്ല' തിരഞ്ഞെടുത്ത് നിങ്ങളുടെ ഗ്രാഫിക്സ് കാർഡിന്റെ ഡ്രൈവർ ഇൻസ്റ്റാൾ ചെയ്ത ശേഷം (നിർമ്മാതാവിൽ നിന്നോ Windows Update വഴിയോ), Mister Download Manager വീണ്ടും ആരംഭിക്കുക.\n\n{details}
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps MDM open
+#. {n} = a number (keep the braces as they are)
+	Mister Download Manager will exit in {n} seconds.	Mister Download Manager {n} സെക്കൻഡിനുള്ളിൽ പുറത്തുകടക്കും.
+#. text in the Download video window
+#. tooltip of the file type drop-down in Download video (MP4 or MKV); keep MKV and MP4 as they are
+	MKV keeps every sound and subtitle track as it comes, without converting; MP4 plays on more devices	MKV പരിവർത്തനം ചെയ്യാതെ തന്നെ ഓരോ ഓഡിയോയും സബ്‌ടൈറ്റിൽ ട്രാക്കും അതേപടി നിലനിർത്തുന്നു; MP4 കൂടുതൽ ഉപകരണങ്ങളിൽ പ്ലേ ചെയ്യാം
+#. text in statswin.rs
+	Most common failure reasons	പരാജയങ്ങളുടെ ഏറ്റവും സാധാരണ കാരണങ്ങൾ
+#. text in statswin.rs
+#. Statistics window, Summary: beside the chart: its tallest bar's data; {size} is e.g. 1.2 GB
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	Most: {size}	കൂടുതൽ: {size}
+#. message or event log entry in the main window
+#. event log: MDM read the page a video was picked on and found its stream's new address there by itself; it goes on from it; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	New address found on its page ({host}): going on from it	പേജിൽ പുതിയ വിലാസം കണ്ടെത്തി ({host}): അവിടെ നിന്ന് തുടരുന്നു
+#. text in the Options window
+#. the question when "Keep download statistics" is unticked: Yes deletes the statistics record now kept (when OK closes Options), No keeps it
+	New downloads won't be counted any more. Delete the statistics kept so far as well? Yes deletes them when you press OK; No keeps them.	പുതിയ ഡൗൺലോഡുകൾ ഇനി കണക്കാക്കില്ല. ഇതുവരെ സൂക്ഷിച്ച സ്ഥിതിവിവരക്കണക്കുകളും ഇല്ലാതാക്കണോ? ശരി അമർത്തുമ്പോൾ 'അതെ' നൽകിയാൽ അവ ഇല്ലാതാകും; 'ഇല്ല' നൽകിയാൽ അവ നിലനിർത്തും.
+#. text in listbackup.rs
+#. Import download list: the queues and categories Import adds; {queues} and {categories} are counts
+	New queues: {queues}. New categories: {categories}.	പുതിയ ക്യൂകൾ: {queues}. പുതിയ വിഭാഗങ്ങൾ: {categories}.
+#. message or event log entry in the main window
+#. message after Add URL was given a web page's address with "Add the page's files instead of the page" ticked, when no file was found (or the address wasn't a web page): the address is then added as a download as usual
+	No files were found on this page, or the address isn't a web page. The address itself is added instead.	ഈ പേജിൽ ഫയലുകളൊന്നും കണ്ടെത്തിയില്ല, അല്ലെങ്കിൽ നൽകിയ വിലാസം ഒരു വെബ് പേജല്ല. പകരം ആ വിലാസം തന്നെ ചേർത്തു.
+#. text in statswin.rs
+#. Statistics window: no speed to show (nothing timed in the period)
+	None yet	ഇതുവരെ ലഭ്യമല്ല
+#. message or event log entry in the main window
+#. a dropped internet shortcut's address isn't a web address at all; {item} is its file name
+	Not added: the shortcut {item} doesn't point to a web address. MDM downloads only http, https, ftp and magnet links.	ചേർത്തില്ല: {item} എന്ന കുറുക്കുവഴി ഒരു വെബ് വിലാസത്തിലേക്ക് വിരൽചൂണ്ടുന്നില്ല. MDM http, https, ftp, മാഗ്നറ്റ് ലിങ്കുകൾ മാത്രമേ ഡൗൺലോഡ് ചെയ്യൂ.
+#. message or event log entry in the main window
+#. a dropped internet shortcut (.url or .desktop file) has no address in it; {item} is its file name
+	Not added: the shortcut {item} has no address in it.	ചേർത്തില്ല: {item} എന്ന കുറുക്കുവഴിയിൽ വിലാസമൊന്നുമില്ല.
+#. message or event log entry in the main window
+#. a dropped internet shortcut points to an address MDM won't download; {item} is its file name, {scheme} the address's kind as written ("file:", "javascript:")
+	Not added: the shortcut {item} points to a {scheme} address. MDM downloads only http, https, ftp and magnet links.	ചേർത്തില്ല: {item} എന്ന കുറുക്കുവഴി ഒരു {scheme} വിലാസത്തിലേക്ക് വിരൽചൂണ്ടുന്നു. MDM http, https, ftp, മാഗ്നറ്റ് ലിങ്കുകൾ മാത്രമേ ഡൗൺലോഡ് ചെയ്യൂ.
+#. message or event log entry in the main window
+#. a file dropped on MDM ends in .url or .desktop but is far bigger than a shortcut; {item} is its file name
+	Not added: {item} is too large to be an internet shortcut.	ചേർത്തില്ല: ഇന്റർനെറ്റ് കുറുക്കുവഴിയായി ഉപയോഗിക്കാൻ {item}-ന്റെ വലുപ്പം വളരെ കൂടുതലാണ്.
+#. text in listbackup.rs
+#. Import download list: imported downloads come in stopped and imported queues with their schedule off; the user turns a schedule on in Scheduler (the queue's settings)
+	Nothing imported starts by itself: unfinished downloads come in stopped and new queues with their schedule off (turn it on in the queue's settings).	ഇമ്പോർട്ട് ചെയ്‌തവയൊന്നും സ്വയം ആരംഭിക്കില്ല: പൂർത്തിയാകാത്ത ഡൗൺലോഡുകൾ നിർത്തിയ നിലയിലും, പുതിയ ക്യൂകൾ അവയുടെ ഷെഡ്യൂൾ ഓഫാക്കിയ നിലയിലുമായിരിക്കും ചേർക്കപ്പെടുക (ക്യൂവിന്റെ ക്രമീകരണങ്ങളിൽ ഇത് ഓണാക്കുക).
+#. text in listbackup.rs
+#. Import download list: what an import never does
+	Nothing in your list is changed or removed. Passwords and sign-ins are never in the file.	നിങ്ങളുടെ ലിസ്റ്റിലുള്ള യാതൊന്നും മാറ്റുകയോ നീക്കം ചെയ്യുകയോ ചെയ്യില്ല. പാസ്‌വേഡുകളും ലോഗിൻ വിവരങ്ങളും ഒരിക്കലും ഫയലിൽ ഉണ്ടാകില്ല.
+#. text in statswin.rs
+#. Statistics window: nothing recorded in the period
+	Nothing recorded in this period yet. Downloads count here once they finish, fail or are removed before finishing.	ഈ കാലയളവിൽ ഇതുവരെ ഒന്നും രേഖപ്പെടുത്തിയിട്ടില്ല. ഡൗൺലോഡുകൾ പൂർത്തിയാകുമ്പോഴോ, പരാജയപ്പെടുമ്പോഴോ, അല്ലെങ്കിൽ പൂർത്തിയാകുന്നതിന് മുൻപ് നീക്കം ചെയ്യപ്പെടുമ്പോഴോ ഇവിടെ കണക്കാക്കും.
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's number in the list (01, 02...)
+	Number in the list	ലിസ്റ്റിലെ നമ്പർ
+#. text in the Download video window
+#. why the file type (MP4 or MKV) is greyed in Download video: the choice is a sound alone or the subtitles alone, which keep their own file types
+	Only a video can be saved as MKV: a sound alone and subtitles keep their own files	വീഡിയോ മാത്രമേ MKV ആയി സംരക്ഷിക്കാൻ കഴിയൂ: ഓഡിയോയും സബ്‌ടൈറ്റിലുകളും അവയുടെ സ്വന്തം ഫയലുകളായി സൂക്ഷിക്കും
+#. text in statswin.rs
+#. Statistics window: label before the period picker
+	Period:	കാലയളവ്:
+#. text in settingsnames.rs
+#. Import settings: the template a playlist's videos are named with (Download video, File names)
+	Playlist file names	പ്ലേലിസ്റ്റ് ഫയൽ നാമങ്ങൾ
+#. text in the Link grabber window
+#. Link grabber: label before the list of queues the downloads go to
+	Queue:	ക്യൂ:
+#. text in statswin.rs
+#. Statistics window: while the record is being read
+#. the trailing ... means it is still going on: keep it
+	Reading the statistics...	സ്ഥിതിവിവരക്കണക്കുകൾ വായിക്കുന്നു...
+#. text in statswin.rs
+#. Statistics window, Reliability: the period's records (largest file, fastest download, busiest day)
+	Records	റെക്കോർഡുകൾ
+#. text in statswin.rs
+#. Statistics window: the tab with finished, failed and cancelled downloads, failure reasons and records
+	Reliability	വിശ്വാസ്യത
+#. text in statswin.rs
+#. Statistics window, Reliability: downloads removed from the list before they finished, in the period
+	Removed before finishing:	പൂർത്തിയാകുന്നതിന് മുമ്പ് നീക്കം ചെയ്തവ:
+#. text in statswin.rs
+#. the title of the question Statistics → Reset statistics... asks
+	Reset statistics	സ്ഥിതിവിവരക്കണക്കുകൾ റീസെറ്റ് ചെയ്യുക
+#. text in statswin.rs; button in statswin.rs
+#. Statistics window: a button: deletes the statistics record, after a question
+#. the trailing ... means it opens a window: keep it
+	Reset statistics...	സ്ഥിതിവിവരക്കണക്കുകൾ റീസെറ്റ് ചെയ്യുക...
+#. text in the Options window; text in settingsnames.rs
+#. Options → Connection (#2694): label before a number box: how many times a download that failed for a reason that may pass (the network, a busy server) starts again by itself; 0 = never
+	Retries when a download fails:	ഡൗൺലോഡ് പരാജയപ്പെടുമ്പോഴുള്ള പുനഃശ്രമങ്ങൾ:
+#. text in the download list (sizes, speeds, status)
+#. a download's status (#2694): it failed for a reason that may pass (the network, a busy server) and starts again by itself in {n} seconds; this is try {try} of the {of} set in Options → Connection
+#. {n} = a number (keep the braces as they are)
+	Retrying in {n} s ({try} of {of})	{n} സെക്കൻഡിനുശേഷം വീണ്ടും ശ്രമിക്കുന്നു ({try}/{of})
+#. text in partpack.rs
+#. title of the folder picker of Import unfinished download
+	Save the unfinished download to	പൂർത്തിയാകാത്ത ഡൗൺലോഡ് സംരക്ഷിക്കേണ്ട സ്ഥലം
+#. text in partpack.rs
+#. Export unfinished download is done; {file} = the package's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"
+#. the trailing ... means it is still going on: keep it
+	Saved to {file}, with {so_far} downloaded. Import it on the other computer with Tasks → Import → Unfinished download...	{file} എന്നതിലേക്ക് സംരക്ഷിച്ചു, {so_far} ഡൗൺലോഡ് ചെയ്തു. മറ്റൊരു കമ്പ്യൂട്ടറിൽ ഇറക്കുമതി ചെയ്യാൻ: ടാസ്ക്കുകൾ → ഇറക്കുമതി ചെയ്യുക → പൂർത്തിയാകാത്ത ഡൗൺലോഡ്...
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → Regional: every download speed shown (the list, the progress window, the tray) in Kbit/s, Mbit/s or Gbit/s instead of KB/sec and MB/sec; sizes and speed limits stay in bytes
+	Show download speeds in bits per second (Mbit/s)	ഡൗൺലോഡ് വേഗത ബിറ്റ്സ് പെർ സെക്കൻഡിൽ (Mbit/s) കാണിക്കുക
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason none of the others
+	Something else	മറ്റെന്തെങ്കിലും
+#. checkbox in the Options window
+#. Options → Downloads → Edit...: progress and Download complete windows open one beside the other in the bottom corner of the screen, not over the main window
+	Stack download windows in a corner of the screen	ഡൗൺലോഡ് വിൻഡോകൾ സ്ക്രീനിന്റെ മൂലയിൽ അടുക്കിവെക്കുക
+#. text in statswin.rs
+#. the Statistics window's title (Downloads → Statistics...)
+	Statistics	സ്ഥിതിവിവരക്കണക്കുകൾ
+#. text in statswin.rs
+#. Statistics window, at the right of the period: the statistics record is turned off (Options → General → Keep download statistics), so downloads that end now aren't counted
+	Statistics are off: new downloads aren't counted.	സ്ഥിതിവിവരക്കണക്കുകൾ ഓഫാണ്: പുതിയ ഡൗൺലോഡുകൾ കണക്കാക്കില്ല.
+#. text in the Download video window
+#. a choice in the Download video window, after the "Audio only" ones: only the subtitles chosen in the Subtitles list, saved as files (.srt), without the video
+	Subtitles only	സബ്‌ടൈറ്റിലുകൾ മാത്രം
+#. text in the Download video window
+#. why Part (and the chapters) are greyed in Download video: "Subtitles only" is chosen, which downloads no video
+	Subtitles only downloads no video	സബ്‌ടൈറ്റിലുകൾ മാത്രം എന്നത് വീഡിയോ ഡൗൺലോഡ് ചെയ്യില്ല
+#. text in the Download video window
+#. why "Put them into the video" is greyed in Download video: "Subtitles only" is chosen, which saves them as files without the video
+	Subtitles only saves them as files, without the video	സബ്‌ടൈറ്റിലുകൾ മാത്രം എന്നത് വീഡിയോ ഇല്ലാതെ ഫയലുകളായി അവയെ സംരക്ഷിക്കും
+#. text in statswin.rs
+#. Statistics window: the tab with the totals and the chart of data per day
+	Summary	ചുരുക്കം
+#. message or event log entry in the main window
+#. error in the Refresh download address window when a video download gets a link that is neither its stream's new address nor its page
+	That link is not this video's stream or page.	ആ ലിങ്ക് ഈ വീഡിയോയുടെ സ്ട്രീമോ പേജോ അല്ല.
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the connection failed (no network, a timeout, a refused connection)
+	The connection failed	കണക്ഷൻ പരാജയപ്പെട്ടു
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) failed, for the reason in brackets after it
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} failed	{host} എന്നതിലേക്കുള്ള കണക്ഷൻ പരാജയപ്പെട്ടു
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) broke while the file was arriving
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} was lost while receiving data	ഡാറ്റ സ്വീകരിക്കുന്നതിനിടെ {host} എന്നതിലേക്കുള്ള കണക്ഷൻ നഷ്ടപ്പെട്ടു
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) was reset (cut by the server or something on the way) before the answer came
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} was reset	{host} എന്നതിലേക്കുള്ള കണക്ഷൻ റീസെറ്റ് ചെയ്തു
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the file on the server changed, or the server couldn't resume it
+	The file changed on the server	സെർവറിലെ ഫയൽ മാറി
+#. text in partpack.rs
+#. Export or Import unfinished download couldn't read or write a file; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The file could not be read or written: {error}	ഫയൽ വായിക്കാനോ എഴുതാനോ കഴിഞ്ഞില്ല: {error}
+#. text in partpack.rs
+#. Export unfinished download: what the file holds and how it is used on the other computer (Tasks → Import → Unfinished download...)
+	The file holds the data downloaded so far, its address, referrer and file name. On another computer, Tasks → Import → Unfinished download... goes on from where it stopped.	ഇതുവരെ ഡൗൺലോഡ് ചെയ്ത ഡാറ്റ, അതിന്റെ വിലാസം, റഫറർ, ഫയലിന്റെ പേര് എന്നിവ ഫയലിൽ അടങ്ങിയിരിക്കുന്നു. മറ്റൊരു കമ്പ്യൂട്ടറിൽ Tasks → Import → Unfinished download... ഉപയോഗിച്ചാൽ ഡൗൺലോഡ് നിർത്തിയിടത്തുനിന്ന് തുടരും.
+#. text in partpack.rs
+#. Import unfinished download: another download of MDM is saving to the same place right now
+	The file is in use	ഫയൽ ഉപയോഗത്തിലാണ്
+#. text in partpack.rs
+#. Import unfinished download refuses the file: the file name in it has a folder, .. or a device name in it
+	The file name in it isn't a plain file name (it has a folder or .. in it), so it isn't imported.	ഇതിലെ ഫയലിന്റെ പേര് സാധുവായ ഫയൽ നാമമല്ല (അതിൽ ഫോൾഡറോ .. എന്നോ അടങ്ങിയിരിക്കുന്നു), അതിനാൽ ഇത് ഇമ്പോർട്ട് ചെയ്തില്ല.
+#. text in partpack.rs
+#. Import unfinished download: the folder typed or picked isn't there
+	The folder isn't there.	ഫോൾഡർ അവിടെയില്ല.
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin wouldn't take the file, so it stayed (Windows would have deleted it for good)
+	the Recycle Bin can't take it (it is turned off for that drive, or the file is too big for it)	Recycle Bin-ലേക്ക് മാറ്റാനാവില്ല (ആ ഡ്രൈവിനായി ഇത് ഓഫാക്കിയിരിക്കാം, അല്ലെങ്കിൽ ഫയൽ വളരെ വലുതാണ്)
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin didn't take the file, which is still in its folder
+	the Recycle Bin didn't take it	Recycle Bin-ലേക്ക് മാറ്റാനായില്ല
+#. text in errors.rs
+#. a download failed: the secure (HTTPS) connection to its server ({host}) failed
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the secure connection to {host} failed	{host}-ലേക്കുള്ള സുരക്ഷിത കണക്ഷൻ പരാജയപ്പെട്ടു
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the server answered with an error code; {code} is its number (404, 503)
+	The server refused (HTTP {code})	സെർവർ നിരസിച്ചു (HTTP {code})
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the site sent a web page, a bot check or asked to wait
+	The site held it back	സൈറ്റ് തടഞ്ഞുവെച്ചു
+#. text in the Download video window
+#. the Download video window: the site asked for a sign-in; Options → Sites Logins → Cookies for video sites is From a file, and that file gave no working sign-in for the site
+	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.	സൈറ്റിൽ സൈൻ ഇൻ ചെയ്യേണ്ടതുണ്ട്, നിങ്ങളുടെ കുക്കി ഫയലിൽ സാധുവായ സൈൻ ഇൻ വിവരങ്ങളില്ല. ബ്രൗസറിൽ സൈറ്റിലേക്ക് സൈൻ ഇൻ ചെയ്ത് കുക്കികൾ വീണ്ടും ആ ഫയലിലേക്ക് എക്‌സ്‌പോർട്ട് ചെയ്യുക, തുടർന്ന് വീണ്ടും ശ്രമിക്കുക.
+#. text in statswin.rs
+#. Statistics window: the record couldn't be read; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be read: {error}	സ്ഥിതിവിവരക്കണക്കുകൾ വായിക്കാനായില്ല: {error}
+#. text in statswin.rs
+#. Statistics window: a note at its foot: Reset statistics... failed; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be reset: {error}	സ്ഥിതിവിവരക്കണക്കുകൾ പുനഃക്രമീകരിക്കാനായില്ല: {error}
+#. text in statswin.rs
+#. Statistics window: a note at its foot after Reset statistics...: the record was emptied
+	The statistics were reset.	സ്ഥിതിവിവരക്കണക്കുകൾ പുനഃക്രമീകരിച്ചു.
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Trash (macOS, Linux) wouldn't take the file, so it stayed
+	the Trash can't take it	Trash-ലേക്ക് മാറ്റാനാവില്ല
+#. text in listbackup.rs
+#. Import download list: the file picked is empty
+	There is nothing to import: the file is empty.	ഇമ്പോർട്ട് ചെയ്യാൻ ഒന്നുമില്ല: ഫയൽ ശൂന്യമാണ്.
+#. text in partpack.rs
+#. Export unfinished download, under "Include request headers and cookies": why they are left out unless ticked
+	They hold private data: whoever has the file can use your sign-ins on that site.	ഇവയിൽ സ്വകാര്യ വിവരങ്ങളുണ്ട്: ഈ ഫയൽ ലഭിക്കുന്ന ആർക്കും ആ സൈറ്റിലെ നിങ്ങളുടെ സൈൻ ഇൻ വിവരങ്ങൾ ഉപയോഗിക്കാൻ കഴിയും.
+#. text in partpack.rs
+#. Export unfinished download: the download has nothing on the disk to go on from (its server can't resume, or its unfinished file was removed)
+	This download can't go on from where it stopped (its unfinished file isn't there), so there is nothing to export.	ഈ ഡൗൺലോഡ് നിർത്തിയിടത്തുനിന്ന് തുടരാനാവില്ല (പൂർത്തിയാകാത്ത ഫയൽ കാണാനില്ല), അതിനാൽ എക്‌സ്‌പോർട്ട് ചെയ്യാൻ ഒന്നുമില്ല.
+#. text in partpack.rs
+#. Export unfinished download, under "Include request headers and cookies" when the download has none
+	This download has no request headers or cookies of its own.	ഈ ഡൗൺലോഡിന് സ്വന്തമായി അഭ്യർത്ഥന ഹെഡറുകളോ കുക്കികളോ ഇല്ല.
+#. text in listbackup.rs
+#. Import download list: the file was saved by a newer version of MDM whose list this one can't read; {version} = that version, like 0.9.0
+#. {version} = a version number (keep the braces as they are)
+	This download list was saved by a newer Mister Download Manager ({version}), and this version can't read its downloads. Update MDM, then import it again.	ഈ ഡൗൺലോഡ് ലിസ്റ്റ് ഒരു പുതിയ Mister Download Manager പതിപ്പ് ({version}) ഉപയോഗിച്ച് സംരക്ഷിച്ചതാണ്, ഈ പതിപ്പിന് ഇതിലെ ഡൗൺലോഡുകൾ വായിക്കാനാകില്ല. MDM അപ്‌ഡേറ്റ് ചെയ്ത ശേഷം വീണ്ടും ഇമ്പോർട്ട് ചെയ്യുക.
+#. text in listbackup.rs
+	This file is too large to be a download list.	ഡൗൺലോഡ് ലിസ്റ്റ് ആകാൻ കഴിയാത്തത്ര വലുപ്പമുള്ളതാണ് ഈ ഫയൽ.
+#. text in listbackup.rs
+#. Import download list: the file picked is something else than a download list saved with Tasks → Export → Download list backup...
+	This file isn't a Mister Download Manager download list. Save one with Tasks → Export → Download list backup... in the other MDM.	ഈ ഫയൽ ഒരു Mister Download Manager ഡൗൺലോഡ് ലിസ്റ്റല്ല. മറ്റ് MDM-ൽ ടാസ്‌ക്കുകൾ → എക്‌സ്‌പോർട്ട് → ഡൗൺലോഡ് ലിസ്റ്റ് ബാക്കപ്പ്... വഴി ഒരെണ്ണം സംരക്ഷിക്കുക.
+#. text in partpack.rs
+#. Import unfinished download: the file picked isn't one (not made by Export unfinished download, or cut short while it was copied)
+	This file isn't an unfinished download exported by Mister Download Manager, or it is cut short.	ഈ ഫയൽ Mister Download Manager എക്‌സ്‌പോർട്ട് ചെയ്ത അപൂർണ്ണമായ ഡൗൺലോഡ് അല്ല, അല്ലെങ്കിൽ പകർത്തുന്നതിനിടെ മുറിഞ്ഞുപോയതാണ്.
+#. text in partpack.rs
+#. Import unfinished download: the file was made by a newer MDM; {version} is its version number (like 0.7.0)
+#. {version} = a version number (keep the braces as they are)
+	This file was exported by a newer Mister Download Manager ({version}): update this one to import it.	ഈ ഫയൽ ഒരു പുതിയ Mister Download Manager പതിപ്പ് ({version}) ഉപയോഗിച്ച് എക്‌സ്‌പോർട്ട് ചെയ്തതാണ്: ഇത് ഇമ്പോർട്ട് ചെയ്യാൻ ഈ പതിപ്പ് അപ്‌ഡേറ്റ് ചെയ്യുക.
+#. text in stats.rs
+#. Statistics window: period picker: since January 1
+	This year	ഈ വർഷം
+#. text in statswin.rs
+#. Statistics window, Summary: the time downloads were receiving data (paused, queued or waiting doesn't count)
+	Time spent downloading:	ഡൗൺലോഡ് ചെയ്യാനെടുത്ത സമയം:
+#. text in a download's Properties window
+#. Properties of a finished download, a line in the place of "Last try": how long it took (only the time it was receiving data: pauses, queues and waits to retry don't count). {duration} like "6 min 12 sec"
+	Time taken  {duration}	എടുത്ത സമയം  {duration}
+#. text in a dialog box
+#. Download complete, under the size: how long the download took (only the time it was receiving data), when no average speed can be given. {duration} like "6 min 12 sec"
+	Time taken: {duration}	എടുത്ത സമയം: {duration}
+#. text in a dialog box
+#. Download complete, under the size: how long the download took (only the time it was receiving data: pauses, queues and waits to retry don't count) and its average speed over that time. {duration} like "6 min 12 sec", {rate} like "11.300 MB/sec"
+#. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
+	Time taken: {duration}, average speed: {rate}	എടുത്ത സമയം: {duration}, ശരാശരി വേഗത: {rate}
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's title
+	Title	ശീർഷകം
+#. text in stats.rs
+#. Statistics window: period picker: since midnight
+	Today	ഇന്ന്
+#. text in statswin.rs
+#. Statistics window, Where from: the sites MDM downloaded the most data from (host names only)
+	Top sites	കൂടുതൽ ഡാറ്റ ഡൗൺലോഡ് ചെയ്ത സൈറ്റുകൾ
+#. message or event log entry in the main window
+#. the file type of an unfinished download's package in the Save and Open dialogs
+	Unfinished download	പൂർത്തിയാകാത്ത ഡൗൺലോഡ്
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the day the video was uploaded
+	Upload date	അപ്‌ലോഡ് തീയതി
+#. text in settingsnames.rs
+#. Import settings: the file type videos are saved in (Download video: MP4 or MKV)
+	Video file type	വീഡിയോ ഫയൽ തരം
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's id on its site
+	Video id	വീഡിയോ ഐഡി
+#. text in statswin.rs
+#. Statistics window: the tab with data by category, by kind of download and by site
+	Where from	എവിടെനിന്ന്
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the file was meant for the Recycle Bin, but Windows erased it instead (it can't be restored)
+	Windows deleted it for good instead of moving it to the Recycle Bin	Recycle Bin-ലേക്ക് മാറ്റുന്നതിന് പകരം Windows ഇത് ശാശ്വതമായി ഇല്ലാതാക്കി
+#. text in partpack.rs
+#. how much of an unfinished download is on the disk; {done} and {size} are sizes like 1.20 GB, {percent} like 60%
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	{done} of {size} ({percent})	{size}-ൽ {done} ({percent})
+#. text in a dialog box
+#. Preview of a video whose pieces are of a kind no player opens before they are made into a file
+	{file} can't be played while it downloads: its pieces are of a kind players don't open before they are made into a file.	ഡൗൺലോഡ് ചെയ്യുമ്പോൾ {file} പ്ലേ ചെയ്യാനാകില്ല: ഫയലാക്കി മാറ്റുന്നതിന് മുമ്പ് പ്ലെയറുകൾ തുറക്കാത്ത തരത്തിലുള്ളതാണ് ഇതിന്റെ ഭാഗങ്ങൾ.
+#. text in a dialog box
+#. Preview of a video that comes as one file rather than in pieces (HLS, DASH): only a stream in pieces is put together from its start as it downloads
+	{file} can't be played while it downloads: only a video that comes in pieces (HLS or DASH) is put together from its start as it comes.	ഡൗൺലോഡ് ചെയ്യുമ്പോൾ {file} പ്ലേ ചെയ്യാനാകില്ല: ഭാഗങ്ങളായി വരുന്ന ഒരു വീഡിയോ (HLS അല്ലെങ്കിൽ DASH) മാത്രമേ ഡൗൺലോഡ് ചെയ്യുമ്പോൾ തന്നെ ആരംഭം മുതൽ ഒന്നിച്ചു ചേർക്കാനാകൂ.
+#. text in partpack.rs
+#. an imported unfinished download's file changed on the server since it was exported, so its data can't be used: MDM downloads it again from the start; {file} = its name
+	{file} changed on the server since it was exported, so the data brought with it can't be used: it is downloading again from the beginning.	എക്സ്പോർട്ട് ചെയ്തതിനുശേഷം സെർവറിലെ {file} മാറിയതിനാൽ, ഇതിനൊപ്പം കൊണ്ടുവന്ന ഡാറ്റ ഉപയോഗിക്കാനാവില്ല: ഇത് വീണ്ടും തുടക്കം മുതൽ ഡൗൺലോഡ് ചെയ്യുന്നു.
+#. text in a dialog box
+#. Preview of a live stream being recorded: the video tool records it, and its file can't be opened before the recording ends
+	{file} is a live stream being recorded: it can be played once the recording ends.	{file} എന്നത് റിക്കോർഡ് ചെയ്തുകൊണ്ടിരിക്കുന്ന ഒരു തത്സമയ സ്ട്രീം ആണ്: റിക്കോർഡിംഗ് അവസാനിച്ചുകഴിഞ്ഞാൽ ഇത് പ്ലേ ചെയ്യാം.
+#. text in a dialog box
+#. Preview of a video whose every byte is in, while its file is being made (joined, remade)
+	{file} is being finished: it can be played once it is done.	{file} പൂർത്തിയാക്കുകയാണ്: ഇത് പൂർത്തിയായിക്കഴിഞ്ഞാൽ പ്ലേ ചെയ്യാം.
+#. text in a dialog box
+#. Preview of a video the video tool (yt-dlp) downloads by itself (a protected stream, another protocol): its file can't be opened before it ends
+	{file} is downloaded by the video tool itself: it can be played once it is done.	{file} ഡൗൺലോഡ് ചെയ്യുന്നത് വീഡിയോ ടൂൾ തന്നെയാണ്: ഇത് പൂർത്തിയായിക്കഴിഞ്ഞാൽ പ്ലേ ചെയ്യാം.
+#. text in partpack.rs
+#. Import unfinished download is done; {file} = the download's name; {percent} = how much of it was downloaded, like 78%
+	{file} is in the list, stopped at {percent}: Resume goes on from there.	{file} ലിസ്റ്റിലുണ്ട്; {percent}-ൽ നിർത്തി: ‘തുടരുക’ അമർത്തിയാൽ അവിടെനിന്ന് തുടരും.
+#. text in partpack.rs
+#. Import unfinished download: what the file holds; {file} = the download's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"; {site} = the site it comes from (like example.com); {version} = the MDM that exported it (like 0.6.0)
+#. {site} = a web site's name such as "example.com"; {version} = a version number (keep the braces as they are)
+	{file}: {so_far} downloaded from {site}, exported by Mister Download Manager {version}.	{file}: {site}-ൽ നിന്ന് {so_far} ഡൗൺലോഡ് ചെയ്തു, Mister Download Manager {version} എക്സ്പോർട്ട് ചെയ്തത്.
+#. text in partpack.rs
+#. Export unfinished download: the download and how much of it is on the disk; {file} = its name; {so_far} = like "1.20 GB of 2.00 GB (60%)"
+	{file}: {so_far} downloaded.	{file}: {so_far} ഡൗൺലോഡ് ചെയ്തു.
+#. text in errors.rs
+#. a download failed: its server's name ({host}, such as cdn.example.com) has no address (not found by the DNS)
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} could not be found	{host} കണ്ടെത്താനായില്ല
+#. text in errors.rs
+#. a download failed: there is no way to its server ({host}); the network may be down
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} could not be reached	{host}-ലേക്ക് ബന്ധപ്പെടാനായില്ല
+#. text in errors.rs
+#. a download failed: its server ({host}) or something on the way refused the connection
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} refused the connection	{host} കണക്ഷൻ നിരസിച്ചു
+#. text in statswin.rs
+#. Statistics window: lines of the record that couldn't be read (cut short, edited); {n} is how many
+#. {n} = a number (keep the braces as they are)
+	{n} lines of the record couldn't be read and are left out.	റെക്കോർഡിലെ {n} വരികൾ വായിക്കാനായില്ല, അവ ഒഴിവാക്കി.
+#. column title in the download list in the download list
+#. column title: the download's average speed over the time it was active (what came in, divided by its Download duration)
+column	Average speed	ശരാശരി വേഗത
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close	അ&ടയ്ക്കുക
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): closes the small window of downloads (MDM keeps running)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close mini mode	മിനി മോഡ് &അടയ്ക്കുക
+#. menu command in the main window
+#. Tasks → Export submenu: save the whole download list (downloads, queues, categories, settings) to one file, to restore it here or on another computer
+#. Tasks → Import submenu: read a download list backup (saved with Tasks → Export → Download list backup...) and add its downloads to the list
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Download list backup...	ഡൗൺലോഡ് ലിസ്റ്റ് ബാക്ക&പ്പ്...
+#. menu command in the main window
+#. the window menu (a right-click on the title bar): the window back to its size before it was maximized
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Restore	&പൂർവ്വസ്ഥിതിയിലാക്കുക
+#. menu command in the main window
+#. Tasks → Export submenu: save the selected stopped download's data so far to one file, to go on with it on another computer
+#. Tasks → Import submenu: read an unfinished download exported on another computer (Export unfinished download...) and go on with it here
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Unfinished download...	&പൂർത്തിയാകാത്ത ഡൗൺലോഡ്...
+#. menu command in the main window
+#. right-click menu: save this stopped download's data so far to one file, to go on with it on another computer (Tasks → Import → Unfinished download... there)
+#. the trailing ... means it opens a window: keep it
+menu	Export unfinished download...	പൂർത്തിയാകാത്ത ഡൗൺലോഡ് എക്സ്പോർട്ട് ചെയ്യുക...
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Ma&ximize	&വലുതാക്കുക
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Mi&nimize	&ചെറുതാക്കുക
+#. menu command in the main window
+#. View → Draw with: a greyed note under Software; no software renderer could start on this computer, so the graphics card draws MDM's windows (the log says why)
+menu	No software renderer started here: the graphics card draws	സോഫ്റ്റ്‌വെയർ റെൻഡറർ ആരംഭിച്ചില്ല: ഗ്രാഫിക്സ് കാർഡ് റെൻഡർ ചെയ്യുന്നു
+#. menu command in the main window
+#. View → Draw with: a choice; the processor draws MDM's windows (a software renderer) instead of the graphics card, for a graphics driver that draws them wrongly
+menu	Software	സോഫ്റ്റ്‌വെയർ
+#. menu command in the main window
+#. View → Draw with: a greyed note under Software; Mesa's software renderer, llvmpipe (keep the name), draws MDM's windows now
+menu	Software (llvmpipe) draws	സോഫ്റ്റ്‌വെയർ (llvmpipe) റെൻഡർ ചെയ്യുന്നു
+#. menu command in the main window
+#. menu item: opens the Statistics window (how much, how fast and from where MDM downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	Stat&istics...	&സ്ഥിതിവിവരക്കണക്കുകൾ...
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): a check item; its window stays over other windows
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Stay on &top	&മുകളിൽ നിലനിർത്തുക
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Gbit/s	{n} ജിഗാബിറ്റ്/സെക്കൻഡ്
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Kbit/s	{n} കിലോബിറ്റ്/സെക്കൻഡ്
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Mbit/s	{n} മെഗാബിറ്റ്/സെക്കൻഡ്
+#. message or event log entry in the main window
+#. title of the notice at the start when the download list was damaged
+#, machine
+	Download list	ഡൗൺലോഡ് ലിസ്റ്റ്
+#. text in store.rs
+#, machine
+	The download list can't be read. An earlier copy is open; changes aren't saved until it can be.	ഡൗൺലോഡ് ലിസ്റ്റ് വായിക്കാനായില്ല. ഇതിന്റെ പഴയൊരു പകർപ്പ് തുറന്നിട്ടുണ്ട്; ലിസ്റ്റ് വായിക്കാനാകുന്നതുവരെ മാറ്റങ്ങൾ സംരക്ഷിക്കപ്പെടില്ല.
+#. text in store.rs
+#, machine
+	The download list can't be read. MDM starts with an empty list and doesn't save over the real one.	ഡൗൺലോഡ് ലിസ്റ്റ് വായിക്കാനായില്ല. MDM ശൂന്യമായ ലിസ്റ്റോടെ ആരംഭിക്കുന്നു, യഥാർത്ഥ ലിസ്റ്റിനു മുകളിൽ സേവ് ചെയ്യില്ല.
+#. text in store.rs
+#, machine
+	The download list was damaged and no earlier copy could be read. MDM starts with an empty list; the damaged one is kept as {file}.	ഡൗൺലോഡ് ലിസ്റ്റ് തകരാറിലായി, പഴയൊരു പകർപ്പും വായിക്കാൻ കഴിഞ്ഞില്ല. MDM ശൂന്യമായ ലിസ്റ്റോടെ ആരംഭിക്കുന്നു; കേടായ ലിസ്റ്റ് {file} ആയി സൂക്ഷിച്ചിട്ടുണ്ട്.
+#. text in store.rs
+#, machine
+	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	ഡൗൺലോഡ് ലിസ്റ്റ് തകരാറിലായി. ഇതിന്റെ പഴയൊരു പകർപ്പ് തുറന്നിട്ടുണ്ട്; കേടായ ലിസ്റ്റ് {file} ആയി സൂക്ഷിച്ചിട്ടുണ്ട്.
+#. text in the Download video window
+#. in Download video and the browser's video menu: the look-up failed with an error typical of an outdated yt-dlp, and MDM ran the computer's own copy (not MDM's auto-updated copy); yt-dlp is a program name
+#, machine
+	Your system's yt-dlp may be out of date; MDM updates its own copy.	നിങ്ങളുടെ സിസ്റ്റത്തിലെ yt-dlp കാലഹരണപ്പെട്ടതാകാം; MDM സ്വന്തം പകർപ്പ് അപ്‌ഡേറ്റ് ചെയ്യുന്നു.
+#. text in a download's progress window
+#. progress window, a video's line: the video site's bot check refused MDM's own downloader (and its browser-like connection), so the helper program yt-dlp downloads the video itself
+#, machine
+	yt-dlp downloads it itself: the site refused MDM's connection	yt-dlp ഇത് നേരിട്ട് ഡൗൺലോഡ് ചെയ്യുന്നു: സൈറ്റ് MDM-ന്റെ കണക്ഷൻ നിരസിച്ചു

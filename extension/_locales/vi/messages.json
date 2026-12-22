@@ -411,6 +411,9 @@
   "video_part": {
     "message": "Tải xuống một phần từ đây..."
   },
+  "video_subs_only": {
+    "message": "Chỉ phụ đề"
+  },
   "video_failed": {
     "message": "VADM chưa được cài đặt hoặc chưa khởi động"
   },

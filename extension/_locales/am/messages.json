@@ -411,6 +411,9 @@
   "video_part": {
     "message": "ከዚህ ከፊሉን ያውርዱ..."
   },
+  "video_subs_only": {
+    "message": "ንዑስ ርእሶች ብቻ"
+  },
   "video_failed": {
     "message": "VADM አልተጫነም ወይም አልጀመረም"
   },

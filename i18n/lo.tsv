@@ -11123,3 +11123,707 @@ menu	Preview	ສະແດງຕົວຢ່າງ
 #. menu command in the main window
 #, machine
 menu	The window froze inside the graphics driver with it	ໜ້າຕ່າງຄ້າງພາຍໃນໄດຣເວີກຣາຟິກພ້ອມກັບມັນ
+#. count in a download's progress window
+#. a connection closed because the user lowered the download's number of connections while it ran (what it received is kept)
+#. {n} = a number (keep the braces as they are)
+@plural	Closed: {n} connection wanted|Closed: {n} connections wanted	ປິດແລ້ວ: ຕ້ອງການ {n} ການເຊື່ອມຕໍ່
+#. count in listbackup.rs
+#. Import download list: how many downloads Import adds to the list
+#. {n} = a number (keep the braces as they are)
+@plural	Import adds {n} download to the list.|Import adds {n} downloads to the list.	ການນຳເຂົ້າເພີ່ມ {n} ການດາວໂຫຼດໃສ່ລາຍການ.
+#. count in the main window
+#. tip beside the pointer while downloads are dragged onto a queue in the Categories pane: what letting go does; {queue} is the queue's name
+#. {n} = a number; {queue} = a queue name such as "Main queue" (keep the braces as they are)
+@plural	Move {n} download to {queue}|Move {n} downloads to {queue}	ຍ້າຍ {n} ການດາວໂຫຼດໄປໃສ່ {queue}
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked: how many finished files are deleted for good, with no way to restore them (Options → General → "Delete files for good" is ticked)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good.|This also deletes {n} finished files for good.	ການດຳເນີນການນີ້ຈະລຶບ {n} ໄຟລ໌ທີ່ສຳເລັດແລ້ວຖາວອນນຳອີກ.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files are deleted for good, with no way to restore them, because the Recycle Bin can't take them (their drive has none, such as a network share or a USB stick, or the bin is turned off or too small for them)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good: the Recycle Bin can't take it.|This also deletes {n} finished files for good: the Recycle Bin can't take them.	ການດຳເນີນການນີ້ຈະລຶບ {n} ໄຟລ໌ທີ່ສຳເລັດແລ້ວຖາວອນນຳອີກ: ບໍ່ສາມາດຍ້າຍໄປໃສ່ຖັງຂີ້ເຫຍື້ອໄດ້.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files are deleted for good, with no way to restore them, because the Trash can't take them (their drive has none, such as a network drive or one other than the home folder's)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good: the Trash can't take it.|This also deletes {n} finished files for good: the Trash can't take them.	ການດຳເນີນການນີ້ຈະລຶບ {n} ໄຟລ໌ທີ່ສຳເລັດແລ້ວຖາວອນນຳອີກ: ບໍ່ສາມາດຍ້າຍໄປໃສ່ຖັງຂີ້ເຫຍື້ອໄດ້.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files go to the Recycle Bin, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Recycle Bin.|This also moves {n} finished files to the Recycle Bin.	ການດຳເນີນການນີ້ຈະຍ້າຍ {n} ໄຟລ໌ທີ່ສຳເລັດແລ້ວໄປໃສ່ຖັງຂີ້ເຫຍື້ອນຳອີກ.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files go to the Trash, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Trash.|This also moves {n} finished files to the Trash.	ການດຳເນີນການນີ້ຈະຍ້າຍ {n} ໄຟລ໌ທີ່ສຳເລັດແລ້ວໄປໃສ່ຖັງຂີ້ເຫຍື້ອນຳອີກ.
+#. count in listbackup.rs
+#. Import download list: what the file holds; {file} = its name; {version} = the MDM that saved it (like 0.6.0); {n} = how many downloads
+#. {version} = a version number; {n} = a number (keep the braces as they are)
+@plural	{file} was saved by Mister Download Manager {version} and holds {n} download.|{file} was saved by Mister Download Manager {version} and holds {n} downloads.	{file} ຖືກບັນທຶກໂດຍ Mister Download Manager {version} ແລະ ມີ {n} ການດາວໂຫຼດ.
+#. count in listbackup.rs
+#. Import download list is done: how many downloads were added to the list
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download added to the list.|{n} downloads added to the list.	ເພີ່ມ {n} ການດາວໂຫຼດໃສ່ລາຍການແລ້ວ.
+#. count in listbackup.rs
+#. Import download list: downloads of the file that are already in the list (same address, same file): not added again
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download is in the list already and stays as it is.|{n} downloads are in the list already and stay as they are.	{n} ການດາວໂຫຼດມີຢູ່ໃນລາຍການແລ້ວ ແລະ ຈະຄົງໄວ້ຄືເກົ່າ.
+#. count in listbackup.rs
+#. Export download list saved the file; {n} = how many downloads; {file} = the file's name
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download saved to {file}, with the queues, categories and settings (no passwords or sign-ins).|{n} downloads saved to {file}, with the queues, categories and settings (no passwords or sign-ins).	ບັນທຶກ {n} ການດາວໂຫຼດໄປໃສ່ {file} ແລ້ວ ພ້ອມທັງຄິວ, ໝວດໝູ່ ແລະ ການຕັ້ງຄ່າ (ບໍ່ມີລະຫັດຜ່ານ ຫຼື ຂໍ້ມູນເຂົ້າສູ່ລະບົບ).
+#. count in listbackup.rs
+#. Import download list: rows of a newer MDM's list this version can't read: left out
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download was saved by a newer MDM in a way this version can't read: it is left out.|{n} downloads were saved by a newer MDM in a way this version can't read: they are left out.	{n} ການດາວໂຫຼດຖືກບັນທຶກໂດຍ MDM ເວີຊັນໃໝ່ກວ່າໃນຮູບແບບທີ່ເວີຊັນນີ້ບໍ່ສາມາດອ່ານໄດ້: ຖືກຍົກເວັ້ນໄວ້.
+#. count in listbackup.rs
+#. Import download list: downloads whose folder in the file isn't on this computer or is a system folder or a startup folder: they save to their category's folder on this computer instead
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download will save to its category's folder on this computer instead: its folder in the file isn't here or isn't one downloads may go to.|{n} downloads will save to their category's folder on this computer instead: their folders in the file aren't here or aren't ones downloads may go to.	{n} ການດາວໂຫຼດຈະຖືກບັນທຶກລົງໃນໂຟນເດີໝວດໝູ່ຂອງມັນໃນຄອມພິວເຕີນີ້ແທນ: ໂຟນເດີຂອງມັນໃນໄຟລ໌ບໍ່ມີຢູ່ນີ້ ຫຼື ບໍ່ແມ່ນບ່ອນທີ່ສາມາດດາວໂຫຼດໃສ່ໄດ້.
+#. count in listbackup.rs
+#. Import download list is done: how many of the file's downloads were in the list already (not added twice)
+#. {n} = a number (keep the braces as they are)
+@plural	{n} was in the list already.|{n} were in the list already.	{n} ລາຍການມີຢູ່ໃນລາຍການແລ້ວ.
+#. message or event log entry in the main window
+#. View menu: a check item; mini mode, a small window of the running downloads that can stay while the main window is hidden
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+	&Mini mode	ໂໝດ&ມິນິ
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the tooltip of the choice and of its box
+	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.	ໄຟລ໌ຄຸກກີ້ທີ່ສົ່ງອອກຈາກໂປຣແກຣມທ່ອງເວັບ (cookies.txt ຫຼື ໄຟລ໌ສົ່ງອອກແບບ JSON). MDM ຈະອ່ານໄຟລ໌ນີ້ເທົ່ານັ້ນ ແລະ ອ່ານທຸກຄັ້ງ, ໂດຍສົ່ງຄຸກກີ້ຂອງແຕ່ລະເວັບໄຊໃຫ້ສະເພາະເວັບໄຊວິດີໂອນັ້ນໆ. ໃຊ້ເມື່ອສ່ວນຂະຫຍາຍຂອງໂປຣແກຣມທ່ອງເວັບບໍ່ໄດ້ສົ່ງຄຸກກີ້ຂອງໜ້າເວັບມາ.
+#. text in the Options window
+#. tooltip of Options → Connection's "Retries when a download fails:" (#2694)
+	A download that fails because of the network, a busy or unreachable server or a timeout starts again by itself this many times, a short wait apart, and goes on from where it stopped. It keeps its place in its queue meanwhile. Never for a missing file, a refused password or a full disk. 0: off	ການດາວໂຫຼດທີ່ລົ້ມເຫຼວເນື່ອງຈາກເຄືອຂ່າຍ, ເຊີບເວີບໍ່ຫວ່າງ ຫຼື ເຂົ້າເຖິງບໍ່ໄດ້ ຫຼື ໝົດເວລາ ຈະເລີ່ມໃໝ່ໂດຍອັດຕະໂນມັດຕາມຈຳນວນຄັ້ງນີ້ ໂດຍມີໄລຍະເວລາລໍຖ້າສັ້ນໆ ແລະ ສືບຕໍ່ຈາກຈຸດທີ່ຢຸດໄວ້. ໃນລະຫວ່າງນັ້ນຈະຍັງຮັກສາລຳດັບໃນຄິວໄວ້. ຈະບໍ່ລອງໃໝ່ຖ້າໄຟລ໌ບໍ່ມີ, ລະຫັດຜ່ານບໍ່ຖືກຕ້ອງ ຫຼື ດິສກ໌ເຕັມ. 0: ປິດ
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the disk (full, gone, a path too long, the file in use)
+	A problem with the disk	ບັນຫາກ່ຽວກັບດິສກ໌
+#. text in playlistdlg.rs
+#. a menu button beside the file name template of a playlist's videos: it adds a field (the number, the title...) to the template
+	Add a field	ເພີ່ມຊ່ອງຂໍ້ມູນ
+#. text in pagefiles.rs
+#. Add URL window: the check box under the address; when ticked, OK reads the web page at the address and lists the files linked from it to pick from, instead of downloading the page itself
+	Add the page's files instead of the page	ເພີ່ມໄຟລ໌ຂອງໜ້າເວັບແທນໜ້າເວັບ
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+	Add to list	ເພີ່ມໃສ່ລາຍການ
+#. text in stats.rs
+#. Statistics window: period picker: everything recorded
+	All time	ຕະຫຼອດເວລາ
+#. text in listbackup.rs
+#. Import download list: tick to bring the file's settings too; Options' import review then shows each change before it is made
+	Also import the settings (you see each change before it is made)	ນຳເຂົ້າການຕັ້ງຄ່າພ້ອມ (ທ່ານຈະເຫັນການປ່ຽນແປງແຕ່ລະຢ່າງກ່ອນນຳໃຊ້)
+#. text in statswin.rs
+#. Statistics window, Where from: the column of a site's average speed
+	Average speed	ຄວາມໄວສະເລ່ຍ
+#. text in a download's Properties window
+#. Properties of a finished download, under "Time taken": its average speed over the time it took. {rate} like "11.300 MB/sec"
+#. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
+	Average speed  {rate}	ຄວາມໄວສະເລ່ຍ  {rate}
+#. text in statswin.rs
+#. Statistics window, Summary: the data over the time spent downloading
+	Average speed:	ຄວາມໄວສະເລ່ຍ:
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the day with the most data finished
+	Busiest day:	ມື້ທີ່ມີຂໍ້ມູນດາວໂຫຼດຫຼາຍທີ່ສຸດ:
+#. text in statswin.rs
+#. Statistics window, Where from: the list of categories (Video, Music...) with their data and files
+	By category	ຕາມໝວດໝູ່
+#. text in statswin.rs
+#. Statistics window, Where from: the list of kinds of download (files, videos, galleries...) with their data and files
+	By kind	ຕາມປະເພດ
+#. text in partpack.rs
+#. Export or Import unfinished download was stopped with Cancel while it copied
+	Cancelled	ຍົກເລີກແລ້ວ
+#. text in errors.rs
+#. a download failed: MDM couldn't open a connection to its server ({host})
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	cannot connect to {host}	ບໍ່ສາມາດເຊື່ອມຕໍ່ຫາ {host}
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's channel or uploader
+	Channel	ຊ່ອງ
+#. text in the Options window
+#. tooltip of "Delete files for good, without the Recycle Bin" (Windows)
+	Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Recycle Bin where its drive has one. The question before deleting says which	ຖ້າເລືອກ, ໄຟລ໌ທີ່ດາວໂຫຼດສຳເລັດແລ້ວທີ່ຖືກລຶບພ້ອມກັບລາຍການດາວໂຫຼດຈະຖືກລຶບຖາວອນ ແລະ ບໍ່ສາມາດກູ້ຄືນໄດ້; ຖ້າບໍ່ເລືອກ, ມັນຈະຖືກຍ້າຍໄປທີ່ Recycle Bin ຖ້າໄດຣຟ໌ມີ. ການຢືນຢັນກ່ອນລຶບຈະແຈ້ງໃຫ້ຮູ້
+#. text in the Options window
+#. tooltip of "Delete files for good, without the Trash" (macOS, Linux)
+	Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Trash where its drive has one. The question before deleting says which	ຖ້າເລືອກ, ໄຟລ໌ທີ່ດາວໂຫຼດສຳເລັດແລ້ວທີ່ຖືກລຶບພ້ອມກັບລາຍການດາວໂຫຼດຈະຖືກລຶບຖາວອນ ແລະ ບໍ່ສາມາດກູ້ຄືນໄດ້; ຖ້າບໍ່ເລືອກ, ມັນຈະຖືກຍ້າຍໄປທີ່ Trash ຖ້າໄດຣຟ໌ມີ. ການຢືນຢັນກ່ອນລຶບຈະແຈ້ງໃຫ້ຮູ້
+#. text in the Options window
+#. tooltip of "Keep download statistics": what the statistics record keeps and what happens when it is unticked
+	Checked, each download that finishes, fails or is removed before finishing is counted in Downloads → Statistics: its size, time, site name and outcome, kept on this computer only. Unchecked, nothing is counted	ຖ້າເລືອກ, ແຕ່ລະລາຍການດາວໂຫຼດທີ່ສຳເລັດ, ຫຼົ້ມເຫຼວ ຫຼື ຖືກລຶບອອກກ່ອນສຳເລັດຈະຖືກນັບໄວ້ໃນ ການດາວໂຫຼດ → ສະຖິຕິ: ຂະໜາດ, ເວລາ, ຊື່ເວັບໄຊ ແລະ ຜົນໄດ້ຮັບ ໂດຍຈະເກັບໄວ້ໃນຄອມພິວເຕີນີ້ເທົ່ານັ້ນ. ຖ້າບໍ່ເລືອກ, ຈະບໍ່ມີການນັບຫຍັງເລີຍ
+#. text in gallerydlg.rs; text in the Download video window
+#. Download video: MDM is still looking for its helper programs (yt-dlp, ffmpeg) on this computer; shown for a moment where a missing helper would be offered
+#. the trailing ... means it is still going on: keep it
+	Checking helpers...	ກຳລັງກວດສອບໂປຣແກຣມຊ່ວຍ...
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the title of the window, and the tooltip of the button, that pick the cookie file
+	Choose the cookie file	ເລືອກໄຟລ໌ຄຸກກີ້
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites: From a file chosen, no file named yet
+	Choose the cookie file: until then, no cookies are used.	ເລືອກໄຟລ໌ຄຸກກີ້: ຈະບໍ່ມີການໃຊ້ຄຸກກີ້ຈົນກວ່າຈະເລືອກໄຟລ໌.
+#. text in the Download video window
+#. why Download Now is greyed in Download video: "Subtitles only" is chosen, and no subtitles are chosen in the Subtitles list
+	Choose the subtitles to save	ເລືອກຄຳບັນຍາຍທີ່ຈະບັນທຶກ
+#. text in settingsnames.rs
+#. Import settings: Options → Sites Logins → Cookies for video sites: the cookie file chosen
+	Cookie file for video sites	ໄຟລ໌ຄຸກກີ້ສຳລັບເວັບໄຊວິດີໂອ
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the file type in its window
+	Cookie files	ໄຟລ໌ຄຸກກີ້
+#. text in the Refresh download address window
+#. in the Refresh download address window, when MDM couldn't read the video's page to look for its new address; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+	Could not read its page: {error}	ບໍ່ສາມາດອ່ານໜ້າເວັບໄດ້: {error}
+#. text in statswin.rs
+#. Statistics window, Summary: the data in the downloads finished in the period
+	Data downloaded:	ຂໍ້ມູນທີ່ດາວໂຫຼດແລ້ວ:
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each day
+	Data per day	ຂໍ້ມູນຕໍ່ມື້
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each month
+	Data per month	ຂໍ້ມູນຕໍ່ເດືອນ
+#. text in statswin.rs
+#. Statistics → Reset statistics...: the question before the statistics record is deleted
+	Delete every download counted in the statistics, for all periods? This can't be undone. The downloads in the list and their files stay as they are.	ຕ້ອງການລຶບການດາວໂຫຼດທັງໝົດທີ່ນັບໄວ້ໃນສະຖິຕິສຳລັບທຸກຊ່ວງເວລາບໍ? ການດຳເນີນການນີ້ບໍ່ສາມາດຍົກເລີກໄດ້. ລາຍການດາວໂຫຼດໃນລາຍການ ແລະ ໄຟລ໌ຂອງພວກມັນຈະຍັງຄືເກົ່າ.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General (Windows): a finished file deleted with its download is deleted for good, not moved to the Recycle Bin (unticked: it goes to the Recycle Bin where its drive has one)
+	Delete files for good, without the Recycle Bin	ລຶບໄຟລ໌ຖາວອນ ໂດຍບໍ່ຜ່ານ Recycle Bin
+#. text in the Options window
+#. checkbox, Options → General (macOS, Linux): a finished file deleted with its download is deleted for good, not moved to the Trash (unticked: it goes to the Trash where its drive has one)
+	Delete files for good, without the Trash	ລຶບໄຟລ໌ຖາວອນ ໂດຍບໍ່ຜ່ານ Trash
+#. text in settingsnames.rs
+#. Import settings: a download's progress window opens with its details (connections, segments) shown, as Show details / Hide details last left it
+	Download progress: show details	ຄວາມຄືບໜ້າການດາວໂຫຼດ: ສະແດງລາຍລະອຽດ
+#. text in settingsnames.rs
+#. Import settings: download windows (progress, Download complete) open stacked in a corner of the screen
+	Download progress: stack in a corner	ຄວາມຄືບໜ້າການດາວໂຫຼດ: ວາງຊ້ອນກັນຢູ່ມຸມຈໍ
+#. text in the Options window
+#. the title of the question that comes when "Keep download statistics" is unticked in Options → General
+	Download statistics	ສະຖິຕິການດາວໂຫຼດ
+#. text in listbackup.rs
+#. Import download list: every download of the file is in the list already (same address, same file), so there is nothing to add
+	Every download in this file is in your list already.	ທຸກການດາວໂຫຼດໃນໄຟລ໌ນີ້ມີຢູ່ໃນລາຍການຂອງທ່ານແລ້ວ.
+#. text in a dialog box
+#. button, the Exit when done window's countdown (#2487): MDM exits at once
+	Exit now	ອອກດຽວນີ້
+#. message or event log entry in the main window
+#. title of the Save dialog of Tasks → Export → Download list backup...
+	Export download list	ສົ່ງອອກລາຍການດາວໂຫຼດ
+#. message or event log entry in the main window; text in partpack.rs
+#. title of the Save dialog of Export unfinished download
+#. title of the window that exports a stopped download (its data so far) to one file, to go on with it on another computer
+	Export unfinished download	ສົ່ງອອກການດາວໂຫຼດທີ່ຍັງບໍ່ສຳເລັດ
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the highest average speed of one download
+	Fastest download:	ການດາວໂຫຼດໄວທີ່ສຸດ:
+#. text in playlistdlg.rs
+#. hover text over the file name template of a playlist's videos; keep the fields in braces as they are
+	Fields: {number} {title} {channel} {date} {id}, with any text between them	ຊ່ອງຂໍ້ມູນ: {number} {title} {channel} {date} {id}, ພ້ອມຂໍ້ຄວາມໃດກໍໄດ້ລະຫວ່າງກາງ
+#. text in the Download video window
+#. label in Download video before the template a playlist's files are named with ({number} - {title}...)
+	File names	ຊື່ໄຟລ໌
+#. text in the Download video window
+#. the name screen readers give the drop-down after File name in Download video: the file type the video is saved in (MP4 or MKV)
+	File type	ປະເພດໄຟລ໌
+#. text in statswin.rs
+#. Statistics window, Summary: how many downloads finished in the period
+	Files finished:	ໄຟລ໌ທີ່ສຳເລັດແລ້ວ:
+#. text in playlistdlg.rs
+#. under a playlist's file name template: the name the first video will be saved under; {name} is a file name
+#. {name} = a file name (keep the braces as they are)
+	First file: {name}	ໄຟລ໌ທຳອິດ: {name}
+#. text in settingsnames.rs
+#. Import settings: Cookies for video sites: the cookies come from a file the person chose
+	From a file	ຈາກໄຟລ໌
+#. option (radio button) in the Options window
+#. Options → Sites Logins → Cookies for video sites: read the cookies of the file named in the box after it
+	From a file:	ຈາກໄຟລ໌:
+#. text in stats.rs
+#. Statistics window: a kind of download: from an FTP server
+	FTP	FTP
+#. text in stats.rs
+#. Statistics window: a kind of download: image galleries (gallery-dl)
+	Galleries	ຄັງຮູບພາບ
+#. message or event log entry in the main window; text in listbackup.rs
+#. title of the window that shows what a download list file holds before it is imported
+	Import download list	ນຳເຂົ້າລາຍການດາວໂຫຼດ
+#. message or event log entry in the main window; text in partpack.rs
+#. title of the window that imports an unfinished download exported on another computer, to go on with it here
+	Import unfinished download	ນຳເຂົ້າການດາວໂຫຼດທີ່ຍັງບໍ່ສຳເລັດ
+#. text in partpack.rs
+#. Export unfinished download: tick to put the download's request headers and cookies in the file too
+	Include request headers and cookies	ລວມສ່ວນຫົວຄຳຂໍ ແລະ ຄຸກກີ້
+#. text in partpack.rs
+#. Import unfinished download: what happens after Import
+	It comes into the list stopped: Resume goes on from where it stopped. If the file changed on the server since, it starts again from the beginning.	ມັນຈະຖືກເພີ່ມເຂົ້າໃນລາຍການແບບຢຸດໄວ້: ສືບຕໍ່ ຈະດາວໂຫຼດຕໍ່ຈາກບ່ອນທີ່ຢຸດໄວ້. ຖ້າໄຟລ໌ໃນເຊີບເວີມີການປ່ຽນແປງຕັ້ງແຕ່ນັ້ນມາ, ມັນຈະເລີ່ມຕົ້ນໃໝ່ຕັ້ງແຕ່ຕົ້ນ.
+#. text in partpack.rs
+#. Import unfinished download: the file carries request headers or cookies (sign-ins) from the computer it was exported on
+	It holds request headers or cookies (private data, sign-ins) from the computer it was exported on: they are used for this download only.	ໄຟລ໌ນີ້ມີສ່ວນຫົວຄຳຂໍ ຫຼື ຄຸກກີ້ (ຂໍ້ມູນສ່ວນຕົວ, ການເຂົ້າສູ່ລະບົບ) ຈາກຄອມພິວເຕີທີ່ສົ່ງອອກມາ: ສິ່ງເຫຼົ່ານີ້ຈະຖືກໃຊ້ສຳລັບການດາວໂຫຼດນີ້ເທົ່ານັ້ນ.
+#. text in partpack.rs
+#. Import unfinished download refuses the file: its address isn't http, https or ftp (a file: or javascript: address, for example)
+	Its address isn't a web or FTP address (http, https, ftp), so it isn't imported.	ທີ່ຢູ່ບໍ່ແມ່ນທີ່ຢູ່ເວັບ ຫຼື FTP (http, https, ftp), ສະນັ້ນຈຶ່ງບໍ່ຖືກນຳເຂົ້າ.
+#. text in partpack.rs
+#. Import unfinished download: the file's data didn't read back as it was written (damaged on the drive or cut short); nothing of it was kept
+	Its data is damaged (it doesn't read back as it was written), so it isn't imported.	ຂໍ້ມູນເສຍຫາຍ (ບໍ່ສາມາດອ່ານຄືນຕາມທີ່ບັນທຶກໄວ້), ສະນັ້ນຈຶ່ງບໍ່ຖືກນຳເຂົ້າ.
+#. text in the Refresh download address window
+#. in the Refresh download address window, after MDM looked on the video's page for its new address by itself and found none
+	Its page has no new link for it. Open the page and pick it again, or copy the new link.	ໜ້າເວັບບໍ່ມີລິ້ງໃໝ່ສຳລັບລາຍການນີ້. ເປີດໜ້າເວັບແລ້ວເລືອກມັນອີກຄັ້ງ, ຫຼື ສຳເນົາລິ້ງໃໝ່.
+#. text in partpack.rs
+#. Import unfinished download refuses the file: the parts it lists don't match its data (outside the file, overlapping, or more or less data than they say)
+	Its sizes don't add up (the parts it lists don't match the data in it), so it isn't imported.	ຂະໜາດບໍ່ກົງກັນ (ສ່ວນທີ່ລະບຸບໍ່ກົງກັບຂໍ້ມູນໃນນັ້ນ), ສະນັ້ນຈຶ່ງບໍ່ຖືກນຳເຂົ້າ.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: VADM keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+	Keep download statistics	ເກັບສະຖິຕິການດາວໂຫຼດ
+#. text in statswin.rs
+#. Statistics window: a note at its foot: the statistics are kept and shown on this computer only
+	Kept on this computer only.	ເກັບໄວ້ໃນຄອມພິວເຕີນີ້ເທົ່ານັ້ນ.
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the largest file finished
+	Largest file:	ໄຟລ໌ໃຫຍ່ທີ່ສຸດ:
+#. text in stats.rs
+#. Statistics window: period picker: today and the 29 days before
+	Last 30 days	30 ມື້ຜ່ານມາ
+#. text in stats.rs
+#. Statistics window: period picker: today and the 6 days before
+	Last 7 days	7 ມື້ຜ່ານມາ
+#. text in videolookup.rs
+#. the browser's video menu, when MDM had just started and couldn't find out in time whether yt-dlp is installed
+	MDM couldn't check its helpers in time. Try again in a moment.	MDM ບໍ່ສາມາດກວດສອບຕົວຊ່ວຍໄດ້ທັນເວລາ. ກະລຸນາລອງໃໝ່ອີກຈັກໜ່ອຍ.
+#. text in minimode.rs; text in the tray icon's menu
+#. mini mode (#2689): a small window of the running downloads, its title (also the View menu's and the tray menu's item)
+	Mini mode	ໂໝດຈໍນ້ອຍ
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Mister Download Manager can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+	Mister Download Manager can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Mister Download Manager ບໍ່ສາມາດເປີດໜ້າຕ່າງໄດ້: ຄອມພິວເຕີນີ້ບໍ່ມີໄດຣເວີກຣາຟິກທີ່ສາມາດແຕ້ມໄດ້, ແລະ ໃນ Windows 32 ບິດ, ຕົວສະແດງຜົນຊອບແວຂອງ Windows ເອງກໍບໍ່ສາມາດແຕ້ມໄດ້ເຊັ່ນກັນ.\n\nຕົວສະແດງຜົນຊອບແວຂອງ Mesa (llvmpipe) ສາມາດແຕ້ມໄດ້ໂດຍບໍ່ຕ້ອງໃຊ້ໄດຣເວີ. ດາວໂຫຼດດຽວນີ້ເລີຍບໍ ({size}, ຈາກລຸ້ນ Mesa ໃນ GitHub)? ຈາກນັ້ນ Mister Download Manager ຈະເລີ່ມໃໝ່ ແລະ ແຕ້ມດ້ວຍຕົວສະແດງຜົນນີ້.\n\nຫຼື ເລືອກ ບໍ່, ຕິດຕັ້ງໄດຣເວີກາດຈໍຂອງທ່ານ (ຈາກຜູ້ຜະລິດ ຫຼື Windows Update), ແລ້ວເລີ່ມ Mister Download Manager ໃໝ່.\n\n{details}
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps MDM open
+#. {n} = a number (keep the braces as they are)
+	Mister Download Manager will exit in {n} seconds.	Mister Download Manager ຈະປິດພາຍໃນ {n} ວິນາທີ.
+#. text in the Download video window
+#. tooltip of the file type drop-down in Download video (MP4 or MKV); keep MKV and MP4 as they are
+	MKV keeps every sound and subtitle track as it comes, without converting; MP4 plays on more devices	MKV ຈະຮັກສາທຸກແທຣັກສຽງ ແລະ ຄຳບັນຍາຍໄວ້ຕາມຕົ້ນສະບັບໂດຍບໍ່ມີການແປງ; MP4 ສາມາດຫຼິ້ນໄດ້ໃນຫຼາຍອຸປະກອນກວ່າ
+#. text in statswin.rs
+	Most common failure reasons	ສາເຫດຄວາມລົ້ມເຫຼວທີ່ພົບບ່ອຍທີ່ສຸດ
+#. text in statswin.rs
+#. Statistics window, Summary: beside the chart: its tallest bar's data; {size} is e.g. 1.2 GB
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	Most: {size}	ຫຼາຍສຸດ: {size}
+#. message or event log entry in the main window
+#. event log: MDM read the page a video was picked on and found its stream's new address there by itself; it goes on from it; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	New address found on its page ({host}): going on from it	ພົບທີ່ຢູ່ໃໝ່ໃນໜ້າຂອງມັນ ({host}): ກຳລັງດຳເນີນການຕໍ່ຈາກທີ່ຢູ່ນີ້
+#. text in the Options window
+#. the question when "Keep download statistics" is unticked: Yes deletes the statistics record now kept (when OK closes Options), No keeps it
+	New downloads won't be counted any more. Delete the statistics kept so far as well? Yes deletes them when you press OK; No keeps them.	ການດາວໂຫຼດໃໝ່ຈະບໍ່ຖືກນັບອີກຕໍ່ໄປ. ຕ້ອງການລຶບບັນທຶກສະຖິຕິທີ່ເກັບໄວ້ຈົນຮອດຕອນນີ້ພ້ອມບໍ? ການເລືອກ ແມ່ນ ຈະລຶບພວກມັນເມື່ອທ່ານກົດ ຕົກລົງ; ການເລືອກ ບໍ່ ຈະຮັກສາພວກມັນໄວ້.
+#. text in listbackup.rs
+#. Import download list: the queues and categories Import adds; {queues} and {categories} are counts
+	New queues: {queues}. New categories: {categories}.	ຄິວໃໝ່: {queues}. ໝວດໝູ່ໃໝ່: {categories}.
+#. message or event log entry in the main window
+#. message after Add URL was given a web page's address with "Add the page's files instead of the page" ticked, when no file was found (or the address wasn't a web page): the address is then added as a download as usual
+	No files were found on this page, or the address isn't a web page. The address itself is added instead.	ບໍ່ພົບໄຟລ໌ໃນໜ້ານີ້, ຫຼື ທີ່ຢູ່ນີ້ບໍ່ແມ່ນໜ້າເວັບ. ລະບົບຈະເພີ່ມທີ່ຢູ່ນີ້ແທນ.
+#. text in statswin.rs
+#. Statistics window: no speed to show (nothing timed in the period)
+	None yet	ຍັງບໍ່ມີ
+#. message or event log entry in the main window
+#. a dropped internet shortcut's address isn't a web address at all; {item} is its file name
+	Not added: the shortcut {item} doesn't point to a web address. MDM downloads only http, https, ftp and magnet links.	ບໍ່ໄດ້ເພີ່ມ: ທາງລັດ {item} ບໍ່ໄດ້ຊີ້ໄປຫາທີ່ຢູ່ເວັບ. MDM ດາວໂຫຼດສະເພາະ http, https, ftp ແລະ ລິ້ງ magnet ເທົ່ານັ້ນ.
+#. message or event log entry in the main window
+#. a dropped internet shortcut (.url or .desktop file) has no address in it; {item} is its file name
+	Not added: the shortcut {item} has no address in it.	ບໍ່ໄດ້ເພີ່ມ: ທາງລັດ {item} ບໍ່ມີທີ່ຢູ່.
+#. message or event log entry in the main window
+#. a dropped internet shortcut points to an address MDM won't download; {item} is its file name, {scheme} the address's kind as written ("file:", "javascript:")
+	Not added: the shortcut {item} points to a {scheme} address. MDM downloads only http, https, ftp and magnet links.	ບໍ່ໄດ້ເພີ່ມ: ທາງລັດ {item} ຊີ້ໄປຫາທີ່ຢູ່ {scheme}. MDM ດາວໂຫຼດສະເພາະ http, https, ftp ແລະ ລິ້ງ magnet ເທົ່ານັ້ນ.
+#. message or event log entry in the main window
+#. a file dropped on MDM ends in .url or .desktop but is far bigger than a shortcut; {item} is its file name
+	Not added: {item} is too large to be an internet shortcut.	ບໍ່ໄດ້ເພີ່ມ: {item} ມີຂະໜາດໃຫຍ່ເກີນໄປທີ່ຈະເປັນທາງລັດອິນເຕີເນັດ.
+#. text in listbackup.rs
+#. Import download list: imported downloads come in stopped and imported queues with their schedule off; the user turns a schedule on in Scheduler (the queue's settings)
+	Nothing imported starts by itself: unfinished downloads come in stopped and new queues with their schedule off (turn it on in the queue's settings).	ບໍ່ມີລາຍການນຳເຂົ້າໃດເລີ່ມເຮັດວຽກເອງ: ການດາວໂຫຼດທີ່ຍັງບໍ່ແລ້ວຈະຖືກຢຸດໄວ້ ແລະ ຄິວໃໝ່ຈະຖືກປິດກຳນົດເວລາໄວ້ (ເປີດໄດ້ໃນການຕັ້ງຄ່າຂອງຄິວ).
+#. text in listbackup.rs
+#. Import download list: what an import never does
+	Nothing in your list is changed or removed. Passwords and sign-ins are never in the file.	ບໍ່ມີສິ່ງໃດໃນລາຍການຂອງທ່ານຖືກປ່ຽນແປງ ຫຼື ລຶບອອກ. ລະຫັດຜ່ານ ແລະ ຂໍ້ມູນການເຂົ້າສູ່ລະບົບຈະບໍ່ມີຢູ່ໃນໄຟລ໌.
+#. text in statswin.rs
+#. Statistics window: nothing recorded in the period
+	Nothing recorded in this period yet. Downloads count here once they finish, fail or are removed before finishing.	ຍັງບໍ່ມີການບັນທຶກໃນຊ່ວງເວລານີ້. ການດາວໂຫຼດຈະຖືກນັບຢູ່ນີ້ເມື່ອສຳເລັດ, ລົ້ມເຫຼວ ຫຼື ຖືກລຶບອອກກ່ອນທີ່ຈະສຳເລັດ.
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's number in the list (01, 02...)
+	Number in the list	ລຳດັບໃນລາຍການ
+#. text in the Download video window
+#. why the file type (MP4 or MKV) is greyed in Download video: the choice is a sound alone or the subtitles alone, which keep their own file types
+	Only a video can be saved as MKV: a sound alone and subtitles keep their own files	ສະເພາະວິດີໂອເທົ່ານັ້ນທີ່ສາມາດບັນທຶກເປັນ MKV ໄດ້: ສຽງຢ່າງດຽວ ແລະ ຄຳບັນຍາຍຈະຮັກສາໄຟລ໌ຂອງພວກມັນເອງ
+#. text in statswin.rs
+#. Statistics window: label before the period picker
+	Period:	ຊ່ວງເວລາ:
+#. text in settingsnames.rs
+#. Import settings: the template a playlist's videos are named with (Download video, File names)
+	Playlist file names	ຊື່ໄຟລ໌ລາຍການຫຼິ້ນ
+#. text in the Link grabber window
+#. Link grabber: label before the list of queues the downloads go to
+	Queue:	ຄິວ:
+#. text in statswin.rs
+#. Statistics window: while the record is being read
+#. the trailing ... means it is still going on: keep it
+	Reading the statistics...	ກຳລັງອ່ານສະຖິຕິ...
+#. text in statswin.rs
+#. Statistics window, Reliability: the period's records (largest file, fastest download, busiest day)
+	Records	ສະຖິຕິສູງສຸດ
+#. text in statswin.rs
+#. Statistics window: the tab with finished, failed and cancelled downloads, failure reasons and records
+	Reliability	ຄວາມໜ້າເຊື່ອຖື
+#. text in statswin.rs
+#. Statistics window, Reliability: downloads removed from the list before they finished, in the period
+	Removed before finishing:	ຖືກລຶບອອກກ່ອນສຳເລັດ:
+#. text in statswin.rs
+#. the title of the question Statistics → Reset statistics... asks
+	Reset statistics	ຣີເຊັດສະຖິຕິ
+#. text in statswin.rs; button in statswin.rs
+#. Statistics window: a button: deletes the statistics record, after a question
+#. the trailing ... means it opens a window: keep it
+	Reset statistics...	ຣີເຊັດສະຖິຕິ...
+#. text in the Options window; text in settingsnames.rs
+#. Options → Connection (#2694): label before a number box: how many times a download that failed for a reason that may pass (the network, a busy server) starts again by itself; 0 = never
+	Retries when a download fails:	ຈຳນວນຄັ້ງທີ່ລອງໃໝ່ເມື່ອດາວໂຫຼດລົ້ມເຫຼວ:
+#. text in the download list (sizes, speeds, status)
+#. a download's status (#2694): it failed for a reason that may pass (the network, a busy server) and starts again by itself in {n} seconds; this is try {try} of the {of} set in Options → Connection
+#. {n} = a number (keep the braces as they are)
+	Retrying in {n} s ({try} of {of})	ຈະລອງໃໝ່ໃນ {n} ວິນາທີ (ຄັ້ງທີ {try} ຈາກ {of})
+#. text in partpack.rs
+#. title of the folder picker of Import unfinished download
+	Save the unfinished download to	ບັນທຶກການດາວໂຫຼດທີ່ຍັງບໍ່ສຳເລັດໄປໃສ່
+#. text in partpack.rs
+#. Export unfinished download is done; {file} = the package's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"
+#. the trailing ... means it is still going on: keep it
+	Saved to {file}, with {so_far} downloaded. Import it on the other computer with Tasks → Import → Unfinished download...	ບັນທຶກໄປໃສ່ {file} ແລ້ວ, ດາວໂຫຼດໄດ້ {so_far}. ນຳເຂົ້າໃສ່ຄອມພິວເຕີເຄື່ອງອື່ນຜ່ານ ວຽກງານ → ນຳເຂົ້າ → ການດາວໂຫຼດທີ່ຍັງບໍ່ສຳເລັດ...
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → Regional: every download speed shown (the list, the progress window, the tray) in Kbit/s, Mbit/s or Gbit/s instead of KB/sec and MB/sec; sizes and speed limits stay in bytes
+	Show download speeds in bits per second (Mbit/s)	ສະແດງຄວາມໄວດາວໂຫຼດເປັນບິດຕໍ່ວິນາທີ (Mbit/s)
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason none of the others
+	Something else	ອື່ນໆ
+#. checkbox in the Options window
+#. Options → Downloads → Edit...: progress and Download complete windows open one beside the other in the bottom corner of the screen, not over the main window
+	Stack download windows in a corner of the screen	ຈັດວາງໜ້າຕ່າງດາວໂຫຼດຊ້ອນກັນຢູ່ມຸມໜ້າຈໍ
+#. text in statswin.rs
+#. the Statistics window's title (Downloads → Statistics...)
+	Statistics	ສະຖິຕິ
+#. text in statswin.rs
+#. Statistics window, at the right of the period: the statistics record is turned off (Options → General → Keep download statistics), so downloads that end now aren't counted
+	Statistics are off: new downloads aren't counted.	ປິດສະຖິຕິຢູ່: ຈະບໍ່ນັບການດາວໂຫຼດໃໝ່.
+#. text in the Download video window
+#. a choice in the Download video window, after the "Audio only" ones: only the subtitles chosen in the Subtitles list, saved as files (.srt), without the video
+	Subtitles only	ສະເພາະຄຳບັນຍາຍ
+#. text in the Download video window
+#. why Part (and the chapters) are greyed in Download video: "Subtitles only" is chosen, which downloads no video
+	Subtitles only downloads no video	ສະເພາະຄຳບັນຍາຍ ຈະບໍ່ດາວໂຫຼດວິດີໂອ
+#. text in the Download video window
+#. why "Put them into the video" is greyed in Download video: "Subtitles only" is chosen, which saves them as files without the video
+	Subtitles only saves them as files, without the video	ສະເພາະຄຳບັນຍາຍ ຈະບັນທຶກເປັນໄຟລ໌ໂດຍບໍ່ມີວິດີໂອ
+#. text in statswin.rs
+#. Statistics window: the tab with the totals and the chart of data per day
+	Summary	ສະຫຼຸບ
+#. message or event log entry in the main window
+#. error in the Refresh download address window when a video download gets a link that is neither its stream's new address nor its page
+	That link is not this video's stream or page.	ລິ້ງນັ້ນບໍ່ແມ່ນສະຕຣີມ ຫຼື ໜ້າເວັບຂອງວິດີໂອນີ້.
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the connection failed (no network, a timeout, a refused connection)
+	The connection failed	ການເຊື່ອມຕໍ່ລົ້ມເຫຼວ
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) failed, for the reason in brackets after it
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} failed	ການເຊື່ອມຕໍ່ຫາ {host} ລົ້ມເຫຼວ
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) broke while the file was arriving
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} was lost while receiving data	ການເຊື່ອມຕໍ່ຫາ {host} ຫຼຸດຂະນະກຳລັງຮັບຂໍ້ມູນ
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) was reset (cut by the server or something on the way) before the answer came
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} was reset	ການເຊື່ອມຕໍ່ຫາ {host} ຖືກຣີເຊັດ
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the file on the server changed, or the server couldn't resume it
+	The file changed on the server	ໄຟລ໌ເທິງເຊີບເວີມີການປ່ຽນແປງ
+#. text in partpack.rs
+#. Export or Import unfinished download couldn't read or write a file; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The file could not be read or written: {error}	ບໍ່ສາມາດອ່ານ ຫຼື ຂຽນໄຟລ໌ໄດ້: {error}
+#. text in partpack.rs
+#. Export unfinished download: what the file holds and how it is used on the other computer (Tasks → Import → Unfinished download...)
+	The file holds the data downloaded so far, its address, referrer and file name. On another computer, Tasks → Import → Unfinished download... goes on from where it stopped.	ໄຟລ໌ນີ້ບັນຈຸຂໍ້ມູນທີ່ດາວໂຫຼດມາຮອດປະຈຸບັນ, ທີ່ຢູ່, ແຫຼ່ງອ້າງອີງ ແລະ ຊື່ໄຟລ໌. ຢູ່ໃນຄອມພິວເຕີເຄື່ອງອື່ນ, ໃຫ້ເລືອກ ວຽກງານ → ນຳເຂົ້າ → ການດາວໂຫຼດທີ່ຍັງບໍ່ສຳເລັດ... ເພື່ອດາວໂຫຼດຕໍ່ຈາກບ່ອນທີ່ຄ້າງໄວ້.
+#. text in partpack.rs
+#. Import unfinished download: another download of MDM is saving to the same place right now
+	The file is in use	ໄຟລ໌ກຳລັງຖືກນຳໃຊ້
+#. text in partpack.rs
+#. Import unfinished download refuses the file: the file name in it has a folder, .. or a device name in it
+	The file name in it isn't a plain file name (it has a folder or .. in it), so it isn't imported.	ຊື່ໄຟລ໌ໃນນັ້ນບໍ່ແມ່ນຊື່ໄຟລ໌ທຳມະດາ (ມີໂຟນເດີ ຫຼື .. ຢູ່ໃນນັ້ນ), ສະນັ້ນຈຶ່ງບໍ່ໄດ້ຮັບການນຳເຂົ້າ.
+#. text in partpack.rs
+#. Import unfinished download: the folder typed or picked isn't there
+	The folder isn't there.	ບໍ່ມີໂຟນເດີດັ່ງກ່າວ.
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin wouldn't take the file, so it stayed (Windows would have deleted it for good)
+	the Recycle Bin can't take it (it is turned off for that drive, or the file is too big for it)	Recycle Bin ບໍ່ສາມາດຮັບເອົາມັນໄດ້ (ມັນຖືກປິດໄວ້ສຳລັບໄດຣຟ໌ນັ້ນ ຫຼື ໄຟລ໌ມີຂະໜາດໃຫຍ່ເກີນໄປ)
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin didn't take the file, which is still in its folder
+	the Recycle Bin didn't take it	Recycle Bin ບໍ່ຮັບເອົາມັນ
+#. text in errors.rs
+#. a download failed: the secure (HTTPS) connection to its server ({host}) failed
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the secure connection to {host} failed	ການເຊື່ອມຕໍ່ແບບປອດໄພຫາ {host} ຫຼົ້ມເຫຼວ
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the server answered with an error code; {code} is its number (404, 503)
+	The server refused (HTTP {code})	ເຊີບເວີປະຕິເສດ (HTTP {code})
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the site sent a web page, a bot check or asked to wait
+	The site held it back	ເວັບໄຊໄດ້ກັກໄວ້
+#. text in the Download video window
+#. the Download video window: the site asked for a sign-in; Options → Sites Logins → Cookies for video sites is From a file, and that file gave no working sign-in for the site
+	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.	ເວັບໄຊຕ້ອງການໃຫ້ທ່ານເຂົ້າສູ່ລະບົບ, ແລະ ໄຟລ໌ຄຸກກີ້ຂອງທ່ານບໍ່ມີການເຂົ້າສູ່ລະບົບທີ່ໃຊ້ການໄດ້ສຳລັບມັນ. ເຂົ້າສູ່ລະບົບເວັບໄຊໃນບຣາວເຊີຂອງທ່ານ, ສົ່ງອອກຄຸກກີ້ຂອງມັນໄປຍັງໄຟລ໌ນັ້ນອີກຄັ້ງ, ແລ້ວລອງໃໝ່.
+#. text in statswin.rs
+#. Statistics window: the record couldn't be read; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be read: {error}	ບໍ່ສາມາດອ່ານສະຖິຕິໄດ້: {error}
+#. text in statswin.rs
+#. Statistics window: a note at its foot: Reset statistics... failed; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be reset: {error}	ບໍ່ສາມາດຣີເຊັດສະຖິຕິໄດ້: {error}
+#. text in statswin.rs
+#. Statistics window: a note at its foot after Reset statistics...: the record was emptied
+	The statistics were reset.	ສະຖິຕິຖືກຣີເຊັດແລ້ວ.
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Trash (macOS, Linux) wouldn't take the file, so it stayed
+	the Trash can't take it	Trash ບໍ່ສາມາດຮັບເອົາມັນໄດ້
+#. text in listbackup.rs
+#. Import download list: the file picked is empty
+	There is nothing to import: the file is empty.	ບໍ່ມີຫຍັງໃຫ້ນຳເຂົ້າ: ໄຟລ໌ຫວ່າງເປົ່າ.
+#. text in partpack.rs
+#. Export unfinished download, under "Include request headers and cookies": why they are left out unless ticked
+	They hold private data: whoever has the file can use your sign-ins on that site.	ຂໍ້ມູນເຫຼົ່ານີ້ມີຂໍ້ມູນສ່ວນຕົວ: ຜູ້ໃດກໍຕາມທີ່ມີໄຟລ໌ນີ້ສາມາດໃຊ້ການເຂົ້າສູ່ລະບົບຂອງທ່ານໃນເວັບໄຊນັ້ນໄດ້.
+#. text in partpack.rs
+#. Export unfinished download: the download has nothing on the disk to go on from (its server can't resume, or its unfinished file was removed)
+	This download can't go on from where it stopped (its unfinished file isn't there), so there is nothing to export.	ການດາວໂຫຼດນີ້ບໍ່ສາມາດສືບຕໍ່ຈາກບ່ອນທີ່ຢຸດໄວ້ໄດ້ (ບໍ່ມີໄຟລ໌ທີ່ຍັງບໍ່ສຳເລັດຂອງມັນ), ສະນັ້ນຈຶ່ງບໍ່ມີຫຍັງໃຫ້ສົ່ງອອກ.
+#. text in partpack.rs
+#. Export unfinished download, under "Include request headers and cookies" when the download has none
+	This download has no request headers or cookies of its own.	ການດາວໂຫຼດນີ້ບໍ່ມີສ່ວນຫົວຄຳຮ້ອງຂໍ ຫຼື ຄຸກກີ້ຂອງມັນເອງ.
+#. text in listbackup.rs
+#. Import download list: the file was saved by a newer version of MDM whose list this one can't read; {version} = that version, like 0.9.0
+#. {version} = a version number (keep the braces as they are)
+	This download list was saved by a newer Mister Download Manager ({version}), and this version can't read its downloads. Update MDM, then import it again.	ລາຍການດາວໂຫຼດນີ້ຖືກບັນທຶກໂດຍ Mister Download Manager ລຸ້ນໃໝ່ກວ່າ ({version}), ແລະ ລຸ້ນນີ້ບໍ່ສາມາດອ່ານການດາວໂຫຼດຂອງມັນໄດ້. ອັບເດດ MDM, ແລ້ວນຳເຂົ້າມັນອີກຄັ້ງ.
+#. text in listbackup.rs
+	This file is too large to be a download list.	ໄຟລ໌ນີ້ໃຫຍ່ເກີນໄປທີ່ຈະເປັນລາຍການດາວໂຫຼດ.
+#. text in listbackup.rs
+#. Import download list: the file picked is something else than a download list saved with Tasks → Export → Download list backup...
+	This file isn't a Mister Download Manager download list. Save one with Tasks → Export → Download list backup... in the other MDM.	ໄຟລ໌ນີ້ບໍ່ແມ່ນລາຍການດາວໂຫຼດຂອງ Mister Download Manager. ບັນທຶກໄຟລ໌ໂດຍໃຊ້ ວຽກງານ → ສົ່ງອອກ → ສຳຮອງຂໍ້ມູນລາຍການດາວໂຫຼດ... ໃນ MDM ອີກເຄື່ອງໜຶ່ງ.
+#. text in partpack.rs
+#. Import unfinished download: the file picked isn't one (not made by Export unfinished download, or cut short while it was copied)
+	This file isn't an unfinished download exported by Mister Download Manager, or it is cut short.	ໄຟລ໌ນີ້ບໍ່ແມ່ນໄຟລ໌ການດາວໂຫຼດທີ່ຍັງບໍ່ສຳເລັດທີ່ສົ່ງອອກໂດຍ Mister Download Manager, ຫຼື ໄຟລ໌ຖືກຕັດຂາດ.
+#. text in partpack.rs
+#. Import unfinished download: the file was made by a newer MDM; {version} is its version number (like 0.7.0)
+#. {version} = a version number (keep the braces as they are)
+	This file was exported by a newer Mister Download Manager ({version}): update this one to import it.	ໄຟລ໌ນີ້ຖືກສົ່ງອອກໂດຍ Mister Download Manager ລຸ້ນໃໝ່ກວ່າ ({version}): ອັບເດດລຸ້ນນີ້ເພື່ອນຳເຂົ້າມັນ.
+#. text in stats.rs
+#. Statistics window: period picker: since January 1
+	This year	ປີນີ້
+#. text in statswin.rs
+#. Statistics window, Summary: the time downloads were receiving data (paused, queued or waiting doesn't count)
+	Time spent downloading:	ເວລາທີ່ໃຊ້ດາວໂຫຼດ:
+#. text in a download's Properties window
+#. Properties of a finished download, a line in the place of "Last try": how long it took (only the time it was receiving data: pauses, queues and waits to retry don't count). {duration} like "6 min 12 sec"
+	Time taken  {duration}	ເວລາທີ່ໃຊ້  {duration}
+#. text in a dialog box
+#. Download complete, under the size: how long the download took (only the time it was receiving data), when no average speed can be given. {duration} like "6 min 12 sec"
+	Time taken: {duration}	ເວລາທີ່ໃຊ້: {duration}
+#. text in a dialog box
+#. Download complete, under the size: how long the download took (only the time it was receiving data: pauses, queues and waits to retry don't count) and its average speed over that time. {duration} like "6 min 12 sec", {rate} like "11.300 MB/sec"
+#. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
+	Time taken: {duration}, average speed: {rate}	ເວລາທີ່ໃຊ້: {duration}, ຄວາມໄວສະເລ່ຍ: {rate}
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's title
+	Title	ຫົວຂໍ້
+#. text in stats.rs
+#. Statistics window: period picker: since midnight
+	Today	ມື້ນີ້
+#. text in statswin.rs
+#. Statistics window, Where from: the sites MDM downloaded the most data from (host names only)
+	Top sites	ເວັບໄຊທີ່ດາວໂຫຼດຫຼາຍທີ່ສຸດ
+#. message or event log entry in the main window
+#. the file type of an unfinished download's package in the Save and Open dialogs
+	Unfinished download	ການດາວໂຫຼດທີ່ຍັງບໍ່ສຳເລັດ
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the day the video was uploaded
+	Upload date	ວັນທີອັບໂຫຼດ
+#. text in settingsnames.rs
+#. Import settings: the file type videos are saved in (Download video: MP4 or MKV)
+	Video file type	ປະເພດໄຟລ໌ວິດີໂອ
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's id on its site
+	Video id	ID ວິດີໂອ
+#. text in statswin.rs
+#. Statistics window: the tab with data by category, by kind of download and by site
+	Where from	ແຫຼ່ງທີ່ມາ
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the file was meant for the Recycle Bin, but Windows erased it instead (it can't be restored)
+	Windows deleted it for good instead of moving it to the Recycle Bin	Windows ໄດ້ລຶບມັນຖາວອນແທນທີ່ຈະຍ້າຍໄປທີ່ Recycle Bin
+#. text in partpack.rs
+#. how much of an unfinished download is on the disk; {done} and {size} are sizes like 1.20 GB, {percent} like 60%
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	{done} of {size} ({percent})	{done} ຈາກ {size} ({percent})
+#. text in a dialog box
+#. Preview of a video whose pieces are of a kind no player opens before they are made into a file
+	{file} can't be played while it downloads: its pieces are of a kind players don't open before they are made into a file.	ບໍ່ສາມາດຫຼິ້ນ {file} ໃນຂະນະທີ່ກຳລັງດາວໂຫຼດໄດ້: ສ່ວນຕ່າງໆ ຂອງມັນເປັນປະເພດທີ່ໂປຣແກຣມຫຼິ້ນສື່ບໍ່ສາມາດເປີດໄດ້ຈົນກວ່າມັນຈະຖືກສ້າງເປັນໄຟລ໌ສົມບູນ.
+#. text in a dialog box
+#. Preview of a video that comes as one file rather than in pieces (HLS, DASH): only a stream in pieces is put together from its start as it downloads
+	{file} can't be played while it downloads: only a video that comes in pieces (HLS or DASH) is put together from its start as it comes.	ບໍ່ສາມາດຫຼິ້ນ {file} ໃນຂະນະທີ່ກຳລັງດາວໂຫຼດໄດ້: ສະເພາະວິດີໂອທີ່ມາເປັນສ່ວນໆ (HLS ຫຼື DASH) ເທົ່ານັ້ນທີ່ຈະຖືກປະກອບເຂົ້າກັນຕັ້ງແຕ່ເລີ່ມຕົ້ນໃນຂະນະທີ່ກຳລັງດາວໂຫຼດ.
+#. text in partpack.rs
+#. an imported unfinished download's file changed on the server since it was exported, so its data can't be used: MDM downloads it again from the start; {file} = its name
+	{file} changed on the server since it was exported, so the data brought with it can't be used: it is downloading again from the beginning.	{file} ມີການປ່ຽນແປງຢູ່ເຊີບເວີຕັ້ງແຕ່ສົ່ງອອກ, ດັ່ງນັ້ນຂໍ້ມູນທີ່ຕິດມານຳຈຶ່ງໃຊ້ບໍ່ໄດ້: ກຳລັງດາວໂຫຼດໃໝ່ຕັ້ງແຕ່ຕົ້ນ.
+#. text in a dialog box
+#. Preview of a live stream being recorded: the video tool records it, and its file can't be opened before the recording ends
+	{file} is a live stream being recorded: it can be played once the recording ends.	{file} ເປັນການຖ່າຍທອດສົດທີ່ກຳລັງບັນທຶກ: ຈະສາມາດຫຼິ້ນໄດ້ຫຼັງຈາກການບັນທຶກສິ້ນສຸດລົງ.
+#. text in a dialog box
+#. Preview of a video whose every byte is in, while its file is being made (joined, remade)
+	{file} is being finished: it can be played once it is done.	{file} ກຳລັງຖືກປະມວນຜົນໃຫ້ສຳເລັດ: ຈະສາມາດຫຼິ້ນໄດ້ເມື່ອສຳເລັດແລ້ວ.
+#. text in a dialog box
+#. Preview of a video the video tool (yt-dlp) downloads by itself (a protected stream, another protocol): its file can't be opened before it ends
+	{file} is downloaded by the video tool itself: it can be played once it is done.	{file} ຖືກດາວໂຫຼດໂດຍເຄື່ອງມືວິດີໂອເອງ: ຈະສາມາດຫຼິ້ນໄດ້ເມື່ອສຳເລັດແລ້ວ.
+#. text in partpack.rs
+#. Import unfinished download is done; {file} = the download's name; {percent} = how much of it was downloaded, like 78%
+	{file} is in the list, stopped at {percent}: Resume goes on from there.	{file} ຢູ່ໃນລາຍການແລ້ວ, ຢຸດໄວ້ທີ່ {percent}: ສືບຕໍ່ດາວໂຫຼດຈາກຈຸດນັ້ນ.
+#. text in partpack.rs
+#. Import unfinished download: what the file holds; {file} = the download's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"; {site} = the site it comes from (like example.com); {version} = the MDM that exported it (like 0.6.0)
+#. {site} = a web site's name such as "example.com"; {version} = a version number (keep the braces as they are)
+	{file}: {so_far} downloaded from {site}, exported by Mister Download Manager {version}.	{file}: ດາວໂຫຼດແລ້ວ {so_far} ຈາກ {site}, ສົ່ງອອກໂດຍ Mister Download Manager {version}.
+#. text in partpack.rs
+#. Export unfinished download: the download and how much of it is on the disk; {file} = its name; {so_far} = like "1.20 GB of 2.00 GB (60%)"
+	{file}: {so_far} downloaded.	{file}: ດາວໂຫຼດແລ້ວ {so_far}.
+#. text in errors.rs
+#. a download failed: its server's name ({host}, such as cdn.example.com) has no address (not found by the DNS)
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} could not be found	ບໍ່ພົບ {host}
+#. text in errors.rs
+#. a download failed: there is no way to its server ({host}); the network may be down
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} could not be reached	ບໍ່ສາມາດເຂົ້າເຖິງ {host} ໄດ້
+#. text in errors.rs
+#. a download failed: its server ({host}) or something on the way refused the connection
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} refused the connection	{host} ປະຕິເສດການເຊື່ອມຕໍ່
+#. text in statswin.rs
+#. Statistics window: lines of the record that couldn't be read (cut short, edited); {n} is how many
+#. {n} = a number (keep the braces as they are)
+	{n} lines of the record couldn't be read and are left out.	ບໍ່ສາມາດອ່ານບັນທຶກໄດ້ {n} ແຖວ ແລະ ຖືກລະເວັ້ນໄວ້.
+#. column title in the download list in the download list
+#. column title: the download's average speed over the time it was active (what came in, divided by its Download duration)
+column	Average speed	ຄວາມໄວສະເລ່ຍ
+#. text in the browser extension
+#. button after popup_access in the toolbar button's popup: the browser then asks the user to let the extension read every web site (its access to their pages, cookies and downloads)
+extension	Allow on all sites	ອະນຸຍາດໃນທຸກເວັບໄຊ
+#. text in the browser extension
+#. under the switch Pause on (site) at the top of the toolbar button's popup: what the switch does and how long it lasts
+extension	Its downloads go to the browser until you turn this off or close the browser	ການດາວໂຫຼດຈະຖືກສົ່ງໄປທີ່ໂປຣແກຣມທ່ອງເວັບຈົນກວ່າທ່ານຈະປິດຕົວເລືອກນີ້ ຫຼື ປິດໂປຣແກຣມທ່ອງເວັບ
+#. text in the browser extension
+#. switch at the top of the toolbar button's popup: on, this web site's downloads go to the browser's own download manager for now (until the switch is turned off or the browser is closed); the site name follows
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+extension	Pause on {site}	ຢຸດຊົ່ວຄາວໃນ {site}
+#. text in the browser extension
+#. tooltip of the extension's toolbar button on a tab whose site the user paused with the popup's Pause on (site) switch
+extension	Paused on this site: its downloads stay with the browser	ຢຸດຊົ່ວຄາວຢູ່ເວັບໄຊນີ້: ການດາວໂຫຼດຈະຢູ່ກັບບຣາວເຊີ
+#. text in the browser extension
+#. Option in the toolbar button's popup, off by default: the Download video button also shows over YouTube's miniplayer (the small player in a corner of the page while you browse other videos)
+extension	Show the download button over YouTube's miniplayer	ສະແດງປຸ່ມດາວໂຫຼດເທິງຕົວຫຼິ້ນຂະໜາດນ້ອຍຂອງ YouTube
+#. text in the browser extension
+#. Heading in the toolbar button's popup, This page tab: the page's video with its qualities (1080p, 720p, audio only...) to download, as the Download video button's menu lists them
+extension	Video on this page	ວິດີໂອໃນໜ້ານີ້
+#. text in the browser extension
+#. chip in the menu of the download button over a video, filtering the list of qualities: show only the picture without its sound (a video file with no audio track); also the caption above those lines; short
+extension	Video only, no sound	ສະເພາະວິດີໂອ, ບໍ່ມີສຽງ
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close	ປິ&ດ
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): closes the small window of downloads (MDM keeps running)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close mini mode	ປິ&ດໂໝດຂະໜາດນ້ອຍ
+#. menu command in the main window
+#. Tasks → Export submenu: save the whole download list (downloads, queues, categories, settings) to one file, to restore it here or on another computer
+#. Tasks → Import submenu: read a download list backup (saved with Tasks → Export → Download list backup...) and add its downloads to the list
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Download list backup...	ສຳຮອງຂໍ້&ມູນລາຍການດາວໂຫຼດ...
+#. menu command in the main window
+#. the window menu (a right-click on the title bar): the window back to its size before it was maximized
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Restore	&ຄືນຂະໜາດ
+#. menu command in the main window
+#. Tasks → Export submenu: save the selected stopped download's data so far to one file, to go on with it on another computer
+#. Tasks → Import submenu: read an unfinished download exported on another computer (Export unfinished download...) and go on with it here
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Unfinished download...	ການດາວໂຫຼດທີ່ຍັງບໍ່&ສຳເລັດ...
+#. menu command in the main window
+#. right-click menu: save this stopped download's data so far to one file, to go on with it on another computer (Tasks → Import → Unfinished download... there)
+#. the trailing ... means it opens a window: keep it
+menu	Export unfinished download...	ສົ່ງອອກການດາວໂຫຼດທີ່ຍັງບໍ່ສຳເລັດ...
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Ma&ximize	ຂະ&ຫຍາຍເຕັມຈໍ
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Mi&nimize	ຫຍໍ້&ລົງ
+#. menu command in the main window
+#. View → Draw with: a greyed note under Software; no software renderer could start on this computer, so the graphics card draws MDM's windows (the log says why)
+menu	No software renderer started here: the graphics card draws	ບໍ່ມີຕົວສະແດງຜົນຊອບແວເລີ່ມເຮັດວຽກ: ກາດຈໍເປັນຕົວສະແດງຜົນ
+#. menu command in the main window
+#. View → Draw with: a choice; the processor draws MDM's windows (a software renderer) instead of the graphics card, for a graphics driver that draws them wrongly
+menu	Software	ຊອບແວ
+#. menu command in the main window
+#. View → Draw with: a greyed note under Software; Mesa's software renderer, llvmpipe (keep the name), draws MDM's windows now
+menu	Software (llvmpipe) draws	ສະແດງຜົນດ້ວຍຊອບແວ (llvmpipe)
+#. menu command in the main window
+#. menu item: opens the Statistics window (how much, how fast and from where MDM downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	Stat&istics...	ສະ&ຖິຕິ...
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): a check item; its window stays over other windows
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Stay on &top	ຢູ່ທາງ&ໜ້າສະເໝີ
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Gbit/s	{n} Gbit/s
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Kbit/s	{n} Kbit/s
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Mbit/s	{n} Mbit/s
+#. message or event log entry in the main window
+#. title of the notice at the start when the download list was damaged
+#, machine
+	Download list	ລາຍການດາວໂຫຼດ
+#. text in store.rs
+#, machine
+	The download list can't be read. An earlier copy is open; changes aren't saved until it can be.	ບໍ່ສາມາດອ່ານລາຍການດາວໂຫຼດໄດ້. ສຳເນົາກ່ອນໜ້ານີ້ກຳລັງເປີດຢູ່; ຈະບໍ່ບັນທຶກການປ່ຽນແປງຈົນກວ່າຈະສາມາດອ່ານໄດ້.
+#. text in store.rs
+#, machine
+	The download list can't be read. MDM starts with an empty list and doesn't save over the real one.	ບໍ່ສາມາດອ່ານລາຍການດາວໂຫຼດໄດ້. MDM ເລີ່ມຕົ້ນດ້ວຍລາຍການຫວ່າງເປົ່າ ແລະ ບໍ່ບັນທຶກທັບລາຍການຕົວຈິງ.
+#. text in store.rs
+#, machine
+	The download list was damaged and no earlier copy could be read. MDM starts with an empty list; the damaged one is kept as {file}.	ລາຍການດາວໂຫຼດເສຍຫາຍ ແລະ ບໍ່ສາມາດອ່ານສຳເນົາກ່ອນໜ້ານີ້ໄດ້. MDM ເລີ່ມຕົ້ນດ້ວຍລາຍການຫວ່າງເປົ່າ; ໄຟລ໌ທີ່ເສຍຫາຍຖືກເກັບໄວ້ເປັນ {file}.
+#. text in store.rs
+#, machine
+	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	ລາຍການດາວໂຫຼດເສຍຫາຍ. ສຳເນົາກ່ອນໜ້ານີ້ກຳລັງເປີດຢູ່; ໄຟລ໌ທີ່ເສຍຫາຍຖືກເກັບໄວ້ເປັນ {file}.
+#. text in the Download video window
+#. in Download video and the browser's video menu: the look-up failed with an error typical of an outdated yt-dlp, and MDM ran the computer's own copy (not MDM's auto-updated copy); yt-dlp is a program name
+#, machine
+	Your system's yt-dlp may be out of date; MDM updates its own copy.	yt-dlp ຂອງລະບົບທ່ານອາດຈະເກົ່າເກີນໄປ; MDM ອັບເດດສຳເນົາຂອງມັນເອງແລ້ວ.
+#. text in a download's progress window
+#. progress window, a video's line: the video site's bot check refused MDM's own downloader (and its browser-like connection), so the helper program yt-dlp downloads the video itself
+#, machine
+	yt-dlp downloads it itself: the site refused MDM's connection	yt-dlp ດາວໂຫຼດດ້ວຍຕົນເອງ: ເວັບໄຊໄດ້ປະຕິເສດການເຊື່ອມຕໍ່ຂອງ MDM
+#. text in the browser extension
+#. command in the menu of the download button over a video, shown when the video has subtitles: downloads only the video's subtitles (as .srt files), no video and no sound, without opening the app's window; also the short name of that download shown on the button afterwards
+#, machine
+extension	Subtitles only	ຄຳບັນຍາຍເທົ່ານັ້ນ

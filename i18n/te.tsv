@@ -9463,6 +9463,10 @@ extension	Starting...	ప్రారంభిస్తోంది...
 #, machine
 extension	Subtitles	ఉపశీర్షికలు
 #. text in the browser extension
+#. command in the menu of the download button over a video, shown when the video has subtitles: downloads only the video's subtitles (as .srt files), no video and no sound, without opening the app's window; also the short name of that download shown on the button afterwards
+#, machine
+extension	Subtitles only	ఉపశీర్షికలు మాత్రమే
+#. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
 extension	Support VADM	MDMకి మద్దతు ఇవ్వండి
@@ -11162,3 +11166,681 @@ extension	Allow on all sites	అన్ని సైట్‌లలో అను�
 #. text in the browser extension
 #. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
 extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	ఈ బ్రౌజర్ ఇంకా VADM‌ను వెబ్‌సైట్‌లను చదవనివ్వడం లేదు, కాబట్టి వాటి డౌన్‌లోడ్‌లు బ్రౌజర్‌లోనే ఉంటాయి.
+#. count in a download's progress window
+#. a connection closed because the user lowered the download's number of connections while it ran (what it received is kept)
+#. {n} = a number (keep the braces as they are)
+@plural	Closed: {n} connection wanted|Closed: {n} connections wanted	మూసివేయబడింది: {n} కనెక్షన్ కావలసి ఉంది|మూసివేయబడింది: {n} కనెక్షన్‌లు కావలసి ఉన్నాయి
+#. count in listbackup.rs
+#. Import download list: how many downloads Import adds to the list
+#. {n} = a number (keep the braces as they are)
+@plural	Import adds {n} download to the list.|Import adds {n} downloads to the list.	దిగుమతి జాబితాకు {n} డౌన్‌లోడ్‌ను జోడిస్తుంది.|దిగుమతి జాబితాకు {n} డౌన్‌లోడ్‌లను జోడిస్తుంది.
+#. count in the main window
+#. tip beside the pointer while downloads are dragged onto a queue in the Categories pane: what letting go does; {queue} is the queue's name
+#. {n} = a number; {queue} = a queue name such as "Main queue" (keep the braces as they are)
+@plural	Move {n} download to {queue}|Move {n} downloads to {queue}	{n} డౌన్‌లోడ్‌ను {queue}కు తరలించండి|{n} డౌన్‌లోడ్‌లను {queue}కు తరలించండి
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked: how many finished files are deleted for good, with no way to restore them (Options → General → "Delete files for good" is ticked)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good.|This also deletes {n} finished files for good.	ఇది {n} పూర్తయిన ఫైల్‌ను శాశ్వతంగా తొలగిస్తుంది కూడా.|ఇది {n} పూర్తయిన ఫైళ్ళను శాశ్వతంగా తొలగిస్తుంది కూడా.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files are deleted for good, with no way to restore them, because the Recycle Bin can't take them (their drive has none, such as a network share or a USB stick, or the bin is turned off or too small for them)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good: the Recycle Bin can't take it.|This also deletes {n} finished files for good: the Recycle Bin can't take them.	ఇది {n} పూర్తయిన ఫైల్‌ను శాశ్వతంగా తొలగిస్తుంది కూడా: Recycle Bin దీనిని తీసుకోలేదు.|ఇది {n} పూర్తయిన ఫైళ్ళను శాశ్వతంగా తొలగిస్తుంది కూడా: Recycle Bin వీటిని తీసుకోలేదు.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files are deleted for good, with no way to restore them, because the Trash can't take them (their drive has none, such as a network drive or one other than the home folder's)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good: the Trash can't take it.|This also deletes {n} finished files for good: the Trash can't take them.	ఇది {n} పూర్తయిన ఫైల్‌ను శాశ్వతంగా తొలగిస్తుంది కూడా: Trash దీనిని తీసుకోలేదు.|ఇది {n} పూర్తయిన ఫైళ్ళను శాశ్వతంగా తొలగిస్తుంది కూడా: Trash వీటిని తీసుకోలేదు.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files go to the Recycle Bin, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Recycle Bin.|This also moves {n} finished files to the Recycle Bin.	ఇది {n} పూర్తయిన ఫైల్‌ను Recycle Binకు కూడా తరలిస్తుంది.|ఇది {n} పూర్తయిన ఫైళ్ళను Recycle Binకు కూడా తరలిస్తుంది.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files go to the Trash, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Trash.|This also moves {n} finished files to the Trash.	ఇది {n} పూర్తయిన ఫైల్‌ను Trashకు కూడా తరలిస్తుంది.|ఇది {n} పూర్తయిన ఫైళ్ళను Trashకు కూడా తరలిస్తుంది.
+#. count in listbackup.rs
+#. Import download list: what the file holds; {file} = its name; {version} = the MDM that saved it (like 0.6.0); {n} = how many downloads
+#. {version} = a version number; {n} = a number (keep the braces as they are)
+@plural	{file} was saved by Mister Download Manager {version} and holds {n} download.|{file} was saved by Mister Download Manager {version} and holds {n} downloads.	{file} ఫైల్ Mister Download Manager {version} ద్వారా సేవ్ చేయబడింది మరియు {n} డౌన్‌లోడ్‌ను కలిగి ఉంది.|{file} ఫైల్ Mister Download Manager {version} ద్వారా సేవ్ చేయబడింది మరియు {n} డౌన్‌లోడ్‌లను కలిగి ఉంది.
+#. count in listbackup.rs
+#. Import download list is done: how many downloads were added to the list
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download added to the list.|{n} downloads added to the list.	జాబితాకు {n} డౌన్‌లోడ్ జోడించబడింది.|జాబితాకు {n} డౌన్‌లోడ్‌లు జోడించబడ్డాయి.
+#. count in listbackup.rs
+#. Import download list: downloads of the file that are already in the list (same address, same file): not added again
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download is in the list already and stays as it is.|{n} downloads are in the list already and stay as they are.	{n} డౌన్‌లోడ్ ఇప్పటికే జాబితాలో ఉంది మరియు అలాగే ఉంచబడుతుంది.|{n} డౌన్‌లోడ్‌లు ఇప్పటికే జాబితాలో ఉన్నాయి మరియు అలాగే ఉంచబడతాయి.
+#. count in listbackup.rs
+#. Export download list saved the file; {n} = how many downloads; {file} = the file's name
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download saved to {file}, with the queues, categories and settings (no passwords or sign-ins).|{n} downloads saved to {file}, with the queues, categories and settings (no passwords or sign-ins).	క్యూలు, వర్గాలు మరియు సెట్టింగ్‌లతో కలిపి {n} డౌన్‌లోడ్ {file}కు సేవ్ చేయబడింది (పాస్‌వర్డ్‌లు లేదా సైన్-ఇన్‌లు లేవు).|క్యూలు, వర్గాలు మరియు సెట్టింగ్‌లతో కలిపి {n} డౌన్‌లోడ్‌లు {file}కు సేవ్ చేయబడ్డాయి (పాస్‌వర్డ్‌లు లేదా సైన్-ఇన్‌లు లేవు).
+#. count in listbackup.rs
+#. Import download list: rows of a newer MDM's list this version can't read: left out
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download was saved by a newer MDM in a way this version can't read: it is left out.|{n} downloads were saved by a newer MDM in a way this version can't read: they are left out.	{n} డౌన్‌లోడ్‌ను ఈ సంస్కరణ చదవలేని విధంగా కొత్త MDM సేవ్ చేసింది: ఇది వదిలివేయబడింది.|{n} డౌన్‌లోడ్‌లను ఈ సంస్కరణ చదవలేని విధంగా కొత్త MDM సేవ్ చేసింది: అవి వదిలివేయబడ్డాయి.
+#. count in listbackup.rs
+#. Import download list: downloads whose folder in the file isn't on this computer or is a system folder or a startup folder: they save to their category's folder on this computer instead
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download will save to its category's folder on this computer instead: its folder in the file isn't here or isn't one downloads may go to.|{n} downloads will save to their category's folder on this computer instead: their folders in the file aren't here or aren't ones downloads may go to.	{n} డౌన్‌లోడ్ బదులుగా ఈ కంప్యూటర్‌లోని దాని వర్గం ఫోల్డర్‌లో సేవ్ అవుతుంది: ఫైల్‌లోని దాని ఫోల్డర్ ఈ కంప్యూటర్‌లో లేదు లేదా డౌన్‌లోడ్‌లను సేవ్ చేయడానికి అనుమతించబడదు.|{n} డౌన్‌లోడ్‌లు బదులుగా ఈ కంప్యూటర్‌లోని వాటి వర్గం ఫోల్డర్‌లో సేవ్ అవుతాయి: ఫైల్‌లోని వాటి ఫోల్డర్‌లు ఈ కంప్యూటర్‌లో లేవు లేదా డౌన్‌లోడ్‌లను సేవ్ చేయడానికి అనుమతించబడవు.
+#. count in listbackup.rs
+#. Import download list is done: how many of the file's downloads were in the list already (not added twice)
+#. {n} = a number (keep the braces as they are)
+@plural	{n} was in the list already.|{n} were in the list already.	{n} ఇప్పటికే జాబితాలో ఉంది.|{n} ఇప్పటికే జాబితాలో ఉన్నాయి.
+#. message or event log entry in the main window
+#. View menu: a check item; mini mode, a small window of the running downloads that can stay while the main window is hidden
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+	&Mini mode	&మినీ మోడ్
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the tooltip of the choice and of its box
+	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.	మీ బ్రౌజర్ నుండి ఎగుమతి చేసిన కుకీ ఫైల్ (cookies.txt లేదా JSON ఎగుమతి). MDM ప్రతిసారీ దాన్ని మాత్రమే చదువుతుంది మరియు ప్రతి వీడియో సైట్‌కు ఆ సైట్ కుకీలను మాత్రమే అందిస్తుంది. బ్రౌజర్ పొడిగింపు పేజీకి సంబంధించిన కుకీలను పంపనప్పుడు ఉపయోగించండి.
+#. text in the Options window
+#. tooltip of Options → Connection's "Retries when a download fails:" (#2694)
+	A download that fails because of the network, a busy or unreachable server or a timeout starts again by itself this many times, a short wait apart, and goes on from where it stopped. It keeps its place in its queue meanwhile. Never for a missing file, a refused password or a full disk. 0: off	నెట్‌వర్క్, రద్దీగా ఉన్న లేదా అందుబాటులో లేని సర్వర్ లేదా గడువు ముగియడం వల్ల విఫలమైన డౌన్‌లోడ్ స్వయంచాలకంగా కొద్ది సమయం వ్యవధిలో ఇన్ని సార్లు మళ్లీ ప్రారంభమవుతుంది మరియు ఆగిపోయిన చోట నుండే కొనసాగుతుంది. ఈ సమయంలో ఇది దాని క్యూలో తన స్థానాన్ని నిలుపుకుంటుంది. ఫైల్ లేకపోవడం, తిరస్కరించబడిన పాస్‌వర్డ్ లేదా డిస్క్ నిండిపోవడం వంటి వాటికి ఎప్పటికీ వర్తించదు. 0: ఆఫ్
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the disk (full, gone, a path too long, the file in use)
+	A problem with the disk	డిస్క్‌తో ఒక సమస్య ఉంది
+#. text in playlistdlg.rs
+#. a menu button beside the file name template of a playlist's videos: it adds a field (the number, the title...) to the template
+	Add a field	ఒక ఫీల్డ్‌ను జోడించండి
+#. text in pagefiles.rs
+#. Add URL window: the check box under the address; when ticked, OK reads the web page at the address and lists the files linked from it to pick from, instead of downloading the page itself
+	Add the page's files instead of the page	పేజీకి బదులుగా పేజీ యొక్క ఫైళ్ళను జోడించండి
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+	Add to list	జాబితాకు జోడించండి
+#. text in stats.rs
+#. Statistics window: period picker: everything recorded
+	All time	మొత్తం కాలం
+#. text in listbackup.rs
+#. Import download list: tick to bring the file's settings too; Options' import review then shows each change before it is made
+	Also import the settings (you see each change before it is made)	సెట్టింగ్‌లను కూడా దిగుమతి చేయి (ప్రతి మార్పును అది వర్తించే ముందే మీరు చూడవచ్చు)
+#. text in statswin.rs
+#. Statistics window, Where from: the column of a site's average speed
+	Average speed	సగటు వేగం
+#. text in a download's Properties window
+#. Properties of a finished download, under "Time taken": its average speed over the time it took. {rate} like "11.300 MB/sec"
+#. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
+	Average speed  {rate}	సగటు వేగం  {rate}
+#. text in statswin.rs
+#. Statistics window, Summary: the data over the time spent downloading
+	Average speed:	సగటు వేగం:
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the day with the most data finished
+	Busiest day:	అత్యంత రద్దీగా ఉండే రోజు:
+#. text in statswin.rs
+#. Statistics window, Where from: the list of categories (Video, Music...) with their data and files
+	By category	వర్గం వారీగా
+#. text in statswin.rs
+#. Statistics window, Where from: the list of kinds of download (files, videos, galleries...) with their data and files
+	By kind	రకం వారీగా
+#. text in partpack.rs
+#. Export or Import unfinished download was stopped with Cancel while it copied
+	Cancelled	రద్దు చేయబడింది
+#. text in errors.rs
+#. a download failed: MDM couldn't open a connection to its server ({host})
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	cannot connect to {host}	{host} కి కనెక్ట్ చేయడం సాధ్యం కాలేదు
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's channel or uploader
+	Channel	ఛానల్
+#. text in the Options window
+#. tooltip of "Delete files for good, without the Recycle Bin" (Windows)
+	Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Recycle Bin where its drive has one. The question before deleting says which	ఎంచుకుంటే, డౌన్‌లోడ్‌తో పాటు తొలగించబడే పూర్తయిన ఫైల్ శాశ్వతంగా తొలగించబడుతుంది మరియు పునరుద్ధరించబడదు; ఎంపిక తీసివేస్తే, డ్రైవ్‌లో అందుబాటులో ఉన్నప్పుడు అది రీసైకిల్ బిన్‌కు వెళ్తుంది. తొలగించే ముందు వచ్చే ప్రాంప్ట్ ఏది జరుగుతుందో తెలియజేస్తుంది
+#. text in the Options window
+#. tooltip of "Delete files for good, without the Trash" (macOS, Linux)
+	Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Trash where its drive has one. The question before deleting says which	ఎంచుకుంటే, డౌన్‌లోడ్‌తో పాటు తొలగించబడే పూర్తయిన ఫైల్ శాశ్వతంగా తొలగించబడుతుంది మరియు పునరుద్ధరించబడదు; ఎంపిక తీసివేస్తే, డ్రైవ్‌లో అందుబాటులో ఉన్నప్పుడు అది ట్రాష్‌కు వెళ్తుంది. తొలగించే ముందు వచ్చే ప్రాంప్ట్ ఏది జరుగుతుందో తెలియజేస్తుంది
+#. text in the Options window
+#. tooltip of "Keep download statistics": what the statistics record keeps and what happens when it is unticked
+	Checked, each download that finishes, fails or is removed before finishing is counted in Downloads → Statistics: its size, time, site name and outcome, kept on this computer only. Unchecked, nothing is counted	ఎంచుకుంటే, పూర్తయిన, విఫలమైన లేదా పూర్తి కాకముందే తీసివేయబడిన ప్రతి డౌన్‌లోడ్ డౌన్‌లోడ్‌లు → గణాంకాలు లో లెక్కించబడుతుంది: దాని పరిమాణం, సమయం, సైట్ పేరు మరియు ఫలితం ఈ కంప్యూటర్‌లోనే భద్రపరచబడతాయి. ఎంపిక తీసివేస్తే, ఏదీ లెక్కించబడదు
+#. text in gallerydlg.rs; text in the Download video window
+#. Download video: MDM is still looking for its helper programs (yt-dlp, ffmpeg) on this computer; shown for a moment where a missing helper would be offered
+#. the trailing ... means it is still going on: keep it
+	Checking helpers...	సహాయక ప్రోగ్రామ్‌ల కోసం తనిఖీ చేస్తోంది...
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the title of the window, and the tooltip of the button, that pick the cookie file
+	Choose the cookie file	కుకీ ఫైల్‌ను ఎంచుకోండి
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites: From a file chosen, no file named yet
+	Choose the cookie file: until then, no cookies are used.	కుకీ ఫైల్‌ను ఎంచుకోండి: అప్పటి వరకు, ఏ కుకీలు ఉపయోగించబడవు.
+#. text in the Download video window
+#. why Download Now is greyed in Download video: "Subtitles only" is chosen, and no subtitles are chosen in the Subtitles list
+	Choose the subtitles to save	సేవ్ చేయడానికి ఉపశీర్షికలను ఎంచుకోండి
+#. text in settingsnames.rs
+#. Import settings: Options → Sites Logins → Cookies for video sites: the cookie file chosen
+	Cookie file for video sites	వీడియో సైట్‌ల కోసం కుకీ ఫైల్
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the file type in its window
+	Cookie files	కుకీ ఫైల్‌లు
+#. text in the Refresh download address window
+#. in the Refresh download address window, when MDM couldn't read the video's page to look for its new address; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+	Could not read its page: {error}	దాని పేజీని చదవడం సాధ్యం కాలేదు: {error}
+#. text in statswin.rs
+#. Statistics window, Summary: the data in the downloads finished in the period
+	Data downloaded:	డౌన్‌లోడ్ చేసిన డేటా:
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each day
+	Data per day	రోజుకు డేటా
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each month
+	Data per month	నెలకు డేటా
+#. text in statswin.rs
+#. Statistics → Reset statistics...: the question before the statistics record is deleted
+	Delete every download counted in the statistics, for all periods? This can't be undone. The downloads in the list and their files stay as they are.	అన్ని కాలాలకు సంబంధించి, గణాంకాలలో లెక్కించిన ప్రతి డౌన్‌లోడ్‌ను తొలగించాలా? దీన్ని రద్దు చేయడం సాధ్యం కాదు. జాబితాలోని డౌన్‌లోడ్‌లు మరియు వాటి ఫైల్‌లు అలాగే ఉంటాయి.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General (Windows): a finished file deleted with its download is deleted for good, not moved to the Recycle Bin (unticked: it goes to the Recycle Bin where its drive has one)
+	Delete files for good, without the Recycle Bin	రీసైకిల్ బిన్ లేకుండా, ఫైల్‌లను శాశ్వతంగా తొలగించు
+#. text in the Options window
+#. checkbox, Options → General (macOS, Linux): a finished file deleted with its download is deleted for good, not moved to the Trash (unticked: it goes to the Trash where its drive has one)
+	Delete files for good, without the Trash	ట్రాష్ లేకుండా, ఫైల్‌లను శాశ్వతంగా తొలగించు
+#. text in settingsnames.rs
+#. Import settings: a download's progress window opens with its details (connections, segments) shown, as Show details / Hide details last left it
+	Download progress: show details	డౌన్‌లోడ్ పురోగతి: వివరాలను చూపు
+#. text in settingsnames.rs
+#. Import settings: download windows (progress, Download complete) open stacked in a corner of the screen
+	Download progress: stack in a corner	డౌన్‌లోడ్ పురోగతి: మూలలో పేర్చు
+#. text in the Options window
+#. the title of the question that comes when "Keep download statistics" is unticked in Options → General
+	Download statistics	డౌన్‌లోడ్ గణాంకాలు
+#. text in listbackup.rs
+#. Import download list: every download of the file is in the list already (same address, same file), so there is nothing to add
+	Every download in this file is in your list already.	ఈ ఫైల్‌లోని ప్రతి డౌన్‌లోడ్ ఇప్పటికే మీ జాబితాలో ఉంది.
+#. text in a dialog box
+#. button, the Exit when done window's countdown (#2487): MDM exits at once
+	Exit now	ఇప్పుడే నిష్క్రమించండి
+#. message or event log entry in the main window
+#. title of the Save dialog of Tasks → Export → Download list backup...
+	Export download list	డౌన్‌లోడ్ జాబితాను ఎగుమతి చేయండి
+#. message or event log entry in the main window; text in partpack.rs
+#. title of the Save dialog of Export unfinished download
+#. title of the window that exports a stopped download (its data so far) to one file, to go on with it on another computer
+	Export unfinished download	అసంపూర్తి డౌన్‌లోడ్‌ను ఎగుమతి చేయండి
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the highest average speed of one download
+	Fastest download:	అత్యంత వేగవంతమైన డౌన్‌లోడ్:
+#. text in playlistdlg.rs
+#. hover text over the file name template of a playlist's videos; keep the fields in braces as they are
+	Fields: {number} {title} {channel} {date} {id}, with any text between them	ఫీల్డ్‌లు: {number} {title} {channel} {date} {id}, వాటి మధ్య ఏదైనా టెక్స్ట్‌తో
+#. text in the Download video window
+#. label in Download video before the template a playlist's files are named with ({number} - {title}...)
+	File names	ఫైల్ పేర్లు
+#. text in the Download video window
+#. the name screen readers give the drop-down after File name in Download video: the file type the video is saved in (MP4 or MKV)
+	File type	ఫైల్ రకం
+#. text in statswin.rs
+#. Statistics window, Summary: how many downloads finished in the period
+	Files finished:	పూర్తయిన ఫైల్‌లు:
+#. text in playlistdlg.rs
+#. under a playlist's file name template: the name the first video will be saved under; {name} is a file name
+#. {name} = a file name (keep the braces as they are)
+	First file: {name}	మొదటి ఫైల్: {name}
+#. text in settingsnames.rs
+#. Import settings: Cookies for video sites: the cookies come from a file the person chose
+	From a file	ఫైల్ నుండి
+#. option (radio button) in the Options window
+#. Options → Sites Logins → Cookies for video sites: read the cookies of the file named in the box after it
+	From a file:	ఫైల్ నుండి:
+#. text in stats.rs
+#. Statistics window: a kind of download: from an FTP server
+	FTP	FTP
+#. text in stats.rs
+#. Statistics window: a kind of download: image galleries (gallery-dl)
+	Galleries	గ్యాలరీలు
+#. message or event log entry in the main window; text in listbackup.rs
+#. title of the window that shows what a download list file holds before it is imported
+	Import download list	డౌన్‌లోడ్ జాబితాను దిగుమతి చేయండి
+#. message or event log entry in the main window; text in partpack.rs
+#. title of the window that imports an unfinished download exported on another computer, to go on with it here
+	Import unfinished download	అసంపూర్తి డౌన్‌లోడ్‌ను దిగుమతి చేయండి
+#. text in partpack.rs
+#. Export unfinished download: tick to put the download's request headers and cookies in the file too
+	Include request headers and cookies	అభ్యర్థన హెడర్‌లు మరియు కుకీలను చేర్చు
+#. text in partpack.rs
+#. Import unfinished download: what happens after Import
+	It comes into the list stopped: Resume goes on from where it stopped. If the file changed on the server since, it starts again from the beginning.	ఇది ఆపివేయబడిన స్థితిలో జాబితాలోకి వస్తుంది: కొనసాగించు ఎంచుకుంటే, ఎక్కడ ఆగిందో అక్కడి నుండి కొనసాగుతుంది. అప్పటి నుండి సర్వర్‌లోని ఫైల్ మారితే, మొదటి నుండి మళ్లీ ప్రారంభమవుతుంది.
+#. text in partpack.rs
+#. Import unfinished download: the file carries request headers or cookies (sign-ins) from the computer it was exported on
+	It holds request headers or cookies (private data, sign-ins) from the computer it was exported on: they are used for this download only.	ఇది ఎగుమతి చేయబడిన కంప్యూటర్ నుండి అభ్యర్థన హెడర్‌లు లేదా కుకీలను (వ్యక్తిగత డేటా, సైన్-ఇన్‌లు) కలిగి ఉంది: అవి ఈ డౌన్‌లోడ్‌కు మాత్రమే ఉపయోగించబడతాయి.
+#. text in partpack.rs
+#. Import unfinished download refuses the file: its address isn't http, https or ftp (a file: or javascript: address, for example)
+	Its address isn't a web or FTP address (http, https, ftp), so it isn't imported.	దీని చిరునామా వెబ్ లేదా FTP చిరునామా (http, https, ftp) కాదు, కాబట్టి ఇది దిగుమతి చేయబడలేదు.
+#. text in partpack.rs
+#. Import unfinished download: the file's data didn't read back as it was written (damaged on the drive or cut short); nothing of it was kept
+	Its data is damaged (it doesn't read back as it was written), so it isn't imported.	దీని డేటా పాడైంది (రాయబడిన విధంగా తిరిగి చదవబడలేదు), కాబట్టి ఇది దిగుమతి చేయబడలేదు.
+#. text in the Refresh download address window
+#. in the Refresh download address window, after MDM looked on the video's page for its new address by itself and found none
+	Its page has no new link for it. Open the page and pick it again, or copy the new link.	దీని పేజీలో దీని కోసం కొత్త లింక్ లేదు. పేజీని తెరిచి దాన్ని మళ్లీ ఎంచుకోండి, లేదా కొత్త లింక్‌ను కాపీ చేయండి.
+#. text in partpack.rs
+#. Import unfinished download refuses the file: the parts it lists don't match its data (outside the file, overlapping, or more or less data than they say)
+	Its sizes don't add up (the parts it lists don't match the data in it), so it isn't imported.	దీని పరిమాణాలు సరిపోలడం లేదు (ఇందులో ఉన్న భాగాలు డేటాతో సరిపోలడం లేదు), కాబట్టి ఇది దిగుమతి చేయబడలేదు.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: VADM keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+	Keep download statistics	డౌన్‌లోడ్ గణాంకాలను ఉంచు
+#. text in statswin.rs
+#. Statistics window: a note at its foot: the statistics are kept and shown on this computer only
+	Kept on this computer only.	ఈ కంప్యూటర్‌లో మాత్రమే ఉంచబడుతుంది.
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the largest file finished
+	Largest file:	అతిపెద్ద ఫైల్:
+#. text in stats.rs
+#. Statistics window: period picker: today and the 29 days before
+	Last 30 days	గత 30 రోజులు
+#. text in stats.rs
+#. Statistics window: period picker: today and the 6 days before
+	Last 7 days	గత 7 రోజులు
+#. text in videolookup.rs
+#. the browser's video menu, when MDM had just started and couldn't find out in time whether yt-dlp is installed
+	MDM couldn't check its helpers in time. Try again in a moment.	MDM తన సహాయకాలను సమయానికి తనిఖీ చేయలేకపోయింది. కాసేపటి తర్వాత మళ్లీ ప్రయత్నించండి.
+#. text in minimode.rs; text in the tray icon's menu
+#. mini mode (#2689): a small window of the running downloads, its title (also the View menu's and the tray menu's item)
+	Mini mode	మినీ మోడ్
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Mister Download Manager can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+	Mister Download Manager can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Mister Download Manager తన విండోలను తెరవలేకపోతోంది: ఈ కంప్యూటర్‌లో వాటిని రెండర్ చేయడానికి అవసరమైన గ్రాఫిక్స్ డ్రైవర్ లేదు, మరియు 32-బిట్ Windowsలో Windows స్వంత సాఫ్ట్‌వేర్ రెండరర్ కూడా వాటిని రెండర్ చేయలేదు.\n\nMesa యొక్క సాఫ్ట్‌వేర్ రెండరర్ (llvmpipe) డ్రైవర్ లేకుండా వాటిని రెండర్ చేయగలదు. దాన్ని ఇప్పుడే డౌన్‌లోడ్ చేయాలా (GitHubలో Mesa బిల్డ్‌ల నుండి, {size})? ఆ తర్వాత Mister Download Manager మళ్లీ ప్రారంభమై దానితో రెండర్ చేస్తుంది.\n\nలేదా ‘కాదు’ ఎంచుకుని, మీ గ్రాఫిక్స్ కార్డ్ డ్రైవర్‌ను (తయారీదారు నుండి లేదా Windows Update నుండి) ఇన్‌స్టాల్ చేసి, Mister Download Managerను మళ్లీ ప్రారంభించండి.\n\n{details}
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps MDM open
+#. {n} = a number (keep the braces as they are)
+	Mister Download Manager will exit in {n} seconds.	Mister Download Manager {n} సెకన్లలో నిష్క్రమిస్తుంది.
+#. text in the Download video window
+#. tooltip of the file type drop-down in Download video (MP4 or MKV); keep MKV and MP4 as they are
+	MKV keeps every sound and subtitle track as it comes, without converting; MP4 plays on more devices	MKV ఎటువంటి మార్పిడి లేకుండా ప్రతి సౌండ్ మరియు ఉపశీర్షిక ట్రాక్‌ను యథావిధిగా ఉంచుతుంది; MP4 మరిన్ని పరికరాలలో ప్లే అవుతుంది
+#. text in statswin.rs
+	Most common failure reasons	అత్యంత సాధారణ వైఫల్య కారణాలు
+#. text in statswin.rs
+#. Statistics window, Summary: beside the chart: its tallest bar's data; {size} is e.g. 1.2 GB
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	Most: {size}	అత్యధికం: {size}
+#. message or event log entry in the main window
+#. event log: MDM read the page a video was picked on and found its stream's new address there by itself; it goes on from it; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	New address found on its page ({host}): going on from it	దాని పేజీలో కొత్త చిరునామా కనుగొనబడింది ({host}): దాని నుండి కొనసాగుతోంది
+#. text in the Options window
+#. the question when "Keep download statistics" is unticked: Yes deletes the statistics record now kept (when OK closes Options), No keeps it
+	New downloads won't be counted any more. Delete the statistics kept so far as well? Yes deletes them when you press OK; No keeps them.	కొత్త డౌన్‌లోడ్‌లు ఇకపై లెక్కించబడవు. ఇప్పటివరకు ఉంచిన గణాంకాలను కూడా తొలగించాలా? ‘అవును’ ఎంచుకుంటే మీరు సరే క్లిక్ చేసినప్పుడు అవి తొలగించబడతాయి; ‘కాదు’ ఎంచుకుంటే అలాగే ఉంచబడతాయి.
+#. text in listbackup.rs
+#. Import download list: the queues and categories Import adds; {queues} and {categories} are counts
+	New queues: {queues}. New categories: {categories}.	కొత్త క్యూలు: {queues}. కొత్త వర్గాలు: {categories}.
+#. message or event log entry in the main window
+#. message after Add URL was given a web page's address with "Add the page's files instead of the page" ticked, when no file was found (or the address wasn't a web page): the address is then added as a download as usual
+	No files were found on this page, or the address isn't a web page. The address itself is added instead.	ఈ పేజీలో ఫైల్‌లు ఏవీ కనుగొనబడలేదు, లేదా ఈ చిరునామా వెబ్ పేజీ కాదు. దానికి బదులుగా చిరునామానే జోడించబడింది.
+#. text in statswin.rs
+#. Statistics window: no speed to show (nothing timed in the period)
+	None yet	ఇంకా ఏమీ లేదు
+#. message or event log entry in the main window
+#. a dropped internet shortcut's address isn't a web address at all; {item} is its file name
+	Not added: the shortcut {item} doesn't point to a web address. MDM downloads only http, https, ftp and magnet links.	జోడించబడలేదు: {item} సత్వరమార్గం వెబ్ చిరునామాను సూచించడం లేదు. MDM కేవలం http, https, ftp మరియు మాగ్నెట్ లింక్‌లను మాత్రమే డౌన్‌లోడ్ చేస్తుంది.
+#. message or event log entry in the main window
+#. a dropped internet shortcut (.url or .desktop file) has no address in it; {item} is its file name
+	Not added: the shortcut {item} has no address in it.	జోడించబడలేదు: {item} సత్వరమార్గంలో ఎటువంటి చిరునామా లేదు.
+#. message or event log entry in the main window
+#. a dropped internet shortcut points to an address MDM won't download; {item} is its file name, {scheme} the address's kind as written ("file:", "javascript:")
+	Not added: the shortcut {item} points to a {scheme} address. MDM downloads only http, https, ftp and magnet links.	జోడించబడలేదు: {item} సత్వరమార్గం {scheme} చిరునామాను సూచిస్తోంది. MDM కేవలం http, https, ftp మరియు మాగ్నెట్ లింక్‌లను మాత్రమే డౌన్‌లోడ్ చేస్తుంది.
+#. message or event log entry in the main window
+#. a file dropped on MDM ends in .url or .desktop but is far bigger than a shortcut; {item} is its file name
+	Not added: {item} is too large to be an internet shortcut.	జోడించబడలేదు: ఇంటర్నెట్ సత్వరమార్గంగా ఉండటానికి {item} పరిమాణం చాలా పెద్దదిగా ఉంది.
+#. text in listbackup.rs
+#. Import download list: imported downloads come in stopped and imported queues with their schedule off; the user turns a schedule on in Scheduler (the queue's settings)
+	Nothing imported starts by itself: unfinished downloads come in stopped and new queues with their schedule off (turn it on in the queue's settings).	దిగుమతి చేసినవేవీ స్వయంచాలకంగా ప్రారంభం కావు: అసంపూర్తి డౌన్‌లోడ్‌లు ఆపివేయబడి వస్తాయి మరియు కొత్త క్యూలు షెడ్యూల్ ఆఫ్ చేయబడి వస్తాయి (క్యూ సెట్టింగ్‌లలో దాన్ని ఆన్ చేయండి).
+#. text in listbackup.rs
+#. Import download list: what an import never does
+	Nothing in your list is changed or removed. Passwords and sign-ins are never in the file.	మీ జాబితాలో ఏదీ మార్చబడదు లేదా తీసివేయబడదు. పాస్‌వర్డ్‌లు మరియు సైన్-ఇన్‌లు ఫైల్‌లో ఎప్పటికీ ఉండవు.
+#. text in statswin.rs
+#. Statistics window: nothing recorded in the period
+	Nothing recorded in this period yet. Downloads count here once they finish, fail or are removed before finishing.	ఈ వ్యవధిలో ఇంకా ఏదీ నమోదు కాలేదు. డౌన్‌లోడ్‌లు పూర్తయినప్పుడు, విఫలమైనప్పుడు లేదా పూర్తికాకముందే తీసివేసినప్పుడు ఇక్కడ లెక్కించబడతాయి.
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's number in the list (01, 02...)
+	Number in the list	జాబితాలోని సంఖ్య
+#. text in the Download video window
+#. why the file type (MP4 or MKV) is greyed in Download video: the choice is a sound alone or the subtitles alone, which keep their own file types
+	Only a video can be saved as MKV: a sound alone and subtitles keep their own files	వీడియోను మాత్రమే MKVగా సేవ్ చేయవచ్చు: ఆడియో మాత్రమే లేదా ఉపశీర్షికలు మాత్రమే అయితే వాటి స్వంత ఫైల్ రకాలు ఉంటాయి
+#. text in statswin.rs
+#. Statistics window: label before the period picker
+	Period:	వ్యవధి:
+#. text in settingsnames.rs
+#. Import settings: the template a playlist's videos are named with (Download video, File names)
+	Playlist file names	ప్లేలిస్ట్ ఫైల్ పేర్లు
+#. text in the Link grabber window
+#. Link grabber: label before the list of queues the downloads go to
+	Queue:	క్యూ:
+#. text in statswin.rs
+#. Statistics window: while the record is being read
+#. the trailing ... means it is still going on: keep it
+	Reading the statistics...	గణాంకాలను చదువుతోంది...
+#. text in statswin.rs
+#. Statistics window, Reliability: the period's records (largest file, fastest download, busiest day)
+	Records	రికార్డులు
+#. text in statswin.rs
+#. Statistics window: the tab with finished, failed and cancelled downloads, failure reasons and records
+	Reliability	విశ్వసనీయత
+#. text in statswin.rs
+#. Statistics window, Reliability: downloads removed from the list before they finished, in the period
+	Removed before finishing:	పూర్తికాకముందే తీసివేయబడినవి:
+#. text in statswin.rs
+#. the title of the question Statistics → Reset statistics... asks
+	Reset statistics	గణాంకాలను రీసెట్ చేయాలా?
+#. text in statswin.rs; button in statswin.rs
+#. Statistics window: a button: deletes the statistics record, after a question
+#. the trailing ... means it opens a window: keep it
+	Reset statistics...	గణాంకాలను రీసెట్ చేయండి...
+#. text in the Options window; text in settingsnames.rs
+#. Options → Connection (#2694): label before a number box: how many times a download that failed for a reason that may pass (the network, a busy server) starts again by itself; 0 = never
+	Retries when a download fails:	డౌన్‌లోడ్ విఫలమైనప్పుడు మళ్లీ ప్రయత్నించే సంఖ్య:
+#. text in the download list (sizes, speeds, status)
+#. a download's status (#2694): it failed for a reason that may pass (the network, a busy server) and starts again by itself in {n} seconds; this is try {try} of the {of} set in Options → Connection
+#. {n} = a number (keep the braces as they are)
+	Retrying in {n} s ({try} of {of})	{n} సెకన్లలో మళ్లీ ప్రయత్నిస్తుంది ({try} / {of})
+#. text in partpack.rs
+#. title of the folder picker of Import unfinished download
+	Save the unfinished download to	పూర్తికాని డౌన్‌లోడ్‌ను ఎక్కడ సేవ్ చేయాలి
+#. text in partpack.rs
+#. Export unfinished download is done; {file} = the package's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"
+#. the trailing ... means it is still going on: keep it
+	Saved to {file}, with {so_far} downloaded. Import it on the other computer with Tasks → Import → Unfinished download...	{file}కి సేవ్ చేయబడింది, {so_far} డౌన్‌లోడ్ అయింది. వేరొక కంప్యూటర్‌లో దిగుమతి చేయడానికి: టాస్క్‌లు → దిగుమతి → అసంపూర్తి డౌన్‌లోడ్...
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → Regional: every download speed shown (the list, the progress window, the tray) in Kbit/s, Mbit/s or Gbit/s instead of KB/sec and MB/sec; sizes and speed limits stay in bytes
+	Show download speeds in bits per second (Mbit/s)	డౌన్‌లోడ్ వేగాలను సెకనుకు బిట్‌లలో చూపించు (Mbit/s)
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason none of the others
+	Something else	ఇతర కారణం
+#. checkbox in the Options window
+#. Options → Downloads → Edit...: progress and Download complete windows open one beside the other in the bottom corner of the screen, not over the main window
+	Stack download windows in a corner of the screen	డౌన్‌లోడ్ విండోలను స్క్రీన్ మూలలో ఒకదానిపై ఒకటి పేర్చండి
+#. text in statswin.rs
+#. the Statistics window's title (Downloads → Statistics...)
+	Statistics	గణాంకాలు
+#. text in statswin.rs
+#. Statistics window, at the right of the period: the statistics record is turned off (Options → General → Keep download statistics), so downloads that end now aren't counted
+	Statistics are off: new downloads aren't counted.	గణాంకాలు ఆఫ్‌లో ఉన్నాయి: కొత్త డౌన్‌లోడ్‌లు లెక్కించబడవు.
+#. text in the Download video window
+#. a choice in the Download video window, after the "Audio only" ones: only the subtitles chosen in the Subtitles list, saved as files (.srt), without the video
+	Subtitles only	ఉపశీర్షికలు మాత్రమే
+#. text in the Download video window
+#. why Part (and the chapters) are greyed in Download video: "Subtitles only" is chosen, which downloads no video
+	Subtitles only downloads no video	ఉపశీర్షికలు మాత్రమే ఎంచుకున్నప్పుడు వీడియో డౌన్‌లోడ్ కాదు
+#. text in the Download video window
+#. why "Put them into the video" is greyed in Download video: "Subtitles only" is chosen, which saves them as files without the video
+	Subtitles only saves them as files, without the video	ఉపశీర్షికలు మాత్రమే ఎంచుకుంటే వీడియో లేకుండా ఫైల్‌లుగా సేవ్ అవుతాయి
+#. text in statswin.rs
+#. Statistics window: the tab with the totals and the chart of data per day
+	Summary	సారాంశం
+#. message or event log entry in the main window
+#. error in the Refresh download address window when a video download gets a link that is neither its stream's new address nor its page
+	That link is not this video's stream or page.	ఆ లింక్ ఈ వీడియో స్ట్రీమ్ లేదా పేజీ కాదు.
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the connection failed (no network, a timeout, a refused connection)
+	The connection failed	కనెక్షన్ విఫలమైంది
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) failed, for the reason in brackets after it
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} failed	{host}తో కనెక్షన్ విఫలమైంది
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) broke while the file was arriving
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} was lost while receiving data	డేటాను స్వీకరిస్తున్నప్పుడు {host}తో కనెక్షన్ తెగిపోయింది
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) was reset (cut by the server or something on the way) before the answer came
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} was reset	{host}తో కనెక్షన్ రీసెట్ చేయబడింది
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the file on the server changed, or the server couldn't resume it
+	The file changed on the server	సర్వర్‌లో ఫైల్ మారింది
+#. text in partpack.rs
+#. Export or Import unfinished download couldn't read or write a file; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The file could not be read or written: {error}	ఫైల్‌ను చదవడం లేదా రాయడం సాధ్యం కాలేదు: {error}
+#. text in partpack.rs
+#. Export unfinished download: what the file holds and how it is used on the other computer (Tasks → Import → Unfinished download...)
+	The file holds the data downloaded so far, its address, referrer and file name. On another computer, Tasks → Import → Unfinished download... goes on from where it stopped.	ఈ ఫైల్‌లో ఇప్పటివరకు డౌన్‌లోడ్ అయిన డేటా, దాని చిరునామా, రిఫరర్ మరియు ఫైల్ పేరు ఉంటాయి. వేరొక కంప్యూటర్‌లో, టాస్క్‌లు → దిగుమతి → పూర్తికాని డౌన్‌లోడ్... ద్వారా ఆగిన చోటు నుండి కొనసాగించవచ్చు.
+#. text in partpack.rs
+#. Import unfinished download: another download of MDM is saving to the same place right now
+	The file is in use	ఫైల్ వినియోగంలో ఉంది
+#. text in partpack.rs
+#. Import unfinished download refuses the file: the file name in it has a folder, .. or a device name in it
+	The file name in it isn't a plain file name (it has a folder or .. in it), so it isn't imported.	దీనిలోని ఫైల్ పేరు సాధారణ ఫైల్ పేరు కాదు (ఇది ఫోల్డర్ లేదా .. కలిగి ఉంది), కాబట్టి ఇది దిగుమతి చేయబడదు.
+#. text in partpack.rs
+#. Import unfinished download: the folder typed or picked isn't there
+	The folder isn't there.	ఫోల్డర్ అక్కడ లేదు.
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin wouldn't take the file, so it stayed (Windows would have deleted it for good)
+	the Recycle Bin can't take it (it is turned off for that drive, or the file is too big for it)	రీసైకిల్ బిన్‌లోకి దీన్ని తరలించలేరు (ఆ డ్రైవ్‌కు అది నిలిపివేయబడింది లేదా ఫైల్ చాలా పెద్దది)
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin didn't take the file, which is still in its folder
+	the Recycle Bin didn't take it	రీసైకిల్ బిన్‌లోకి దీన్ని తరలించలేదు
+#. text in errors.rs
+#. a download failed: the secure (HTTPS) connection to its server ({host}) failed
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the secure connection to {host} failed	{host}కి సురక్షిత కనెక్షన్ విఫలమైంది
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the server answered with an error code; {code} is its number (404, 503)
+	The server refused (HTTP {code})	సర్వర్ తిరస్కరించింది (HTTP {code})
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the site sent a web page, a bot check or asked to wait
+	The site held it back	సైట్ దీన్ని నిలిపివేసింది
+#. text in the Download video window
+#. the Download video window: the site asked for a sign-in; Options → Sites Logins → Cookies for video sites is From a file, and that file gave no working sign-in for the site
+	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.	సైట్ మీరు సైన్ ఇన్ చేయాలని కోరుతోంది, మరియు మీ కుకీ ఫైల్‌లో దీని కోసం సరైన సైన్-ఇన్ లేదు. మీ బ్రౌజర్‌లో సైట్‌కి సైన్ ఇన్ చేసి, దాని కుకీలను ఆ ఫైల్‌కి మళ్లీ ఎగుమతి చేయండి, ఆపై మళ్లీ ప్రయత్నించండి.
+#. text in statswin.rs
+#. Statistics window: the record couldn't be read; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be read: {error}	గణాంకాలను చదవడం సాధ్యం కాలేదు: {error}
+#. text in statswin.rs
+#. Statistics window: a note at its foot: Reset statistics... failed; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be reset: {error}	గణాంకాలను రీసెట్ చేయడం సాధ్యం కాలేదు: {error}
+#. text in statswin.rs
+#. Statistics window: a note at its foot after Reset statistics...: the record was emptied
+	The statistics were reset.	గణాంకాలు రీసెట్ చేయబడ్డాయి.
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Trash (macOS, Linux) wouldn't take the file, so it stayed
+	the Trash can't take it	ట్రాష్‌లోకి దీన్ని తరలించలేరు
+#. text in listbackup.rs
+#. Import download list: the file picked is empty
+	There is nothing to import: the file is empty.	దిగుమతి చేయడానికి ఏమీ లేదు: ఫైల్ ఖాళీగా ఉంది.
+#. text in partpack.rs
+#. Export unfinished download, under "Include request headers and cookies": why they are left out unless ticked
+	They hold private data: whoever has the file can use your sign-ins on that site.	అవి వ్యక్తిగత డేటాను కలిగి ఉంటాయి: ఆ ఫైల్ ఉన్న ఎవరైనా ఆ సైట్‌లో మీ సైన్-ఇన్‌లను ఉపయోగించవచ్చు.
+#. text in partpack.rs
+#. Export unfinished download: the download has nothing on the disk to go on from (its server can't resume, or its unfinished file was removed)
+	This download can't go on from where it stopped (its unfinished file isn't there), so there is nothing to export.	ఈ డౌన్‌లోడ్ ఆగిపోయిన చోటు నుండి కొనసాగించబడదు (దాని అసంపూర్ణ ఫైల్ అక్కడ లేదు), కాబట్టి ఎగుమతి చేయడానికి ఏమీ లేదు.
+#. text in partpack.rs
+#. Export unfinished download, under "Include request headers and cookies" when the download has none
+	This download has no request headers or cookies of its own.	ఈ డౌన్‌లోడ్‌కి దాని స్వంత అభ్యర్థన శీర్షికలు లేదా కుకీలు లేవు.
+#. text in listbackup.rs
+#. Import download list: the file was saved by a newer version of MDM whose list this one can't read; {version} = that version, like 0.9.0
+#. {version} = a version number (keep the braces as they are)
+	This download list was saved by a newer Mister Download Manager ({version}), and this version can't read its downloads. Update MDM, then import it again.	ఈ డౌన్‌లోడ్ జాబితాను కొత్త Mister Download Manager ({version})లో సేవ్ చేశారు; ఈ వెర్షన్‌లోని డౌన్‌లోడ్‌లను చదవలేరు. MDMను అప్‌డేట్ చేసి, ఆపై మళ్లీ దిగుమతి చేయండి.
+#. text in listbackup.rs
+	This file is too large to be a download list.	ఈ ఫైల్ డౌన్‌లోడ్ జాబితాగా ఉండటానికి చాలా పెద్దదిగా ఉంది.
+#. text in listbackup.rs
+#. Import download list: the file picked is something else than a download list saved with Tasks → Export → Download list backup...
+	This file isn't a Mister Download Manager download list. Save one with Tasks → Export → Download list backup... in the other MDM.	ఈ ఫైల్ Mister Download Manager డౌన్‌లోడ్ జాబితా కాదు. ఇతర MDMలో విధులు → ఎగుమతి → డౌన్‌లోడ్ జాబితా బ్యాకప్... ద్వారా ఒకదాన్ని సేవ్ చేయండి.
+#. text in partpack.rs
+#. Import unfinished download: the file picked isn't one (not made by Export unfinished download, or cut short while it was copied)
+	This file isn't an unfinished download exported by Mister Download Manager, or it is cut short.	ఈ ఫైల్ Mister Download Manager ద్వారా ఎగుమతి చేయబడిన అసంపూర్ణ డౌన్‌లోడ్ కాదు, లేదా ఇది మధ్యలోనే ఆగిపోయింది.
+#. text in partpack.rs
+#. Import unfinished download: the file was made by a newer MDM; {version} is its version number (like 0.7.0)
+#. {version} = a version number (keep the braces as they are)
+	This file was exported by a newer Mister Download Manager ({version}): update this one to import it.	ఈ ఫైల్‌ను కొత్త Mister Download Manager ({version}) ఎగుమతి చేసింది: దీన్ని దిగుమతి చేయడానికి ఈ యాప్‌ను అప్‌డేట్ చేయండి.
+#. text in stats.rs
+#. Statistics window: period picker: since January 1
+	This year	ఈ సంవత్సరం
+#. text in statswin.rs
+#. Statistics window, Summary: the time downloads were receiving data (paused, queued or waiting doesn't count)
+	Time spent downloading:	డౌన్‌లోడ్ చేయడానికి వెచ్చించిన సమయం:
+#. text in a download's Properties window
+#. Properties of a finished download, a line in the place of "Last try": how long it took (only the time it was receiving data: pauses, queues and waits to retry don't count). {duration} like "6 min 12 sec"
+	Time taken  {duration}	తీసుకున్న సమయం  {duration}
+#. text in a dialog box
+#. Download complete, under the size: how long the download took (only the time it was receiving data), when no average speed can be given. {duration} like "6 min 12 sec"
+	Time taken: {duration}	తీసుకున్న సమయం: {duration}
+#. text in a dialog box
+#. Download complete, under the size: how long the download took (only the time it was receiving data: pauses, queues and waits to retry don't count) and its average speed over that time. {duration} like "6 min 12 sec", {rate} like "11.300 MB/sec"
+#. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
+	Time taken: {duration}, average speed: {rate}	తీసుకున్న సమయం: {duration}, సగటు వేగం: {rate}
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's title
+	Title	శీర్షిక
+#. text in stats.rs
+#. Statistics window: period picker: since midnight
+	Today	ఈ రోజు
+#. text in statswin.rs
+#. Statistics window, Where from: the sites MDM downloaded the most data from (host names only)
+	Top sites	అగ్ర సైట్‌లు
+#. message or event log entry in the main window
+#. the file type of an unfinished download's package in the Save and Open dialogs
+	Unfinished download	అసంపూర్ణ డౌన్‌లోడ్
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the day the video was uploaded
+	Upload date	అప్‌లోడ్ తేదీ
+#. text in settingsnames.rs
+#. Import settings: the file type videos are saved in (Download video: MP4 or MKV)
+	Video file type	వీడియో ఫైల్ రకం
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's id on its site
+	Video id	వీడియో ID
+#. text in statswin.rs
+#. Statistics window: the tab with data by category, by kind of download and by site
+	Where from	మూలం
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the file was meant for the Recycle Bin, but Windows erased it instead (it can't be restored)
+	Windows deleted it for good instead of moving it to the Recycle Bin	Windows దీనిని రీసైకిల్ బిన్‌కు తరలించడానికి బదులుగా శాశ్వతంగా తొలగించింది
+#. text in partpack.rs
+#. how much of an unfinished download is on the disk; {done} and {size} are sizes like 1.20 GB, {percent} like 60%
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	{done} of {size} ({percent})	{done} / {size} ({percent})
+#. text in a dialog box
+#. Preview of a video whose pieces are of a kind no player opens before they are made into a file
+	{file} can't be played while it downloads: its pieces are of a kind players don't open before they are made into a file.	డౌన్‌లోడ్ అవుతున్నప్పుడు {file}ని ప్లే చేయడం సాధ్యం కాదు: దీని ముక్కలు ఫైల్‌గా మారే వరకు ప్లేయర్‌లు తెరవలేని రకానికి చెందినవి.
+#. text in a dialog box
+#. Preview of a video that comes as one file rather than in pieces (HLS, DASH): only a stream in pieces is put together from its start as it downloads
+	{file} can't be played while it downloads: only a video that comes in pieces (HLS or DASH) is put together from its start as it comes.	డౌన్‌లోడ్ అవుతున్నప్పుడు {file}ని ప్లే చేయడం సాధ్యం కాదు: ముక్కలుగా వచ్చే వీడియో (HLS లేదా DASH) మాత్రమే డౌన్‌లోడ్ అవుతున్న కొద్దీ ప్రారంభం నుండి జోడించబడుతుంది.
+#. text in partpack.rs
+#. an imported unfinished download's file changed on the server since it was exported, so its data can't be used: MDM downloads it again from the start; {file} = its name
+	{file} changed on the server since it was exported, so the data brought with it can't be used: it is downloading again from the beginning.	ఎక్స్‌పోర్ట్ చేసిన తర్వాత సర్వర్‌లో {file} మారింది, కాబట్టి దానితో తెచ్చిన డేటాను ఉపయోగించడం సాధ్యం కాదు: ఇది ప్రారంభం నుండి మళ్లీ డౌన్‌లోడ్ అవుతోంది.
+#. text in a dialog box
+#. Preview of a live stream being recorded: the video tool records it, and its file can't be opened before the recording ends
+	{file} is a live stream being recorded: it can be played once the recording ends.	{file} రికార్డ్ అవుతున్న లైవ్ స్ట్రీమ్: రికార్డింగ్ ముగిసిన తర్వాత దీన్ని ప్లే చేయవచ్చు.
+#. text in a dialog box
+#. Preview of a video whose every byte is in, while its file is being made (joined, remade)
+	{file} is being finished: it can be played once it is done.	{file} పూర్తి చేయబడుతోంది: అది పూర్తయిన తర్వాత ప్లే చేయవచ్చు.
+#. text in a dialog box
+#. Preview of a video the video tool (yt-dlp) downloads by itself (a protected stream, another protocol): its file can't be opened before it ends
+	{file} is downloaded by the video tool itself: it can be played once it is done.	{file} వీడియో సాధనం ద్వారానే డౌన్‌లోడ్ చేయబడుతోంది: అది పూర్తయిన తర్వాత ప్లే చేయవచ్చు.
+#. text in partpack.rs
+#. Import unfinished download is done; {file} = the download's name; {percent} = how much of it was downloaded, like 78%
+	{file} is in the list, stopped at {percent}: Resume goes on from there.	{file} జాబితాలో ఉంది, {percent} వద్ద ఆపబడింది: పునఃప్రారంభించు అక్కడ నుండి కొనసాగుతుంది.
+#. text in partpack.rs
+#. Import unfinished download: what the file holds; {file} = the download's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"; {site} = the site it comes from (like example.com); {version} = the MDM that exported it (like 0.6.0)
+#. {site} = a web site's name such as "example.com"; {version} = a version number (keep the braces as they are)
+	{file}: {so_far} downloaded from {site}, exported by Mister Download Manager {version}.	{file}: {site} నుండి {so_far} డౌన్‌లోడ్ చేయబడింది, Mister Download Manager {version} ద్వారా ఎక్స్‌పోర్ట్ చేయబడింది.
+#. text in partpack.rs
+#. Export unfinished download: the download and how much of it is on the disk; {file} = its name; {so_far} = like "1.20 GB of 2.00 GB (60%)"
+	{file}: {so_far} downloaded.	{file}: {so_far} డౌన్‌లోడ్ చేయబడింది.
+#. text in errors.rs
+#. a download failed: its server's name ({host}, such as cdn.example.com) has no address (not found by the DNS)
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} could not be found	{host} కనుగొనబడలేదు
+#. text in errors.rs
+#. a download failed: there is no way to its server ({host}); the network may be down
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} could not be reached	{host}ని చేరుకోవడం సాధ్యం కాలేదు
+#. text in errors.rs
+#. a download failed: its server ({host}) or something on the way refused the connection
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} refused the connection	{host} కనెక్షన్‌ను తిరస్కరించింది
+#. text in statswin.rs
+#. Statistics window: lines of the record that couldn't be read (cut short, edited); {n} is how many
+#. {n} = a number (keep the braces as they are)
+	{n} lines of the record couldn't be read and are left out.	రికార్డ్‌లోని {n} లైన్‌లను చదవడం సాధ్యం కాలేదు మరియు వదిలివేయబడ్డాయి.
+#. column title in the download list in the download list
+#. column title: the download's average speed over the time it was active (what came in, divided by its Download duration)
+column	Average speed	సగటు వేగం
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close	మూసివేయి(&మ)
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): closes the small window of downloads (MDM keeps running)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close mini mode	మినీ మోడ్‌ను మూసివేయి(&మ)
+#. menu command in the main window
+#. Tasks → Export submenu: save the whole download list (downloads, queues, categories, settings) to one file, to restore it here or on another computer
+#. Tasks → Import submenu: read a download list backup (saved with Tasks → Export → Download list backup...) and add its downloads to the list
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Download list backup...	డౌన్‌లోడ్ జాబితా బ్యాకప్(&డ)...
+#. menu command in the main window
+#. the window menu (a right-click on the title bar): the window back to its size before it was maximized
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Restore	పునరుద్ధ&రించండి
+#. menu command in the main window
+#. Tasks → Export submenu: save the selected stopped download's data so far to one file, to go on with it on another computer
+#. Tasks → Import submenu: read an unfinished download exported on another computer (Export unfinished download...) and go on with it here
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Unfinished download...	అసంపూర్తి &డౌన్‌లోడ్...
+#. menu command in the main window
+#. right-click menu: save this stopped download's data so far to one file, to go on with it on another computer (Tasks → Import → Unfinished download... there)
+#. the trailing ... means it opens a window: keep it
+menu	Export unfinished download...	పూర్తికాని డౌన్‌లోడ్‌ను ఎగుమతి చేయండి...
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Ma&ximize	&గరిష్టీకరించండి
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Mi&nimize	&కనిష్టీకరించండి
+#. menu command in the main window
+#. View → Draw with: a greyed note under Software; no software renderer could start on this computer, so the graphics card draws MDM's windows (the log says why)
+menu	No software renderer started here: the graphics card draws	ఇక్కడ సాఫ్ట్‌వేర్ రెండరర్ ప్రారంభం కాలేదు: గ్రాఫిక్స్ కార్డ్ రెండర్ చేస్తుంది
+#. menu command in the main window
+#. View → Draw with: a choice; the processor draws MDM's windows (a software renderer) instead of the graphics card, for a graphics driver that draws them wrongly
+menu	Software	సాఫ్ట్‌వేర్
+#. menu command in the main window
+#. View → Draw with: a greyed note under Software; Mesa's software renderer, llvmpipe (keep the name), draws MDM's windows now
+menu	Software (llvmpipe) draws	సాఫ్ట్‌వేర్ (llvmpipe) రెండర్ చేస్తుంది
+#. menu command in the main window
+#. menu item: opens the Statistics window (how much, how fast and from where MDM downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	Stat&istics...	&గణాంకాలు...
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): a check item; its window stays over other windows
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Stay on &top	అన్ని విండోల &పైన ఉంచండి
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Gbit/s	{n} జిబిట్/సె
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Kbit/s	{n} కెబిట్/సె
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Mbit/s	{n} ఎంబిట్/సె
+#. message or event log entry in the main window
+#. title of the notice at the start when the download list was damaged
+#, machine
+	Download list	డౌన్‌లోడ్ జాబితా
+#. text in store.rs
+#, machine
+	The download list can't be read. An earlier copy is open; changes aren't saved until it can be.	డౌన్‌లోడ్ జాబితాను చదవడం సాధ్యం కాలేదు. మునుపటి కాపీ తెరిచి ఉంది; చదవగలిగే వరకు మార్పులు సేవ్ కావు.
+#. text in store.rs
+#, machine
+	The download list can't be read. MDM starts with an empty list and doesn't save over the real one.	డౌన్‌లోడ్ జాబితాను చదవడం సాధ్యం కాలేదు. MDM ఖాళీ జాబితాతో ప్రారంభమవుతుంది మరియు అసలైన జాబితాపై సేవ్ చేయదు.
+#. text in store.rs
+#, machine
+	The download list was damaged and no earlier copy could be read. MDM starts with an empty list; the damaged one is kept as {file}.	డౌన్‌లోడ్ జాబితా పాడైంది మరియు మునుపటి కాపీ ఏదీ చదవడం సాధ్యం కాలేదు. MDM ఖాళీ జాబితాతో ప్రారంభమవుతుంది; పాడైన జాబితా {file} గా ఉంచబడుతుంది.
+#. text in store.rs
+#, machine
+	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	డౌన్‌లోడ్ జాబితా పాడైంది. మునుపటి కాపీ తెరవబడింది; పాడైన జాబితా {file} గా ఉంచబడుతుంది.
+#. text in the Download video window
+#. in Download video and the browser's video menu: the look-up failed with an error typical of an outdated yt-dlp, and MDM ran the computer's own copy (not MDM's auto-updated copy); yt-dlp is a program name
+#, machine
+	Your system's yt-dlp may be out of date; MDM updates its own copy.	మీ సిస్టమ్‌లోని yt-dlp పాతది అయి ఉండవచ్చు; MDM దాని స్వంత కాపీని నవీకరిస్తుంది.
+#. text in a download's progress window
+#. progress window, a video's line: the video site's bot check refused MDM's own downloader (and its browser-like connection), so the helper program yt-dlp downloads the video itself
+#, machine
+	yt-dlp downloads it itself: the site refused MDM's connection	yt-dlp దీన్ని స్వయంగా డౌన్‌లోడ్ చేస్తుంది: సైట్ MDM కనెక్షన్‌ను తిరస్కరించింది

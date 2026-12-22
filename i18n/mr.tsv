@@ -9463,6 +9463,10 @@ extension	Starting...	सुरू करत आहे...
 #, machine
 extension	Subtitles	सबटायटल्स
 #. text in the browser extension
+#. command in the menu of the download button over a video, shown when the video has subtitles: downloads only the video's subtitles (as .srt files), no video and no sound, without opening the app's window; also the short name of that download shown on the button afterwards
+#, machine
+extension	Subtitles only	फक्त उपशीर्षके
+#. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
 extension	Support VADM	VADM ला सपोर्ट करा
@@ -11162,3 +11166,681 @@ extension	Allow on all sites	सर्व साइटवर परवानग�
 #. text in the browser extension
 #. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
 extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	हा ब्राउझर अद्याप VADM ला वेबसाइट वाचू देत नाही, त्यामुळे त्यांचे डाउनलोड ब्राउझरमध्येच राहतात.
+#. count in a download's progress window
+#. a connection closed because the user lowered the download's number of connections while it ran (what it received is kept)
+#. {n} = a number (keep the braces as they are)
+@plural	Closed: {n} connection wanted|Closed: {n} connections wanted	बंद केले: {n} कनेक्शन हवे होते|बंद केले: {n} कनेक्शन हवे होते
+#. count in listbackup.rs
+#. Import download list: how many downloads Import adds to the list
+#. {n} = a number (keep the braces as they are)
+@plural	Import adds {n} download to the list.|Import adds {n} downloads to the list.	आयात केल्याने सूचीमध्ये {n} डाउनलोड जोडला जातो.|आयात केल्याने सूचीमध्ये {n} डाउनलोड्स जोडले जातात.
+#. count in the main window
+#. tip beside the pointer while downloads are dragged onto a queue in the Categories pane: what letting go does; {queue} is the queue's name
+#. {n} = a number; {queue} = a queue name such as "Main queue" (keep the braces as they are)
+@plural	Move {n} download to {queue}|Move {n} downloads to {queue}	{n} डाउनलोड {queue} मध्ये हलवा|{n} डाउनलोड्स {queue} मध्ये हलवा
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked: how many finished files are deleted for good, with no way to restore them (Options → General → "Delete files for good" is ticked)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good.|This also deletes {n} finished files for good.	यामुळे {n} पूर्ण झालेली फाइल कायमची हटवली जाईल.|यामुळे {n} पूर्ण झालेल्या फाइल्स कायमच्या हटवल्या जातील.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files are deleted for good, with no way to restore them, because the Recycle Bin can't take them (their drive has none, such as a network share or a USB stick, or the bin is turned off or too small for them)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good: the Recycle Bin can't take it.|This also deletes {n} finished files for good: the Recycle Bin can't take them.	यामुळे {n} पूर्ण झालेली फाइल कायमची हटवली जाईल: Recycle Bin ती स्वीकारू शकत नाही.|यामुळे {n} पूर्ण झालेल्या फाइल्स कायमच्या हटवल्या जातील: Recycle Bin त्या स्वीकारू शकत नाही.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files are deleted for good, with no way to restore them, because the Trash can't take them (their drive has none, such as a network drive or one other than the home folder's)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good: the Trash can't take it.|This also deletes {n} finished files for good: the Trash can't take them.	यामुळे {n} पूर्ण झालेली फाइल कायमची हटवली जाईल: Trash ती स्वीकारू शकत नाही.|यामुळे {n} पूर्ण झालेल्या फाइल्स कायमच्या हटवल्या जातील: Trash त्या स्वीकारू शकत नाही.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files go to the Recycle Bin, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Recycle Bin.|This also moves {n} finished files to the Recycle Bin.	यामुळे {n} पूर्ण झालेली फाइल Recycle Bin मध्ये हलवली जाईल.|यामुळे {n} पूर्ण झालेल्या फाइल्स Recycle Bin मध्ये हलवल्या जातील.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files go to the Trash, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Trash.|This also moves {n} finished files to the Trash.	यामुळे {n} पूर्ण झालेली फाइल Trash मध्ये हलवली जाईल.|यामुळे {n} पूर्ण झालेल्या फाइल्स Trash मध्ये हलवल्या जातील.
+#. count in listbackup.rs
+#. Import download list: what the file holds; {file} = its name; {version} = the MDM that saved it (like 0.6.0); {n} = how many downloads
+#. {version} = a version number; {n} = a number (keep the braces as they are)
+@plural	{file} was saved by Mister Download Manager {version} and holds {n} download.|{file} was saved by Mister Download Manager {version} and holds {n} downloads.	{file} ही Mister Download Manager {version} द्वारे जतन केली गेली होती आणि यात {n} डाउनलोड आहे.|{file} ही Mister Download Manager {version} द्वारे जतन केली गेली होती आणि यात {n} डाउनलोड्स आहेत.
+#. count in listbackup.rs
+#. Import download list is done: how many downloads were added to the list
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download added to the list.|{n} downloads added to the list.	सूचीमध्ये {n} डाउनलोड जोडला.|सूचीमध्ये {n} डाउनलोड्स जोडले.
+#. count in listbackup.rs
+#. Import download list: downloads of the file that are already in the list (same address, same file): not added again
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download is in the list already and stays as it is.|{n} downloads are in the list already and stay as they are.	{n} डाउनलोड आधीपासूनच सूचीमध्ये आहे आणि जसा आहे तसाच राहील.|{n} डाउनलोड्स आधीपासूनच सूचीमध्ये आहेत आणि जसे आहेत तसेच राहतील.
+#. count in listbackup.rs
+#. Export download list saved the file; {n} = how many downloads; {file} = the file's name
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download saved to {file}, with the queues, categories and settings (no passwords or sign-ins).|{n} downloads saved to {file}, with the queues, categories and settings (no passwords or sign-ins).	{n} डाउनलोड रांगा, श्रेण्या आणि सेटिंग्जसह {file} मध्ये जतन केला (पासवर्ड किंवा साइन-इन वगळून).|{n} डाउनलोड्स रांगा, श्रेण्या आणि सेटिंग्जसह {file} मध्ये जतन केले (पासवर्ड किंवा साइन-इन वगळून).
+#. count in listbackup.rs
+#. Import download list: rows of a newer MDM's list this version can't read: left out
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download was saved by a newer MDM in a way this version can't read: it is left out.|{n} downloads were saved by a newer MDM in a way this version can't read: they are left out.	{n} डाउनलोड नवीन MDM द्वारे अशा प्रकारे जतन केला गेला होता जो ही आवृत्ती वाचू शकत नाही: तो वगळला आहे.|{n} डाउनलोड्स नवीन MDM द्वारे अशा प्रकारे जतन केले गेले होते जे ही आवृत्ती वाचू शकत नाही: ते वगळले आहेत.
+#. count in listbackup.rs
+#. Import download list: downloads whose folder in the file isn't on this computer or is a system folder or a startup folder: they save to their category's folder on this computer instead
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download will save to its category's folder on this computer instead: its folder in the file isn't here or isn't one downloads may go to.|{n} downloads will save to their category's folder on this computer instead: their folders in the file aren't here or aren't ones downloads may go to.	{n} डाउनलोड या संगणकावरील त्याच्या श्रेणीच्या फोल्डरमध्ये जतन होईल: फाइलमधील त्याचे फोल्डर येथे नाही किंवा डाउनलोड्स जाऊ शकतील असे नाही.|{n} डाउनलोड्स या संगणकावरील त्यांच्या श्रेणीच्या फोल्डरमध्ये जतन होतील: फाइलमधील त्यांची फोल्डर्स येथे नाहीत किंवा डाउनलोड्स जाऊ शकतील अशी नाहीत.
+#. count in listbackup.rs
+#. Import download list is done: how many of the file's downloads were in the list already (not added twice)
+#. {n} = a number (keep the braces as they are)
+@plural	{n} was in the list already.|{n} were in the list already.	{n} आधीपासूनच सूचीमध्ये होता.|{n} आधीपासूनच सूचीमध्ये होते.
+#. message or event log entry in the main window
+#. View menu: a check item; mini mode, a small window of the running downloads that can stay while the main window is hidden
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+	&Mini mode	&मिनी मोड
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the tooltip of the choice and of its box
+	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.	तुम्ही तुमच्या ब्राउझरमधून निर्यात केलेली कुकी फाइल (cookies.txt किंवा JSON निर्यात). MDM ती फक्त वाचते, प्रत्येक वेळी पुन्हा वाचते आणि प्रत्येक व्हिडिओच्या साइटला फक्त त्या साइटच्या कुकीज देते. ब्राउझरच्या विस्तारकाने पृष्ठाची स्वतःची कुकी पाठवली नसताना वापरले जाते.
+#. text in the Options window
+#. tooltip of Options → Connection's "Retries when a download fails:" (#2694)
+	A download that fails because of the network, a busy or unreachable server or a timeout starts again by itself this many times, a short wait apart, and goes on from where it stopped. It keeps its place in its queue meanwhile. Never for a missing file, a refused password or a full disk. 0: off	नेटवर्क, व्यस्त किंवा अगम्य सर्व्हर किंवा कालबाह्यतेमुळे अयशस्वी झालेला डाउनलोड थोड्या अंतराने इतक्या वेळा आपोआप पुन्हा सुरू होतो आणि जिथे थांबला होता तिथून पुढे चालू राहतो. तोपर्यंत त्याचे रांगेतील स्थान कायम राहते. गहाळ फाइल, नाकारलेला पासवर्ड किंवा भरलेली डिस्क यासाठी कधीही नाही. 0: बंद
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the disk (full, gone, a path too long, the file in use)
+	A problem with the disk	डिस्कशी संबंधित समस्या
+#. text in playlistdlg.rs
+#. a menu button beside the file name template of a playlist's videos: it adds a field (the number, the title...) to the template
+	Add a field	फील्ड जोडा
+#. text in pagefiles.rs
+#. Add URL window: the check box under the address; when ticked, OK reads the web page at the address and lists the files linked from it to pick from, instead of downloading the page itself
+	Add the page's files instead of the page	पृष्ठाऐवजी पृष्ठावरील फाइल्स जोडा
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+	Add to list	सूचीमध्ये जोडा
+#. text in stats.rs
+#. Statistics window: period picker: everything recorded
+	All time	सर्व वेळ
+#. text in listbackup.rs
+#. Import download list: tick to bring the file's settings too; Options' import review then shows each change before it is made
+	Also import the settings (you see each change before it is made)	सेटिंग्जसुद्धा आयात करा (प्रत्येक बदल लागू होण्यापूर्वी तुम्हाला दिसेल)
+#. text in statswin.rs
+#. Statistics window, Where from: the column of a site's average speed
+	Average speed	सरासरी गती
+#. text in a download's Properties window
+#. Properties of a finished download, under "Time taken": its average speed over the time it took. {rate} like "11.300 MB/sec"
+#. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
+	Average speed  {rate}	सरासरी गती  {rate}
+#. text in statswin.rs
+#. Statistics window, Summary: the data over the time spent downloading
+	Average speed:	सरासरी गती:
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the day with the most data finished
+	Busiest day:	सर्वाधिक व्यस्त दिवस:
+#. text in statswin.rs
+#. Statistics window, Where from: the list of categories (Video, Music...) with their data and files
+	By category	वर्गवारीनुसार
+#. text in statswin.rs
+#. Statistics window, Where from: the list of kinds of download (files, videos, galleries...) with their data and files
+	By kind	प्रकारानुसार
+#. text in partpack.rs
+#. Export or Import unfinished download was stopped with Cancel while it copied
+	Cancelled	रद्द झाले
+#. text in errors.rs
+#. a download failed: MDM couldn't open a connection to its server ({host})
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	cannot connect to {host}	{host} शी कनेक्ट करता आले नाही
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's channel or uploader
+	Channel	चॅनल
+#. text in the Options window
+#. tooltip of "Delete files for good, without the Recycle Bin" (Windows)
+	Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Recycle Bin where its drive has one. The question before deleting says which	निवडल्यास, डाउनलोडसह हटवलेली पूर्ण फाइल कायमची हटवली जाईल आणि ती पूर्ववत करता येणार नाही; न निवडल्यास, ड्राइव्हवर उपलब्ध असल्यास ती Recycle Bin मध्ये जाईल. हटवण्यापूर्वी विचारला जाणारा प्रश्न हे स्पष्ट करतो
+#. text in the Options window
+#. tooltip of "Delete files for good, without the Trash" (macOS, Linux)
+	Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Trash where its drive has one. The question before deleting says which	निवडल्यास, डाउनलोडसह हटवलेली पूर्ण फाइल कायमची हटवली जाईल आणि ती पूर्ववत करता येणार नाही; न निवडल्यास, ड्राइव्हवर उपलब्ध असल्यास ती Trash मध्ये जाईल. हटवण्यापूर्वी विचारला जाणारा प्रश्न हे स्पष्ट करतो
+#. text in the Options window
+#. tooltip of "Keep download statistics": what the statistics record keeps and what happens when it is unticked
+	Checked, each download that finishes, fails or is removed before finishing is counted in Downloads → Statistics: its size, time, site name and outcome, kept on this computer only. Unchecked, nothing is counted	निवडल्यास, पूर्ण झालेला, अयशस्वी झालेला किंवा पूर्ण होण्यापूर्वी काढून टाकलेला प्रत्येक डाउनलोड 'डाउनलोड > आकडेवारी'मध्ये मोजला जाईल: त्याचा आकार, वेळ, साइटचे नाव आणि परिणाम, जे केवळ या संगणकावरच ठेवले जातात. न निवडल्यास, काहीही मोजले जात नाही
+#. text in gallerydlg.rs; text in the Download video window
+#. Download video: MDM is still looking for its helper programs (yt-dlp, ffmpeg) on this computer; shown for a moment where a missing helper would be offered
+#. the trailing ... means it is still going on: keep it
+	Checking helpers...	मदतनीस प्रोग्राम तपासत आहे...
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the title of the window, and the tooltip of the button, that pick the cookie file
+	Choose the cookie file	कुकी फाइल निवडा
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites: From a file chosen, no file named yet
+	Choose the cookie file: until then, no cookies are used.	कुकी फाइल निवडा: तोपर्यंत कोणत्याही कुकीज वापरल्या जाणार नाहीत.
+#. text in the Download video window
+#. why Download Now is greyed in Download video: "Subtitles only" is chosen, and no subtitles are chosen in the Subtitles list
+	Choose the subtitles to save	जतन करण्यासाठी उपशीर्षके निवडा
+#. text in settingsnames.rs
+#. Import settings: Options → Sites Logins → Cookies for video sites: the cookie file chosen
+	Cookie file for video sites	व्हिडिओ साइट्ससाठी कुकी फाइल
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the file type in its window
+	Cookie files	कुकी फाइल्स
+#. text in the Refresh download address window
+#. in the Refresh download address window, when MDM couldn't read the video's page to look for its new address; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+	Could not read its page: {error}	त्याचे पृष्ठ वाचता आले नाही: {error}
+#. text in statswin.rs
+#. Statistics window, Summary: the data in the downloads finished in the period
+	Data downloaded:	डाउनलोड केलेला डेटा:
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each day
+	Data per day	दररोजचा डेटा
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each month
+	Data per month	दरमहा डेटा
+#. text in statswin.rs
+#. Statistics → Reset statistics...: the question before the statistics record is deleted
+	Delete every download counted in the statistics, for all periods? This can't be undone. The downloads in the list and their files stay as they are.	सर्व कालावधींसाठी आकडेवारीमध्ये मोजलेला प्रत्येक डाउनलोड हटवायचा का? हे पूर्ववत केले जाऊ शकत नाही. सूचीतील डाउनलोड आणि त्यांच्या फाइल्स तशाच राहतील.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General (Windows): a finished file deleted with its download is deleted for good, not moved to the Recycle Bin (unticked: it goes to the Recycle Bin where its drive has one)
+	Delete files for good, without the Recycle Bin	Recycle Bin शिवाय, फाइल्स कायमच्या हटवा
+#. text in the Options window
+#. checkbox, Options → General (macOS, Linux): a finished file deleted with its download is deleted for good, not moved to the Trash (unticked: it goes to the Trash where its drive has one)
+	Delete files for good, without the Trash	Trash शिवाय, फाइल्स कायमच्या हटवा
+#. text in settingsnames.rs
+#. Import settings: a download's progress window opens with its details (connections, segments) shown, as Show details / Hide details last left it
+	Download progress: show details	डाउनलोड प्रगती: तपशील दाखवा
+#. text in settingsnames.rs
+#. Import settings: download windows (progress, Download complete) open stacked in a corner of the screen
+	Download progress: stack in a corner	डाउनलोड प्रगती: एका कोपऱ्यात एकावर एक ठेवा
+#. text in the Options window
+#. the title of the question that comes when "Keep download statistics" is unticked in Options → General
+	Download statistics	डाउनलोड आकडेवारी
+#. text in listbackup.rs
+#. Import download list: every download of the file is in the list already (same address, same file), so there is nothing to add
+	Every download in this file is in your list already.	या फाइलमधील प्रत्येक डाउनलोड आधीपासूनच तुमच्या सूचीत आहे.
+#. text in a dialog box
+#. button, the Exit when done window's countdown (#2487): MDM exits at once
+	Exit now	आता MDM बंद करा
+#. message or event log entry in the main window
+#. title of the Save dialog of Tasks → Export → Download list backup...
+	Export download list	डाउनलोड सूची निर्यात करा
+#. message or event log entry in the main window; text in partpack.rs
+#. title of the Save dialog of Export unfinished download
+#. title of the window that exports a stopped download (its data so far) to one file, to go on with it on another computer
+	Export unfinished download	अपूर्ण डाउनलोड निर्यात करा
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the highest average speed of one download
+	Fastest download:	सर्वात वेगवान डाउनलोड:
+#. text in playlistdlg.rs
+#. hover text over the file name template of a playlist's videos; keep the fields in braces as they are
+	Fields: {number} {title} {channel} {date} {id}, with any text between them	फील्ड्स: {number} {title} {channel} {date} {id}, त्यांच्यामध्ये कोणताही मजकूर असू शकतो
+#. text in the Download video window
+#. label in Download video before the template a playlist's files are named with ({number} - {title}...)
+	File names	फाइल नावे
+#. text in the Download video window
+#. the name screen readers give the drop-down after File name in Download video: the file type the video is saved in (MP4 or MKV)
+	File type	फाइल प्रकार
+#. text in statswin.rs
+#. Statistics window, Summary: how many downloads finished in the period
+	Files finished:	पूर्ण झालेल्या फाइल्स:
+#. text in playlistdlg.rs
+#. under a playlist's file name template: the name the first video will be saved under; {name} is a file name
+#. {name} = a file name (keep the braces as they are)
+	First file: {name}	पहिली फाइल: {name}
+#. text in settingsnames.rs
+#. Import settings: Cookies for video sites: the cookies come from a file the person chose
+	From a file	फाइलमधून
+#. option (radio button) in the Options window
+#. Options → Sites Logins → Cookies for video sites: read the cookies of the file named in the box after it
+	From a file:	फाइलमधून:
+#. text in stats.rs
+#. Statistics window: a kind of download: from an FTP server
+	FTP	FTP
+#. text in stats.rs
+#. Statistics window: a kind of download: image galleries (gallery-dl)
+	Galleries	गॅलरीज्
+#. message or event log entry in the main window; text in listbackup.rs
+#. title of the window that shows what a download list file holds before it is imported
+	Import download list	डाउनलोड सूची आयात करा
+#. message or event log entry in the main window; text in partpack.rs
+#. title of the window that imports an unfinished download exported on another computer, to go on with it here
+	Import unfinished download	अपूर्ण डाउनलोड आयात करा
+#. text in partpack.rs
+#. Export unfinished download: tick to put the download's request headers and cookies in the file too
+	Include request headers and cookies	विनंती शीर्षलेख आणि कुकीज समाविष्ट करा
+#. text in partpack.rs
+#. Import unfinished download: what happens after Import
+	It comes into the list stopped: Resume goes on from where it stopped. If the file changed on the server since, it starts again from the beginning.	हे थांबवलेल्या स्थितीत सूचीमध्ये येते: पुढे सुरू केल्यावर जिथे थांबले होते तेथून सुरू होते. यादरम्यान सर्व्हरवरील फाइल बदलली असल्यास, ती सुरुवातीपासून पुन्हा सुरू होते.
+#. text in partpack.rs
+#. Import unfinished download: the file carries request headers or cookies (sign-ins) from the computer it was exported on
+	It holds request headers or cookies (private data, sign-ins) from the computer it was exported on: they are used for this download only.	यामध्ये ज्या संगणकावरून ही निर्यात केली होती त्यावरील विनंती शीर्षलेख किंवा कुकीज (खाजगी डेटा, साइन-इन) आहेत: ते फक्त या डाउनलोडसाठी वापरले जातात.
+#. text in partpack.rs
+#. Import unfinished download refuses the file: its address isn't http, https or ftp (a file: or javascript: address, for example)
+	Its address isn't a web or FTP address (http, https, ftp), so it isn't imported.	याचा पत्ता वेब किंवा FTP पत्ता (http, https, ftp) नाही, त्यामुळे ही आयात केली नाही.
+#. text in partpack.rs
+#. Import unfinished download: the file's data didn't read back as it was written (damaged on the drive or cut short); nothing of it was kept
+	Its data is damaged (it doesn't read back as it was written), so it isn't imported.	याचा डेटा खराब झाला आहे (जसा लिहिला होता तसा वाचता येत नाही), त्यामुळे ही आयात केली नाही.
+#. text in the Refresh download address window
+#. in the Refresh download address window, after MDM looked on the video's page for its new address by itself and found none
+	Its page has no new link for it. Open the page and pick it again, or copy the new link.	या पृष्ठावर यासाठी नवीन दुवा नाही. पृष्ठ उघडा आणि ते पुन्हा निवडा, किंवा नवीन दुवा कॉपी करा.
+#. text in partpack.rs
+#. Import unfinished download refuses the file: the parts it lists don't match its data (outside the file, overlapping, or more or less data than they say)
+	Its sizes don't add up (the parts it lists don't match the data in it), so it isn't imported.	याचे आकार जुळत नाहीत (यात नमूद केलेले भाग आतील डेटाशी जुळत नाहीत), त्यामुळे ही आयात केली नाही.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: VADM keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+	Keep download statistics	डाउनलोडची आकडेवारी ठेवा
+#. text in statswin.rs
+#. Statistics window: a note at its foot: the statistics are kept and shown on this computer only
+	Kept on this computer only.	केवळ या संगणकावर ठेवली जाते.
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the largest file finished
+	Largest file:	सर्वात मोठी फाइल:
+#. text in stats.rs
+#. Statistics window: period picker: today and the 29 days before
+	Last 30 days	मागील 30 दिवस
+#. text in stats.rs
+#. Statistics window: period picker: today and the 6 days before
+	Last 7 days	मागील 7 दिवस
+#. text in videolookup.rs
+#. the browser's video menu, when MDM had just started and couldn't find out in time whether yt-dlp is installed
+	MDM couldn't check its helpers in time. Try again in a moment.	MDM ला त्याच्या मदतनीस घटकांची वेळेवर तपासणी करता आली नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.
+#. text in minimode.rs; text in the tray icon's menu
+#. mini mode (#2689): a small window of the running downloads, its title (also the View menu's and the tray menu's item)
+	Mini mode	मिनी मोड
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Mister Download Manager can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+	Mister Download Manager can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Mister Download Manager ला त्याच्या विंडो उघडता येत नाहीत: या संगणकावर आवश्यक ग्राफिक्स ड्रायव्हर नाही, आणि 32-bit Windows वर Windows स्वतःचा सॉफ्टवेअर रेंडररही त्या दाखवू शकत नाही.\n\nMesa चा सॉफ्टवेअर रेंडरर (llvmpipe) ड्रायव्हरशिवाय त्या दाखवू शकतो. तो आता डाउनलोड करायचा का (GitHub वरील Mesa च्या बिल्ड्समधून {size})? त्यानंतर Mister Download Manager पुन्हा सुरू होईल आणि त्याचा वापर करेल.\n\nकिंवा ‘नाही’ निवडा, तुमच्या ग्राफिक्स कार्डचा ड्रायव्हर (त्याच्या निर्मात्याकडून किंवा Windows Update वरून) स्थापित करा, आणि Mister Download Manager पुन्हा सुरू करा.\n\n{details}
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps MDM open
+#. {n} = a number (keep the braces as they are)
+	Mister Download Manager will exit in {n} seconds.	Mister Download Manager {n} सेकंदांत बंद होईल.
+#. text in the Download video window
+#. tooltip of the file type drop-down in Download video (MP4 or MKV); keep MKV and MP4 as they are
+	MKV keeps every sound and subtitle track as it comes, without converting; MP4 plays on more devices	MKV कोणत्याही रूपांतराविना प्रत्येक ऑडिओ आणि उपशीर्षक ट्रॅक मूळ रूपात ठेवते; MP4 अधिक उपकरणांवर चालते
+#. text in statswin.rs
+	Most common failure reasons	अपयशाची सर्वात सामान्य कारणे
+#. text in statswin.rs
+#. Statistics window, Summary: beside the chart: its tallest bar's data; {size} is e.g. 1.2 GB
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	Most: {size}	सर्वाधिक: {size}
+#. message or event log entry in the main window
+#. event log: MDM read the page a video was picked on and found its stream's new address there by itself; it goes on from it; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	New address found on its page ({host}): going on from it	त्याच्या पृष्ठावर नवीन पत्ता आढळला ({host}): तेथून पुढे सुरू ठेवत आहे
+#. text in the Options window
+#. the question when "Keep download statistics" is unticked: Yes deletes the statistics record now kept (when OK closes Options), No keeps it
+	New downloads won't be counted any more. Delete the statistics kept so far as well? Yes deletes them when you press OK; No keeps them.	नवीन डाउनलोड्स यापुढे मोजले जाणार नाहीत. आतापर्यंत ठेवलेली आकडेवारीही हटवायची का? ‘होय’ निवडल्यास ‘ठीक आहे’ दाबल्यावर ती हटवली जाईल; ‘नाही’ निवडल्यास ती तशीच राहील.
+#. text in listbackup.rs
+#. Import download list: the queues and categories Import adds; {queues} and {categories} are counts
+	New queues: {queues}. New categories: {categories}.	नवीन रांगा: {queues}. नवीन श्रेणी: {categories}.
+#. message or event log entry in the main window
+#. message after Add URL was given a web page's address with "Add the page's files instead of the page" ticked, when no file was found (or the address wasn't a web page): the address is then added as a download as usual
+	No files were found on this page, or the address isn't a web page. The address itself is added instead.	या पृष्ठावर कोणतीही फाइल आढळली नाही, किंवा हा पत्ता वेब पृष्ठ नाही. त्याऐवजी पत्ता स्वतः जोडला गेला आहे.
+#. text in statswin.rs
+#. Statistics window: no speed to show (nothing timed in the period)
+	None yet	अद्याप काही नाही
+#. message or event log entry in the main window
+#. a dropped internet shortcut's address isn't a web address at all; {item} is its file name
+	Not added: the shortcut {item} doesn't point to a web address. MDM downloads only http, https, ftp and magnet links.	जोडले नाही: {item} हा शॉर्टकट कोणत्याही वेब पत्त्याकडे निर्देश करत नाही. MDM फक्त http, https, ftp आणि magnet लिंक्स डाउनलोड करतो.
+#. message or event log entry in the main window
+#. a dropped internet shortcut (.url or .desktop file) has no address in it; {item} is its file name
+	Not added: the shortcut {item} has no address in it.	जोडले नाही: {item} या शॉर्टकटमध्ये कोणताही पत्ता नाही.
+#. message or event log entry in the main window
+#. a dropped internet shortcut points to an address MDM won't download; {item} is its file name, {scheme} the address's kind as written ("file:", "javascript:")
+	Not added: the shortcut {item} points to a {scheme} address. MDM downloads only http, https, ftp and magnet links.	जोडले नाही: {item} हा शॉर्टकट एका {scheme} पत्त्याकडे निर्देश करतो. MDM फक्त http, https, ftp आणि magnet लिंक्स डाउनलोड करतो.
+#. message or event log entry in the main window
+#. a file dropped on MDM ends in .url or .desktop but is far bigger than a shortcut; {item} is its file name
+	Not added: {item} is too large to be an internet shortcut.	जोडले नाही: {item} इंटरनेट शॉर्टकट म्हणून वापरण्यासाठी खूप मोठी आहे.
+#. text in listbackup.rs
+#. Import download list: imported downloads come in stopped and imported queues with their schedule off; the user turns a schedule on in Scheduler (the queue's settings)
+	Nothing imported starts by itself: unfinished downloads come in stopped and new queues with their schedule off (turn it on in the queue's settings).	आयात केलेले काहीही आपोआप सुरू होत नाही: अपूर्ण डाउनलोड थांबवलेल्या स्थितीत आणि नवीन रांगा वेळापत्रक बंद असलेल्या स्थितीत आयात होतात (रांगेच्या सेटिंग्जमध्ये ते सुरू करा).
+#. text in listbackup.rs
+#. Import download list: what an import never does
+	Nothing in your list is changed or removed. Passwords and sign-ins are never in the file.	तुमच्या सूचीतील काहीही बदलले किंवा काढले जात नाही. पासवर्ड आणि साइन-इन माहिती फाइलमध्ये कधीही नसते.
+#. text in statswin.rs
+#. Statistics window: nothing recorded in the period
+	Nothing recorded in this period yet. Downloads count here once they finish, fail or are removed before finishing.	या कालावधीत अद्याप काहीही नोंदवलेले नाही. डाउनलोड पूर्ण झाल्यावर, अयशस्वी झाल्यावर किंवा पूर्ण होण्यापूर्वी काढले गेल्यावर येथे मोजले जातात.
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's number in the list (01, 02...)
+	Number in the list	सूचीतील क्रमांक
+#. text in the Download video window
+#. why the file type (MP4 or MKV) is greyed in Download video: the choice is a sound alone or the subtitles alone, which keep their own file types
+	Only a video can be saved as MKV: a sound alone and subtitles keep their own files	फक्त व्हिडिओ MKV म्हणून सेव्ह केला जाऊ शकतो: केवळ ऑडिओ आणि उपशीर्षके त्यांच्या मूळ फाइल्स टिकवून ठेवतात
+#. text in statswin.rs
+#. Statistics window: label before the period picker
+	Period:	कालावधी:
+#. text in settingsnames.rs
+#. Import settings: the template a playlist's videos are named with (Download video, File names)
+	Playlist file names	प्लेलिस्टमधील फाइलची नावे
+#. text in the Link grabber window
+#. Link grabber: label before the list of queues the downloads go to
+	Queue:	रांग:
+#. text in statswin.rs
+#. Statistics window: while the record is being read
+#. the trailing ... means it is still going on: keep it
+	Reading the statistics...	आकडेवारी वाचत आहे...
+#. text in statswin.rs
+#. Statistics window, Reliability: the period's records (largest file, fastest download, busiest day)
+	Records	नोंदी
+#. text in statswin.rs
+#. Statistics window: the tab with finished, failed and cancelled downloads, failure reasons and records
+	Reliability	विश्वसनीयता
+#. text in statswin.rs
+#. Statistics window, Reliability: downloads removed from the list before they finished, in the period
+	Removed before finishing:	पूर्ण होण्यापूर्वी काढलेले:
+#. text in statswin.rs
+#. the title of the question Statistics → Reset statistics... asks
+	Reset statistics	आकडेवारी रीसेट करा
+#. text in statswin.rs; button in statswin.rs
+#. Statistics window: a button: deletes the statistics record, after a question
+#. the trailing ... means it opens a window: keep it
+	Reset statistics...	आकडेवारी रीसेट करा...
+#. text in the Options window; text in settingsnames.rs
+#. Options → Connection (#2694): label before a number box: how many times a download that failed for a reason that may pass (the network, a busy server) starts again by itself; 0 = never
+	Retries when a download fails:	डाउनलोड अयशस्वी झाल्यावर पुन्हा प्रयत्नांची संख्या:
+#. text in the download list (sizes, speeds, status)
+#. a download's status (#2694): it failed for a reason that may pass (the network, a busy server) and starts again by itself in {n} seconds; this is try {try} of the {of} set in Options → Connection
+#. {n} = a number (keep the braces as they are)
+	Retrying in {n} s ({try} of {of})	{n} सेकंदांत पुन्हा प्रयत्न करत आहे ({try} पैकी {of})
+#. text in partpack.rs
+#. title of the folder picker of Import unfinished download
+	Save the unfinished download to	अपूर्ण डाउनलोड येथे जतन करा
+#. text in partpack.rs
+#. Export unfinished download is done; {file} = the package's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"
+#. the trailing ... means it is still going on: keep it
+	Saved to {file}, with {so_far} downloaded. Import it on the other computer with Tasks → Import → Unfinished download...	{file} मध्ये जतन केले, {so_far} डाउनलोड केले. दुसऱ्या संगणकावर Tasks → Import → Unfinished download... सह आयात करा...
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → Regional: every download speed shown (the list, the progress window, the tray) in Kbit/s, Mbit/s or Gbit/s instead of KB/sec and MB/sec; sizes and speed limits stay in bytes
+	Show download speeds in bits per second (Mbit/s)	डाउनलोडचा वेग बिट्स प्रति सेकंद (Mbit/s) मध्ये दाखवा
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason none of the others
+	Something else	इतर काही
+#. checkbox in the Options window
+#. Options → Downloads → Edit...: progress and Download complete windows open one beside the other in the bottom corner of the screen, not over the main window
+	Stack download windows in a corner of the screen	स्क्रीनच्या एका कोपऱ्यात डाउनलोड विंडो एकावर एक लावा
+#. text in statswin.rs
+#. the Statistics window's title (Downloads → Statistics...)
+	Statistics	आकडेवारी
+#. text in statswin.rs
+#. Statistics window, at the right of the period: the statistics record is turned off (Options → General → Keep download statistics), so downloads that end now aren't counted
+	Statistics are off: new downloads aren't counted.	आकडेवारी बंद आहे: नवीन डाउनलोड मोजले जात नाहीत।
+#. text in the Download video window
+#. a choice in the Download video window, after the "Audio only" ones: only the subtitles chosen in the Subtitles list, saved as files (.srt), without the video
+	Subtitles only	केवळ सबटायटल्स
+#. text in the Download video window
+#. why Part (and the chapters) are greyed in Download video: "Subtitles only" is chosen, which downloads no video
+	Subtitles only downloads no video	केवळ सबटायटल्स निवडल्यास कोणताही व्हिडिओ डाउनलोड होत नाही
+#. text in the Download video window
+#. why "Put them into the video" is greyed in Download video: "Subtitles only" is chosen, which saves them as files without the video
+	Subtitles only saves them as files, without the video	केवळ सबटायटल्स निवडल्यास ते व्हिडिओशिवाय स्वतंत्र फाइल्स म्हणून जतन होतात
+#. text in statswin.rs
+#. Statistics window: the tab with the totals and the chart of data per day
+	Summary	गोषवारा
+#. message or event log entry in the main window
+#. error in the Refresh download address window when a video download gets a link that is neither its stream's new address nor its page
+	That link is not this video's stream or page.	तो दुवा या व्हिडिओचा प्रवाह किंवा पृष्ठ नाही।
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the connection failed (no network, a timeout, a refused connection)
+	The connection failed	कनेक्शन अयशस्वी झाले
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) failed, for the reason in brackets after it
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} failed	{host} शी कनेक्शन अयशस्वी झाले
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) broke while the file was arriving
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} was lost while receiving data	डेटा प्राप्त करताना {host} शी कनेक्शन तुटले
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) was reset (cut by the server or something on the way) before the answer came
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} was reset	{host} शी कनेक्शन रीसेट झाले
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the file on the server changed, or the server couldn't resume it
+	The file changed on the server	सर्व्हरवरील फाइल बदलली
+#. text in partpack.rs
+#. Export or Import unfinished download couldn't read or write a file; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The file could not be read or written: {error}	फाइल वाचता किंवा लिहिता आली नाही: {error}
+#. text in partpack.rs
+#. Export unfinished download: what the file holds and how it is used on the other computer (Tasks → Import → Unfinished download...)
+	The file holds the data downloaded so far, its address, referrer and file name. On another computer, Tasks → Import → Unfinished download... goes on from where it stopped.	या फाइलमध्ये आतापर्यंत डाउनलोड केलेला डेटा, त्याचा पत्ता, रेफरर आणि फाइलचे नाव असते. दुसऱ्या संगणकावर, कार्ये > आयात > अपूर्ण डाउनलोड... वापरून डाउनलोड जिथे थांबले होते तिथून पुढे सुरू करता येते।
+#. text in partpack.rs
+#. Import unfinished download: another download of MDM is saving to the same place right now
+	The file is in use	फाइल वापरात आहे
+#. text in partpack.rs
+#. Import unfinished download refuses the file: the file name in it has a folder, .. or a device name in it
+	The file name in it isn't a plain file name (it has a folder or .. in it), so it isn't imported.	यातील फाइलचे नाव साधे फाइल नाव नाही (त्यामध्ये फोल्डर किंवा .. समाविष्ट आहे), त्यामुळे ती आयात केलेली नाही।
+#. text in partpack.rs
+#. Import unfinished download: the folder typed or picked isn't there
+	The folder isn't there.	फोल्डर अस्तित्वात नाही।
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin wouldn't take the file, so it stayed (Windows would have deleted it for good)
+	the Recycle Bin can't take it (it is turned off for that drive, or the file is too big for it)	Recycle Bin मध्ये नेता आले नाही (त्या ड्राइव्हसाठी ते बंद आहे, किंवा फाइल खूप मोठी आहे)
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin didn't take the file, which is still in its folder
+	the Recycle Bin didn't take it	Recycle Bin मध्ये नेता आले नाही
+#. text in errors.rs
+#. a download failed: the secure (HTTPS) connection to its server ({host}) failed
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the secure connection to {host} failed	{host} शी सुरक्षित कनेक्शन अयशस्वी झाले
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the server answered with an error code; {code} is its number (404, 503)
+	The server refused (HTTP {code})	सर्व्हरने नकार दिला (HTTP {code})
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the site sent a web page, a bot check or asked to wait
+	The site held it back	साइटने अडवून ठेवले
+#. text in the Download video window
+#. the Download video window: the site asked for a sign-in; Options → Sites Logins → Cookies for video sites is From a file, and that file gave no working sign-in for the site
+	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.	साइटवर साइन इन करणे आवश्यक आहे, आणि तुमच्या कुकी फाइलमध्ये कोणतेही कार्यरत साइन इन उपलब्ध नाही। तुमच्या ब्राउझरमध्ये साइटवर साइन इन करा, कुकीज पुन्हा त्या फाइलमध्ये निर्यात करा आणि नंतर पुन्हा प्रयत्न करा।
+#. text in statswin.rs
+#. Statistics window: the record couldn't be read; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be read: {error}	आकडेवारी वाचता आली नाही: {error}
+#. text in statswin.rs
+#. Statistics window: a note at its foot: Reset statistics... failed; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be reset: {error}	आकडेवारी रीसेट करता आली नाही: {error}
+#. text in statswin.rs
+#. Statistics window: a note at its foot after Reset statistics...: the record was emptied
+	The statistics were reset.	आकडेवारी रीसेट केली।
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Trash (macOS, Linux) wouldn't take the file, so it stayed
+	the Trash can't take it	Trash मध्ये नेता आले नाही
+#. text in listbackup.rs
+#. Import download list: the file picked is empty
+	There is nothing to import: the file is empty.	आयात करण्यासाठी काहीही नाही: फाइल रिकामी आहे।
+#. text in partpack.rs
+#. Export unfinished download, under "Include request headers and cookies": why they are left out unless ticked
+	They hold private data: whoever has the file can use your sign-ins on that site.	यामध्ये खाजगी डेटा असतो: ज्याच्याकडे ही फाइल असेल तो त्या साइटवरील तुमचे साइन इन वापरू शकतो।
+#. text in partpack.rs
+#. Export unfinished download: the download has nothing on the disk to go on from (its server can't resume, or its unfinished file was removed)
+	This download can't go on from where it stopped (its unfinished file isn't there), so there is nothing to export.	हा डाउनलोड जिथे थांबला होता तिथून पुढे सुरू होऊ शकत नाही (त्याची अपूर्ण फाइल उपलब्ध नाही), त्यामुळे निर्यात करण्यासाठी काहीही नाही।
+#. text in partpack.rs
+#. Export unfinished download, under "Include request headers and cookies" when the download has none
+	This download has no request headers or cookies of its own.	या डाउनलोडचे स्वतःचे कोणतेही रिक्वेस्ट शीर्षलेख किंवा कुकीज नाहीत।
+#. text in listbackup.rs
+#. Import download list: the file was saved by a newer version of MDM whose list this one can't read; {version} = that version, like 0.9.0
+#. {version} = a version number (keep the braces as they are)
+	This download list was saved by a newer Mister Download Manager ({version}), and this version can't read its downloads. Update MDM, then import it again.	ही डाउनलोड सूची एका नवीन Mister Download Manager ({version}) द्वारे जतन केली गेली होती आणि ही आवृत्ती तिचे डाउनलोड वाचू शकत नाही। MDM अपडेट करा, त्यानंतर पुन्हा आयात करा।
+#. text in listbackup.rs
+	This file is too large to be a download list.	ही फाइल डाउनलोड सूची असण्यासाठी खूप मोठी आहे।
+#. text in listbackup.rs
+#. Import download list: the file picked is something else than a download list saved with Tasks → Export → Download list backup...
+	This file isn't a Mister Download Manager download list. Save one with Tasks → Export → Download list backup... in the other MDM.	ही फाइल Mister Download Manager डाउनलोड सूची नाही। दुसऱ्या MDM मध्ये कार्ये > निर्यात करा > डाउनलोड सूची बॅकअप... वापरून सूची जतन करा।
+#. text in partpack.rs
+#. Import unfinished download: the file picked isn't one (not made by Export unfinished download, or cut short while it was copied)
+	This file isn't an unfinished download exported by Mister Download Manager, or it is cut short.	ही फाइल Mister Download Manager ने निर्यात केलेला अपूर्ण डाउनलोड नाही, किंवा ती अर्धवट कापली गेली आहे।
+#. text in partpack.rs
+#. Import unfinished download: the file was made by a newer MDM; {version} is its version number (like 0.7.0)
+#. {version} = a version number (keep the braces as they are)
+	This file was exported by a newer Mister Download Manager ({version}): update this one to import it.	ही फाइल एका नवीन Mister Download Manager ({version}) द्वारे निर्यात केली गेली होती: ती आयात करण्यासाठी हे ॲप अपडेट करा।
+#. text in stats.rs
+#. Statistics window: period picker: since January 1
+	This year	हे वर्ष
+#. text in statswin.rs
+#. Statistics window, Summary: the time downloads were receiving data (paused, queued or waiting doesn't count)
+	Time spent downloading:	डाउनलोड करण्यात लागलेला वेळ:
+#. text in a download's Properties window
+#. Properties of a finished download, a line in the place of "Last try": how long it took (only the time it was receiving data: pauses, queues and waits to retry don't count). {duration} like "6 min 12 sec"
+	Time taken  {duration}	लागलेला वेळ  {duration}
+#. text in a dialog box
+#. Download complete, under the size: how long the download took (only the time it was receiving data), when no average speed can be given. {duration} like "6 min 12 sec"
+	Time taken: {duration}	लागलेला वेळ: {duration}
+#. text in a dialog box
+#. Download complete, under the size: how long the download took (only the time it was receiving data: pauses, queues and waits to retry don't count) and its average speed over that time. {duration} like "6 min 12 sec", {rate} like "11.300 MB/sec"
+#. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
+	Time taken: {duration}, average speed: {rate}	लागलेला वेळ: {duration}, सरासरी गती: {rate}
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's title
+	Title	शीर्षक
+#. text in stats.rs
+#. Statistics window: period picker: since midnight
+	Today	आज
+#. text in statswin.rs
+#. Statistics window, Where from: the sites MDM downloaded the most data from (host names only)
+	Top sites	शीर्ष साइट्स
+#. message or event log entry in the main window
+#. the file type of an unfinished download's package in the Save and Open dialogs
+	Unfinished download	अपूर्ण डाउनलोड
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the day the video was uploaded
+	Upload date	अपलोड तारीख
+#. text in settingsnames.rs
+#. Import settings: the file type videos are saved in (Download video: MP4 or MKV)
+	Video file type	व्हिडिओ फाइल प्रकार
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's id on its site
+	Video id	व्हिडिओ आयडी
+#. text in statswin.rs
+#. Statistics window: the tab with data by category, by kind of download and by site
+	Where from	स्रोत
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the file was meant for the Recycle Bin, but Windows erased it instead (it can't be restored)
+	Windows deleted it for good instead of moving it to the Recycle Bin	Windows ने Recycle Bin मध्ये हलवण्याऐवजी ती कायमची हटवली
+#. text in partpack.rs
+#. how much of an unfinished download is on the disk; {done} and {size} are sizes like 1.20 GB, {percent} like 60%
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	{done} of {size} ({percent})	{size} पैकी {done} ({percent})
+#. text in a dialog box
+#. Preview of a video whose pieces are of a kind no player opens before they are made into a file
+	{file} can't be played while it downloads: its pieces are of a kind players don't open before they are made into a file.	डाउनलोड होत असताना {file} प्ले करता येत नाही: त्याचे तुकडे अशा प्रकारचे आहेत जे फाईल बनण्यापूर्वी प्लेअर उघडत नाहीत.
+#. text in a dialog box
+#. Preview of a video that comes as one file rather than in pieces (HLS, DASH): only a stream in pieces is put together from its start as it downloads
+	{file} can't be played while it downloads: only a video that comes in pieces (HLS or DASH) is put together from its start as it comes.	डाउनलोड होत असताना {file} प्ले करता येत नाही: केवळ तुकड्यांमध्ये येणारा व्हिडिओच (HLS किंवा DASH) डाऊनलोड होत असताना सुरुवातीपासून एकत्र केला जातो.
+#. text in partpack.rs
+#. an imported unfinished download's file changed on the server since it was exported, so its data can't be used: MDM downloads it again from the start; {file} = its name
+	{file} changed on the server since it was exported, so the data brought with it can't be used: it is downloading again from the beginning.	सर्व्हरवर {file} एक्स्पोर्ट केल्यापासून बदलली आहे, त्यामुळे त्यासोबत आणलेला डेटा वापरता येत नाही: ती सुरुवातीपासून पुन्हा डाउनलोड होत आहे.
+#. text in a dialog box
+#. Preview of a live stream being recorded: the video tool records it, and its file can't be opened before the recording ends
+	{file} is a live stream being recorded: it can be played once the recording ends.	{file} हा रेकॉर्ड केला जाणारा थेट प्रवाह आहे: रेकॉर्डिंग संपल्यावर तो प्ले केला जाऊ शकतो.
+#. text in a dialog box
+#. Preview of a video whose every byte is in, while its file is being made (joined, remade)
+	{file} is being finished: it can be played once it is done.	{file} अंतिम केली जात आहे: पूर्ण झाल्यावर ती प्ले केली जाऊ शकते.
+#. text in a dialog box
+#. Preview of a video the video tool (yt-dlp) downloads by itself (a protected stream, another protocol): its file can't be opened before it ends
+	{file} is downloaded by the video tool itself: it can be played once it is done.	{file} व्हिडिओ टूलद्वारेच डाउनलोड केली जात आहे: ती पूर्ण झाल्यावर प्ले करता येईल.
+#. text in partpack.rs
+#. Import unfinished download is done; {file} = the download's name; {percent} = how much of it was downloaded, like 78%
+	{file} is in the list, stopped at {percent}: Resume goes on from there.	{file} सूचीमध्ये आहे, {percent} वर थांबली आहे: 'पुढे सुरू करा' तिथून पुढे सुरू होते.
+#. text in partpack.rs
+#. Import unfinished download: what the file holds; {file} = the download's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"; {site} = the site it comes from (like example.com); {version} = the MDM that exported it (like 0.6.0)
+#. {site} = a web site's name such as "example.com"; {version} = a version number (keep the braces as they are)
+	{file}: {so_far} downloaded from {site}, exported by Mister Download Manager {version}.	{file}: {site} वरून {so_far} डाउनलोड केले, Mister Download Manager {version} द्वारे एक्स्पोर्ट केले.
+#. text in partpack.rs
+#. Export unfinished download: the download and how much of it is on the disk; {file} = its name; {so_far} = like "1.20 GB of 2.00 GB (60%)"
+	{file}: {so_far} downloaded.	{file}: {so_far} डाउनलोड केले.
+#. text in errors.rs
+#. a download failed: its server's name ({host}, such as cdn.example.com) has no address (not found by the DNS)
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} could not be found	{host} सापडला नाही
+#. text in errors.rs
+#. a download failed: there is no way to its server ({host}); the network may be down
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} could not be reached	{host} पर्यंत पोहोचता आले नाही
+#. text in errors.rs
+#. a download failed: its server ({host}) or something on the way refused the connection
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} refused the connection	{host} ने कनेक्शन नाकारले
+#. text in statswin.rs
+#. Statistics window: lines of the record that couldn't be read (cut short, edited); {n} is how many
+#. {n} = a number (keep the braces as they are)
+	{n} lines of the record couldn't be read and are left out.	नोंदीच्या {n} ओळी वाचता आल्या नाहीत आणि वगळल्या आहेत.
+#. column title in the download list in the download list
+#. column title: the download's average speed over the time it was active (what came in, divided by its Download duration)
+column	Average speed	सरासरी गती
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close	बंद करा (&ब)
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): closes the small window of downloads (MDM keeps running)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close mini mode	मिनी मोड बंद करा (&म)
+#. menu command in the main window
+#. Tasks → Export submenu: save the whole download list (downloads, queues, categories, settings) to one file, to restore it here or on another computer
+#. Tasks → Import submenu: read a download list backup (saved with Tasks → Export → Download list backup...) and add its downloads to the list
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Download list backup...	डाउनलोड सूचीचा बॅकअप (&ड)...
+#. menu command in the main window
+#. the window menu (a right-click on the title bar): the window back to its size before it was maximized
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Restore	पुन्हा आकारात &आणा
+#. menu command in the main window
+#. Tasks → Export submenu: save the selected stopped download's data so far to one file, to go on with it on another computer
+#. Tasks → Import submenu: read an unfinished download exported on another computer (Export unfinished download...) and go on with it here
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Unfinished download...	अ&पूर्ण डाउनलोड...
+#. menu command in the main window
+#. right-click menu: save this stopped download's data so far to one file, to go on with it on another computer (Tasks → Import → Unfinished download... there)
+#. the trailing ... means it opens a window: keep it
+menu	Export unfinished download...	अपूर्ण डाउनलोड एक्सपोर्ट करा...
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Ma&ximize	मो&ठे करा
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Mi&nimize	ल&हान करा
+#. menu command in the main window
+#. View → Draw with: a greyed note under Software; no software renderer could start on this computer, so the graphics card draws MDM's windows (the log says why)
+menu	No software renderer started here: the graphics card draws	येथे कोणतेही सॉफ्टवेअर रेंडरर सुरू झाले नाही: ग्राफिक्स कार्ड रेंडर करत आहे
+#. menu command in the main window
+#. View → Draw with: a choice; the processor draws MDM's windows (a software renderer) instead of the graphics card, for a graphics driver that draws them wrongly
+menu	Software	सॉफ्टवेअर
+#. menu command in the main window
+#. View → Draw with: a greyed note under Software; Mesa's software renderer, llvmpipe (keep the name), draws MDM's windows now
+menu	Software (llvmpipe) draws	सॉफ्टवेअर (llvmpipe) रेंडर करत आहे
+#. menu command in the main window
+#. menu item: opens the Statistics window (how much, how fast and from where MDM downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	Stat&istics...	आक&डेवारी...
+#. menu command in minimode.rs
+#. mini mode's menu (#2689): a check item; its window stays over other windows
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Stay on &top	&नेहमी वर ठेवा
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Gbit/s	{n} गिगाबिट/से
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Kbit/s	{n} किलोबिट/से
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Mbit/s	{n} मेगाबिट/से
+#. message or event log entry in the main window
+#. title of the notice at the start when the download list was damaged
+#, machine
+	Download list	डाउनलोड सूची
+#. text in store.rs
+#, machine
+	The download list can't be read. An earlier copy is open; changes aren't saved until it can be.	डाउनलोड सूची वाचता येत नाही. मागील प्रत उघडली आहे; जोपर्यंत ती वाचता येत नाही तोपर्यंत बदल जतन केले जात नाहीत।
+#. text in store.rs
+#, machine
+	The download list can't be read. MDM starts with an empty list and doesn't save over the real one.	डाउनलोड सूची वाचता येत नाही. MDM रिकाम्या सूचीसह सुरू होत आहे आणि मूळ सूचीवर अधिलिखित करत नाही।
+#. text in store.rs
+#, machine
+	The download list was damaged and no earlier copy could be read. MDM starts with an empty list; the damaged one is kept as {file}.	डाउनलोड सूची खराब झाली होती आणि कोणतीही मागील प्रत वाचता आली नाही. MDM रिकाम्या सूचीसह सुरू होत आहे; खराब झालेली प्रत {file} म्हणून ठेवली आहे।
+#. text in store.rs
+#, machine
+	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	डाउनलोड सूची खराब झाली होती. मागील प्रत उघडली आहे; खराब झालेली प्रत {file} म्हणून ठेवली आहे।
+#. text in the Download video window
+#. in Download video and the browser's video menu: the look-up failed with an error typical of an outdated yt-dlp, and MDM ran the computer's own copy (not MDM's auto-updated copy); yt-dlp is a program name
+#, machine
+	Your system's yt-dlp may be out of date; MDM updates its own copy.	तुमच्या सिस्टममधील yt-dlp जुने असू शकते; MDM स्वतःची प्रत आपोआप अपडेट करते।
+#. text in a download's progress window
+#. progress window, a video's line: the video site's bot check refused MDM's own downloader (and its browser-like connection), so the helper program yt-dlp downloads the video itself
+#, machine
+	yt-dlp downloads it itself: the site refused MDM's connection	yt-dlp हे स्वतः डाउनलोड करत आहे: साइटने MDM चे कनेक्शन नाकारले

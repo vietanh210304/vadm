@@ -6046,7 +6046,7 @@
 #. Export unfinished download is done; {file} = the package's name; {so_far} = like "1.20 GB of 2.00 GB (60%)"
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Saved to {file}, with {so_far} downloaded. Import it on the other computer with Tasks → Import → Unfinished download...	In {file} gespeichert, {so_far} heruntergeladen. Auf dem anderen Computer mit Aufgaben → Importieren → Unfertiger Download... importieren.
+	Saved to {file}, with {so_far} downloaded. Import it on the other computer with Tasks → Import → Unfinished download...	In {file} gespeichert, {so_far} heruntergeladen. Auf dem anderen Computer importieren über Aufgaben → Importieren → Unvollständiger Download...
 #. text in settingsio.rs
 #. Options → Export / Import settings: Export to a file saved them; {file} is the file's name
 #, machine
@@ -6708,6 +6708,9 @@
 #. the first start's video helpers: a helper's download has started, its size not known yet
 #. the trailing ... means it is still going on: keep it
 #, machine
+#. text in the download list (sizes, speeds, status)
+#. a video download's status once its page is read, while the video tool chooses its streams and the first connection is made, before any byte comes
+	Starting the video's download…	Video-Download wird gestartet…
 	Starting...	Starte...
 #. text in the Download video window
 #. tooltip of "Exact cut, encoded again" in Download video: what it does
@@ -7558,6 +7561,9 @@
 #. text in errors.rs
 #. why a file can't be taken out of a ZIP on its server (#1775): the ZIP was replaced on the server after its files were listed; Zip preview is the window that lists them
 #, machine
+#. text in a dialog box
+#. button: download every video of the playlist the pasted link names
+	The whole playlist	Die ganze Wiedergabeliste
 	the ZIP changed on the server since its files were listed: open its Zip preview again	Das ZIP-Archiv wurde auf dem Server geändert, seit seine Dateien aufgelistet wurden: Öffnen Sie die ZIP-Vorschau erneut
 #. text in settingsnames.rs
 #, machine
@@ -7778,6 +7784,9 @@
 #. text in playlistdlg.rs
 #. in Download video, a playlist or channel that lists no video
 #, machine
+#. text in a dialog box
+#. asked when a pasted YouTube link names a video and the playlist it was opened from: download the one video or every video of the playlist
+	This link opens a video in a playlist. Download only this video, or every video of the playlist?	Dieser Link öffnet ein Video in einer Wiedergabeliste. Nur dieses Video herunterladen oder jedes Video der Wiedergabeliste?
 	This list has no videos	Diese Liste enthält keine Videos
 #. text in the Add torrent window
 #. a magnet link's lookup, after 30 seconds: it can't find any peer at all
@@ -7863,6 +7872,9 @@
 #. text in the Download video window
 #. the Download video window: the page's video is copy-protected
 #, machine
+#. text in a dialog box
+#. button: download only the video the pasted link opens, not its playlist
+	This video	Dieses Video
 	This video is protected (DRM): no tool can save it.	Dieses Video ist geschützt (DRM): Kein Tool kann es speichern.
 #. text in the Download video window
 #. the Download video window: the video needs the user to be signed in
@@ -8486,6 +8498,9 @@
 	Video helpers	Video-Helfer
 #. text in the Download video window
 #, machine
+#. text in a dialog box
+#. title of the question asked when a pasted YouTube link names a video and its playlist
+	Video in a playlist	Video in einer Wiedergabeliste
 	Video lookups use yt-dlp (about 23 MB, checked against its signature).	Videosuchen verwenden yt-dlp (ca. 23 MB, anhand der Signatur überprüft).
 #. text in playlistdlg.rs
 #. what a screen reader calls the list of a playlist's videos
@@ -9927,6 +9942,10 @@ extension	Starting...	Startet...
 #. video overlay menu filter label for subtitle track selection
 #, machine
 extension	Subtitles	Untertitel
+#. text in the browser extension
+#. command in the menu of the download button over a video, shown when the video has subtitles: downloads only the video's subtitles (as .srt files), no video and no sound, without opening the app's window; also the short name of that download shown on the button afterwards
+#, machine
+extension	Subtitles only	Nur Untertitel
 #. text in the browser extension
 #. link at the foot of the toolbar button's popup to the creator's GitHub Sponsors page (MDM is free; this is an optional donation)
 #, machine
@@ -11392,3 +11411,562 @@ extension	Allow on all sites	Auf allen Websites erlauben
 #. text in the browser extension
 #. one line at the top of the toolbar button's popup when the extension isn't allowed to read all web sites (older Firefox asks for it after the install; or the user limited the extension's site access); followed by the button popup_access_allow; keep the name VADM as it is
 extension	This browser doesn't let VADM read web sites yet, so their downloads stay with the browser.	Dieser Browser lässt VADM noch keine Websites lesen, daher bleiben deren Downloads im Browser.
+#. count in a download's progress window
+#. a connection closed because the user lowered the download's number of connections while it ran (what it received is kept)
+#. {n} = a number (keep the braces as they are)
+@plural	Closed: {n} connection wanted|Closed: {n} connections wanted	Geschlossen: {n} Verbindung gewünscht|Geschlossen: {n} Verbindungen gewünscht
+#. count in listbackup.rs
+#. Import download list: how many downloads Import adds to the list
+#. {n} = a number (keep the braces as they are)
+@plural	Import adds {n} download to the list.|Import adds {n} downloads to the list.	Beim Importieren wird der Liste {n} Download hinzugefügt.|Beim Importieren werden der Liste {n} Downloads hinzugefügt.
+#. count in the main window
+#. tip beside the pointer while downloads are dragged onto a queue in the Categories pane: what letting go does; {queue} is the queue's name
+#. {n} = a number; {queue} = a queue name such as "Main queue" (keep the braces as they are)
+@plural	Move {n} download to {queue}|Move {n} downloads to {queue}	{n} Download nach {queue} verschieben|{n} Downloads nach {queue} verschieben
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked: how many finished files are deleted for good, with no way to restore them (Options → General → "Delete files for good" is ticked)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good.|This also deletes {n} finished files for good.	Dadurch wird auch {n} fertige Datei endgültig gelöscht.|Dadurch werden auch {n} fertige Dateien endgültig gelöscht.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files are deleted for good, with no way to restore them, because the Recycle Bin can't take them (their drive has none, such as a network share or a USB stick, or the bin is turned off or too small for them)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good: the Recycle Bin can't take it.|This also deletes {n} finished files for good: the Recycle Bin can't take them.	Dadurch wird auch {n} fertige Datei endgültig gelöscht: Der Papierkorb kann sie nicht aufnehmen.|Dadurch werden auch {n} fertige Dateien endgültig gelöscht: Der Papierkorb kann sie nicht aufnehmen.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files are deleted for good, with no way to restore them, because the Trash can't take them (their drive has none, such as a network drive or one other than the home folder's)
+#. {n} = a number (keep the braces as they are)
+@plural	This also deletes {n} finished file for good: the Trash can't take it.|This also deletes {n} finished files for good: the Trash can't take them.	Dadurch wird auch {n} fertige Datei endgültig gelöscht: Der Papierkorb kann sie nicht aufnehmen.|Dadurch werden auch {n} fertige Dateien endgültig gelöscht: Der Papierkorb kann sie nicht aufnehmen.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (Windows): how many finished files go to the Recycle Bin, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Recycle Bin.|This also moves {n} finished files to the Recycle Bin.	Dadurch wird auch {n} fertige Datei in den Papierkorb verschoben.|Dadurch werden auch {n} fertige Dateien in den Papierkorb verschoben.
+#. count in a dialog box
+#. under "Also delete the files from disk", while it is ticked (macOS, Linux): how many finished files go to the Trash, where they can be restored from
+#. {n} = a number (keep the braces as they are)
+@plural	This also moves {n} finished file to the Trash.|This also moves {n} finished files to the Trash.	Dadurch wird auch {n} fertige Datei in den Papierkorb verschoben.|Dadurch werden auch {n} fertige Dateien in den Papierkorb verschoben.
+#. count in listbackup.rs
+#. Import download list: what the file holds; {file} = its name; {version} = the MDM that saved it (like 0.6.0); {n} = how many downloads
+#. {version} = a version number; {n} = a number (keep the braces as they are)
+@plural	{file} was saved by Mister Download Manager {version} and holds {n} download.|{file} was saved by Mister Download Manager {version} and holds {n} downloads.	{file} wurde von Mister Download Manager {version} gespeichert und enthält {n} Download.|{file} wurde von Mister Download Manager {version} gespeichert und enthält {n} Downloads.
+#. count in listbackup.rs
+#. Import download list is done: how many downloads were added to the list
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download added to the list.|{n} downloads added to the list.	{n} Download zur Liste hinzugefügt.|{n} Downloads zur Liste hinzugefügt.
+#. count in listbackup.rs
+#. Import download list: downloads of the file that are already in the list (same address, same file): not added again
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download is in the list already and stays as it is.|{n} downloads are in the list already and stay as they are.	{n} Download ist bereits in der Liste vorhanden und bleibt unverändert.|{n} Downloads sind bereits in der Liste vorhanden und bleiben unverändert.
+#. count in listbackup.rs
+#. Export download list saved the file; {n} = how many downloads; {file} = the file's name
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download saved to {file}, with the queues, categories and settings (no passwords or sign-ins).|{n} downloads saved to {file}, with the queues, categories and settings (no passwords or sign-ins).	{n} Download in {file} gespeichert, mit Warteschlangen, Kategorien und Einstellungen (ohne Kennwörter oder Anmeldedaten).|{n} Downloads in {file} gespeichert, mit Warteschlangen, Kategorien und Einstellungen (ohne Kennwörter oder Anmeldedaten).
+#. count in listbackup.rs
+#. Import download list: rows of a newer MDM's list this version can't read: left out
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download was saved by a newer MDM in a way this version can't read: it is left out.|{n} downloads were saved by a newer MDM in a way this version can't read: they are left out.	{n} Download wurde von einem neueren MDM in einem Format gespeichert, das diese Version nicht lesen kann: Er wird ausgelassen.|{n} Downloads wurden von einem neueren MDM in einem Format gespeichert, das diese Version nicht lesen kann: Sie werden ausgelassen.
+#. count in listbackup.rs
+#. Import download list: downloads whose folder in the file isn't on this computer or is a system folder or a startup folder: they save to their category's folder on this computer instead
+#. {n} = a number (keep the braces as they are)
+@plural	{n} download will save to its category's folder on this computer instead: its folder in the file isn't here or isn't one downloads may go to.|{n} downloads will save to their category's folder on this computer instead: their folders in the file aren't here or aren't ones downloads may go to.	{n} Download wird stattdessen im Ordner seiner Kategorie auf diesem Computer gespeichert: Sein Ordner in der Datei ist hier nicht vorhanden oder für Downloads nicht zulässig.|{n} Downloads werden stattdessen im Ordner ihrer Kategorie auf diesem Computer gespeichert: Ihre Ordner in der Datei sind hier nicht vorhanden oder für Downloads nicht zulässig.
+#. count in listbackup.rs
+#. Import download list is done: how many of the file's downloads were in the list already (not added twice)
+#. {n} = a number (keep the braces as they are)
+@plural	{n} was in the list already.|{n} were in the list already.	{n} war bereits in der Liste vorhanden.|{n} waren bereits in der Liste vorhanden.
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the tooltip of the choice and of its box
+	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.	Eine aus Ihrem Browser exportierte Cookie-Datei (cookies.txt oder ein JSON-Export). MDM liest sie jedes Mal neu ein und übergibt jeder Video-Website nur deren eigene Cookies. Wird verwendet, wenn die Browser-Erweiterung die eigenen Cookies der Seite nicht übergeben hat.
+#. text in the Options window
+#. tooltip of Options → Connection's "Retries when a download fails:" (#2694)
+	A download that fails because of the network, a busy or unreachable server or a timeout starts again by itself this many times, a short wait apart, and goes on from where it stopped. It keeps its place in its queue meanwhile. Never for a missing file, a refused password or a full disk. 0: off	Ein Download, der aufgrund von Netzwerkproblemen, eines überlasteten oder nicht erreichbaren Servers oder einer Zeitüberschreitung fehlschlägt, wird nach kurzen Pausen so oft automatisch neu gestartet und an der Abbruchstelle fortgesetzt. Seinen Platz in der Warteschlange behält er dabei. Gilt nicht bei fehlenden Dateien, abgelehnten Kennwörtern oder vollem Datenträger. 0: Aus
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the disk (full, gone, a path too long, the file in use)
+	A problem with the disk	Ein Problem mit dem Datenträger
+#. text in playlistdlg.rs
+#. a menu button beside the file name template of a playlist's videos: it adds a field (the number, the title...) to the template
+	Add a field	Feld hinzufügen
+#. text in the Batch download window
+#. Link grabber's Batch download tab, a button: the addresses the pattern makes go to the Links tab's list (a package of their own), to be looked up and ticked there before they are added
+	Add to list	Zur Liste hinzufügen
+#. text in stats.rs
+#. Statistics window: period picker: everything recorded
+	All time	Gesamter Zeitraum
+#. text in listbackup.rs
+#. Import download list: tick to bring the file's settings too; Options' import review then shows each change before it is made
+	Also import the settings (you see each change before it is made)	Einstellungen ebenfalls importieren (Sie sehen jede Änderung vor der Übernahme)
+#. text in statswin.rs
+#. Statistics window, Where from: the column of a site's average speed
+	Average speed	Durchschnittsgeschwindigkeit
+#. text in a download's Properties window
+#. Properties of a finished download, under "Time taken": its average speed over the time it took. {rate} like "11.300 MB/sec"
+#. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
+	Average speed  {rate}	Durchschnittsgeschwindigkeit  {rate}
+#. text in statswin.rs
+#. Statistics window, Summary: the data over the time spent downloading
+	Average speed:	Durchschnittsgeschwindigkeit:
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the day with the most data finished
+	Busiest day:	Datenreichster Tag:
+#. text in statswin.rs
+#. Statistics window, Where from: the list of categories (Video, Music...) with their data and files
+	By category	Nach Kategorie
+#. text in statswin.rs
+#. Statistics window, Where from: the list of kinds of download (files, videos, galleries...) with their data and files
+	By kind	Nach Art
+#. text in errors.rs
+#. a download failed: MDM couldn't open a connection to its server ({host})
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	cannot connect to {host}	Verbindung zu {host} kann nicht hergestellt werden
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's channel or uploader
+	Channel	Kanal
+#. text in the Options window
+#. tooltip of "Delete files for good, without the Recycle Bin" (Windows)
+	Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Recycle Bin where its drive has one. The question before deleting says which	Wenn aktiviert, wird eine fertige Datei beim Löschen des Downloads endgültig gelöscht und kann nicht wiederhergestellt werden. Wenn deaktiviert, wird sie in den Papierkorb verschoben, sofern das Laufwerk einen besitzt. Die Bestätigungsfrage vor dem Löschen gibt dies an
+#. text in the Options window
+#. tooltip of "Delete files for good, without the Trash" (macOS, Linux)
+	Checked, a finished file deleted with its download is deleted for good and can't be restored; unchecked, it goes to the Trash where its drive has one. The question before deleting says which	Wenn aktiviert, wird eine fertige Datei beim Löschen des Downloads endgültig gelöscht und kann nicht wiederhergestellt werden. Wenn deaktiviert, wird sie in den Papierkorb verschoben, sofern das Laufwerk einen besitzt. Die Bestätigungsfrage vor dem Löschen gibt dies an
+#. text in the Options window
+#. tooltip of "Keep download statistics": what the statistics record keeps and what happens when it is unticked
+	Checked, each download that finishes, fails or is removed before finishing is counted in Downloads → Statistics: its size, time, site name and outcome, kept on this computer only. Unchecked, nothing is counted	Wenn aktiviert, wird jeder Download, der abgeschlossen wird, fehlschlägt oder vorzeitig entfernt wird, unter Downloads → Statistik erfasst: Größe, Dauer, Hostname und Ergebnis – nur auf diesem Computer gespeichert. Wenn deaktiviert, wird nichts erfasst
+#. text in gallerydlg.rs; text in the Download video window
+#. Download video: MDM is still looking for its helper programs (yt-dlp, ffmpeg) on this computer; shown for a moment where a missing helper would be offered
+#. the trailing ... means it is still going on: keep it
+	Checking helpers...	Hilfsprogramme werden überprüft...
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the title of the window, and the tooltip of the button, that pick the cookie file
+	Choose the cookie file	Cookie-Datei auswählen
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites: From a file chosen, no file named yet
+	Choose the cookie file: until then, no cookies are used.	Wählen Sie die Cookie-Datei aus; bis dahin werden keine Cookies verwendet.
+#. text in the Download video window
+#. why Download Now is greyed in Download video: "Subtitles only" is chosen, and no subtitles are chosen in the Subtitles list
+	Choose the subtitles to save	Wählen Sie die zu speichernden Untertitel aus
+#. text in settingsnames.rs
+#. Import settings: Options → Sites Logins → Cookies for video sites: the cookie file chosen
+	Cookie file for video sites	Cookie-Datei für Videoseiten
+#. text in the Options window
+#. Options → Sites Logins → Cookies for video sites → From a file: the file type in its window
+	Cookie files	Cookie-Dateien
+#. text in the Refresh download address window
+#. in the Refresh download address window, when MDM couldn't read the video's page to look for its new address; {error} = the reason
+#. {error} = an error message (keep the braces as they are)
+	Could not read its page: {error}	Die Seite konnte nicht gelesen werden: {error}
+#. text in statswin.rs
+#. Statistics window, Summary: the data in the downloads finished in the period
+	Data downloaded:	Heruntergeladene Daten:
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each day
+	Data per day	Daten pro Tag
+#. text in statswin.rs
+#. Statistics window, Summary: the chart's title: data finished each month
+	Data per month	Daten pro Monat
+#. text in statswin.rs
+#. Statistics → Reset statistics...: the question before the statistics record is deleted
+	Delete every download counted in the statistics, for all periods? This can't be undone. The downloads in the list and their files stay as they are.	Möchten Sie alle in der Statistik erfassten Downloads für sämtliche Zeiträume löschen? Dies kann nicht rückgängig gemacht werden. Die Downloads in der Liste und ihre Dateien bleiben unverändert.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General (Windows): a finished file deleted with its download is deleted for good, not moved to the Recycle Bin (unticked: it goes to the Recycle Bin where its drive has one)
+	Delete files for good, without the Recycle Bin	Dateien endgültig löschen, ohne Papierkorb
+#. text in the Options window
+#. checkbox, Options → General (macOS, Linux): a finished file deleted with its download is deleted for good, not moved to the Trash (unticked: it goes to the Trash where its drive has one)
+	Delete files for good, without the Trash	Dateien endgültig löschen, ohne Papierkorb
+#. text in settingsnames.rs
+#. Import settings: a download's progress window opens with its details (connections, segments) shown, as Show details / Hide details last left it
+	Download progress: show details	Download-Fortschritt: Details anzeigen
+#. text in settingsnames.rs
+#. Import settings: download windows (progress, Download complete) open stacked in a corner of the screen
+	Download progress: stack in a corner	Download-Fortschritt: In einer Bildschirmecke stapeln
+#. text in the Options window
+#. the title of the question that comes when "Keep download statistics" is unticked in Options → General
+	Download statistics	Download-Statistik
+#. text in listbackup.rs
+#. Import download list: every download of the file is in the list already (same address, same file), so there is nothing to add
+	Every download in this file is in your list already.	Jeder Download in dieser Datei ist bereits in Ihrer Liste enthalten.
+#. text in a dialog box
+#. button, the Exit when done window's countdown (#2487): MDM exits at once
+	Exit now	Jetzt beenden
+#. message or event log entry in the main window
+#. title of the Save dialog of Tasks → Export → Download list backup...
+	Export download list	Downloadliste exportieren
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the highest average speed of one download
+	Fastest download:	Schnellster Download:
+#. text in playlistdlg.rs
+#. hover text over the file name template of a playlist's videos; keep the fields in braces as they are
+	Fields: {number} {title} {channel} {date} {id}, with any text between them	Felder: {number} {title} {channel} {date} {id}, mit beliebigem Text dazwischen
+#. text in the Download video window
+#. label in Download video before the template a playlist's files are named with ({number} - {title}...)
+	File names	Dateinamen
+#. text in the Download video window
+#. the name screen readers give the drop-down after File name in Download video: the file type the video is saved in (MP4 or MKV)
+	File type	Dateityp
+#. text in statswin.rs
+#. Statistics window, Summary: how many downloads finished in the period
+	Files finished:	Abgeschlossene Dateien:
+#. text in playlistdlg.rs
+#. under a playlist's file name template: the name the first video will be saved under; {name} is a file name
+#. {name} = a file name (keep the braces as they are)
+	First file: {name}	Erste Datei: {name}
+#. text in settingsnames.rs
+#. Import settings: Cookies for video sites: the cookies come from a file the person chose
+	From a file	Aus einer Datei
+#. option (radio button) in the Options window
+#. Options → Sites Logins → Cookies for video sites: read the cookies of the file named in the box after it
+	From a file:	Aus einer Datei:
+#. text in stats.rs
+#. Statistics window: a kind of download: from an FTP server
+	FTP	FTP
+#. text in stats.rs
+#. Statistics window: a kind of download: image galleries (gallery-dl)
+	Galleries	Galerien
+#. message or event log entry in the main window; text in listbackup.rs
+#. title of the window that shows what a download list file holds before it is imported
+	Import download list	Downloadliste importieren
+#. text in the Refresh download address window
+#. in the Refresh download address window, after MDM looked on the video's page for its new address by itself and found none
+	Its page has no new link for it. Open the page and pick it again, or copy the new link.	Die Seite enthält keinen neuen Link. Öffnen Sie die Seite und wählen Sie die Datei erneut aus, oder kopieren Sie den neuen Link.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: VADM keeps its statistics record (one line for each download that finishes, fails or is removed before finishing, read by Downloads → Statistics...); unticked, nothing is recorded
+	Keep download statistics	Downloadstatistiken erfassen
+#. text in statswin.rs
+#. Statistics window: a note at its foot: the statistics are kept and shown on this computer only
+	Kept on this computer only.	Wird nur auf diesem Computer gespeichert.
+#. text in statswin.rs
+#. Statistics window, Reliability → Records: the largest file finished
+	Largest file:	Größte Datei:
+#. text in stats.rs
+#. Statistics window: period picker: today and the 29 days before
+	Last 30 days	Letzte 30 Tage
+#. text in stats.rs
+#. Statistics window: period picker: today and the 6 days before
+	Last 7 days	Letzte 7 Tage
+#. text in videolookup.rs
+#. the browser's video menu, when MDM had just started and couldn't find out in time whether yt-dlp is installed
+	MDM couldn't check its helpers in time. Try again in a moment.	MDM konnte die Hilfsprogramme nicht rechtzeitig überprüfen. Versuchen Sie es gleich noch einmal.
+#. text in softgl.rs
+#. 32-bit Windows 10 and 11: a system message box (Yes / No) when Mister Download Manager can't draw its windows: no graphics driver it can draw with (a PC without its graphics card's driver, a virtual machine, Remote Desktop), and on 32-bit Windows, Windows' own software renderer can't draw them either; Mesa's software renderer (llvmpipe, keep the name) can draw them instead; {size} = its download's size (e.g. 66.3 MB); {details} = the system's error, in English
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+#. \\n starts a new line: break lines where they fit the translation
+	Mister Download Manager can't open its windows: this computer has no graphics driver it can draw them with, and on 32-bit Windows, Windows' own software renderer can't draw them either.\n\nMesa's software renderer (llvmpipe) can draw them without one. Download it now ({size}, from Mesa's builds on GitHub)? Mister Download Manager then starts again and draws with it.\n\nOr choose No, install your graphics card's driver (from its maker or Windows Update), and start Mister Download Manager again.\n\n{details}	Mister Download Manager kann seine Fenster nicht öffnen: Auf diesem Computer ist kein passender Grafiktreiber vorhanden, und unter 32-Bit-Windows kann auch der Software-Renderer von Windows sie nicht darstellen.\n\nDer Software-Renderer von Mesa (llvmpipe) kann sie ohne Treiber darstellen. Möchten Sie ihn jetzt herunterladen ({size}, aus den Mesa-Builds auf GitHub)? Mister Download Manager startet danach neu und verwendet ihn.\n\nOder wählen Sie „Nein“, installieren Sie den Treiber Ihrer Grafikkarte (vom Hersteller oder über Windows Update) und starten Sie Mister Download Manager erneut.\n\n{details}
+#. text in a dialog box
+#. the Exit when done window (#2487), once every download has finished: a countdown, Cancel keeps MDM open
+#. {n} = a number (keep the braces as they are)
+	Mister Download Manager will exit in {n} seconds.	Mister Download Manager wird in {n} Sekunden beendet.
+#. text in the Download video window
+#. tooltip of the file type drop-down in Download video (MP4 or MKV); keep MKV and MP4 as they are
+	MKV keeps every sound and subtitle track as it comes, without converting; MP4 plays on more devices	MKV behält alle Ton- und Untertitelspuren unverändert bei; MP4 wird auf mehr Geräten unterstützt
+#. text in statswin.rs
+	Most common failure reasons	Häufigste Fehlerursachen
+#. text in statswin.rs
+#. Statistics window, Summary: beside the chart: its tallest bar's data; {size} is e.g. 1.2 GB
+#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
+	Most: {size}	Höchstwert: {size}
+#. message or event log entry in the main window
+#. event log: MDM read the page a video was picked on and found its stream's new address there by itself; it goes on from it; {host} = the new address's server
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	New address found on its page ({host}): going on from it	Neue Adresse auf der Seite gefunden ({host}): Download wird fortgesetzt
+#. text in the Options window
+#. the question when "Keep download statistics" is unticked: Yes deletes the statistics record now kept (when OK closes Options), No keeps it
+	New downloads won't be counted any more. Delete the statistics kept so far as well? Yes deletes them when you press OK; No keeps them.	Neue Downloads werden nicht mehr erfasst. Möchten Sie die bisherigen Statistiken ebenfalls löschen? Mit „Ja“ werden sie beim Klicken auf „OK“ gelöscht, mit „Nein“ bleiben sie erhalten.
+#. text in listbackup.rs
+#. Import download list: the queues and categories Import adds; {queues} and {categories} are counts
+	New queues: {queues}. New categories: {categories}.	Neue Warteschlangen: {queues}. Neue Kategorien: {categories}.
+#. text in statswin.rs
+#. Statistics window: no speed to show (nothing timed in the period)
+	None yet	Noch keine
+#. message or event log entry in the main window
+#. a dropped internet shortcut's address isn't a web address at all; {item} is its file name
+	Not added: the shortcut {item} doesn't point to a web address. MDM downloads only http, https, ftp and magnet links.	Nicht hinzugefügt: Die Verknüpfung {item} verweist nicht auf eine Webadresse. MDM lädt nur Links über HTTP, HTTPS, FTP und Magnet herunter.
+#. message or event log entry in the main window
+#. a dropped internet shortcut (.url or .desktop file) has no address in it; {item} is its file name
+	Not added: the shortcut {item} has no address in it.	Nicht hinzugefügt: Die Verknüpfung {item} enthält keine Adresse.
+#. message or event log entry in the main window
+#. a dropped internet shortcut points to an address MDM won't download; {item} is its file name, {scheme} the address's kind as written ("file:", "javascript:")
+	Not added: the shortcut {item} points to a {scheme} address. MDM downloads only http, https, ftp and magnet links.	Nicht hinzugefügt: Die Verknüpfung {item} verweist auf eine {scheme}-Adresse. MDM lädt nur Links über HTTP, HTTPS, FTP und Magnet herunter.
+#. message or event log entry in the main window
+#. a file dropped on MDM ends in .url or .desktop but is far bigger than a shortcut; {item} is its file name
+	Not added: {item} is too large to be an internet shortcut.	Nicht hinzugefügt: {item} ist zu groß für eine Internetverknüpfung.
+#. text in listbackup.rs
+#. Import download list: imported downloads come in stopped and imported queues with their schedule off; the user turns a schedule on in Scheduler (the queue's settings)
+	Nothing imported starts by itself: unfinished downloads come in stopped and new queues with their schedule off (turn it on in the queue's settings).	Importierte Elemente starten nicht automatisch: Unfertige Downloads werden angehalten und Zeitpläne neuer Warteschlangen deaktiviert (können in den Warteschlangeneinstellungen aktiviert werden).
+#. text in listbackup.rs
+#. Import download list: what an import never does
+	Nothing in your list is changed or removed. Passwords and sign-ins are never in the file.	In Ihrer Liste wird nichts geändert oder entfernt. Kennwörter und Anmeldedaten sind nie in der Datei enthalten.
+#. text in statswin.rs
+#. Statistics window: nothing recorded in the period
+	Nothing recorded in this period yet. Downloads count here once they finish, fail or are removed before finishing.	In diesem Zeitraum wurden noch keine Daten erfasst. Downloads werden hier gezählt, sobald sie abgeschlossen sind, fehlschlagen oder vorzeitig entfernt werden.
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's number in the list (01, 02...)
+	Number in the list	Nummer in der Liste
+#. text in the Download video window
+#. why the file type (MP4 or MKV) is greyed in Download video: the choice is a sound alone or the subtitles alone, which keep their own file types
+	Only a video can be saved as MKV: a sound alone and subtitles keep their own files	Nur Videos können als MKV gespeichert werden: Reine Audiodateien und Untertitel behalten ihr eigenes Format
+#. text in statswin.rs
+#. Statistics window: label before the period picker
+	Period:	Zeitraum:
+#. text in settingsnames.rs
+#. Import settings: the template a playlist's videos are named with (Download video, File names)
+	Playlist file names	Dateinamen für Wiedergabelisten
+#. text in the Link grabber window
+#. Link grabber: label before the list of queues the downloads go to
+	Queue:	Warteschlange:
+#. text in statswin.rs
+#. Statistics window: while the record is being read
+#. the trailing ... means it is still going on: keep it
+	Reading the statistics...	Statistiken werden gelesen...
+#. text in statswin.rs
+#. Statistics window, Reliability: the period's records (largest file, fastest download, busiest day)
+	Records	Rekorde
+#. text in statswin.rs
+#. Statistics window: the tab with finished, failed and cancelled downloads, failure reasons and records
+	Reliability	Zuverlässigkeit
+#. text in statswin.rs
+#. Statistics window, Reliability: downloads removed from the list before they finished, in the period
+	Removed before finishing:	Vor Abschluss entfernt:
+#. text in statswin.rs
+#. the title of the question Statistics → Reset statistics... asks
+	Reset statistics	Statistiken zurücksetzen
+#. text in statswin.rs; button in statswin.rs
+#. Statistics window: a button: deletes the statistics record, after a question
+#. the trailing ... means it opens a window: keep it
+	Reset statistics...	Statistiken zurücksetzen...
+#. text in the Options window; text in settingsnames.rs
+#. Options → Connection (#2694): label before a number box: how many times a download that failed for a reason that may pass (the network, a busy server) starts again by itself; 0 = never
+	Retries when a download fails:	Wiederholungsversuche bei Download-Fehlern:
+#. text in the download list (sizes, speeds, status)
+#. a download's status (#2694): it failed for a reason that may pass (the network, a busy server) and starts again by itself in {n} seconds; this is try {try} of the {of} set in Options → Connection
+#. {n} = a number (keep the braces as they are)
+	Retrying in {n} s ({try} of {of})	Erneuter Versuch in {n} s ({try} von {of})
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → Regional: every download speed shown (the list, the progress window, the tray) in Kbit/s, Mbit/s or Gbit/s instead of KB/sec and MB/sec; sizes and speed limits stay in bytes
+	Show download speeds in bits per second (Mbit/s)	Download-Geschwindigkeiten in Bit pro Sekunde anzeigen (Mbit/s)
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason none of the others
+	Something else	Sonstiges
+#. checkbox in the Options window
+#. Options → Downloads → Edit...: progress and Download complete windows open one beside the other in the bottom corner of the screen, not over the main window
+	Stack download windows in a corner of the screen	Download-Fenster in einer Bildschirmecke anordnen
+#. text in statswin.rs
+#. the Statistics window's title (Downloads → Statistics...)
+	Statistics	Statistik
+#. text in statswin.rs
+#. Statistics window, at the right of the period: the statistics record is turned off (Options → General → Keep download statistics), so downloads that end now aren't counted
+	Statistics are off: new downloads aren't counted.	Statistik ist deaktiviert: Neue Downloads werden nicht erfasst.
+#. text in the Download video window
+#. a choice in the Download video window, after the "Audio only" ones: only the subtitles chosen in the Subtitles list, saved as files (.srt), without the video
+	Subtitles only	Nur Untertitel
+#. text in the Download video window
+#. why Part (and the chapters) are greyed in Download video: "Subtitles only" is chosen, which downloads no video
+	Subtitles only downloads no video	„Nur Untertitel“ lädt kein Video herunter
+#. text in the Download video window
+#. why "Put them into the video" is greyed in Download video: "Subtitles only" is chosen, which saves them as files without the video
+	Subtitles only saves them as files, without the video	„Nur Untertitel“ speichert diese als Dateien ohne Video
+#. text in statswin.rs
+#. Statistics window: the tab with the totals and the chart of data per day
+	Summary	Übersicht
+#. message or event log entry in the main window
+#. error in the Refresh download address window when a video download gets a link that is neither its stream's new address nor its page
+	That link is not this video's stream or page.	Dieser Link ist weder der Stream noch die Seite dieses Videos.
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the connection failed (no network, a timeout, a refused connection)
+	The connection failed	Die Verbindung ist fehlgeschlagen
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) failed, for the reason in brackets after it
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} failed	die Verbindung zu {host} ist fehlgeschlagen
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) broke while the file was arriving
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} was lost while receiving data	die Verbindung zu {host} wurde beim Empfangen von Daten unterbrochen
+#. text in errors.rs
+#. a download failed: the connection to its server ({host}) was reset (cut by the server or something on the way) before the answer came
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the connection to {host} was reset	die Verbindung zu {host} wurde zurückgesetzt
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the file on the server changed, or the server couldn't resume it
+	The file changed on the server	Die Datei auf dem Server wurde geändert
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin wouldn't take the file, so it stayed (Windows would have deleted it for good)
+	the Recycle Bin can't take it (it is turned off for that drive, or the file is too big for it)	der Papierkorb kann die Datei nicht aufnehmen (auf diesem Laufwerk deaktiviert oder Datei zu groß)
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the Recycle Bin didn't take the file, which is still in its folder
+	the Recycle Bin didn't take it	der Papierkorb hat die Datei nicht angenommen
+#. text in errors.rs
+#. a download failed: the secure (HTTPS) connection to its server ({host}) failed
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	the secure connection to {host} failed	die sichere Verbindung zu {host} ist fehlgeschlagen
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the server answered with an error code; {code} is its number (404, 503)
+	The server refused (HTTP {code})	Vom Server abgelehnt (HTTP {code})
+#. text in stats.rs
+#. Statistics window, Reliability: a failure reason: the site sent a web page, a bot check or asked to wait
+	The site held it back	Von der Website zurückgehalten
+#. text in the Download video window
+#. the Download video window: the site asked for a sign-in; Options → Sites Logins → Cookies for video sites is From a file, and that file gave no working sign-in for the site
+	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.	Die Website erfordert eine Anmeldung, und Ihre Cookie-Datei enthält keine funktionierende Anmeldung dafür. Melden Sie sich im Browser auf der Website an, exportieren Sie die Cookies erneut in diese Datei und versuchen Sie es noch einmal.
+#. text in statswin.rs
+#. Statistics window: the record couldn't be read; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be read: {error}	Die Statistik konnte nicht gelesen werden: {error}
+#. text in statswin.rs
+#. Statistics window: a note at its foot: Reset statistics... failed; {error} is the system's reason
+#. {error} = an error message (keep the braces as they are)
+	The statistics couldn't be reset: {error}	Die Statistik konnte nicht zurückgesetzt werden: {error}
+#. text in statswin.rs
+#. Statistics window: a note at its foot after Reset statistics...: the record was emptied
+	The statistics were reset.	Die Statistik wurde zurückgesetzt.
+#. text in trash.rs
+#. after "{file} could not be deleted from the disk: ": the Trash (macOS, Linux) wouldn't take the file, so it stayed
+	the Trash can't take it	der Papierkorb kann die Datei nicht aufnehmen
+#. text in listbackup.rs
+#. Import download list: the file picked is empty
+	There is nothing to import: the file is empty.	Nichts zu importieren: Die Datei ist leer.
+#. text in listbackup.rs
+#. Import download list: the file was saved by a newer version of MDM whose list this one can't read; {version} = that version, like 0.9.0
+#. {version} = a version number (keep the braces as they are)
+	This download list was saved by a newer Mister Download Manager ({version}), and this version can't read its downloads. Update MDM, then import it again.	Diese Downloadliste wurde von einer neueren Mister Download Manager-Version ({version}) gespeichert und kann von dieser Version nicht gelesen werden. Aktualisieren Sie MDM und importieren Sie sie dann erneut.
+#. text in listbackup.rs
+	This file is too large to be a download list.	Diese Datei ist zu groß für eine Downloadliste.
+#. text in listbackup.rs
+#. Import download list: the file picked is something else than a download list saved with Tasks → Export → Download list backup...
+	This file isn't a Mister Download Manager download list. Save one with Tasks → Export → Download list backup... in the other MDM.	Diese Datei ist keine Mister Download Manager-Downloadliste. Speichern Sie eine über „Aufgaben → Exportieren → Downloadlisten-Sicherung...“ im anderen MDM.
+#. text in stats.rs
+#. Statistics window: period picker: since January 1
+	This year	Dieses Jahr
+#. text in statswin.rs
+#. Statistics window, Summary: the time downloads were receiving data (paused, queued or waiting doesn't count)
+	Time spent downloading:	Downloadzeit:
+#. text in a download's Properties window
+#. Properties of a finished download, a line in the place of "Last try": how long it took (only the time it was receiving data: pauses, queues and waits to retry don't count). {duration} like "6 min 12 sec"
+	Time taken  {duration}	Dauer  {duration}
+#. text in a dialog box
+#. Download complete, under the size: how long the download took (only the time it was receiving data), when no average speed can be given. {duration} like "6 min 12 sec"
+	Time taken: {duration}	Dauer: {duration}
+#. text in a dialog box
+#. Download complete, under the size: how long the download took (only the time it was receiving data: pauses, queues and waits to retry don't count) and its average speed over that time. {duration} like "6 min 12 sec", {rate} like "11.300 MB/sec"
+#. {rate} = a speed such as "1.2 MB/sec" (keep the braces as they are)
+	Time taken: {duration}, average speed: {rate}	Dauer: {duration}, Durchschnittsgeschwindigkeit: {rate}
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's title
+	Title	Titel
+#. text in stats.rs
+#. Statistics window: period picker: since midnight
+	Today	Heute
+#. text in statswin.rs
+#. Statistics window, Where from: the sites MDM downloaded the most data from (host names only)
+	Top sites	Häufigste Websites
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the day the video was uploaded
+	Upload date	Upload-Datum
+#. text in settingsnames.rs
+#. Import settings: the file type videos are saved in (Download video: MP4 or MKV)
+	Video file type	Videodateityp
+#. text in playlistdlg.rs
+#. a field of a playlist's file name template: the video's id on its site
+	Video id	Video-ID
+#. text in statswin.rs
+#. Statistics window: the tab with data by category, by kind of download and by site
+	Where from	Herkunft
+#. text in win32.rs
+#. after "{file} could not be deleted from the disk: ": the file was meant for the Recycle Bin, but Windows erased it instead (it can't be restored)
+	Windows deleted it for good instead of moving it to the Recycle Bin	Windows hat sie endgültig gelöscht, statt sie in den Papierkorb zu verschieben
+#. text in the Download video window
+#. in Download video and the browser's video menu: the look-up failed with an error typical of an outdated yt-dlp, and MDM ran the computer's own copy (not MDM's auto-updated copy); yt-dlp is a program name
+	Your system's yt-dlp may be out of date; MDM updates its own copy.	Das yt-dlp Ihres Systems könnte veraltet sein; MDM hält seine Kopie aktuell.
+#. text in a dialog box
+#. Preview of a video whose pieces are of a kind no player opens before they are made into a file
+	{file} can't be played while it downloads: its pieces are of a kind players don't open before they are made into a file.	{file} kann während des Downloads nicht wiedergegeben werden: Die Segmente sind von einer Art, die von Playern nicht geöffnet werden kann, bevor sie zu einer Datei zusammengefügt wurden.
+#. text in a dialog box
+#. Preview of a video that comes as one file rather than in pieces (HLS, DASH): only a stream in pieces is put together from its start as it downloads
+	{file} can't be played while it downloads: only a video that comes in pieces (HLS or DASH) is put together from its start as it comes.	{file} kann während des Downloads nicht wiedergegeben werden: Nur Videos, die in Segmenten übertragen werden (HLS oder DASH), werden bereits beim Herunterladen von Beginn an zusammengesetzt.
+#. text in a dialog box
+#. Preview of a live stream being recorded: the video tool records it, and its file can't be opened before the recording ends
+	{file} is a live stream being recorded: it can be played once the recording ends.	{file} ist ein Livestream, der aufgenommen wird: Er kann wiedergegeben werden, sobald die Aufnahme beendet ist.
+#. text in a dialog box
+#. Preview of a video whose every byte is in, while its file is being made (joined, remade)
+	{file} is being finished: it can be played once it is done.	{file} wird fertiggestellt: Die Datei kann wiedergegeben werden, sobald sie fertig ist.
+#. text in a dialog box
+#. Preview of a video the video tool (yt-dlp) downloads by itself (a protected stream, another protocol): its file can't be opened before it ends
+	{file} is downloaded by the video tool itself: it can be played once it is done.	{file} wird vom Videotool selbst heruntergeladen: Die Datei kann wiedergegeben werden, sobald sie fertig ist.
+#. text in errors.rs
+#. a download failed: its server's name ({host}, such as cdn.example.com) has no address (not found by the DNS)
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} could not be found	{host} konnte nicht gefunden werden
+#. text in errors.rs
+#. a download failed: there is no way to its server ({host}); the network may be down
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} could not be reached	{host} konnte nicht erreicht werden
+#. text in errors.rs
+#. a download failed: its server ({host}) or something on the way refused the connection
+#. {host} = a server name such as "example.com" (keep the braces as they are)
+	{host} refused the connection	{host} hat die Verbindung verweigert
+#. text in statswin.rs
+#. Statistics window: lines of the record that couldn't be read (cut short, edited); {n} is how many
+#. {n} = a number (keep the braces as they are)
+	{n} lines of the record couldn't be read and are left out.	{n} Zeilen des Protokolls konnten nicht gelesen werden und wurden ausgelassen.
+#. column title in the download list in the download list
+#. column title: the download's average speed over the time it was active (what came in, divided by its Download duration)
+column	Average speed	Durchschnittsgeschwindigkeit
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Close	&Schließen
+#. menu command in the main window
+#. Tasks → Export submenu: save the whole download list (downloads, queues, categories, settings) to one file, to restore it here or on another computer
+#. Tasks → Import submenu: read a download list backup (saved with Tasks → Export → Download list backup...) and add its downloads to the list
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Download list backup...	&Downloadlisten-Sicherung...
+#. menu command in the main window
+#. the window menu (a right-click on the title bar): the window back to its size before it was maximized
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Restore	&Wiederherstellen
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Ma&ximize	Ma&ximieren
+#. menu command in the main window
+#. the window menu (a right-click on the title bar)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Mi&nimize	Mi&nimieren
+#. menu command in the main window
+#. View → Draw with: a greyed note under Software; no software renderer could start on this computer, so the graphics card draws MDM's windows (the log says why)
+menu	No software renderer started here: the graphics card draws	Kein Software-Renderer gestartet: Die Grafikkarte zeichnet
+#. menu command in the main window
+#. View → Draw with: a choice; the processor draws MDM's windows (a software renderer) instead of the graphics card, for a graphics driver that draws them wrongly
+menu	Software	Software
+#. menu command in the main window
+#. View → Draw with: a greyed note under Software; Mesa's software renderer, llvmpipe (keep the name), draws MDM's windows now
+menu	Software (llvmpipe) draws	Software (llvmpipe) zeichnet
+#. menu command in the main window
+#. menu item: opens the Statistics window (how much, how fast and from where MDM downloaded)
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	Stat&istics...	Stat&istik...
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Gbit/s	{n} Gbit/s
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Kbit/s	{n} Kbit/s
+#. unit after a number in the download list (sizes, speeds, status)
+#. {n} = a number (keep the braces as they are)
+unit	{n} Mbit/s	{n} Mbit/s
+#. message or event log entry in the main window
+#. title of the notice at the start when the download list was damaged
+#, machine
+	Download list	Downloadliste
+#. text in store.rs
+#, machine
+	The download list can't be read. An earlier copy is open; changes aren't saved until it can be.	Die Downloadliste kann nicht gelesen werden. Eine frühere Kopie ist geöffnet; Änderungen werden erst gespeichert, wenn dies wieder möglich ist.
+#. text in store.rs
+#, machine
+	The download list can't be read. MDM starts with an empty list and doesn't save over the real one.	Die Downloadliste kann nicht gelesen werden. MDM startet mit einer leeren Liste und überschreibt die eigentliche Datei nicht.
+#. text in store.rs
+#, machine
+	The download list was damaged and no earlier copy could be read. MDM starts with an empty list; the damaged one is kept as {file}.	Die Downloadliste war beschädigt und es konnte keine frühere Kopie gelesen werden. MDM startet mit einer leeren Liste; die beschädigte Datei wird unter {file} gespeichert.
+#. text in store.rs
+#, machine
+	The download list was damaged. An earlier copy is open; the damaged one is kept as {file}.	Die Downloadliste war beschädigt. Eine frühere Kopie ist geöffnet; die beschädigte Datei wird unter {file} gespeichert.
+#. text in a download's progress window
+#. progress window, a video's line: the video site's bot check refused MDM's own downloader (and its browser-like connection), so the helper program yt-dlp downloads the video itself
+#, machine
+	yt-dlp downloads it itself: the site refused MDM's connection	yt-dlp lädt selbst herunter: Die Website hat die Verbindung von MDM abgelehnt

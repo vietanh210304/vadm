@@ -411,6 +411,9 @@
   "video_part": {
     "message": "Scarica una parte da qui..."
   },
+  "video_subs_only": {
+    "message": "Solo sottotitoli"
+  },
   "video_failed": {
     "message": "VADM non è installato o non si è avviato"
   },

@@ -1878,6 +1878,9 @@ pub struct App {
     checksums: Vec<crate::checksum::ChecksumDialog>,
     batch: Option<crate::batch::Batch>,
     video_dlg: Option<crate::videodlg::VideoDialog>,
+    /// A YouTube link naming a video and its playlist, asked about before Download video opens
+    /// for it (#2737, [`App::open_video_page`]).
+    video_or_playlist: Option<dialogs::VideoOrPlaylist>,
     /// The browser's quality menu's look-ups (videolookup.rs), shared with the command channel,
     /// which answers the look-ups and the questions about them itself ([`App::share_lookups`]).
     lookups: crate::videolookup::Menu,
@@ -2750,6 +2753,21 @@ impl App {
             start,
         );
         app.zoom = zoom;
+        // A list brought back after an older MDM couldn't read it (#3043) is saved at once: the
+        // next start finds it as this version left it. (Read before the log opened: said here.)
+        if store::restored_at_load() {
+            tracing::warn!(
+                "the list: an older MDM couldn't read it and started its own: brought back, with \
+                 the downloads it added (the older one's list kept as downloads.json.older-*.bak)"
+            );
+            app.dirty = true;
+        }
+        // The chosen network adapter (#35) before the first frame's commands, which run before
+        // the clock's `network_adapter_tick`: a download started then was
+        // held to no adapter.
+        let route = app.netwatch.route(&app.settings.net_adapter, ctx);
+        crate::settings::share_route(route.clone());
+        app.route = route;
         // The unfinished downloads' resume states: beside the window, which opens with the list
         // as saved (a folder that doesn't answer held its first frame for 21 s).
         let repaint = ctx.clone();
@@ -2766,6 +2784,14 @@ impl App {
         if let Err(why) = app.cnl.listen(app.settings.cnl_on) {
             // i18n: title of the notice when Click'n'Load couldn't start
             app.notice = Some((crate::i18n::mark("Click'n'Load"), why));
+        }
+        // The list wasn't read as it stood (damaged, or unreadable): said once, not left for
+        // the person to find downloads missing.
+        if app.notice.is_none()
+            && let Some(trouble) = crate::store::take_trouble()
+        {
+            // i18n: title of the notice at the start when the download list was damaged
+            app.notice = Some((crate::i18n::mark("Download list"), trouble.said()));
         }
         app
     }
@@ -2957,6 +2983,7 @@ impl App {
             checksums: Vec::new(),
             batch: None,
             video_dlg: None,
+            video_or_playlist: None,
             lookups: Default::default(),
             gallery_dlg: None,
             global_cap: None,
@@ -3351,6 +3378,8 @@ impl App {
             },
             // Its server's checksum didn't match the file kept (#2064).
             warned: !extracting && it.checksum_warning_text(true).is_some(),
+            // A video before its first byte ("Starting..."): a turning ring, not a still icon.
+            busy: !extracting && it.video_start().is_some() && it.list_downloaded() == 0,
             icon: file_icon(&it.file_name),
             queued: queued.contains(&it.id),
             // A progress bar only while the download is in flight: a finished file is whole, and
@@ -3364,6 +3393,11 @@ impl App {
                     it.finishing(false)
                         .or_else(|| it.damaged_text(false))
                         .or_else(|| it.checksum_warning_text(false))
+                        .or_else(|| {
+                            it.video_start()
+                                .filter(|_| it.list_downloaded() == 0)
+                                .map(str::to_owned)
+                        })
                 })
                 .flatten(),
             // The limit holding it back (#1191), in the Transfer rate cell's tip.
@@ -3396,6 +3430,8 @@ impl App {
                 }
             }
             4 => it.time_left(),
+            // A video before its first byte ("Starting..."): nothing to measure, no 0 for it.
+            list::RATE if it.video_start().is_some() && it.list_downloaded() == 0 => String::new(),
             // Every byte in (#736): no rate, as once it is complete.
             list::RATE if it.live.is_some() && !it.past_last_byte() => model::rate(it.rate()),
             list::RATE => String::new(),
@@ -4225,6 +4261,12 @@ impl App {
             // starts again (renderer.rs).
             #[cfg(gpu)]
             "renderer-lost" if crate::offscreen() => crate::renderer::test_device_lost(),
+            // `gpu-busy:<ms>`: that much work queued on the graphics card, as a card held up by
+            // its driver does (#3345's checks: a new window doesn't wait for it).
+            #[cfg(gpu)]
+            "gpu-busy" if crate::offscreen() => {
+                crate::renderer::test_gpu_busy(tab.parse().unwrap_or(5000));
+            }
             // The first start's setup, at its first step or at the one named (setup:helpers);
             // `helpers` is its helpers' step (the window that offered them before #1839).
             "setup" | "helpers" => {
@@ -4393,6 +4435,9 @@ impl App {
                 self.video_dlg = Some(self.video_dialog(Some((tab, cmd))));
             }
             "video-page" => self.run(Cmd::VideoPage, None, ctx),
+            // `video-link:<address>`: an address as Add URL takes a video's page, asking first
+            // when it names a video and its playlist (#2737; the question's screenshots).
+            "video-link" if !tab.is_empty() => self.open_video_page(tab, Default::default()),
             // Download video from a page → Helpers... (#51).
             "video-helpers" => {
                 self.run(Cmd::VideoPage, None, ctx);
@@ -4452,11 +4497,17 @@ impl App {
                 }
             }
             // A YouTube Look up that found no format (#3108): `video-failed:runtime` for want of
-            // a JavaScript runtime, as yt-dlp says it; `video-failed` the same words without.
+            // a JavaScript runtime, as yt-dlp says it; `video-failed:outdated` for YouTube's
+            // "The page needs to be reloaded" on a system yt-dlp (#2973); `video-failed` the
+            // format error without the runtime warning.
             "video-failed" => {
                 self.run(Cmd::VideoPage, None, ctx);
                 if let Some(v) = &mut self.video_dlg {
-                    v.show_sample_failure(tab == "runtime");
+                    if tab == "outdated" {
+                        v.show_sample_outdated_failure();
+                    } else {
+                        v.show_sample_failure(tab == "runtime");
+                    }
                 }
             }
             // A sample playlist (#69), its quality by its place in the list: `video-playlist:8`.
@@ -8238,6 +8289,38 @@ impl App {
         }
     }
 
+    /// Download video for a video's page given by Add URL or a phone's Share (`context`),
+    /// looked up at once. A YouTube link that names a video and the playlist it was opened from
+    /// (`pages::video_in_playlist`) asks first, before anything is looked up, which one is
+    /// wanted (#2737); a playlist's own link is the playlist and asks nothing.
+    fn open_video_page(&mut self, page: &str, context: mdm_ipc::Command) {
+        let found = url::Url::parse(page)
+            .ok()
+            .and_then(|u| mdm_tools::pages::video_in_playlist(&u));
+        if let Some(found) = found {
+            tracing::info!("video or playlist: the link names a video and a playlist, asked which");
+            self.video_or_playlist = Some(dialogs::VideoOrPlaylist::new(page, found, context));
+            return;
+        }
+        self.video_dlg = Some(self.video_dialog(Some((page, context))));
+    }
+
+    /// [`App::open_video_page`]'s question answered: the video's link as it was given (looked
+    /// up as one video, as before the question), or the playlist's own page, which goes as a
+    /// link to the playlist alone does (its look-up finds a list, and Download video lists it).
+    fn video_or_playlist_answered(&mut self, d: dialogs::VideoOrPlaylist, whole: bool) {
+        tracing::info!(
+            "video or playlist: {}",
+            if whole {
+                "the whole playlist"
+            } else {
+                "this video"
+            }
+        );
+        let page = if whole { d.playlist } else { d.page };
+        self.video_dlg = Some(self.video_dialog(Some((&page, d.context))));
+    }
+
     /// Download video from a page, opened for a page (looked up at once) or from the menu: Save
     /// to is the Video category's folder, the Music category's while a sound-only choice is
     /// chosen (#611; not when the user deleted Music).
@@ -8249,8 +8332,11 @@ impl App {
         // while it is first read: a browser's look-up is then not shared, the window looks up).
         let merge = crate::helperstatus::latest().is_some_and(|s| s.found.ffmpeg.is_some());
         let (dialog, shared) = match page {
+            // The folder and file name an automation request gave (#3163); the browser's
+            // button gives neither.
             Some((page, cmd)) => (
-                crate::videodlg::VideoDialog::for_page(dir, page, cmd.clone()),
+                crate::videodlg::VideoDialog::for_page(dir, page, cmd.clone())
+                    .with_given(cmd.dir.as_deref(), cmd.name.as_deref()),
                 self.lookups
                     .lock()
                     .for_dialog(page, &cmd, merge, std::time::Instant::now()),
@@ -8507,7 +8593,7 @@ impl App {
         self.selection.set(first);
         if add.start_now {
             self.queues[0].items.extend(ids.iter().copied());
-            self.start_queue(0);
+            self.run_queue_for(0, &ids);
         } else {
             self.queue_later(ids.clone(), self.settings.queue_panel_later);
         }
@@ -8882,13 +8968,8 @@ impl App {
                     "add batch download from clipboard: the pattern {}",
                     p.address
                 );
-                if self.batch.is_none() {
-                    self.batch = Some(
-                        crate::batch::Batch::with_pattern(p)
-                            .with_one_folder(self.one_folder_shown()),
-                    );
-                }
-                dialogs::raise(ctx, dialogs::dialog_viewport("batch"));
+                // Batch download is Link grabber's tab (#2676).
+                self.open_batch_tab(Some(p), ctx);
                 return;
             }
             crate::clipbatch::Clip::Empty => crate::i18n::t(
@@ -8953,6 +9034,13 @@ impl App {
     /// queue selection panel is not built yet), into Save to's folder if one was given, else
     /// each into its category's folder.
     fn add_batch(&mut self, added: crate::batch::Added) {
+        let ids = self.push_batch(added);
+        self.queue_later(ids, self.settings.queue_panel_batch);
+        self.dirty = true;
+    }
+
+    /// Batch download's addresses as downloads, one group, in no queue yet: their ids.
+    fn push_batch(&mut self, added: crate::batch::Added) -> Vec<u64> {
         let mut ids = Vec::new();
         for url in added.urls {
             let name = mdm_engine::naming::file_name(None, &url);
@@ -8979,8 +9067,7 @@ impl App {
             ids.push(id);
         }
         self.group(&ids);
-        self.queue_later(ids, self.settings.queue_panel_batch);
-        self.dirty = true;
+        ids
     }
 
     /// The automation API's answer (a JSON line, shaped by `ipc::api`): `api` turns it on or
@@ -9038,6 +9125,11 @@ impl App {
             self.settings.automation_api = on;
             self.dirty = true;
             return line(&ApiAnswer { api: on });
+        }
+        // A video's page from the MCP server's add_download (#3163), asking whether Download
+        // video opened: whatever the automation API's switch, as an add.
+        if !cmd.remote && cmd.video_page.is_some() && cmd.video_page_answer {
+            return self.answer_video_page(cmd, ctx);
         }
         // An add carrying the checksum its finished file must have (the command line's
         // `--checksum`): read before the automation API's switch, as an add itself is — the
@@ -9331,6 +9423,29 @@ impl App {
             });
         }
         self.handle_command(cmd.clone(), ctx);
+        line(&AddAnswer::default())
+    }
+
+    /// A video's page sent with `video_page_answer` (the MCP server's add_download, #3163): the
+    /// Download video window opens for it as for the browser's button, and the answer says it
+    /// did. Without a window (`--headless`), nothing opens and the answer says why.
+    fn answer_video_page(&mut self, cmd: &ipc::Command, ctx: &egui::Context) -> String {
+        use ipc::api::{AddAnswer, ErrorAnswer, line};
+        if self.headless {
+            return line(&ErrorAnswer {
+                error: "MDM runs without a window (headless), so the Download video window can't \
+                        open"
+                    .into(),
+                code: Some(ipc::api::NO_WINDOW.into()),
+            });
+        }
+        self.handle_command(cmd.clone(), ctx);
+        // An answered command skips the frame's unhide for commands that open a window (macOS:
+        // a hidden app draws none), as the quality menu's choice does.
+        #[cfg(all(target_os = "macos", not(test)))]
+        if !crate::offscreen() {
+            crate::unix::macos_unhide_app();
+        }
         line(&AddAnswer::default())
     }
 
@@ -9938,12 +10053,23 @@ impl App {
         }
     }
 
+    /// The queue's own Start (Queues, its menu, the Scheduler, the automation API, Download
+    /// later's "Start the queue now"): every download in it may start, those stopped by hand too.
     fn start_queue(&mut self, q: usize) {
+        let all = self.queues[q].items.clone();
+        self.run_queue_for(q, &all);
+    }
+
+    /// Queue `q` runs for `fresh`, downloads just added to it to start now (a playlist's videos,
+    /// Batch download's or Link grabber's links): they start as it allows, and so do its other
+    /// downloads waiting. One the user paused stays paused until they start it (#3241: a
+    /// playlist added after Pause all started the paused videos first, the new ones behind them).
+    fn run_queue_for(&mut self, q: usize, fresh: &[u64]) {
         if !self.queues[q].running {
             self.sound(2);
         }
         self.queues[q].running = true;
-        for id in &self.queues[q].items {
+        for id in fresh {
             self.stopped_by_hand.remove(id);
         }
         self.tick_queues();
@@ -10778,12 +10904,8 @@ impl App {
                 self.options = self.options.take().map(|o| o.with_send_to());
                 self.raise_options = true;
             }
-            Cmd::Batch => {
-                if self.batch.is_none() {
-                    self.batch =
-                        Some(crate::batch::Batch::new().with_one_folder(self.one_folder_shown()));
-                }
-            }
+            // Batch download is Link grabber's tab (#2676).
+            Cmd::Batch => self.open_batch_tab(None, ctx),
             // Read now, off the window's thread; what it holds opens a window when it comes
             // (`batch_from_clipboard`).
             Cmd::BatchClipboard => self.batch_clip = Some(crate::clipboard::Prefill::ask()),
@@ -15621,18 +15743,72 @@ impl App {
     fn show_import(&mut self, found: Vec<crate::transfer::Imported>, source: String) {
         let known: std::collections::HashSet<String> =
             self.items.iter().map(|i| i.url.to_string()).collect();
+        // The Queue row (#2678) while Options → Downloads shows the queue selection panel for
+        // batch dialogs; the queue chosen last time at first.
+        let queues = self
+            .settings
+            .queue_panel_batch
+            .then(|| self.queue_choices());
+        let remembered = self
+            .settings
+            .grabber_queue
+            .as_deref()
+            .and_then(|name| self.queues.iter().position(|q| q.name == name))
+            .unwrap_or(0);
         let (downloads, s) = (&self.downloads, &self.settings);
         let grabber = self.grabber.get_or_insert_with(|| {
-            crate::grabber::Grabber::new(
+            let mut g = crate::grabber::Grabber::new(
                 downloads.clone(),
                 s.category_dirs.clone(),
                 s.grabber_hide_pages,
                 s.extract_delete,
                 s.grabber_size.map(|[w, h]| [w as f32, h as f32]),
-            )
+            );
+            g.queue = remembered;
+            g
         });
+        grabber.set_queues(queues);
         grabber.set_one_folder(s.one_folder);
         grabber.add(found, source, |u| known.contains(u.as_str()));
+    }
+
+    /// The queues, as the queue pickers list them.
+    fn queue_choices(&self) -> dialogs::QueueChoices {
+        dialogs::QueueChoices::new(
+            self.queues
+                .iter()
+                .map(|q| (q.name.clone(), q.sync))
+                .collect(),
+        )
+    }
+
+    /// Tasks → Add batch download, or a copied numbered address (`pattern`, #709): Link
+    /// grabber on its Batch download tab (#2676), the pattern in it when one came (else the
+    /// tab as it was left while the window is open).
+    fn open_batch_tab(&mut self, pattern: Option<crate::clipbatch::Pattern>, ctx: &egui::Context) {
+        self.show_import(Vec::new(), String::new());
+        let general = self.one_folder_shown();
+        if let Some(g) = &mut self.grabber {
+            if let Some(p) = pattern {
+                g.series = crate::batch::Batch::with_pattern(p);
+            }
+            g.series.set_one_folder(general);
+            g.tab = 1;
+        }
+        dialogs::raise(ctx, dialogs::dialog_viewport("grabber"));
+    }
+
+    /// The Batch download tab's Add to list (#2676): its addresses as Link grabber's links, a
+    /// package named after the pattern, in the tab's Save to folder when it names one.
+    fn list_series(&mut self, added: crate::batch::Added) {
+        let Some(g) = &self.grabber else { return };
+        let name = g.series.pattern_text();
+        let found = crate::grabber::Grabber::series_links(&added, &name);
+        tracing::info!("link grabber: {} addresses of a batch listed", found.len());
+        self.show_import(found, crate::i18n::t("Batch download").to_owned());
+        if let (Some(g), Some(folder)) = (&mut self.grabber, &added.folder) {
+            g.set_package_folder(&name, folder);
+        }
     }
 
     /// A Hugging Face repository's or a GitHub release's address (#1772), a Google Drive
@@ -15723,9 +15899,31 @@ impl App {
 
     /// Link grabber's ticked links: each package's to its folder, tagged with the package (its
     /// archives are extracted when all are in), into the main queue; started too on Start (else
-    /// only queued, as IDM's import). All of them are one group (#766): one summary when the last
-    /// is done.
-    fn add_grabbed(&mut self, start: bool, packages: Vec<crate::grabber::Picked>) {
+    /// only queued, as IDM's import). All of them are one group (#766): one summary when the
+    /// last is done.
+    fn add_grabbed(&mut self, grabbed: crate::grabber::Grabbed) {
+        let crate::grabber::Grabbed {
+            start,
+            queue,
+            packages,
+            series,
+        } = grabbed;
+        // The queue chosen (#2678), the main one if it went meanwhile.
+        let q = if queue < self.queues.len() { queue } else { 0 };
+        // The Batch download tab's addresses (#2676), as its OK added them, into that queue.
+        if let Some(added) = series {
+            let ids = self.push_batch(added);
+            for id in &ids {
+                if !self.queues[q].items.contains(id) {
+                    self.queues[q].items.push(*id);
+                }
+            }
+            self.dirty = true;
+            if start {
+                self.run_queue_for(q, &ids);
+            }
+            return;
+        }
         // Package numbers after those in the list.
         let last = self
             .items
@@ -15776,7 +15974,7 @@ impl App {
                     category,
                     String::new(),
                     size,
-                    None,
+                    d.login.as_ref().map(crate::transfer::Login::pair),
                     context,
                     crate::i18n::mark("by Link grabber"),
                 );
@@ -15796,7 +15994,7 @@ impl App {
                         i.name_from_url = true;
                     }
                 }
-                self.queues[0].items.push(id);
+                self.queues[q].items.push(id);
                 added.push(id);
             }
         }
@@ -15809,9 +16007,10 @@ impl App {
             }
         }
         self.dirty = true;
-        // Start runs the main queue (its files at once, as Options → Queue sets).
+        // Start runs the queue chosen (its files at once, as Options → Queue sets); what was
+        // paused by hand in it stays paused.
         if start && !added.is_empty() {
-            self.start_queue(0);
+            self.run_queue_for(q, &added);
         }
     }
 
@@ -15840,7 +16039,9 @@ impl App {
                 user_agent: d.user_agent.clone(),
                 ..Default::default()
             };
-            let parts = self.request_parts(&url, None, &context, false);
+            // Batch download's login (#2676), for its addresses listed here.
+            let login = d.login.as_ref().map(crate::transfer::Login::pair);
+            let parts = self.request_parts(&url, login.as_ref(), &context, false);
             let slot: std::sync::Arc<std::sync::Mutex<Option<_>>> = Default::default();
             let (out, ctx) = (slot.clone(), ctx.clone());
             self.rt.spawn(async move {
@@ -16523,13 +16724,22 @@ impl App {
                 self.settings.grabber_size = Some(size);
                 self.dirty = true;
             }
+            let listed = d.take_listed();
+            // The queue chosen in the Queue row (#2678), for the next time.
+            let chosen = d.queues().and_then(|q| q.name(d.queue)).map(str::to_owned);
             match outcome {
                 Outcome::Open => {}
                 Outcome::Closed => self.grabber = None,
-                Outcome::Done((start, packages)) => {
+                Outcome::Done(grabbed) => {
                     self.grabber = None;
-                    self.add_grabbed(start, packages);
+                    if chosen.is_some() && self.settings.grabber_queue != chosen {
+                        self.settings.grabber_queue = chosen;
+                    }
+                    self.add_grabbed(grabbed);
                 }
+            }
+            if let Some(added) = listed {
+                self.list_series(added);
             }
         }
         // Click'n'Load's question about a site; closing it is "Not now".
@@ -16706,8 +16916,7 @@ impl App {
                 // A video's page, not a file (YouTube, Vimeo…): the video window looks it up.
                 Outcome::Done(new) if mdm_tools::pages::is_video_page(&new.url) => {
                     self.add_url = None;
-                    self.video_dlg =
-                        Some(self.video_dialog(Some((new.url.as_str(), Default::default()))));
+                    self.open_video_page(new.url.as_str(), Default::default());
                 }
                 // An image gallery's page (Wikimedia Commons, Flickr…): gallery-dl (#58).
                 Outcome::Done(new) if mdm_tools::pages::is_gallery_page(&new.url) => {
@@ -16727,6 +16936,22 @@ impl App {
                 Outcome::Done(new) => {
                     self.add_url = None;
                     self.open_added_url(new, ctx);
+                }
+            }
+        }
+        // A YouTube link naming a video and its playlist (#2737): the one asked for opens in
+        // Download video, looked up there as any video's or playlist's page is.
+        if let Some(d) = &mut self.video_or_playlist {
+            match d.show(ctx) {
+                Outcome::Open => {}
+                Outcome::Closed => {
+                    tracing::info!("video or playlist: closed unanswered, nothing added");
+                    self.video_or_playlist = None;
+                }
+                Outcome::Done(whole) => {
+                    if let Some(d) = self.video_or_playlist.take() {
+                        self.video_or_playlist_answered(d, whole);
+                    }
                 }
             }
         }
@@ -17952,6 +18177,12 @@ impl App {
             dialogs::publish_main_rect(&ctx);
         }
         dialogs::publish_stacking(&ctx, self.settings.stack_download_windows);
+        // Where the user last moved each kind of download window (#2728), kept for the next start.
+        dialogs::seed_download_places(&ctx, &self.settings.download_window_places);
+        if let Some(places) = dialogs::moved_download_places(&ctx) {
+            self.settings.download_window_places = places;
+            self.dirty = true;
+        }
         // Incoming commands and the clock (downloads, queues, Scheduler, saving…): `logic`, just
         // before, which runs minimized too.
         self.poll_picks(&ctx);
@@ -20085,6 +20316,7 @@ mod add_batch_tests {
             store_id: None,
             sub_lang: None,
             sub_auto: None,
+            subs_only: false,
         };
         let first = app.quality_menu(
             &ipc::Command {
@@ -20120,6 +20352,7 @@ mod add_batch_tests {
                     store_id: None,
                     sub_lang: None,
                     sub_auto: None,
+                    subs_only: false,
                 }),
                 ..Default::default()
             },
@@ -20161,6 +20394,7 @@ mod add_batch_tests {
                     store_id: None,
                     sub_lang: None,
                     sub_auto: None,
+                    subs_only: false,
                 }),
                 silent: true,
                 ..Default::default()
@@ -20201,6 +20435,7 @@ mod add_batch_tests {
                     store_id: None,
                     sub_lang: None,
                     sub_auto: None,
+                    subs_only: false,
                 }),
                 ..Default::default()
             },
@@ -20390,6 +20625,42 @@ mod add_checksum_tests {
         let error: ipc::api::ErrorAnswer = serde_json::from_str(&answer).unwrap();
         assert_eq!(error.code.as_deref(), Some("bad-request"));
         assert!(again.items.is_empty());
+    }
+
+    /// A video's page from the MCP server's add_download (#3163): Download video opens for it,
+    /// with the folder and file name given, the API's switch off all the same, and nothing is
+    /// added before the user picks a quality. Without a window, nothing opens and the answer
+    /// says `no-window`.
+    #[test]
+    fn a_video_page_that_asks_opens_download_video_or_says_why_not() {
+        let page = "https://www.youtube.com/watch?v=Tg6byXUo8RU";
+        let folder = std::env::temp_dir().join("mdm-3163").join("Clips");
+        let cmd = ipc::Command {
+            video_page: Some(page.into()),
+            video_page_answer: true,
+            dir: Some(folder.display().to_string()),
+            name: Some("Talk.mp4".into()),
+            ..Default::default()
+        };
+        assert!(cmd.wants_reply());
+        let mut shown = app();
+        assert!(!shown.settings.automation_api);
+        let answer = shown.answer(&cmd, &egui::Context::default());
+        let _: ipc::api::AddAnswer = serde_json::from_str(&answer).unwrap();
+        let dialog = shown.video_dlg.as_ref().expect("Download video opened");
+        assert_eq!(dialog.test_page(), page);
+        assert_eq!(dialog.save_folder(), folder);
+        assert!(
+            shown.items.is_empty(),
+            "nothing added before a quality is picked"
+        );
+
+        let mut headless = app();
+        headless.headless = true;
+        let answer = headless.answer(&cmd, &egui::Context::default());
+        let error: ipc::api::ErrorAnswer = serde_json::from_str(&answer).unwrap();
+        assert_eq!(error.code.as_deref(), Some(ipc::api::NO_WINDOW));
+        assert!(headless.video_dlg.is_none() && headless.items.is_empty());
     }
 
     /// Unreadable, the add fails in the API's error shape (`bad-request`) and nothing is listed.
@@ -20779,7 +21050,12 @@ mod mark_hook_tests {
                 .map(|l| (l.found.clone(), l.name.clone(), l.size))
                 .collect(),
         };
-        app.add_grabbed(false, vec![picked]);
+        app.add_grabbed(crate::grabber::Grabbed {
+            start: false,
+            queue: 0,
+            packages: vec![picked],
+            series: None,
+        });
 
         assert_eq!(app.items.len(), 3);
         let mp4 = app
@@ -20804,6 +21080,148 @@ mod mark_hook_tests {
             .find(|i| i.file_name == "plain.bin")
             .expect("fallback name");
         assert!(plain.name_from_url);
+    }
+
+    /// Link grabber's ticked links as the window hands them over, by package.
+    fn picked_of(app: &App) -> Vec<crate::grabber::Picked> {
+        vec![crate::grabber::Picked {
+            name: "Various files".into(),
+            folder: PathBuf::new(),
+            password: None,
+            extract: false,
+            delete: false,
+            links: app
+                .grabber
+                .as_ref()
+                .unwrap()
+                .links
+                .iter()
+                .map(|l| (l.found.clone(), l.name.clone(), l.size))
+                .collect(),
+        }]
+    }
+
+    /// #2678: a pasted text's web link is listed (a magnet link is not: VADM leaves magnets
+    /// to the OS default handler); added, it goes to the queue chosen in the Queue row; Start
+    /// runs that queue.
+    #[test]
+    fn web_links_go_to_the_queue_chosen() {
+        let magnet = "magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567&dn=Show";
+        let pasted = format!(
+            "https://a.example.org/one.zip\n{magnet}\nmagnet:?xt=urn:btih:0123456789ABCDEF0123456789ABCDEF01234567&tr=udp%3A%2F%2Ft.example%3A80\n"
+        );
+        for start in [false, true] {
+            let mut app = app();
+            app.queues = vec![
+                Queue::new("Main download queue", false),
+                Queue::new("Synchronization queue", true),
+                Queue::new("Tonight", false),
+            ];
+            // The queue chosen last time comes chosen.
+            app.settings.grabber_queue = Some("Tonight".into());
+            app.show_import(crate::transfer::import(&pasted), "Pasted".into());
+            let g = app.grabber.as_ref().unwrap();
+            assert_eq!(g.links.len(), 1, "the web link only, no magnet");
+            assert_eq!(g.queue, 2);
+            assert_eq!(
+                g.queues().map(|q| q.count()),
+                Some(3),
+                "the Queue row shows"
+            );
+            let packages = picked_of(&app);
+            app.add_grabbed(crate::grabber::Grabbed {
+                start,
+                queue: 2,
+                packages,
+                series: None,
+            });
+            assert_eq!(app.items.len(), 1, "the web link at once");
+            let id = app.items[0].id;
+            assert_eq!(app.queues[2].items, [id]);
+            assert!(app.queues[0].items.is_empty(), "not the main queue");
+            assert_eq!(app.queues[2].running, start);
+        }
+    }
+
+    /// #2678: with Options → Downloads' queue selection panel for batch dialogs off, Link
+    /// grabber has no Queue row, and a queue no longer there falls back to the main one.
+    #[test]
+    fn no_queue_row_without_the_queue_panel() {
+        let mut app = app();
+        app.settings.queue_panel_batch = false;
+        app.settings.grabber_queue = Some("Gone".into());
+        app.show_import(
+            crate::transfer::import("https://a.example.org/one.zip"),
+            "Pasted".into(),
+        );
+        let g = app.grabber.as_ref().unwrap();
+        assert!(g.queues().is_none());
+        assert_eq!(g.queue, 0);
+    }
+
+    /// #2676: Tasks → Add batch download and a copied numbered address open Link grabber's
+    /// Batch download tab (not a window of their own); Add to list puts its addresses in the
+    /// list as one package with the tab's login and folder; Add to queue adds them, as its OK
+    /// did, into the queue chosen.
+    #[test]
+    fn batch_download_is_link_grabbers_tab() {
+        let ctx = egui::Context::default();
+        let mut app = app();
+        app.run(Cmd::Batch, None, &ctx);
+        assert!(app.batch.is_none(), "no window of its own");
+        assert_eq!(app.grabber.as_ref().map(|g| g.tab), Some(1));
+        app.grabber = None;
+
+        app.batch_from_clipboard(Some("https://media.example.org/show/ep07.mp4"), &ctx);
+        assert!(app.batch.is_none());
+        let g = app.grabber.as_mut().expect("Link grabber opened");
+        assert_eq!(g.tab, 1);
+        assert_eq!(
+            g.series.pattern_text(),
+            "https://media.example.org/show/ep*.mp4"
+        );
+        let one = g.series.added().expect("the copied address");
+        assert_eq!(one.urls.len(), 1);
+        assert!(one.urls[0].as_str().ends_with("/ep07.mp4"));
+
+        let urls: Vec<url::Url> = (1..=3)
+            .map(|k| {
+                format!("https://media.example.org/show/ep{k:02}.mp4")
+                    .parse()
+                    .unwrap()
+            })
+            .collect();
+        let folder = PathBuf::from("D:\\dl\\show");
+        app.list_series(crate::batch::Added {
+            urls: urls.clone(),
+            login: Some(("viewer".into(), "secret".into())),
+            folder: Some(folder.clone()),
+        });
+        let g = app.grabber.as_ref().unwrap();
+        assert_eq!(g.links.len(), 3);
+        assert!(g.links.iter().all(|l| l.on && l.found.login.is_some()));
+        assert_eq!(g.packages.len(), 1);
+        assert_eq!(g.packages[0].name, "https://media.example.org/show/ep*.mp4");
+        assert_eq!(PathBuf::from(&g.packages[0].folder), folder);
+        // Its Debug never shows the login.
+        assert!(!format!("{:?}", g.links[0].found).contains("secret"));
+
+        app.add_grabbed(crate::grabber::Grabbed {
+            start: false,
+            queue: 1,
+            packages: Vec::new(),
+            series: Some(crate::batch::Added {
+                urls,
+                login: Some(("viewer".into(), "secret".into())),
+                folder: Some(folder.clone()),
+            }),
+        });
+        assert_eq!(app.items.len(), 3);
+        assert_eq!(app.queues[1].items.len(), 3);
+        assert!(
+            app.items.iter().all(|i| i.dest.starts_with(&folder)
+                && i.login == Some(("viewer".into(), "secret".into())))
+        );
     }
 }
 
@@ -22604,6 +23022,44 @@ mod start_disk_tests {
             Some(dir.path().join("Talk (1).mp4")),
             "numbered past the folder's file as it starts"
         );
+    }
+
+    /// #3241: a playlist started at once runs the main queue for its own videos; a download the
+    /// user paused in that queue stays paused (it was resumed first, the new videos behind it),
+    /// until the user starts it or the queue's own Start does.
+    #[test]
+    fn a_playlist_started_leaves_downloads_paused_by_hand_paused() {
+        let dir = tempfile::tempdir().unwrap();
+        let mut app = app_with(vec![row(1, dir.path().join("paused.mp4"), Status::Stopped)]);
+        app.queues[0].items.push(1);
+        app.stop_by_hand(1);
+        app.add_playlist(crate::playlistdlg::PlaylistAdd {
+            entries: vec![(address("watch?v=new"), "New".into())],
+            selector: "b".into(),
+            ext: "mp4",
+            folder: dir.path().to_owned(),
+            category: Category::Video,
+            start_now: true,
+            context: Default::default(),
+            subs: Default::default(),
+            remember: None,
+            container: Default::default(),
+        });
+        let new = app.items.iter().find(|i| i.id != 1).unwrap().id;
+        assert!(app.queues[0].running && app.queues[0].items.contains(&new));
+        let now = Instant::now();
+        assert_eq!(
+            app.member_of(get(&app, 1), now),
+            Member::Held,
+            "paused by hand: not started by the playlist's start"
+        );
+        assert_eq!(get(&app, 1).status, Status::Stopped);
+        assert_ne!(app.member_of(get(&app, new), now), Member::Held);
+        // The queue's own Start starts every download in it.
+        app.start_queue(0);
+        assert!(!app.stopped_by_hand.contains(&1));
+        app.stop(1);
+        app.stop(new);
     }
 
     /// #2670: a playlist's Subtitles choice goes with every one of its videos, and is offered

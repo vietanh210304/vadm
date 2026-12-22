@@ -2488,8 +2488,12 @@ pub fn note_with_link(
     if cut {
         full_on_hover(ui, first_rect.union(rest_rect), (id, "note"), s);
     }
-    let rest_w = text_width(p, &rest).min(right - GAP - link_w - x);
-    link(ui, p, x + rest_w + GAP, second, label, id)
+    let link_x = if rest.is_empty() {
+        x
+    } else {
+        x + text_width(p, &rest).min(right - GAP - link_w - x) + GAP
+    };
+    link(ui, p, link_x, second, label, id)
 }
 
 /// A disabled control says why on hover: `reason` (English, translated here) while `disabled`.
@@ -4692,6 +4696,92 @@ pub fn button(
         None => translated.to_owned(),
     };
     button_face(ui, rc, &label, kind, focus_rect)
+}
+
+/// A [`button`] whose label is translated and laid out already ([`fit_button_row`]'s, which may
+/// hold a line break).
+pub fn button_shown(ui: &mut Ui, rc: Rect, shown: &str, kind: ButtonKind) -> Response {
+    button_face(ui, rc, shown, kind, false)
+}
+
+/// A row of buttons laid out from their translated labels alone, from English x `from` to `to`
+/// (left to right in English, mirrored on screen in a right-to-left language), `gap` apart.
+#[derive(Clone, Debug, PartialEq)]
+pub struct FitRow {
+    /// Each button's English (x, width), in the order given.
+    pub places: Vec<(f32, f32)>,
+    /// Each label as shown, translated: on two lines (a `\n`) where the row needed it.
+    pub labels: Vec<String>,
+    /// The buttons' height: 25, or 34 when a label takes two lines.
+    pub height: f32,
+}
+
+/// [`FitRow`] for the English `labels`: every label whole. Each button is as wide as its label
+/// and the usual room (73 px at least, Windows' button), the room left over shared out evenly.
+/// When the labels don't fit side by side, the ones that save the most go on two lines, broken
+/// where the wider line is narrowest ([`fit_lines`]), and the row is taller; only a row that
+/// still doesn't fit has its labels cut with "..." (whole on hover).
+pub fn fit_button_row(p: &Painter, labels: &[&str], from: f32, to: f32, gap: f32) -> FitRow {
+    const PAD: f32 = 16.0;
+    const LEAST: f32 = 73.0;
+    let n = labels.len();
+    let shown: Vec<String> = labels
+        .iter()
+        .map(|l| crate::i18n::t(l).replace('&', ""))
+        .collect();
+    let room = to - from - gap * n.saturating_sub(1) as f32;
+    let need = |t: &str| (text_width(p, t) + PAD).ceil().max(LEAST);
+    let mut widths: Vec<f32> = shown.iter().map(|t| need(t)).collect();
+    let mut lines: Vec<String> = shown.clone();
+    // Two lines where they save the most, until the row fits.
+    let mut two: Vec<(usize, f32, String)> = shown
+        .iter()
+        .enumerate()
+        .filter_map(|(i, t)| {
+            let split = fit_lines(p, tahoma(), t, text_width(p, t) - 1.0);
+            let [a, b] = &split[..] else { return None };
+            let w = need(a).max(need(b));
+            (w < widths[i]).then(|| (i, w, format!("{a}\n{b}")))
+        })
+        .collect();
+    two.sort_by(|a, b| (widths[b.0] - b.1).total_cmp(&(widths[a.0] - a.1)));
+    for (i, w, l) in two {
+        if widths.iter().sum::<f32>() <= room {
+            break;
+        }
+        widths[i] = w;
+        lines[i] = l;
+    }
+    let total: f32 = widths.iter().sum();
+    if total > room {
+        // Still too long: each narrowed alike, its label cut ("..." on the button).
+        let k = room / total;
+        widths.iter_mut().for_each(|w| *w = (*w * k).floor());
+    } else {
+        let extra = ((room - total) / n.max(1) as f32).floor();
+        widths.iter_mut().for_each(|w| *w += extra);
+        // What the whole pixels leave over goes to the first: the row spans `from` to `to`.
+        if let Some(first) = widths.first_mut() {
+            *first += room - total - extra * n as f32;
+        }
+    }
+    // The last one ends at `to`.
+    let mut places = Vec::with_capacity(n);
+    let mut x = to - widths.iter().sum::<f32>() - gap * n.saturating_sub(1) as f32;
+    for w in &widths {
+        places.push((x, *w));
+        x += w + gap;
+    }
+    let height = if lines.iter().any(|l| l.contains('\n')) {
+        34.0
+    } else {
+        25.0
+    };
+    FitRow {
+        places,
+        labels: lines,
+        height,
+    }
 }
 
 /// A button's rect `rc` widened to the left (its right edge stays: a button against the right
