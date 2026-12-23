@@ -10023,3 +10023,16 @@ unit	{n} Mbit/s	{n} Mbit/dtk
 #. progress window, a video's line: the video site's bot check refused MDM's own downloader (and its browser-like connection), so the helper program yt-dlp downloads the video itself
 #, machine
 	yt-dlp downloads it itself: the site refused MDM's connection	yt-dlp mengunduhnya sendiri: situs menolak koneksi MDM
+	Chrome and Edge can start the helper program	Chrome and Edge can start the helper program
+	Chrome and Edge can't start the helper program	Chrome and Edge can't start the helper program
+	Chrome and Edge start it through Windows' Command Prompt, which the environment variable ComSpec names. Set ComSpec to {path}, then sign out of Windows and in again.	Chrome and Edge start it through Windows' Command Prompt, which the environment variable ComSpec names. Set ComSpec to {path}, then sign out of Windows and in again.
+	Chrome and Edge start it through Windows' Command Prompt; Firefox doesn't need it. Security software or a policy can stop that: allow vadm-nmhost.exe there, then restart the browser.	Chrome and Edge start it through Windows' Command Prompt; Firefox doesn't need it. Security software or a policy can stop that: allow vadm-nmhost.exe there, then restart the browser.
+	MDM was closed first, and the file may have changed since, so it was kept	MDM was closed first, and the file may have changed since, so it was kept
+	No files found at this address	No files found at this address
+	No icon in the notification area	No icon in the notification area
+	Reading the page...	Reading the page...
+	the file it saved has no picture, though the quality chosen ({quality}) is a video. The file stays in the folder ({files}); deleting the download with "Also delete the file from disk" removes it	the file it saved has no picture, though the quality chosen ({quality}) is a video. The file stays in the folder ({files}); deleting the download with "Also delete the file from disk" removes it
+	VADM's ffmpeg can't start, and VADM couldn't install it again: {error}. Resume tries once more	VADM's ffmpeg can't start, and VADM couldn't install it again: {error}. Resume tries once more
+	VADM's ffmpeg can't start, even installed again: a security program may be removing or blocking it. Allow this folder there, then press Resume after 10 minutes: {folder}	VADM's ffmpeg can't start, even installed again: a security program may be removing or blocking it. Allow this folder there, then press Resume after 10 minutes: {folder}
+	Windows hasn't accepted Mister Download Manager's icon for the notification area, so closing or minimizing the window leaves it on the taskbar. Mister Download Manager keeps trying. If the icon doesn't come, restart Windows Explorer in Task Manager, or sign out of Windows and in again.	Windows hasn't accepted Mister Download Manager's icon for the notification area, so closing or minimizing the window leaves it on the taskbar. Mister Download Manager keeps trying. If the icon doesn't come, restart Windows Explorer in Task Manager, or sign out of Windows and in again.
+menu	MDM crashed inside the graphics driver with it	MDM crashed inside the graphics driver with it
