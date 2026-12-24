@@ -902,16 +902,26 @@ impl Updates {
     }
 }
 
-/// Release notes (Markdown) as plain lines: headings, bullets, emphasis marks and link
-/// addresses dropped (a link keeps its text). A paragraph or bullet wrapped over several lines
-/// in the Markdown is one line again (the box wraps it to its own width).
+/// Release notes (Markdown) as plain lines: headings, bullets, emphasis marks, link addresses
+/// and the full list's `<details>` tags dropped (a link keeps its text, the list its title). A
+/// paragraph or bullet wrapped over several lines in the Markdown is one line again (the box
+/// wraps it to its own width).
 fn plain_notes(md: &str) -> String {
     let mut out: Vec<String> = Vec::new();
     let mut joinable = false;
     for raw in md.lines() {
         let l = raw.trim();
-        if l.is_empty() {
-            out.push(String::new());
+        // The fold a release keeps its full list in (tools/release/notes.py, #3246): its tags go,
+        // its title stays.
+        let l = l.strip_prefix("<details>").unwrap_or(l);
+        let l = (l.strip_prefix("<summary>"))
+            .and_then(|s| s.strip_suffix("</summary>"))
+            .unwrap_or(l);
+        if l.is_empty() || l == "</details>" {
+            // One empty line however many in a row (the fold's end stands between two).
+            if out.last().is_some_and(|x| !x.is_empty()) {
+                out.push(String::new());
+            }
             joinable = false;
             continue;
         }
@@ -973,11 +983,7 @@ impl About {
             |ui, o| {
                 let p = ui.painter().clone();
                 let ink = winui::TEXT();
-                egui::Image::from_bytes(
-                    "bytes://mdm-48.png",
-                    include_bytes!("../assets/icons/app/vadm-48.png"),
-                )
-                .paint_at(ui, winui::r(o, 16.0, 16.0, 48.0, 48.0));
+                crate::logo::paint(ui, winui::r(o, 16.0, 16.0, 48.0, 48.0));
                 winui::text(&p, o.x + 80.0, o.y + 28.0, crate::i18n::t("VADM"), ink);
                 spoken_line(
                     ui,
@@ -1756,6 +1762,20 @@ mod tests {
         assert_eq!(
             plain_notes("Fixes for\nthe Mac.\n\n### Fixed\n\n- **Menus** did\n  nothing.\n- Paste"),
             "Fixes for the Mac.\n\nFixed\n\n• Menus did nothing.\n• Paste"
+        );
+        // The fold a release keeps its full list in (#3246), as 0.6.0's notes have it: its title
+        // stays, its tags go, and the empty lines round its end make one.
+        assert_eq!(
+            plain_notes(
+                "- New\n\n<details><summary>All 2 changes</summary>\n\n### Added\n\n- A\n- B\n\n\
+                 </details>\n\nIn full: [the log](x)"
+            ),
+            "• New\n\nAll 2 changes\n\nAdded\n\n• A\n• B\n\nIn full: the log"
+        );
+        // Its tags on lines of their own, as GitHub's own examples write them.
+        assert_eq!(
+            plain_notes("<details>\n<summary>All</summary>\n\n- A\n</details>\nEnd"),
+            "All\n\n• A\n\nEnd"
         );
     }
 
