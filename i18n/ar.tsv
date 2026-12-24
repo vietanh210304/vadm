@@ -62,6 +62,104 @@
 #. remote control page (on a phone): button that picks a .torrent file on the phone
 #, machine
 	.torrent file	ملف .torrent
+#. text in the settings
+#. Options → General → Keys: the Alt key (Option on a Mac), held while clicking a link to leave its download to the browser
+#, machine
+	Alt	Alt
+#. message or event log entry in the main window
+#. the notice shown as the user turns off MDM's icon in the notification area (system tray), while closing the window keeps MDM running
+	Closing the window keeps VADM running, without an icon. Start VADM again to bring the window back, or choose Tasks → Exit to quit.	Closing the window keeps VADM running, without an icon. Start VADM again to bring the window back, or choose Tasks → Exit to quit.
+#. text in the settings
+#. Options → General → Keys: the Ctrl key, held while clicking a link to leave its download to the browser
+#, machine
+	Ctrl	Ctrl
+#. text in the Options window
+#. Options → General → Keys, under the key list: Ctrl+click and Shift+click still open a new tab or window; with Ctrl or Shift chosen here, a download that starts stays with the browser
+#, machine
+	Ctrl+click and Shift+click still open a new tab or window; with Ctrl or Shift chosen, the download stays with the browser.	لا يزال النقر باستخدام Ctrl أو Shift يفتح علامة تبويب أو نافذة جديدة؛ وعند اختيار Ctrl أو Shift هنا، يبقى التنزيل لدى المتصفح.
+#. text in the settings
+#. Options → General → Keys: the Delete key (Del on some keyboards), held while clicking a link to leave its download to the browser
+#, machine
+	Del/Delete	Del/Delete
+#. text in settingsnames.rs
+#. Import settings: download windows (progress, Download complete) open side by side in a corner of the screen, not over each other
+	Download windows: side by side in a corner	Download windows: side by side in a corner
+#. text in the Options window
+#. Options → General → Keys: the key named by {key} (Alt, Ctrl, Shift or Delete) is held while clicking a link to leave its download to the browser
+#. {key} = a key name such as "Alt" (keep the braces as they are)
+	Hold {key} while clicking a link to let the browser download it instead of VADM.	Hold {key} while clicking a link to let the browser download it instead of VADM.
+#. text in settingsnames.rs
+#. Import settings: Options → General → Keys: the key held while clicking a link to leave its download to the browser
+#, machine
+	Key held while clicking a link to leave it to the browser	المفتاح الذي يُضغط أثناء النقر فوق ارتباط لتركه للمتصفح
+#. text in the Options window
+#, machine
+	Key to hold:	المفتاح:
+#. text in the Options window
+#. Options → Downloads → Edit..., macOS: under two greyed choices of how several download windows open
+	On macOS, they always open over each other.	On macOS, they always open over each other.
+#. text in the Options window
+#. Options → Downloads → Edit..., Linux: under two greyed choices of how several download windows open (Wayland is a display system's name)
+	On Wayland, your desktop decides where windows open.	On Wayland, your desktop decides where windows open.
+#. text in the Options window
+#. Options → Downloads → Edit...: several download windows open over each other, each a small step further down and to the side, like a fan of cards, so that every title bar can be seen
+#, machine
+	Over each other, a step apart	فوق بعضها، مع إزاحة بسيطة
+#. text in the settings
+#. Options → General → Keys: the Shift key, held while clicking a link to leave its download to the browser
+#, machine
+	Shift	Shift
+#. text in the Options window
+#. Options → General → Keys, under the key list (Mac): Shift+click still opens a new window; with Shift chosen here, a download that starts stays with the browser
+#, machine
+	Shift+click still opens a new window; with Shift chosen, the download stays with the browser.	لا يزال النقر باستخدام Shift يفتح نافذة جديدة؛ وعند اختيار Shift هنا، يبقى التنزيل لدى المتصفح.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: MDM has its icon in the notification area (system tray; the menu bar on macOS); unticked, MDM shows no icon there and goes on running without it
+	Show the icon in the notification area	Show the icon in the notification area
+#. text in the Options window
+#. Options → Downloads → Edit...: several download windows open one beside the other in the bottom corner of the screen, none over another
+#, machine
+	Side by side in a corner of the screen	جنبًا إلى جنب في إحدى زوايا الشاشة
+#. text in the Options window
+#. tooltip of "Launch Mister Download Manager on startup" while "Show the icon in the notification area" is unticked: started with the computer, MDM's window stays hidden and there is no icon
+	Started with the computer, its window stays hidden. Start VADM again to show it	Started with the computer, its window stays hidden. Start VADM again to show it
+#. text in errors.rs
+#. why a download failed (#1460): the browser's own download of the link was a file of {size} (such as 117.65 MB), but when MDM asked the server for it, it sent only {sent} (such as 4.65 KB): an error or a notice, not the file. Some links work only once, or only in the browser. {key}: the key held while clicking the link (Alt by default), which leaves the download to the browser
+#. {size} = a file size such as "4.2 MB"; {key} = a key name such as "Alt" (keep the braces as they are)
+#, machine
+	the server sent only {sent} where the browser's file is {size} (a link that works once, or only in the browser): {key}+click the link to let the browser download it	أرسل الخادم {sent} فقط بينما ملف المتصفح هو {size} (رابط يعمل مرة واحدة، أو في المتصفح فقط): انقر فوق الرابط مع الضغط على {key} للسماح للمتصفح بتنزيله
+#. text in the Download video window
+#. why Download Now is greyed in Download video: "Thumbnail only" is chosen (the picture the site shows for the video), and the site has none
+#, machine
+	The site gives no thumbnail for this video	لا يوفّر الموقع صورة مصغرة لهذا الفيديو
+#. text in errors.rs
+#. {key} = a key name such as "Alt" (keep the braces as they are)
+#, machine
+	this site lets only browsers through; {key}+click the link	يسمح هذا الموقع للمتصفحات فقط بالمرور؛ انقر فوق الرابط مع الضغط على {key}
+#. text in the Download video window
+#. a choice in the Download video window, after the "Audio only" ones: only the picture the site shows for the video (its thumbnail, its cover), saved as an image file (.jpg), without the video
+#, machine
+	Thumbnail only	الصورة المصغرة فقط
+#. text in the Download video window
+#. why Part and Subtitles are greyed in Download video: "Thumbnail only" is chosen, which saves the video's picture and nothing else
+#, machine
+	Thumbnail only saves the picture, without the video	«الصورة المصغرة فقط» يحفظ الصورة من دون الفيديو
+#. message or event log entry in the main window
+#. title of the notice shown as the user turns off MDM's icon in the notification area (system tray)
+	Tray icon off	Tray icon off
+#. text in the Options window
+#. tooltip of "Show the icon in the notification area", unticked: MDM runs with no icon; how its window comes back
+	Unchecked, VADM runs without an icon: start VADM again to bring back a closed window	Unchecked, VADM runs without an icon: start VADM again to bring back a closed window
+#. message or event log entry in the main window
+#. the notice shown as the user turns off MDM's icon in the notification area (system tray), while closing the window quits MDM
+	VADM no longer shows an icon in the notification area. If its window is hidden, start VADM again to bring it back.	VADM no longer shows an icon in the notification area. If its window is hidden, start VADM again to bring it back.
+#. text in the Options window
+#. Options → Downloads → Edit...: over two choices, how the progress and Download complete windows open when there are several: "Over each other" or "Side by side in a corner of the screen"
+#, machine
+	When several download windows are open	عند فتح عدة نوافذ تنزيل
+#. message or event log entry in the main window
+#. tooltip of "No icon in the notification area"
+	Windows hasn't accepted VADM's icon for the notification area, so closing or minimizing the window leaves it on the taskbar. VADM keeps trying. If the icon doesn't come, restart Windows Explorer in Task Manager, or sign out of Windows and in again.	Windows hasn't accepted VADM's icon for the notification area, so closing or minimizing the window leaves it on the taskbar. VADM keeps trying. If the icon doesn't come, restart Windows Explorer in Task Manager, or sign out of Windows and in again.
 #. text in the Options window
 #. Options → Network adapter: an adapter with no address now (a VPN switched off, a cable out); {adapter} its name
 	{adapter} (not connected)	{adapter} (غير متصل)
@@ -215,6 +313,11 @@
 #. text in errors.rs
 #. an error: the server's address is IPv6 (or IPv4) and the chosen network adapter has none of that kind; {ip} the address, {adapter} the adapter's name
 	{ip} can't be reached through {adapter}: it has no address of that kind (IPv4 or IPv6)	لا يمكن الوصول إلى {ip} عبر {adapter}: ليس لديه عنوان من هذا النوع (IPv4 أو IPv6)
+#. text in the Link grabber window
+#. Link grabber, a link's status: the remedy from the failure's sentence, for a site whose bot check lets only browsers through; {key} is the key held while clicking the link (Alt by default)
+#. {key} = a key name such as "Alt" (keep the braces as they are)
+#, machine
+	{key}+click the link	انقر على الرابط مع الضغط على {key}
 #. text in the Download video window
 #. in Download video's Sound list: a language's sound track that describes the picture for people who can't see it; {language} is the language's name
 #, machine
@@ -595,7 +698,7 @@
 	A private torrent: your own trackers aren't added	تورنت خاص: لم تضف متتبعاتك الخاصة
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites: the tooltip of the profile box
-	A profile's name or its folder. Empty: the profile used last. For a browser built on Chromium that isn't listed (Helium, Thorium...), choose Chromium and its profile's folder.	اسم ملف تعريف أو مجلده. اتركه فارغا لاستخدام آخر ملف تعريف. إذا كان المستعرض مبنيا على Chromium وغير مدرج (Helium، Thorium...)، فاختر Chromium ثم مجلد ملف التعريف الخاص به.
+	A profile's name or its folder. Empty: the profile used last. For a browser built on Chromium that isn't listed (Helium, Thorium...), choose Chromium and its profile's folder.	اسم ملف تعريف أو مجلده. اتركه فارغا لاستخدام آخر ملف تعريف. إذا كان المتصفح مبنيا على Chromium وغير مدرج (Helium، Thorium...)، فاختر Chromium ثم مجلد ملف التعريف الخاص به.
 #. text in whereis.rs
 #. the tooltip of where a download's server is, when a proxy carries the download
 	A proxy carries this download: the place and the time are the proxy's, not the server's.	هذا التنزيل يمر عبر وكيل: المكان والوقت من الوكيل، لا من الخادم.
@@ -605,7 +708,7 @@
 	a proxy may be reading HTTPS	قد يكون وكيل يقرأ اتصالات HTTPS
 #. text in crashui.rs
 #. crash report window: what the report is and what Send does
-	A report was saved. Sending it to the developers on GitHub helps them fix this; you can read everything it holds below first. Nothing is sent by itself: Send opens the report form in your browser, filled in, for you to check and submit.	تم حفظ تقرير. يساعد إرساله إلى المطورين على GitHub في إصلاح هذا؛ يمكنك قراءة كل ما يحتويه أدناه أولا. لا يتم إرسال أي شيء تلقائيا: يفتح إرسال نموذج التقرير في مستعرضك، مملوءا، لتتحقق منه وتقدمه.
+	A report was saved. Sending it to the developers on GitHub helps them fix this; you can read everything it holds below first. Nothing is sent by itself: Send opens the report form in your browser, filled in, for you to check and submit.	تم حفظ تقرير. يساعد إرساله إلى المطورين على GitHub في إصلاح هذا؛ يمكنك قراءة كل ما يحتويه أدناه أولا. لا يتم إرسال أي شيء تلقائيا: يفتح إرسال نموذج التقرير في متصفحك، مملوءا، لتتحقق منه وتقدمه.
 #. text in rssdlg.rs
 #. RSS feeds window, Download rules: shown when there are no rules yet
 	A rule adds the new articles whose titles it matches, as they come.	تضيف القاعدة المقالات الجديدة التي تطابق عناوينها، فور ورودها.
@@ -721,7 +824,7 @@
 	Add batch download from clipboard	إضافة تنزيل جماعي من الحافظة
 #. text in the Options window
 #. the trailing ... means it is still going on: keep it
-	Add browser...	إضافة مستعرض...
+	Add browser...	إضافة متصفح...
 #. text in categories.rs; text in a dialog box
 	Add category	إضافة فئة
 #. button in rssdlg.rs
@@ -761,7 +864,7 @@
 #, machine
 	Add the extension to Safari	إضافة الملحق إلى Safari
 #. text in extension.rs
-	Add the free extension: files you download in your browser come here, and videos get a Download button.	أضف الملحق المجاني: الملفات التي تجلبها في مستعرضك تأتي إلى هنا، وتحصل مقاطع الفيديو على زر تنزيل.
+	Add the free extension: files you download in your browser come here, and videos get a Download button.	أضف الملحق المجاني: الملفات التي تجلبها في متصفحك تأتي إلى هنا، وتحصل مقاطع الفيديو على زر تنزيل.
 #. text in the Add torrent window
 #. text in pagefiles.rs
 #. Add URL window: the check box under the address; when ticked, OK reads the web page at the address and lists the files linked from it to pick from, instead of downloading the page itself
@@ -831,7 +934,7 @@
 	Address: {address}	العنوان: {address}
 #. window title in the Options window
 #. window title: the addresses whose downloads stay with the browser
-	Addresses left to the browser	العناوين المتروكة للمستعرض
+	Addresses left to the browser	العناوين المتروكة للمتصفح
 #. text in settingsnames.rs
 #, machine
 	Addresses never taken over	العناوين التي لا يتم اعتراضها مطلقا
@@ -841,7 +944,7 @@
 	Addresses separated by spaces, for example a.com *.a.com; empty takes files from every site	العناوين مفصولة بمسافات، على سبيل المثال a.com *.a.com; فارغ يعني أخذ الملفات من كل موقع
 #. text in extension.rs
 #. a check of Test browser integration (Options → General)
-	Advanced browser integration is on	الربط المتقدم بالمستعرض يعمل
+	Advanced browser integration is on	الربط المتقدم بالمتصفح يعمل
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Afghanistan	أفغانستان
@@ -954,7 +1057,7 @@
 #, machine
 	Also from the local network (Remote's Listen on)	أيضا من الشبكة المحلية (استماع عن بعد)
 #. checkbox in the Options window
-	Also take files the browser would open (PDF, music, video)	أخذ الملفات التي يفتحها المستعرض أيضا (PDF، موسيقى، فيديو)
+	Also take files the browser would open (PDF, music, video)	أخذ الملفات التي يفتحها المتصفح أيضا (PDF، موسيقى، فيديو)
 #. text in the Link grabber window
 #. Link grabber, a link's status: the remedy from the failure's sentence, for a site whose bot check lets only browsers through. The sentence, with the same advice, is the cell's hover tip
 #, machine
@@ -962,7 +1065,7 @@
 #. text in requestedit.rs
 #. Site rule: check box; on, MDM connects the way a browser does from the first request to these sites, instead of only after a site turned it away ("this site lets only browsers through")
 #, machine
-	Always connect the way a browser does	الاتصال دائما كما يفعل المستعرض
+	Always connect the way a browser does	الاتصال دائما كما يفعل المتصفح
 #. message or event log entry in the main window
 #. View menu: a check item; dark mode on, whatever the system's setting
 	Always dark	داكن دائما
@@ -1250,22 +1353,22 @@
 #. Site rules: column title: "Yes" when the rule asks the way a browser connects from the first request
 #. the phone's bottom bar: the page of the app's own web browser
 #, machine
-	Browser	المستعرض
+	Browser	المتصفح
 #. text in setup.rs
 #. a step of the first start's setup window: the extension that hands the browser's downloads to MDM
 #, machine
-	Browser extension	ملحق المستعرض
+	Browser extension	ملحق المتصفح
 #. text in extension.rs
 	Browser integration isn't set up on this computer, so no browser can reach Mister Download Manager yet.	لم يتم إعداد الربط بالمستعرض على هذا الكمبيوتر، لذلك لا يمكن لأي مستعرض الوصول إلى Mister Download Manager بعد.
 #. text in settingsnames.rs
 #, machine
-	Browser profile for cookies	ملف تعريف المستعرض لملفات تعريف الارتباط
+	Browser profile for cookies	ملف تعريف المتصفح لملفات تعريف الارتباط
 #. page title in the Options window
-	Browser/System Integration	الربط بالمستعرض/النظام
+	Browser/System Integration	الربط بالمتصفح/النظام
 #. text in settingsnames.rs
 #. Import settings: a site rule asks the way a browser connects from the first request
 #, machine
-	Browser-like connection	اتصال شبيه بالمستعرض
+	Browser-like connection	اتصال شبيه بالمتصفح
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Brunei	بروناي
@@ -1332,10 +1435,10 @@
 #, machine
 	Can't resume	لا يمكن المتابعة
 #. group box title in the Options window; text in the Options window
-	Capture downloads from the following browsers:	التقاط التنزيلات من المستعرضات التالية:
+	Capture downloads from the following browsers:	التقاط التنزيلات من المتصفحات التالية:
 #. text in extension.rs
 #. the headline of the window that offers the browser extension
-	Catch downloads from your browser	التقاط التنزيلات من مستعرضك
+	Catch downloads from your browser	التقاط التنزيلات من متصفحك
 #. text in the main window (menus, toolbar, Categories pane)
 #. title of the side pane that lists the categories
 	Categories	الفئات
@@ -1627,7 +1730,7 @@
 #. in the browser extension's window, beside a browser whose extension reached MDM
 	Connected	متصل
 #. text in extension.rs
-	Connected: downloads from your browser now come here.	متصل: صارت تنزيلات مستعرضك تأتي إلى هنا.
+	Connected: downloads from your browser now come here.	متصل: صارت تنزيلات متصفحك تأتي إلى هنا.
 #. text in a download's progress window
 #. a connection's state: connecting to one of the download's mirrors (another server with the same file); {host} is its name
 #. {host} = a server name such as "example.com" (keep the braces as they are)
@@ -2133,7 +2236,7 @@
 #. message or event log entry in the main window
 #. the notice shown once, the first time a download comes from a browser's private (incognito) window: it stays in MDM's list like any other, after a restart too; where to turn that off. {options} = the Options window, {general} = its General tab, {checkbox} = the checkbox "Keep private-window downloads in the list"
 #, machine
-	Downloads from a browser's private window stay in MDM's list like any other, also after MDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	تبقى التنزيلات من نافذة خاصة في المستعرض في قائمة MDM كأي تنزيل آخر، حتى بعد إعادة تشغيل MDM؛ ولا تحفظ ملفات تعريف الارتباط الخاصة بها أبدا. للاحتفاظ بها في الذاكرة فقط، ألغ تحديد {options} ← {general} ← {checkbox}.
+	Downloads from a browser's private window stay in MDM's list like any other, also after MDM restarts; their cookies are never saved. To keep them in memory only, untick {options} → {general} → {checkbox}.	تبقى التنزيلات من نافذة خاصة في المتصفح في قائمة MDM كأي تنزيل آخر، حتى بعد إعادة تشغيل MDM؛ ولا تحفظ ملفات تعريف الارتباط الخاصة بها أبدا. للاحتفاظ بها في الذاكرة فقط، ألغ تحديد {options} ← {general} ← {checkbox}.
 #. text in the Options window
 #. Site rules window: how the rules apply; *.example.com stays as it is
 #, machine
@@ -2225,7 +2328,7 @@
 #. text in requestedit.rs
 #. Site rule / a download's Connection settings: the hint under the User-Agent box
 #, machine
-	Empty: the browser's, or the one set in Options	فارغ: مستعرضك، أو الذي تم تعيينه في الخيارات
+	Empty: the browser's, or the one set in Options	فارغ: متصفحك، أو الذي تم تعيينه في الخيارات
 #. text in crashui.rs
 #. crash report window button: end the frozen MDM and start it again
 	End and restart MDM	إنهاء MDM وإعادة تشغيله
@@ -2639,12 +2742,12 @@
 	from an aria2 program	من برنامج aria2
 #. option (radio button) in the Options window
 #. Options → Sites Logins → Cookies for video sites: read the cookies of the browser chosen in the list after it
-	From browser:	من المستعرض:
+	From browser:	من المتصفح:
 #. text in the Batch download window
 #. why Batch download's OK is greyed
 	From must come before To	يجب أن يأتي «من» قبل «إلى»
 #. message or event log entry in the main window
-	from the browser	من المستعرض
+	from the browser	من المتصفح
 #. message or event log entry in the main window
 	from the command line	من سطر الأوامر
 #. text in the Batch download window
@@ -2719,7 +2822,7 @@
 	Goes on after the download finishes	يستمر بعد انتهاء التنزيل
 #. text in errors.rs
 #. a download's error; {message} = Google Drive's own explanation, in the language Google chose (often: too many people downloaded the file lately)
-	Google Drive won't give this file now: {message} (signing in to Google in your browser often helps; otherwise, try again later)	لن يمنحك Google Drive هذا الملف الآن: {message} (غالبا ما يساعد تسجيل الدخول إلى Google في مستعرضك؛ وإلا، حاول مرة أخرى لاحقا)
+	Google Drive won't give this file now: {message} (signing in to Google in your browser often helps; otherwise, try again later)	لن يمنحك Google Drive هذا الملف الآن: {message} (غالبا ما يساعد تسجيل الدخول إلى Google في متصفحك؛ وإلا، حاول مرة أخرى لاحقا)
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Greece	اليونان
@@ -3255,11 +3358,11 @@
 	Let phones and computers on the local network control MDM	السماح للهواتف وأجهزة الكمبيوتر على الشبكة المحلية بالتحكم في MDM
 #. text in settingsnames.rs
 #, machine
-	Let web pages use aria2 RPC (AriaNg in a browser tab)	السماح لصفحات الويب باستخدام aria2 RPC (AriaNg في علامة تبويب المستعرض)
+	Let web pages use aria2 RPC (AriaNg in a browser tab)	السماح لصفحات الويب باستخدام aria2 RPC (AriaNg في علامة تبويب المتصفح)
 #. checkbox in the Options window
 #. Options → Remote → aria2 RPC check box: web pages of other sites may call it (AriaNg opened in a browser tab); they still need the secret
 #, machine
-	Let web pages use it (AriaNg in a browser tab)	السماح لصفحات الويب باستخدامه (AriaNg في علامة تبويب المستعرض)
+	Let web pages use it (AriaNg in a browser tab)	السماح لصفحات الويب باستخدامه (AriaNg في علامة تبويب المتصفح)
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (remote control, aria2 RPC, incoming torrent connections)
 #, machine
@@ -3319,7 +3422,7 @@
 #. message or event log entry in the main window; text in the Link grabber window
 #. in Import, where the addresses came from: a page in the browser
 #. in Link grabber, where the addresses came from: a page in the browser
-	Links from the browser	روابط من المستعرض
+	Links from the browser	روابط من المتصفح
 #. text in a dialog box
 #. tooltip of Download File Info's Preview button for a ZIP (#1775): it lists the files inside, to download only some of them
 #, machine
@@ -3390,7 +3493,7 @@
 #. text in the Options window
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Looking for your default browser...	قيد البحث عن مستعرضك الافتراضي...
+	Looking for your default browser...	قيد البحث عن متصفحك الافتراضي...
 #. text in a dialog box
 #. tooltip of Download File Info's greyed Preview button while MDM asks the server whether it can look inside the ZIP (#1775)
 #. the trailing ... means it is still going on: keep it
@@ -3932,7 +4035,7 @@
 #. event log: the browser's new download of the same file gave a download that waited for a new address (its link had expired) its address, and it goes on from there; {host} = the new address's server
 #. {host} = a server name such as "example.com" (keep the braces as they are)
 #, machine
-	New address from the browser ({host}): going on from it	عنوان جديد من المستعرض ({host}): متابعة التنزيل منه
+	New address from the browser ({host}): going on from it	عنوان جديد من المتصفح ({host}): متابعة التنزيل منه
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	New Caledonia	كاليدونيا الجديدة
@@ -4002,10 +4105,10 @@
 #. text in extension.rs
 #. a check of Test browser integration (Linux, macOS): MDM found no browser it can connect to (one installed as a Flatpak isn't found)
 #, machine
-	No browser MDM can connect to was found	لم يتم العثور على أي مستعرض يمكن لـ MDM الاتصال به
+	No browser MDM can connect to was found	لم يتم العثور على أي متصفح يمكن لـ MDM الاتصال به
 #. text in extension.rs
 #. a check of Test browser integration: no browser's extension has reached MDM
-	No browser's extension has connected yet	لم يتصل أي ملحق مستعرض بعد
+	No browser's extension has connected yet	لم يتصل أي ملحق متصفح بعد
 #. text in torrent downloads
 #. an error: the app has no folder for its own data
 	no data folder	لا يوجد مجلد بيانات
@@ -4426,7 +4529,7 @@
 #. Link grabber, a link's status: the remedy from the failure's sentence, for a server that sent a web page instead of the file. The sentence is the cell's hover tip
 #. button in a download's progress window when the site sent a web page (a waiting page, a captcha) instead of the file: opens the download's link in the web browser
 #, machine
-	Open in browser	فتح في المستعرض
+	Open in browser	فتح في المتصفح
 #. text in netcheck.rs
 #. the network notice's steps (#2545) for Kaspersky; Settings, Security settings, Firewall, Application rules, Details and rules, Allow are Kaspersky's own names
 #, machine
@@ -4595,7 +4698,7 @@
 	Paste a magnet link or choose a .torrent file, then Look up.	الصق رابط مغناطيسي أو اختر ملف .torrent، ثم ابحث.
 #. text in the Link grabber window
 #. Link grabber, while it is empty
-	Paste links here (Ctrl+V), or send a page's links from the browser.	الصق الروابط هنا (Ctrl+V)، أو أرسل روابط صفحة من المستعرض.
+	Paste links here (Ctrl+V), or send a page's links from the browser.	الصق الروابط هنا (Ctrl+V)، أو أرسل روابط صفحة من المتصفح.
 #. text in settingsio.rs
 #. button (and the phone's row): Options → Export / Import settings: reads settings copied as text from the clipboard, then shows what they change
 #, machine
@@ -4729,7 +4832,7 @@
 #. text in the Options window
 #. Options → Remote → aria2 RPC: what it does; AriaNg and aria2 are programs' names
 #, machine
-	Programs made for aria2 (AriaNg, browser add-ons that send downloads to aria2, scripts) can send their downloads to MDM. Give them the address and the secret below.	يمكن للبرامج المصممة لـ aria2 (AriaNg، إضافات المستعرض التي ترسل التنزيلات إلى aria2، البرامج النصية) إرسال تنزيلاتها إلى MDM. امنحها العنوان والمفتاح السري أدناه.
+	Programs made for aria2 (AriaNg, browser add-ons that send downloads to aria2, scripts) can send their downloads to MDM. Give them the address and the secret below.	يمكن للبرامج المصممة لـ aria2 (AriaNg، إضافات المتصفح التي ترسل التنزيلات إلى aria2، البرامج النصية) إرسال تنزيلاتها إلى MDM. امنحها العنوان والمفتاح السري أدناه.
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Properties of the selected download	خصائص التنزيل المحدد
 #. text in a download's progress window
@@ -4760,7 +4863,7 @@
 	Proxy for HTTPS	وكيل لـ HTTPS
 #. text in settingsnames.rs
 #, machine
-	Proxy from the browser	الوكيل من المستعرض
+	Proxy from the browser	الوكيل من المتصفح
 #. text in settingsnames.rs
 #. Import settings: Options → Proxy / Socks: the proxy server's port
 #, machine
@@ -5326,7 +5429,7 @@
 #. text in the Options window
 	Show a dialog and ask what to do.	إظهار مربع حوار يسأل عما يجب فعله.
 #. checkbox in the Options window
-	Show a download button over videos in browsers	إظهار زر تنزيل فوق مقاطع الفيديو في المستعرضات
+	Show a download button over videos in browsers	إظهار زر تنزيل فوق مقاطع الفيديو في المتصفحات
 #. button in the download list
 	Show all	إظهار الكل
 #. message or event log entry in the main window
@@ -5386,7 +5489,7 @@
 	Sign in	تسجيل الدخول
 #. button in the Options window
 #. button: sign in to the debrid service in the browser, by typing a code there
-	Sign in in the browser	تسجيل الدخول في المستعرض
+	Sign in in the browser	تسجيل الدخول في المتصفح
 #. text in the Options window
 #. Options → Add an account: signed in, the service gives no account name; {state} premium or not
 #, machine
@@ -5846,10 +5949,10 @@
 	Test archives when their download completes, up to {gb} GB	اختبار الأرشيفات عند اكتمال تنزيلها، حتى {gb} غيغابايت
 #. window title in the Options window
 #. window title: Options → General → Test browser integration
-	Test browser integration	اختبار الربط بالمستعرض
+	Test browser integration	اختبار الربط بالمتصفح
 #. button in the Options window
 #. the trailing ... means it opens a window: keep it
-	Test browser integration...	اختبار الربط بالمستعرض...
+	Test browser integration...	اختبار الربط بالمتصفح...
 #. text in archtest.rs
 #. in a download's log: the archive's damaged parts were downloaded again, and its test now finds no error
 #, machine
@@ -5928,21 +6031,21 @@
 #. text in extension.rs
 #. a check of Test browser integration: the browsers are pointed at a copy of MDM that was deleted (often one started from inside a zip); that copy's folder shows on the line under it
 #, machine
-	The browsers are set up for a copy that is gone:	المستعرضات معدة لنسخة غير موجودة:
+	The browsers are set up for a copy that is gone:	المتصفحات معدة لنسخة غير موجودة:
 #. text in extension.rs
 #. a check of Test browser integration: the browsers find MDM's helper program
 	The browsers can find Mister Download Manager	يمكن للمستعرضات العثور على Mister Download Manager
 #. text in settingsnames.rs
 #. Import settings: no profile chosen: the browser's last used one
 #, machine
-	The browser's last used	آخر ما استخدمه المستعرض
+	The browser's last used	آخر ما استخدمه المتصفح
 #. text in the settings
 #. an error: the browser's VPN or proxy extension logs in to its proxy itself, and MDM can't; Options → Proxy / Socks → Network adapter is where an adapter can be chosen
-	the browser's proxy (a VPN or proxy extension) asks for a login only that extension has: use the VPN's own app, or choose its network adapter in Options → Proxy / Socks	وكيل المستعرض (VPN أو ملحق وكيل) يطلب تسجيل دخول لا يملكه سوى هذا الملحق: استخدم تطبيق VPN الخاص به، أو اختر محول الشبكة الخاص به في الخيارات ← الوكيل/Socks
+	the browser's proxy (a VPN or proxy extension) asks for a login only that extension has: use the VPN's own app, or choose its network adapter in Options → Proxy / Socks	وكيل المتصفح (VPN أو ملحق وكيل) يطلب تسجيل دخول لا يملكه سوى هذا الملحق: استخدم تطبيق VPN الخاص به، أو اختر محول الشبكة الخاص به في الخيارات ← الوكيل/Socks
 #. text in extension.rs
 #. under "An older registry entry is in the way" (Test browser integration, Windows): the entry is in the part of the registry 32-bit programs use, which the browsers read before the right entry; it leads to another copy of MDM or to one that was deleted; then what the Set it up button does about it
 #, machine
-	The browsers read it before the right one, and it leads to another copy of Mister Download Manager or to one that is gone. Set it up gives your account an entry of its own, which the browsers read first.	تقرأه المستعرضات قبل الإدخال الصحيح، ويؤدي إلى نسخة أخرى من Mister Download Manager أو إلى نسخة حذفت. يضيف «إعداد» إدخالا خاصا بحسابك، تقرأه المستعرضات أولا.
+	The browsers read it before the right one, and it leads to another copy of Mister Download Manager or to one that is gone. Set it up gives your account an entry of its own, which the browsers read first.	تقرأه المتصفحات قبل الإدخال الصحيح، ويؤدي إلى نسخة أخرى من Mister Download Manager أو إلى نسخة حذفت. يضيف «إعداد» إدخالا خاصا بحسابك، تقرأه المتصفحات أولا.
 #. text in the Options window
 #. Options → Remote → Status: the settings were changed; they apply on OK
 #, machine
@@ -6155,14 +6258,14 @@
 	The folder isn't there.	المجلد غير موجود.
 #. text in crashui.rs
 #. crash report window: after Send opened the browser
-	The form opened in your browser. Drag the report's file (and the .dmp, if you chose to) into it, then submit.	تم فتح النموذج في مستعرضك. اسحب ملف التقرير (وملف .dmp، إذا اخترت ذلك) إليه، ثم أرسله.
+	The form opened in your browser. Drag the report's file (and the .dmp, if you chose to) into it, then submit.	تم فتح النموذج في متصفحك. اسحب ملف التقرير (وملف .dmp، إذا اخترت ذلك) إليه، ثم أرسله.
 #. text in errors.rs
 #. {code} is the FTP server's reply number (such as 550), {reply} the words it sent with it (left as sent)
 	the FTP server answered {code} {reply}	استجاب خادم FTP بالرمز {code} {reply}
 #. text in extension.rs
 #. a check of Test browser integration: the browsers are set up, but the small helper program they start (misterdownloadmanager-nmhost) is gone
 #, machine
-	The helper program the browsers start is missing	برنامج المساعد الذي تبدأه المستعرضات مفقود
+	The helper program the browsers start is missing	برنامج المساعد الذي تبدأه المتصفحات مفقود
 #. message or event log entry in the main window; text in the Options window
 #. {error} = an error message (keep the braces as they are)
 	The list could not be saved: {error}	تعذر حفظ القائمة: {error}
@@ -6273,7 +6376,7 @@
 #. why a download failed (#1460): the browser's own download of the link was a file of {size} (such as 117.65 MB), but when MDM asked the server for it, it sent only {sent} (such as 4.65 KB): an error or a notice, not the file. Some links work only once, or only in the browser. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 #, machine
-	the server sent only {sent} where the browser's file is {size} (a link that works once, or only in the browser): Alt+click the link to let the browser download it	أرسل الخادم {sent} فقط بينما ملف المستعرض هو {size} (رابط يعمل مرة واحدة، أو في المستعرض فقط): Alt+انقر فوق الرابط للسماح للمستعرض بتنزيله
+	the server sent only {sent} where the browser's file is {size} (a link that works once, or only in the browser): Alt+click the link to let the browser download it	أرسل الخادم {sent} فقط بينما ملف المتصفح هو {size} (رابط يعمل مرة واحدة، أو في المتصفح فقط): Alt+انقر فوق الرابط للسماح للمتصفح بتنزيله
 #. text in debrid.rs
 #. Options → Accounts: the service doesn't say whether the account is premium (Mega-Debrid, signed in with an API key); a free account's links are refused when downloading
 #, machine
@@ -6300,7 +6403,7 @@
 	The site wants you signed in, even with {browser}'s cookies. Sign in to it in {browser}, then look the page up again.	يطلب الموقع تسجيل الدخول، حتى مع ملفات تعريف الارتباط الخاصة بـ {browser}. سجل الدخول إليه في {browser}، ثم ابحث عن الصفحة مرة أخرى.
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in although the browser's extension passed the page's cookies
-	The site wants you signed in, even with your browser's cookies for this page. Sign in to it in your browser, then try again.	يطلب الموقع تسجيل الدخول، حتى مع ملفات تعريف الارتباط الخاصة بمستعرضك لهذه الصفحة. سجل الدخول إليه في مستعرضك، ثم حاول مرة أخرى.
+	The site wants you signed in, even with your browser's cookies for this page. Sign in to it in your browser, then try again.	يطلب الموقع تسجيل الدخول، حتى مع ملفات تعريف الارتباط الخاصة بمتصفحك لهذه الصفحة. سجل الدخول إليه في متصفحك، ثم حاول مرة أخرى.
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though it had the cookies of the browser chosen in Options; {browser} = its name
 #, machine
@@ -6308,18 +6411,18 @@
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away though the browser's extension passed the page's cookies
 #, machine
-	The site's bot check (Cloudflare) refused yt-dlp, even with your browser's cookies for this page. Try again later, or from another browser.	رفض فحص الروبوت الخاص بالموقع (Cloudflare) برنامج yt-dlp، حتى مع ملفات تعريف الارتباط الخاصة بمستعرضك لهذه الصفحة. حاول مرة أخرى لاحقا، أو من مستعرض آخر.
+	The site's bot check (Cloudflare) refused yt-dlp, even with your browser's cookies for this page. Try again later, or from another browser.	رفض فحص الروبوت الخاص بالموقع (Cloudflare) برنامج yt-dlp، حتى مع ملفات تعريف الارتباط الخاصة بمتصفحك لهذه الصفحة. حاول مرة أخرى لاحقا، أو من متصفح آخر.
 #. text in the Download video window
 #. the Download video window: the site's bot check (Cloudflare) turned yt-dlp away and no browser cookies were used
 #, machine
-	The site's bot check (Cloudflare) refused yt-dlp. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.	رفض فحص الروبوت الخاص بالموقع (Cloudflare) برنامج yt-dlp. إذا فتحت الصفحة في مستعرضك، فاختر هذا المستعرض في الخيارات ← تسجيلات دخول المواقع ← ملفات تعريف الارتباط لمواقع الفيديو وابحث عن الصفحة مرة أخرى، أو استخدم زر تنزيل الفيديو الموجود فوق الفيديو.
+	The site's bot check (Cloudflare) refused yt-dlp. If the page opens in your browser, choose that browser in Options → Sites Logins → Cookies for video sites and look the page up again, or use the Download video button over the video.	رفض فحص الروبوت الخاص بالموقع (Cloudflare) برنامج yt-dlp. إذا فتحت الصفحة في متصفحك، فاختر هذا المتصفح في الخيارات ← تسجيلات دخول المواقع ← ملفات تعريف الارتباط لمواقع الفيديو وابحث عن الصفحة مرة أخرى، أو استخدم زر تنزيل الفيديو الموجود فوق الفيديو.
 #. text in the Download video window
 #. the Download video window: the site's certificate is trusted neither by yt-dlp nor by the computer (asked again with the computer's certificates, #955); usually an antivirus or a proxy that reads secure (HTTPS) connections signs sites with a certificate of its own
 #, machine
 	The site's certificate isn't trusted, by yt-dlp nor by this computer: an antivirus's web filter or a proxy that reads HTTPS may be in the way. Turn its HTTPS scanning off, or add its certificate to the computer's, then look the page up again.	شهادة الموقع غير موثوق بها، لا بواسطة yt-dlp ولا بواسطة هذا الكمبيوتر: قد يكون فلتر الويب الخاص ببرنامج مكافحة الفيروسات أو وكيل يقرأ HTTPS هو السبب. أوقف تشغيل فحص HTTPS الخاص به، أو أضف شهادته إلى الكمبيوتر، ثم ابحث عن الصفحة مرة أخرى.
 #. text in errors.rs
 #, machine
-	the site's security certificate expired on {date}, so MDM can't be sure it's the real site (your browser warns about it too)	انتهت صلاحية الشهادة الأمنية للموقع في {date}، لذلك لا يستطيع MDM التأكد من أنه الموقع الحقيقي (يحذرك مستعرضك من ذلك أيضا)
+	the site's security certificate expired on {date}, so MDM can't be sure it's the real site (your browser warns about it too)	انتهت صلاحية الشهادة الأمنية للموقع في {date}، لذلك لا يستطيع MDM التأكد من أنه الموقع الحقيقي (يحذرك متصفحك من ذلك أيضا)
 #. text in errors.rs
 #. why a download failed: the site's security certificate (what proves a secure, HTTPS, site is the one it says) is past its end date. Browsers warn about the same site
 #, machine
@@ -6331,7 +6434,7 @@
 #. text in errors.rs
 #. why a download failed: the site's security certificate is self-signed
 #, machine
-	the site's security certificate is self-signed, so MDM can't be sure it's the real site (your browser warns about it too)	الشهادة الأمنية للموقع ذاتية التوقيع، لذلك لا يمكن لـ MDM التأكد من أنه الموقع الحقيقي (مستعرضك يحذر من ذلك أيضا)
+	the site's security certificate is self-signed, so MDM can't be sure it's the real site (your browser warns about it too)	الشهادة الأمنية للموقع ذاتية التوقيع، لذلك لا يمكن لـ MDM التأكد من أنه الموقع الحقيقي (متصفحك يحذر من ذلك أيضا)
 #. text in errors.rs
 #. why a download failed: the site's security certificate is made for other uses than a website (its "extended key usage" leaves out web servers)
 #, machine
@@ -6485,7 +6588,7 @@
 #. a download's error: the address is a site's web page that needs a browser, not the file; {site} = the site's name (gofile)
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 #, machine
-	this {site} link is a web page, not the file: open it in your browser and download from there	رابط {site} هذا هو صفحة ويب، وليس الملف: افتحه في مستعرضك ونزل منه
+	this {site} link is a web page, not the file: open it in your browser and download from there	رابط {site} هذا هو صفحة ويب، وليس الملف: افتحه في متصفحك ونزل منه
 #. text in a dialog box
 	This address is already in the list of downloads:	هذا العنوان موجود بالفعل في قائمة التنزيلات:
 #. message or event log entry in the main window
@@ -6596,11 +6699,11 @@
 	This folder is shared with another download or save folder	هذا المجلد مشترك مع تنزيل آخر أو مجلد حفظ
 #. text in errors.rs
 #. a download's error: a Google Drive file that isn't shared with everyone
-	this Google Drive file needs you to sign in: sign in to Google in your browser, then download it from there	يتطلب ملف Google Drive هذا تسجيل الدخول: سجل الدخول إلى Google في مستعرضك، ثم نزله من هناك
+	this Google Drive file needs you to sign in: sign in to Google in your browser, then download it from there	يتطلب ملف Google Drive هذا تسجيل الدخول: سجل الدخول إلى Google في متصفحك، ثم نزله من هناك
 #. text in the Link grabber window
 #. Link grabber, the hover tip of a Google Drive folder's status: the folder isn't shared with everyone; how to send it with the browser's sign-in (the browser's right-click command, keep its name as the browser extension shows it)
 #, machine
-	This Google Drive folder needs you to sign in: sign in to Google in your browser, then right-click the folder's link there and choose Download with Mister Download Manager.	يتطلب مجلد Google Drive هذا تسجيل دخولك: سجل الدخول إلى Google في مستعرضك، ثم انقر بزر الماوس الأيمن فوق رابط المجلد هناك واختر «تنزيل باستخدام Mister Download Manager».
+	This Google Drive folder needs you to sign in: sign in to Google in your browser, then right-click the folder's link there and choose Download with Mister Download Manager.	يتطلب مجلد Google Drive هذا تسجيل دخولك: سجل الدخول إلى Google في متصفحك، ثم انقر بزر الماوس الأيمن فوق رابط المجلد هناك واختر «تنزيل باستخدام Mister Download Manager».
 #. text in errors.rs
 #. a download's error: the address is a Google Drive folder, which isn't one file
 	this is a Google Drive folder, not a file	هذا مجلد Google Drive، وليس ملفا
@@ -6672,7 +6775,7 @@
 #. text in errors.rs
 #. why a download failed: the site's bot check (Cloudflare) lets browsers through, not programs. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
 #, machine
-	this site lets only browsers through; Alt+click the link	يسمح هذا الموقع للمستعرضات فقط بالمرور؛ انقر فوق الرابط مع الضغط على Alt
+	this site lets only browsers through; Alt+click the link	يسمح هذا الموقع للمتصفحات فقط بالمرور؛ انقر فوق الرابط مع الضغط على Alt
 #. text in a download's progress window
 	This system has no dial-up connections to hang up	لا يحتوي هذا النظام على اتصالات طلب هاتفي لقطعها
 #. text in errors.rs
@@ -6710,7 +6813,7 @@
 	This video is protected (DRM): no tool can save it.	هذا الفيديو محمي (DRM): لا يمكن لأي أداة حفظه.
 #. text in the Download video window
 #. the Download video window: the video needs the user to be signed in
-	This video needs you to be signed in. Use the Download video button over it in your browser, which passes your sign-in on, or choose your browser in Options → Sites Logins → Cookies for video sites.	يتطلب هذا الفيديو تسجيل دخولك. استخدم زر تنزيل الفيديو الموجود فوقه في مستعرضك، والذي ينقل تسجيل دخولك، أو اختر مستعرضك في الخيارات ← تسجيلات دخول المواقع ← ملفات تعريف الارتباط لمواقع الفيديو.
+	This video needs you to be signed in. Use the Download video button over it in your browser, which passes your sign-in on, or choose your browser in Options → Sites Logins → Cookies for video sites.	يتطلب هذا الفيديو تسجيل دخولك. استخدم زر تنزيل الفيديو الموجود فوقه في متصفحك، والذي ينقل تسجيل دخولك، أو اختر متصفحك في الخيارات ← تسجيلات دخول المواقع ← ملفات تعريف الارتباط لمواقع الفيديو.
 #. text in errors.rs
 #. Zip preview (#1775): a ZIP split over several files (volumes): its files can't be fetched one by one
 #, machine
@@ -7070,7 +7173,7 @@
 #. a country's name (where a download's server is)
 	Uruguay	أوروغواي
 #. text in the Options window
-	Use advanced browser integration	استخدام الربط المتقدم بالمستعرض
+	Use advanced browser integration	استخدام الربط المتقدم بالمتصفح
 #. text in helpers.rs
 #. Helpers: the "Use another program..." button's name for a screen reader, on the JavaScript runtime's row (Node.js, Deno, QuickJS or Bun)
 #. the trailing ... means it is still going on: keep it
@@ -7114,7 +7217,7 @@
 	Use one * only	استخدم نجمة واحدة فقط
 #. text in the Options window
 #. \\n starts a new line: break lines where they fit the translation
-	Use proxy/socks from a browser's request if there are download errors /\nfor the downloads intercepted from the browser	استخدام وكيل/SOCKS من طلب المستعرض إذا كانت هناك أخطاء في التنزيل /\nللتنزيلات المعترضة من المستعرض
+	Use proxy/socks from a browser's request if there are download errors /\nfor the downloads intercepted from the browser	استخدام وكيل/SOCKS من طلب المتصفح إذا كانت هناك أخطاء في التنزيل /\nللتنزيلات المعترضة من المتصفح
 #. checkbox in a download's progress window
 	Use Speed Limiter	استخدام محدد السرعة
 #. text in the Options window
@@ -7287,7 +7390,7 @@
 #. message or event log entry in the main window
 #. event log: after Refresh download address, the download waits for the browser's next download of the same file, whose address it takes
 #, machine
-	Waiting for a new address from the browser	في انتظار عنوان جديد من المستعرض
+	Waiting for a new address from the browser	في انتظار عنوان جديد من المتصفح
 #. text in the Options window
 #. Options → Remote → Pair a device: how long the code stays valid; {time} = minutes:seconds ("9:58")
 #. {time} = a time of day (keep the braces as they are)
@@ -7355,7 +7458,7 @@
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (the browser whose cookies yt-dlp reads)
 #, machine
-	Which browser's sign-ins yt-dlp uses	المستعرض الذي يستخدم yt-dlp تسجيلات دخوله
+	Which browser's sign-ins yt-dlp uses	المتصفح الذي يستخدم yt-dlp تسجيلات دخوله
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (Click'n'Load and the sites allowed to use it)
 #, machine
@@ -7451,14 +7554,14 @@
 	You have version {version}.	لديك الإصدار {version}.
 #. text in extension.rs
 #. a row of the browser extension's window when no browser was found by name
-	Your browser	المستعرض الخاص بك
+	Your browser	المتصفح الخاص بك
 #. text in the Options window
 #, machine
 	Your default browser isn't one MDM knows: a current Chrome's User-Agent	مستعرضك الافتراضي ليس واحدا من المستعرضات التي يعرفها MDM: User-Agent لـ Chrome الحالي
 #. text in the Options window
 #. tooltip; {browser} is a browser and its version, e.g. "Brave 157"
 #, machine
-	Your default browser's User-Agent: {browser}	User-Agent لمستعرضك الافتراضي: {browser}
+	Your default browser's User-Agent: {browser}	User-Agent لمتصفحك الافتراضي: {browser}
 #. text in the settings
 #. Options → DNS: the name of a DNS the user typed in, in messages: "your DNS (DNS over TLS)"
 	your DNS ({how})	DNS الخاص بك ({how})
@@ -7527,12 +7630,12 @@
 	yt-dlp downloads it itself: protected (DRM)	ينزله yt-dlp بنفسه: محمي (DRM)
 #. text in the Download video window
 #. the Download video window: the browser chosen in Options has no cookies on this computer (not installed, or another profile); {browser} = its name
-	yt-dlp found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	لم يعثر yt-dlp على ملفات تعريف ارتباط لـ {browser} على هذا الكمبيوتر. تحقق من المستعرض وملف التعريف الخاص به في الخيارات ← تسجيلات دخول المواقع.
+	yt-dlp found no cookies of {browser} on this computer. Check the browser and its profile in Options → Sites Logins.	لم يعثر yt-dlp على ملفات تعريف ارتباط لـ {browser} على هذا الكمبيوتر. تحقق من المتصفح وملف التعريف الخاص به في الخيارات ← تسجيلات دخول المواقع.
 #. message or event log entry in the main window
 	yt-dlp is not installed (Tasks → Download video from a page installs it)	لم يتم تثبيت yt-dlp (المهام ← تنزيل الفيديو من صفحة تثبته)
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites: the tooltip of its choices
-	yt-dlp signs in to video sites with this browser's cookies, read from its files on this computer only. Used when the browser's extension didn't pass the page's own: a pasted address, a playlist.	يسجل yt-dlp الدخول إلى مواقع الفيديو باستخدام ملفات تعريف الارتباط الخاصة بهذا المستعرض، والتي تتم قراءتها من ملفاته على هذا الكمبيوتر فقط. يستخدمها yt-dlp عندما لا يمرر ملحق المستعرض ملفات تعريف الارتباط الخاصة بالصفحة: عنوان تم لصقه، أو قائمة تشغيل.
+	yt-dlp signs in to video sites with this browser's cookies, read from its files on this computer only. Used when the browser's extension didn't pass the page's own: a pasted address, a playlist.	يسجل yt-dlp الدخول إلى مواقع الفيديو باستخدام ملفات تعريف الارتباط الخاصة بهذا المتصفح، والتي تتم قراءتها من ملفاته على هذا الكمبيوتر فقط. يستخدمها yt-dlp عندما لا يمرر ملحق المتصفح ملفات تعريف الارتباط الخاصة بالصفحة: عنوان تم لصقه، أو قائمة تشغيل.
 #. text in helpers.rs
 #. helper name and what it does (yt-dlp is a program's name)
 	yt-dlp: finds the video	yt-dlp: يعثر على الفيديو
@@ -7835,6 +7938,9 @@ column	Last Try Date	تاريخ آخر محاولة
 #, machine
 column	Peers	القرناء
 #. column title in the download list in the download list
+#. column title: the short form of the word Number (never the negative No): it counts the rows shown, 1, 2, 3...; use your language's usual short form (German: Nr., Russian: №)
+column	No.	No.
+#. column title in the download list in the download list
 #. column title: one letter for Queue (the column is narrow)
 column	Q	ق
 #. column title in the main window; column title in a dialog box; column title in the download list
@@ -7864,6 +7970,31 @@ column	Transfer rate	معدل النقل
 #. column title: what a torrent sends to peers, bytes per second
 #, machine
 column	Upload speed	سرعة الرفع
+#. text in the browser extension
+#. name of the Alt key (Option on a Mac) in the popup's hint; the app's Options → General → Keys chooses it
+#, machine
+extension	Alt	Alt
+#. text in the browser extension
+#. name of the Ctrl key in the popup's hint; the app's Options → General → Keys chooses it
+#, machine
+extension	Ctrl	Ctrl
+#. text in the browser extension
+#. name of the Delete key (Del on some keyboards) in the popup's hint; the app's Options → General → Keys chooses it
+#, machine
+extension	Del/Delete	Del/Delete
+#. text in the browser extension
+#. hint in the toolbar button's popup; $key$ is the keyboard key held while clicking a link (Alt by default, set in the app's Options → General → Keys)
+#. {key} = a key name such as "Alt" (keep the braces as they are)
+#, machine
+extension	Hold {key} while clicking a link to let the browser download it.	اضغط على {key} أثناء النقر فوق ارتباط للسماح للمتصفح بتنزيله.
+#. text in the browser extension
+#. name of the Shift key in the popup's hint; the app's Options → General → Keys chooses it
+#, machine
+extension	Shift	Shift
+#. text in the browser extension
+#. command in the menu of the download button over a video, shown when the site has a picture of the video (its thumbnail, its cover): saves only that picture (as a .jpg file), no video and no sound, without opening the app's window; also the short name of that download shown on the button afterwards
+#, machine
+extension	Thumbnail only	الصورة المصغرة فقط
 #. text in the browser extension
 #. tooltip of the number on the Downloads tab in the toolbar button's popup: how many downloads are running
 #. {count} = a number (keep the braces as they are)
@@ -7947,7 +8078,7 @@ extension	Back in its corner, its menu showing everything, on every site	عاد 
 extension	best	الأفضل
 #. text in the browser extension
 #. the name this browser gets in the other MDM's list of paired devices
-extension	Browser extension	ملحق المستعرض
+extension	Browser extension	ملحق المتصفح
 #. text in the browser extension
 #. menu command of the download button over a video: opens its settings in Mister Download Manager
 #. the trailing ... means it is still going on: keep it
@@ -7975,7 +8106,7 @@ extension	Can't tell which video this is: open its own page and try there	لا �
 #. text in the browser extension
 #. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when the other Mister Download Manager (a server) doesn't answer; Settings, Send downloads to and Open it are the names of a tab, a section and a button of the popup
 #, machine
-extension	Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it).	تحقق من أنه قيد التشغيل، ومن أن هذا المستعرض يقبل شهادته («الإعدادات» ← «إرسال التنزيلات إلى» ← «افتحه»).
+extension	Check that it's running, and that this browser accepts its certificate (Settings → Send downloads to → Open it).	تحقق من أنه قيد التشغيل، ومن أن هذا المتصفح يقبل شهادته («الإعدادات» ← «إرسال التنزيلات إلى» ← «افتحه»).
 #. text in the browser extension
 #. button of the question in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads): takes the finished downloads off the list; verb
 #, machine
@@ -8098,7 +8229,7 @@ extension	Downloads	التنزيلات
 #. text in the browser extension
 #. shown under the switch Never take downloads from this site in the toolbar button's popup while it is on
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
-extension	Downloads from {site} stay with the browser	تبقى التنزيلات من {site} مع المستعرض
+extension	Downloads from {site} stay with the browser	تبقى التنزيلات من {site} مع المتصفح
 #. text in the browser extension
 #. the toolbar button's status while downloads go to another MDM
 #, machine
@@ -8163,7 +8294,7 @@ extension	Hide on this video	إخفاء على هذا الفيديو
 extension	Hide the download button in full screen	إخفاء زر التنزيل في وضع ملء الشاشة
 #. text in the browser extension
 #. hint in the toolbar button's popup; Alt is the keyboard key
-extension	Hold Alt while clicking a link to let the browser download it.	اضغط على Alt أثناء النقر فوق ارتباط للسماح للمستعرض بتنزيله.
+extension	Hold Alt while clicking a link to let the browser download it.	اضغط على Alt أثناء النقر فوق ارتباط للسماح للمتصفح بتنزيله.
 #. text in the browser extension
 #. link under a connection problem in the toolbar button's popup, to the help page's section for it
 extension	How to fix it	كيفية إصلاحها
@@ -8194,7 +8325,7 @@ extension	Its address is in Options → File types, addresses left to the browse
 #. text in the browser extension
 #. under the switch Pause on (site) at the top of the toolbar button's popup: what the switch does and how long it lasts
 #, machine
-extension	Its downloads go to the browser until you turn this off or close the browser	تذهب تنزيلاته إلى المستعرض حتى توقف هذا الخيار أو تغلق المستعرض
+extension	Its downloads go to the browser until you turn this off or close the browser	تذهب تنزيلاته إلى المتصفح حتى توقف هذا الخيار أو تغلق المتصفح
 #. text in the browser extension
 #. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a download's file can't be opened, copied or shared
 #, machine
@@ -8218,7 +8349,7 @@ extension	just now	الآن
 #. text in the browser extension
 #. in the This page tab in the toolbar button's popup, under the switch Never take downloads from this site, when a pattern in Mister Download Manager's Options excludes the site (the switch can't be turned off here)
 #, machine
-extension	Left to the browser by a rule in Options	ترك للمستعرض بموجب قاعدة في «الخيارات»
+extension	Left to the browser by a rule in Options	ترك للمتصفح بموجب قاعدة في «الخيارات»
 #. text in the browser extension
 #. in the toolbar button's popup: the last download the extension let the browser keep instead of handing it to the app; followed by why (one of the declined_* texts)
 #. {name} = a file name (keep the braces as they are)
@@ -8325,7 +8456,7 @@ extension	None	لا شيء
 extension	Not connected	غير متصل
 #. text in the browser extension
 #. pairing failed: the other MDM didn't answer
-extension	Not reached. Open its address once in this browser and accept its certificate, then try again.	لم يتم الوصول إليه. افتح عنوانه مرة واحدة في هذا المستعرض واقبل شهادته، ثم حاول مرة أخرى.
+extension	Not reached. Open its address once in this browser and accept its certificate, then try again.	لم يتم الوصول إليه. افتح عنوانه مرة واحدة في هذا المتصفح واقبل شهادته، ثم حاول مرة أخرى.
 #. text in the browser extension
 #. in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when no download matches the search or the filter
 #, machine
@@ -8414,10 +8545,10 @@ extension	Paused	متوقف مؤقتا
 #. text in the browser extension
 #. tooltip of the extension's toolbar button on a tab whose site the user paused with the popup's Pause on (site) switch
 #, machine
-extension	Paused on this site: its downloads stay with the browser	متوقف مؤقتا على هذا الموقع: تبقى تنزيلاته مع المستعرض
+extension	Paused on this site: its downloads stay with the browser	متوقف مؤقتا على هذا الموقع: تبقى تنزيلاته مع المتصفح
 #. text in the browser extension
 #. status when the user switched off taking downloads in the toolbar button's popup
-extension	Paused: downloads stay with the browser	متوقف مؤقتا: تبقى التنزيلات مع المستعرض
+extension	Paused: downloads stay with the browser	متوقف مؤقتا: تبقى التنزيلات مع المتصفح
 #. text in the browser extension
 #. name of the row of tabs in the toolbar button's popup, read by screen readers
 #, machine
@@ -8467,7 +8598,7 @@ extension	Running	قيد التشغيل
 extension	Search downloads	البحث في التنزيلات
 #. text in the browser extension
 #. switch in the toolbar button's popup: on, the app downloads through the same proxy the browser uses (one a VPN or proxy extension sets); the browser then asks once to allow reading it
-extension	Send downloads through this browser's proxy or VPN extension	إرسال التنزيلات عبر وكيل هذا المستعرض أو ملحق VPN
+extension	Send downloads through this browser's proxy or VPN extension	إرسال التنزيلات عبر وكيل هذا المتصفح أو ملحق VPN
 #. text in the browser extension
 #. heading in the toolbar button's popup, above the choice of where downloads go
 #, machine
@@ -8570,7 +8701,7 @@ extension	Subtitles only	الترجمات فقط
 extension	Support VADM	ادعم VADM
 #. text in the browser extension
 #. check box in the toolbar button's popup: on, downloads go to the app; off, the browser keeps them
-extension	Take downloads from this browser	تلقي التنزيلات من هذا المستعرض
+extension	Take downloads from this browser	تلقي التنزيلات من هذا المتصفح
 #. text in the browser extension
 #. said briefly in the Downloads tab of the toolbar button's popup (the list of Mister Download Manager's newest downloads) when a button can't act on the download
 #, machine
@@ -8591,7 +8722,7 @@ extension	The {count} finished downloads go off the list. Their files stay where
 #. text in the browser extension
 #. shown in the This page tab of the toolbar button's popup when Find images can't look into the current page (a page of the browser's own, an add-on store)
 #, machine
-extension	The browser doesn't let add-ons read this page.	لا يسمح المستعرض للإضافات بقراءة هذه الصفحة.
+extension	The browser doesn't let add-ons read this page.	لا يسمح المتصفح للإضافات بقراءة هذه الصفحة.
 #. text in the browser extension
 #. in the toolbar button's popup, on a site where the Chrome Web Store's copy of the extension shows no download button; Help is the link at the bottom of the popup
 #, machine
@@ -8617,7 +8748,7 @@ extension	The newest {shown} of {total}. VADM lists them all.	أحدث {shown} �
 extension	These are the downloads of the VADM at {server}. Open their files there.	هذه هي تنزيلات VADM على {server}. افتح ملفاتها هناك.
 #. text in the browser extension
 #. why a download stayed with the browser: the app's Options don't capture downloads from this browser (its box is unticked in the list of browsers)
-extension	This browser isn't ticked in Options → General.	لم يتم تحديد هذا المستعرض في خيارات ← عام.
+extension	This browser isn't ticked in Options → General.	لم يتم تحديد هذا المتصفح في خيارات ← عام.
 #. text in the browser extension
 #. browser video download could not use the confirmed lookup; ask the user to select again instead of silently changing the format
 #, machine
@@ -8633,7 +8764,7 @@ extension	This copy was loaded by hand and won't update itself.	حملت هذه 
 #. text in the browser extension
 #. one line at the top of the toolbar button's popup when the add-on was loaded by hand in Firefox (Load Temporary Add-on, in about:debugging); followed by the link popup_store_firefox; the browser here is Firefox (or Zen, LibreWolf)
 #, machine
-extension	This copy was loaded by hand: it won't update itself, and the browser removes it when it restarts.	تم تحميل هذه النسخة يدويا: لن تحدث نفسها، ويزيلها المستعرض عند إعادة تشغيله.
+extension	This copy was loaded by hand: it won't update itself, and the browser removes it when it restarts.	تم تحميل هذه النسخة يدويا: لن تحدث نفسها، ويزيلها المتصفح عند إعادة تشغيله.
 #. text in the browser extension
 #. status when a download carried too much data (very large cookies) to give to the app
 extension	This download's details were too large to hand over	كانت تفاصيل هذا التنزيل كبيرة جدا بحيث لا يمكن تسليمها
@@ -8671,7 +8802,7 @@ extension	Update VADM	تحديث VADM
 extension	Update VADM to use everything this extension offers	قم بتحديث VADM لاستخدام كل ما يوفره هذا الملحق
 #. text in the browser extension
 #. why a download stayed with the browser: the app's setting 'Use advanced browser integration' is off; keep the setting's name as the app shows it
-extension	Use advanced browser integration is off in Options → General.	استخدام الربط المتقدم بالمستعرض معطل في خيارات ← عام.
+extension	Use advanced browser integration is off in Options → General.	استخدام الربط المتقدم بالمتصفح معطل في خيارات ← عام.
 #. text in the browser extension
 #. the extension's name in the browser's list of extensions and on its toolbar button; keep the name Mister Download Manager as it is
 extension	VADM	VADM
@@ -9837,7 +9968,7 @@ unit	{n} MB/sec	{n} ميغابايت/ثانية
 #. status in the Refresh download address window while listening for a link
 #. the trailing ... means it is still going on: keep it
 #, machine
-	Waiting for a new address from the browser or clipboard...	في انتظار عنوان جديد من المستعرض أو الحافظة...
+	Waiting for a new address from the browser or clipboard...	في انتظار عنوان جديد من المتصفح أو الحافظة...
 #. menu command in the main window
 #. View → Window system: Wayland's own windows (the name of a Linux display system, usually kept as is)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
@@ -9923,7 +10054,7 @@ extension	This browser doesn't let VADM read web sites yet, so their downloads s
 @plural	{n} was in the list already.|{n} were in the list already.	كان {n} موجودا في القائمة بالفعل.|كان {n} موجودا في القائمة بالفعل.|كان {n} موجودين في القائمة بالفعل.|كانت {n} موجودة في القائمة بالفعل.|كان {n} موجودا في القائمة بالفعل.|كان {n} موجودا في القائمة بالفعل.
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites → From a file: the tooltip of the choice and of its box
-	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.	ملف تعريف ارتباط تم تصديره من مستعرضك (cookies.txt، أو تصدير بتنسيق JSON). يقرؤه MDM فقط، مجددا في كل مرة، ولا يمنح موقع كل فيديو إلا ملفات تعريف الارتباط الخاصة بذلك الموقع. يستخدم عندما لا يمرر ملحق المستعرض ملفات تعريف الارتباط الخاصة بالصفحة.
+	A cookie file you exported from your browser (cookies.txt, or a JSON export). MDM only reads it, again each time, and gives each video's site only that site's cookies. Used when the browser's extension didn't pass the page's own.	ملف تعريف ارتباط تم تصديره من متصفحك (cookies.txt، أو تصدير بتنسيق JSON). يقرؤه MDM فقط، مجددا في كل مرة، ولا يمنح موقع كل فيديو إلا ملفات تعريف الارتباط الخاصة بذلك الموقع. يستخدم عندما لا يمرر ملحق المتصفح ملفات تعريف الارتباط الخاصة بالصفحة.
 #. text in the Options window
 #. tooltip of Options → Connection's "Retries when a download fails:" (#2694)
 	A download that fails because of the network, a busy or unreachable server or a timeout starts again by itself this many times, a short wait apart, and goes on from where it stopped. It keeps its place in its queue meanwhile. Never for a missing file, a refused password or a full disk. 0: off	التنزيل الذي يفشل بسبب الشبكة، أو انشغال الخادم أو تعذر الوصول إليه، أو انتهاء المهلة، يعاد تشغيله تلقائيا بهذا العدد من المرات بعد فترة انتظار قصيرة، ويستأنف من حيث توقف. ويحتفظ بمكانه في قائمة الانتظار خلال ذلك. لا يعاد أبدا لملف مفقود، أو كلمة مرور مرفوضة، أو قرص ممتلئ. 0: إيقاف
@@ -10251,7 +10382,7 @@ extension	This browser doesn't let VADM read web sites yet, so their downloads s
 	The site held it back	حجزه الموقع
 #. text in the Download video window
 #. the Download video window: the site asked for a sign-in; Options → Sites Logins → Cookies for video sites is From a file, and that file gave no working sign-in for the site
-	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.	يطلب الموقع تسجيل الدخول، ولا يحتوي ملف تعريف الارتباط على تسجيل دخول صالح له. سجل الدخول إلى الموقع في مستعرضك، وصدر ملفات تعريف الارتباط الخاصة به إلى ذلك الملف مرة أخرى، ثم حاول مجددا.
+	The site wants you signed in, and your cookie file has no working sign-in for it. Sign in to the site in your browser, export its cookies to that file again, then try again.	يطلب الموقع تسجيل الدخول، ولا يحتوي ملف تعريف الارتباط على تسجيل دخول صالح له. سجل الدخول إلى الموقع في متصفحك، وصدر ملفات تعريف الارتباط الخاصة به إلى ذلك الملف مرة أخرى، ثم حاول مجددا.
 #. text in statswin.rs
 #. Statistics window: the record couldn't be read; {error} is the system's reason
 #. {error} = an error message (keep the braces as they are)
@@ -10420,3 +10551,16 @@ unit	{n} Mbit/s	{n} ميجابت/ث
 #. progress window, a video's line: the video site's bot check refused MDM's own downloader (and its browser-like connection), so the helper program yt-dlp downloads the video itself
 #, machine
 	yt-dlp downloads it itself: the site refused MDM's connection	ينزله yt-dlp بنفسه: رفض الموقع اتصال MDM
+	Chrome and Edge can start the helper program	يمكن لـ Chrome وEdge تشغيل برنامج المساعد
+	Chrome and Edge can't start the helper program	لا يمكن لـ Chrome وEdge تشغيل برنامج المساعد
+	Chrome and Edge start it through Windows' Command Prompt, which the environment variable ComSpec names. Set ComSpec to {path}, then sign out of Windows and in again.	يشغّله Chrome وEdge عبر موجه الأوامر في Windows، الذي يحدده متغير البيئة ComSpec. اضبط ComSpec على {path}، ثم سجّل الخروج من Windows وسجّل الدخول من جديد.
+	Chrome and Edge start it through Windows' Command Prompt; Firefox doesn't need it. Security software or a policy can stop that: allow vadm-nmhost.exe there, then restart the browser.	Chrome and Edge start it through Windows' Command Prompt; Firefox doesn't need it. Security software or a policy can stop that: allow vadm-nmhost.exe there, then restart the browser.
+	MDM was closed first, and the file may have changed since, so it was kept	MDM was closed first, and the file may have changed since, so it was kept
+	No files found at this address	لم يُعثر على ملفات في هذا العنوان
+	No icon in the notification area	No icon in the notification area
+	Reading the page...	جارٍ قراءة الصفحة...
+	the file it saved has no picture, though the quality chosen ({quality}) is a video. The file stays in the folder ({files}); deleting the download with "Also delete the file from disk" removes it	the file it saved has no picture, though the quality chosen ({quality}) is a video. The file stays in the folder ({files}); deleting the download with "Also delete the file from disk" removes it
+	VADM's ffmpeg can't start, and VADM couldn't install it again: {error}. Resume tries once more	VADM's ffmpeg can't start, and VADM couldn't install it again: {error}. Resume tries once more
+	VADM's ffmpeg can't start, even installed again: a security program may be removing or blocking it. Allow this folder there, then press Resume after 10 minutes: {folder}	VADM's ffmpeg can't start, even installed again: a security program may be removing or blocking it. Allow this folder there, then press Resume after 10 minutes: {folder}
+	Windows hasn't accepted Mister Download Manager's icon for the notification area, so closing or minimizing the window leaves it on the taskbar. Mister Download Manager keeps trying. If the icon doesn't come, restart Windows Explorer in Task Manager, or sign out of Windows and in again.	Windows hasn't accepted Mister Download Manager's icon for the notification area, so closing or minimizing the window leaves it on the taskbar. Mister Download Manager keeps trying. If the icon doesn't come, restart Windows Explorer in Task Manager, or sign out of Windows and in again.
+menu	MDM crashed inside the graphics driver with it	MDM crashed inside the graphics driver with it
