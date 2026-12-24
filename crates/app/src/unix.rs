@@ -793,7 +793,7 @@ fn replace(path: &Path, bytes: &[u8], mode: u32) -> std::io::Result<()> {
             f.write_all(bytes)?;
             // The mode asked for, whatever the umask took away.
             f.set_permissions(std::fs::Permissions::from_mode(mode))?;
-            f.sync_all()
+            mdm_engine::disk::flush(&f)
         })
         .and_then(|()| std::fs::rename(&tmp, path));
     if written.is_err() {
@@ -10235,4 +10235,40 @@ mod mac_drag {
             app.postEvent_atStart(&up, false);
         }
     }
+}
+
+pub fn file_identity(file: &std::fs::File) -> std::io::Result<[u64; 5]> {
+    use std::os::unix::fs::MetadataExt;
+    let metadata = file.metadata()?;
+    let born = metadata.created()?;
+    let born = born
+        .duration_since(std::time::UNIX_EPOCH)
+        .map_err(std::io::Error::other)?;
+    if born.is_zero() {
+        return Err(std::io::ErrorKind::Unsupported.into());
+    }
+    Ok([
+        0,
+        metadata.ino(),
+        0,
+        born.as_secs(),
+        u64::from(born.subsec_nanos()),
+    ])
+}
+pub fn file_identity_at(path: &Path) -> std::io::Result<[u64; 5]> {
+    use std::os::unix::fs::OpenOptionsExt;
+    let kind = std::fs::symlink_metadata(path)?.file_type();
+    if !kind.is_file() && !kind.is_dir() {
+        return Err(std::io::ErrorKind::InvalidInput.into());
+    }
+    // Not through a link or a pipe that took the name since the check above.
+    let file = std::fs::OpenOptions::new()
+        .read(true)
+        .custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK)
+        .open(path)?;
+    let kind = file.metadata()?.file_type();
+    if !kind.is_file() && !kind.is_dir() {
+        return Err(std::io::ErrorKind::InvalidInput.into());
+    }
+    file_identity(&file)
 }
