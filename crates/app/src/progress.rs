@@ -22,8 +22,19 @@ const TITLE_H: f32 = if cfg!(windows) {
     0.0
 };
 
-/// Extra height added to the top tab pane for the deferred Rename row on Download status.
-const RENAME_DROP: f32 = 28.0;
+/// Extra height added to the top tab pane, for all the rows of Download status ([`row`]).
+const RENAME_DROP: f32 = 48.0;
+
+/// The distance between two rows of Download status. 20 points are whole pixels at every display
+/// scale in steps of 5 %, so the rows stay evenly spaced on the screen too (#3646), and the
+/// Rename box has room under the row above it.
+const ROW: f32 = 20.0;
+
+/// The baseline of Download status' row `n`: 0 the address, then Status, File size, Downloaded,
+/// Transfer rate, Time left, Resume capability, Server and Rename.
+const fn row(n: u8) -> f32 {
+    44.0 + ROW * n as f32
+}
 
 /// The frame applied to a progress window (Windows): its client size, pixels per point × 1000
 /// and its system menu's "Hide to the notification area" (translated, when there is one).
@@ -88,12 +99,107 @@ fn disabled() -> Color32 {
     crate::theme::colors().progress_label_disabled
 }
 
-/// The segment bar's 13 rows, top to bottom: (not here yet, here, a connection's
-/// start), from the theme (IDM's gradients in the classic look; its dark variant dims the
-/// "not here yet" rows, a bright white strip in the dark window).
-fn seg_rows() -> impl Iterator<Item = (Color32, Color32, Color32)> {
-    let s = &crate::theme::colors().segments;
-    (0..13).map(|i| (s.missing[i], s.done[i], s.start[i]))
+/// The inside of the segment bar or of a torrent's piece bar, painted in the screen's own pixels
+/// (#3646: in points, each step covered two pixels at 200 %): all its runs in one mesh, each box
+/// on whole pixels. Counted left to right in every language, as a file is.
+struct Strip {
+    left: f32,
+    top: f32,
+    /// How many pixels wide it is.
+    cols: usize,
+    /// Its first column is the right one (a right-to-left interface).
+    rtl: bool,
+    ppp: f32,
+    /// Each row of pixels' colours: not here yet, here, a connection's start.
+    rows: Vec<[Color32; 3]>,
+    mesh: egui::Mesh,
+}
+
+/// What a run of a [`Strip`]'s columns shows.
+#[derive(Clone, Copy)]
+enum Part {
+    Missing,
+    Done,
+    Start,
+}
+
+impl Strip {
+    /// The bar's frame painted at `o`, and its inside, nothing here yet.
+    fn new(p: &egui::Painter, o: Pos2) -> Strip {
+        let (x0, y0) = (o.x + 17.0, o.y + 249.0);
+        let border = crate::theme::colors().segment_border;
+        fill(p, x0, y0, x0 + 512.0, y0, border);
+        fill(p, x0, y0 + 14.0, x0 + 512.0, y0 + 14.0, border);
+        fill(p, x0, y0, x0, y0 + 14.0, border);
+        fill(p, x0 + 512.0, y0, x0 + 512.0, y0 + 14.0, border);
+        let ppp = p.pixels_per_point();
+        let px = |v: f32| (v * ppp).round();
+        let inside = winui::rect(Rect::from_min_max(
+            pos2(x0 + 1.0, y0 + 1.0),
+            pos2(x0 + 512.0, y0 + 14.0),
+        ));
+        let (left, top) = (px(inside.left()), px(inside.top()));
+        let cols = (px(inside.right()) - left).max(1.0) as usize;
+        let rows = (px(inside.bottom()) - top).max(1.0) as usize;
+        let s = &crate::theme::colors().segments;
+        let mut strip = Strip {
+            left,
+            top,
+            cols,
+            rtl: winui::rtl(),
+            ppp,
+            rows: (0..rows)
+                .map(|y| [&s.missing, &s.done, &s.start].map(|c| shade(c, y, rows)))
+                .collect(),
+            mesh: egui::Mesh::default(),
+        };
+        strip.run(0, cols - 1, Part::Missing);
+        strip
+    }
+
+    /// A connection's start marker, in pixels: a point wide.
+    fn marker(&self) -> usize {
+        (self.ppp.round() as usize).max(1)
+    }
+
+    /// The columns `a` to `b` (inclusive) showing `part`.
+    fn run(&mut self, a: usize, b: usize, part: Part) {
+        let b = b.min(self.cols - 1);
+        if b < a {
+            return;
+        }
+        let (a, b) = if self.rtl {
+            (self.cols - 1 - b, self.cols - 1 - a)
+        } else {
+            (a, b)
+        };
+        let at =
+            |x: usize, y: usize| egui::pos2(self.left + x as f32, self.top + y as f32) / self.ppp;
+        for (y, colours) in self.rows.iter().enumerate() {
+            self.mesh.add_colored_rect(
+                egui::Rect::from_min_max(at(a, y), at(b + 1, y + 1)),
+                colours[part as usize],
+            );
+        }
+    }
+
+    fn paint(self, p: &egui::Painter) {
+        p.add(egui::Shape::mesh(self.mesh));
+    }
+}
+
+/// The colour of the row of pixels `y` of `rows` in a gradient of 13 (the theme's: IDM's in the
+/// classic look), blended between the two rows it falls between; a gradient's sharp change
+/// (the classic one's darker lower half) stays sharp.
+fn shade(gradient: &[Color32; 13], y: usize, rows: usize) -> Color32 {
+    let at = ((y as f32 + 0.5) * 13.0 / rows as f32 - 0.5).clamp(0.0, 12.0);
+    let (above, below) = (gradient[at.floor() as usize], gradient[at.ceil() as usize]);
+    let sharp = (0..3).any(|i| above[i].abs_diff(below[i]) > 48);
+    if sharp {
+        gradient[at.round() as usize]
+    } else {
+        above.lerp_to_gamma(below, at.fract())
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -967,756 +1073,11 @@ impl Progress {
         action
     }
 
-    /// Classic 3-D tabs over a raised page frame (spec "Tab strip"); with a tray, the "hide to
-    /// the notification area" button at the row's end. True when that button is pressed.
-    fn tabs(&mut self, ui: &mut Ui, o: Pos2) -> bool {
-        // The shared tab strip: one look in both themes, one Tab stop with
-        // the arrows, sized to the translated labels. It had two of its own (classic 3-D in dark).
-        let tabs: Vec<(Tab, &str)> = [
-            // i18n: tab title: how the download is going
-            (Tab::Status, crate::i18n::mark("Download status")),
-            // i18n: tab title: the tool that limits the download speed
-            (Tab::Limiter, crate::i18n::mark("Speed Limiter")),
-            // i18n: tab title: what happens when the download finishes
-            (Tab::Completion, crate::i18n::mark("Options on completion")),
-        ]
-        .into_iter()
-        .filter(|t| !self.hidden_tabs.contains(&t.0))
-        .collect();
-        let p = ui.painter().clone();
-        let english: Vec<&str> = tabs.iter().map(|t| t.1).collect();
-        // The hide button sits here where the system draws the title bar (Linux, macOS; on
-        // Windows it's in ours); the tabs end before it (long translations shorten first).
-        let tab_button = self.tray && !cfg!(windows);
-        let right = if tab_button { 500.0 } else { 525.0 };
-        let light: Vec<winui::LightTab> = winui::tab_row(&p, &english, 20.0, right, 2.0, 8.0)
-            .into_iter()
-            .zip(tabs.iter())
-            .map(|((x0, x1, _), (_, label))| winui::LightTab {
-                label,
-                sel: (x0 - 2.0, x1 + 2.0),
-                unsel: (x0, x1),
-            })
-            .collect();
-        let current = tabs.iter().position(|t| t.0 == self.tab).unwrap_or(0);
-        let drop = self.status_drop();
-        // The page: x 18..529, y 28..(171 + drop) (tabs_light's pane starts 20 px under its top).
-        if let Some(i) =
-            winui::tabs_light(ui, o, r(o, 18.0, 8.0, 514.0, 165.0 + drop), &light, current)
-            && tabs[i].0 != self.tab
-        {
-            self.tab = tabs[i].0;
-        }
-        self.tab_row_menu(ui, r(o, 18.0, 6.0, 514.0, 22.0));
-        // MDM's (#63): IDM puts this in its title bar, which here is the system's own (it takes
-        // no buttons of ours), so it sits at the tab row's end, over the page's corner.
-        tab_button
-            && winui::to_tray_button(
-                ui,
-                r(o, 507.0, 6.0, 22.0, 20.0),
-                "progress-hide",
-                // i18n: tooltip of a button in a download's progress window: hides the window to the notification area (system tray); the download goes on
-                crate::i18n::mark("Hide to the notification area"),
-            )
-            .clicked()
-    }
-
-    /// The tab row's right-click menu (#326): "Show hidden tabs" puts back the tabs hidden in
-    /// this window, greyed while none is. From the keyboard too, on the focused tab: Shift+F10
-    /// or the Menu key.
-    fn tab_row_menu(&mut self, ui: &Ui, row: egui::Rect) {
-        use crate::chrome::{MenuEntry, MenuKind, PopupResult};
-        let ctx = ui.ctx();
-        let key = egui::Id::unique(("progress-tab-menu", self.id));
-        let by_pointer = ui.input(|i| {
-            i.pointer
-                .secondary_clicked()
-                .then(|| i.pointer.interact_pos())
-                .flatten()
-                .filter(|p| row.contains(*p))
-        });
-        let by_keys = || {
-            let tab = ctx
-                .memory(|m| m.focused())
-                .and_then(|f| ctx.read_response(f))
-                .map(|r| r.rect)
-                .filter(|r| row.contains(r.center()))?;
-            ui.input_mut(|i| {
-                i.consume_key(egui::Modifiers::SHIFT, egui::Key::F10)
-                    || i.consume_key(egui::Modifiers::NONE, egui::Key::Menu)
-            })
-            // Under the tab, from its leading edge (a menu's top-right in right to left).
-            .then(|| {
-                if winui::rtl() {
-                    tab.right_bottom()
-                } else {
-                    tab.left_bottom()
-                }
-            })
-        };
-        if let Some(at) = by_pointer.or_else(by_keys) {
-            ctx.data_mut(|d| d.insert_temp(key, at));
-        }
-        let Some(at) = ctx.data(|d| d.get_temp::<Pos2>(key)) else {
-            return;
-        };
-        let entries = [MenuEntry::Item(
-            // i18n: right-click menu of a download window's tab row: bring back the tabs taken off with "Hide tab"
-            "&Show hidden tabs",
-            (),
-            !self.hidden_tabs.is_empty(),
-            false,
-        )];
-        let id = format!("progress-tab-menu-{}", self.id);
-        match crate::chrome::popup(ctx, MenuKind::Context, &id, at, &entries, &|_| None) {
-            PopupResult::Open | PopupResult::Neighbor(_) => return,
-            PopupResult::Chosen(()) => {
-                self.show_hidden_tabs();
-                ctx.request_repaint();
-            }
-            PopupResult::Dismissed => {}
-        }
-        ctx.data_mut(|d| d.remove::<Pos2>(key));
-    }
-
-    /// Puts every tab hidden with "Hide tab" back on the strip, in its own place.
-    fn show_hidden_tabs(&mut self) {
-        self.hidden_tabs.clear();
-    }
-
-    /// Takes `tab` off the strip (its "Hide tab" button, #326) and shows Download status, which
-    /// has no such button and so always stays.
-    fn hide(&mut self, tab: Tab) {
-        if tab != Tab::Status && !self.hidden_tabs.contains(&tab) {
-            self.hidden_tabs.push(tab);
-        }
-        self.tab = Tab::Status;
-    }
-
-    /// The Speed Limiter tab, live for this download. Returns true when "Hide tab" is pressed.
-    fn limiter_page(&mut self, ui: &mut Ui, o: Pos2, item: &Item) -> bool {
-        let p = ui.painter().clone();
-        if !self.limit_init {
-            if let Some(rate) = item.live.as_ref().and_then(|l| l.dl.speed_limit()) {
-                self.limiter = true;
-                self.limit_kb = (rate / 1024).max(1).to_string();
-            }
-            // A remembered limit: the box is ticked (and the limit shows even while stopped).
-            if let Some(rate) = item.own_limit {
-                self.limiter = true;
-                self.limit_kb = (rate / 1024).max(1).to_string();
-                self.remember = true;
-            }
-            self.limit_init = true;
-        }
-        text(
-            &p,
-            o.x + 33.0,
-            o.y + 51.0,
-            crate::i18n::t("Transfer rate"),
-            winui::TEXT(),
-        );
-        let rate = if item.status == Status::Downloading && !item.past_last_byte() {
-            model::rate(item.rate())
-        } else {
-            String::new()
-        };
-        text(&p, o.x + 136.0, o.y + 51.0, &rate, winui::TEXT());
-        let was_on = self.limiter;
-        winui::checkbox_until(
-            ui,
-            o + vec2(33.0, 64.0),
-            &mut self.limiter,
-            "Use Speed Limiter",
-            true,
-            None,
-        );
-        let label = if self.limiter {
-            winui::TEXT()
-        } else {
-            disabled()
-        };
-        winui::fit(
-            ui,
-            &p,
-            o.x + 33.0,
-            o.y + 92.0,
-            crate::i18n::t("Maximum download speed:"),
-            label,
-            // The right half holds a file's connections (#2687).
-            o.x + if self.conns.is_some() { 284.0 } else { 525.0 },
-            ("limit-label", self.id),
-        );
-        let rate_box = winui::edit_right(
-            ui,
-            r(o, 33.0, 100.0, 77.0, 23.0),
-            &mut self.limit_kb,
-            self.limiter,
-        );
-        self.limit_kb.retain(|c| c.is_ascii_digit());
-        // A typed rate applies once typed (focus leaves, Enter), not at each digit (typing 100
-        // would throttle to 1, then 10 KB/s on the way). A rate a screen reader or UI Automation
-        // sets (Set value) applies at once: there is no typing to wait for, and often no focus
-        // to leave, so it never applied.
-        let typed = rate_box.lost_focus()
-            || (rate_box.has_focus() && winui::enter_pressed(ui))
-            || winui::value_set_by_assistive(&rate_box);
-        // i18n: unit after an input box: kilobytes per second
-        text(
-            &p,
-            o.x + 118.0,
-            o.y + 114.0,
-            crate::i18n::t("KBytes/sec"),
-            label,
-        );
-        let remembered = self.remember;
-        let remember_box = winui::checkbox(ui, o + vec2(33.0, 134.0), &mut self.remember, "", true);
-        // Its caption is drawn apart (two lines, below): screen readers get it as its name.
-        let name = format!(
-            "{} {}",
-            crate::i18n::t("Remember Speed Limiter settings for this file"),
-            crate::i18n::t("on download stop/resume")
-        );
-        winui::expose(
-            &remember_box,
-            egui::Role::CheckBox,
-            &name,
-            true,
-            Some(self.remember),
-        );
-        // Its caption is two lines drawn below; a click on them ticks it too.
-        winui::caption_click(
-            ui,
-            r(o, 51.0, 127.0, 450.0, 27.0),
-            "remember-limit",
-            &mut self.remember,
-            true,
-        );
-        // An empty or zero rate isn't "unlimited" while the box is ticked: the limit stays
-        // as it was until a rate is typed.
-        let kb: u64 = self.limit_kb.parse().unwrap_or(0);
-        if (was_on != self.limiter || (self.limiter && typed) || remembered != self.remember)
-            && !(self.limiter && kb == 0)
-        {
-            let limit = self.limiter.then_some(kb * 1024);
-            self.pending_limit = Some((limit, self.remember));
-        }
-        text(
-            &p,
-            o.x + 51.0,
-            o.y + 137.0,
-            crate::i18n::t("Remember Speed Limiter settings for this file"),
-            winui::TEXT(),
-        );
-        text(
-            &p,
-            o.x + 51.0,
-            o.y + 150.0,
-            crate::i18n::t("on download stop/resume"),
-            winui::TEXT(),
-        );
-        self.connections_box(ui, &p, o);
-        hide_tab(ui, o)
-    }
-
-    /// A file's number of connections, right of its speed limit (#2687): changed, it applies at
-    /// once while the download runs (fewer close as soon as they have written what they
-    /// received, more open within what its server allows), and is kept for this file.
-    fn connections_box(&mut self, ui: &mut Ui, p: &egui::Painter, o: Pos2) {
-        let Some((now, limit)) = self.conns else {
-            return;
-        };
-        // Follows the download's number (set here, or elsewhere) until the user edits it.
-        let focus_id = egui::Id::unique(("progress-conns-focus", self.id));
-        let editing = ui.ctx().data(|d| d.get_temp::<bool>(focus_id)) == Some(true);
-        if self.conns_seen != Some(now) && !editing {
-            self.conns_text = now.to_string();
-            self.conns_seen = Some(now);
-        }
-        // i18n: a download's progress window, Speed Limiter tab: label above the number box of the download's connections, which applies at once while it downloads
-        let caption = crate::i18n::t("Number of connections:");
-        winui::fit(
-            ui,
-            p,
-            o.x + 290.0,
-            o.y + 92.0,
-            caption,
-            winui::TEXT(),
-            o.x + 525.0,
-            ("conns-label", self.id),
-        );
-        let before = self.conns_text.clone();
-        let spin = winui::spin_box(
-            ui,
-            r(o, 290.0, 100.0, 64.0, 23.0),
-            &mut self.conns_text,
-            1,
-            u64::from(limit),
-            true,
-            &format!("progress-conns-{}", self.id),
-        );
-        winui::name(&spin, caption);
-        // Asked before the context's data is written: asking inside its closure would wait for
-        // the lock the closure holds.
-        let focused = spin.has_focus();
-        ui.ctx().data_mut(|d| d.insert_temp(focus_id, focused));
-        // Typed: once typed (focus leaves, Enter), as the speed limit; the arrows (and a value a
-        // screen reader sets) at once.
-        let typed = spin.lost_focus()
-            || (focused && winui::enter_pressed(ui))
-            || winui::value_set_by_assistive(&spin)
-            || (!focused && self.conns_text != before);
-        if typed
-            && let Some(n) = wanted_connections(&self.conns_text, limit)
-            && n != now
-        {
-            self.pending_conns = Some(n);
-        }
-    }
-
-    /// Options on completion → "Show download complete dialog" for this file.
-    pub fn shows_complete(&self) -> bool {
-        self.show_complete
-    }
-
-    /// Options on completion's other settings, when they apply (the complete dialog is off).
-    pub fn when_done(&self) -> Option<crate::queue::WhenDone> {
-        (!self.show_complete).then(|| crate::queue::WhenDone {
-            hang_up: self.hang_up,
-            exit: self.exit,
-            turn_off: self
-                .turn_off_on
-                .then(|| crate::queue::TurnOff::ALL[self.turn_off]),
-            force: self.turn_off_on && self.force,
-        })
-    }
-
-    /// Returns true when "Hide tab" is pressed.
-    fn completion_page(&mut self, ui: &mut Ui, o: Pos2, item: &Item) -> bool {
-        let p = ui.painter().clone();
-        // The label as wide as its language makes it (half the row at most), then the path to
-        // the row's end, shortened in the middle so the file's name stays in sight (#62).
-        let (left, right) = (o.x + 33.0, o.x + 33.0 + 474.0);
-        let label = winui::fit(
-            ui,
-            &p,
-            left,
-            o.y + 45.0,
-            crate::i18n::t("Save To:"),
-            winui::TEXT(),
-            left + 237.0,
-            "save-to-label",
-        );
-        // From the label's width: its rect is mirrored in a right-to-left interface.
-        let at = (left + label.width() + 6.0).max(o.x + 90.0);
-        crate::fileicons::paint_at(
-            ui,
-            &p,
-            crate::fileicons::Kind::File(&item.file_name),
-            egui::pos2(at, o.y + 33.0),
-            16.0,
-        );
-        // Selected and copied (D2527).
-        winui::select_fit_middle(
-            ui,
-            at + crate::fileicons::INDENT,
-            o.y + 45.0,
-            &display_path(&item.dest),
-            winui::TEXT(),
-            right,
-            "save-to-path",
-        );
-        self.texts.keep(ui, "save-to-path");
-        winui::checkbox(
-            ui,
-            o + vec2(33.0, 55.0),
-            &mut self.show_complete,
-            "Show download complete dialog",
-            true,
-        );
-        winui::etched_h(&p, o.x + 33.0, o.y + 74.0, 474.0);
-        text(
-            &p,
-            o.x + 33.0,
-            o.y + 89.0,
-            crate::i18n::t(
-                "These settings are unavailable when \"Show download complete dialog\" is turned on",
-            ),
-            winui::TEXT(),
-        );
-        // Used when the complete dialog is off (it asks what to do itself).
-        let on = !self.show_complete;
-        // Dial-up is hung up through Windows' rasdial; macOS and Linux have no such command.
-        let hang_up = winui::checkbox(
-            ui,
-            o + vec2(33.0, 96.0),
-            &mut self.hang_up,
-            "Hang up modem when done",
-            on && cfg!(windows),
-        );
-        winui::why_disabled(hang_up, on && !cfg!(windows), NO_DIAL_UP);
-        winui::checkbox(
-            ui,
-            o + vec2(33.0, 114.0),
-            &mut self.exit,
-            "Exit VADM when done",
-            on,
-        );
-        winui::checkbox_until(
-            ui,
-            o + vec2(33.0, 132.0),
-            &mut self.turn_off_on,
-            "Turn off computer when done",
-            on,
-            Some(o.x + 267.0),
-        );
-        winui::checkbox(
-            ui,
-            o + vec2(52.0, 148.0),
-            &mut self.force,
-            "Force processes to terminate",
-            on && self.turn_off_on,
-        );
-        if let Some(i) = winui::combo_light(
-            ui,
-            r(o, 267.0, 134.0, 119.0, 21.0),
-            &crate::queue::TurnOff::LABELS,
-            self.turn_off,
-            on && self.turn_off_on,
-            "progress-turn-off",
-        ) {
-            self.turn_off = i;
-        }
-        hide_tab(ui, o)
-    }
-}
-
-/// "Hide tab" anchored at the bottom-right corner of the tab pane (`135 + RENAME_DROP`).
-fn hide_tab(ui: &mut Ui, o: Pos2) -> bool {
-    // A longer translation ("Registerkarte ausblenden") widens it to the left, into the free
-    // room right of the Remember caption (which ends before x 300).
-    let rc = winui::button_rect_for(
-        ui.painter(),
-        r(o, 401.0, 135.0 + RENAME_DROP, 96.0, 21.0),
-        "Hide tab",
-        190.0,
-    );
-    winui::button(ui, rc, "Hide tab", ButtonKind::Normal, false, None).clicked()
-}
-
-/// Right end for text on the tab page (its frame is x 18..529).
-const PAGE_TEXT_RIGHT: f32 = 520.0;
-
-impl Progress {
-    // The rows sit 7 px inside the page's frame at the top and at the bottom (with Rename right
-    // below Server), with a slightly wider break after Status, as before.
-    fn status_page(
-        &mut self,
-        ui: &mut Ui,
-        o: Pos2,
-        item: &Item,
-        snap: Option<&Snapshot>,
-        frac: Option<f64>,
-    ) {
-        let p = &ui.painter().clone();
-        // Long values are cut with "..." at the page edge and shown whole on hover.
-        let fit = |ui: &Ui, key: &str, x: f32, base: f32, s: &str, color| {
-            let (rect, cut) =
-                winui::text_fit(p, o.x + x, o.y + base, s, color, o.x + PAGE_TEXT_RIGHT);
-            winui::copyable(ui, rect, key, s, cut);
-        };
-
-        // Each row as a node of its own, named by its caption and carrying its value (#1406):
-        // the page paints them, and painted text is invisible to a reader on its own. The whole
-        // value is said, even where the row itself shows it cut with "..." ([fit] draws the cut
-        // one). A focusable label, as the help windows' blocks are (#1407): read with Tab, or
-        // from the reader's own review keys, without touching the copy menu the value keeps
-        // (Sense::focusable_noninteractive senses no clicks).
-        let spoken = |ui: &Ui, label: &str, base: f32, value: &str| {
-            let name = spoken_name(crate::i18n::t(label), value);
-            let rc = winui::rect(egui::Rect::from_min_max(
-                egui::pos2(o.x + 33.0, o.y + base - 12.0),
-                egui::pos2(o.x + PAGE_TEXT_RIGHT, o.y + base + 4.0),
-            ));
-            let resp = ui.interact(
-                rc,
-                egui::Id::unique(("status-row", item.id, label)),
-                egui::Sense::focusable_noninteractive(),
-            );
-            winui::expose(&resp, egui::Role::Label, &name, true, None);
-        };
-        let web_page = item.got_web_page();
-        // A failure that takes a paragraph to explain: the reason under "Error", in the rows of
-        // the sizes and times, which say nothing then (a site's page, #701; an answer far smaller
-        // than the browser's file, #1460; a video's failed merge, what stays for Resume).
-        let explained = web_page || item.got_other_answer() || item.merge_failed();
-        // A video before its first byte: nothing measured yet, so no 0 to show for it.
-        let starting = item.video_start().is_some();
-        let status = match item.status {
-            // A live stream being recorded or saved shows no progress of its own: said first.
-            _ if let Some(live) = live_status(item.live_state()) => live.to_owned(),
-            // After the last byte: the file checked, a video's streams joined (#736), as the
-            // list says, not "Connecting...".
-            _ if let Some(finishing) = item.finishing(false) => finishing,
-            // A file-host link a debrid service is fetching (#44).
-            Status::Downloading if item.at_service().is_some() => {
-                item.at_service().unwrap_or_default()
-            }
-            // A video before its first byte: what it does (its page read, its streams chosen),
-            // not "Connecting..." over figures that all say 0 (`Item::video_start`).
-            Status::Downloading if let Some(starting) = item.video_start() => starting.to_owned(),
-            Status::Downloading => {
-                // A video (yt-dlp) has no engine connections: data arriving is the sign.
-                let receiving = snap.is_some_and(|s| {
-                    s.connections
-                        .iter()
-                        .any(|c| matches!(c.status, ConnStatus::Receiving))
-                }) || (item.video.is_some() && item.rate() > 0.0);
-                // Every byte in and none on its way (#736): the last of it written out, the
-                // file named; nothing is connecting.
-                let completing = snap.is_some_and(|s| {
-                    s.state == mdm_engine::download::State::Completing
-                        || (s.size.is_some_and(|t| t > 0 && s.downloaded >= t)
-                            && !s
-                                .connections
-                                .iter()
-                                .any(|c| matches!(c.status, ConnStatus::Connecting)))
-                });
-                // Nothing arriving and the first connection failed and tries again (#2546,
-                // #2730): why, rather than "Connecting..." until the download ends.
-                let retrying = snap
-                    .filter(|_| !receiving && !completing)
-                    .and_then(|s| s.connections.first())
-                    .filter(|c| matches!(c.status, ConnStatus::Retrying(_)))
-                    .map(|c| conn_status(&c.status));
-                if let Some(retrying) = retrying {
-                    retrying
-                } else if completing {
-                    // i18n: a download's status: every byte is in, the file is being written out and given its name
-                    crate::i18n::t("Finishing...").to_owned()
-                } else if receiving {
-                    crate::i18n::t("Receiving data...").to_owned()
-                } else {
-                    crate::i18n::t("Connecting...").to_owned()
-                }
-            }
-            // i18n: a download's status (state it is in, not a command): finished
-            Status::Complete => crate::i18n::t("Complete").to_owned(),
-            // i18n: a download's status (state it is in, not a command): stopped for now
-            Status::Stopped => crate::i18n::t("Paused").to_owned(),
-            // i18n: a download's status (state it is in, not a command): waiting in a queue
-            Status::Queued => crate::i18n::t("Waiting").to_owned(),
-            // Failed for a reason that may pass, and about to start again by itself (#2694).
-            Status::Error if let Some(retrying) = item.retry_text(std::time::Instant::now()) => {
-                retrying
-            }
-            // The site's page instead of the file (#701): why, and what to do, under it.
-            Status::Error if explained => crate::i18n::t("Error").to_owned(),
-            Status::Error => crate::i18n::fmt(
-                // i18n: a download's status: it failed, with the reason
-                crate::i18n::t("Error: {error}"),
-                &[(
-                    "error",
-                    // i18n: the reason a download failed is not known
-                    item.error.as_deref().unwrap_or(crate::i18n::t("unknown")),
-                )],
-            ),
-        };
-        // The address, the status and why a helper downloads it can be selected and copied
-        // (D2527); the figures that change as it runs keep their whole-value Copy. Each a
-        // read-only text box to a screen reader, named (`name`) and saying its value: no
-        // `spoken` row of its own, which Tab would reach a second time.
-        let select = |ui: &mut Ui, key: &str, x: f32, base: f32, s: &str, color, ltr: bool| {
-            let name = match key {
-                "url" => Some(crate::i18n::t("Address")),
-                "helper" => None,
-                label => Some(crate::i18n::t(label)),
-            };
-            winui::select_fit_named(
-                ui,
-                o.x + x,
-                o.y + base,
-                s,
-                color,
-                o.x + PAGE_TEXT_RIGHT,
-                ltr,
-                name,
-                (key, item.id),
-            );
-        };
-        // Their carets and selections, forgotten with the window.
-        self.texts.keep(ui, ("url", item.id));
-        select(
-            ui,
-            "url",
-            33.0,
-            44.0,
-            // A video's stream, not its page (#795).
-            item.file_address().as_str(),
-            winui::TEXT(),
-            true,
-        );
-        let rows: [(&str, f32, f32, String); 6] = [
-            // i18n: noun: label before the download's state
-            (crate::i18n::mark("Status"), 61.0, 102.0, status),
-            (
-                crate::i18n::mark("File size"),
-                80.0,
-                135.0,
-                item.size.map_or(String::new(), size3),
-            ),
-            (
-                // i18n: label before the amount received so far
-                crate::i18n::mark("Downloaded"),
-                96.0,
-                135.0,
-                match frac {
-                    _ if starting && item.downloaded == 0 => String::new(),
-                    // No size: only how much has come, no 0 % that never moves.
-                    None => size3(item.downloaded),
-                    Some(frac) if crate::i18n::code() == "en" => {
-                        format!("{} ( {:.2} % )", size3(item.downloaded), frac * 100.0) // not translated: English path (IDM's spacing)
-                    }
-                    Some(frac) => {
-                        share_in_brackets(&size3(item.downloaded), &crate::i18n::percent(frac, 2))
-                    }
-                },
-            ),
-            (
-                crate::i18n::mark("Transfer rate"),
-                112.0,
-                135.0,
-                // Every byte in (#736): nothing comes in while the file is checked or joined.
-                if item.status == Status::Downloading && !item.past_last_byte() && !starting {
-                    // The limit holding it back beside the speed (#1191).
-                    let rate = model::rate(item.rate());
-                    match self.limit {
-                        Some(limit) => limit.after(&rate),
-                        None => rate,
-                    }
-                } else {
-                    String::new()
-                },
-            ),
-            (
-                crate::i18n::mark("Time left"),
-                128.0,
-                135.0,
-                item.time_left(),
-            ),
-            (
-                // i18n: label: whether the server lets a stopped download continue (Yes / No)
-                crate::i18n::mark("Resume capability"),
-                145.0,
-                135.0,
-                match item.resumable {
-                    Some(true) => crate::i18n::t("Yes"),
-                    Some(false) => crate::i18n::t("No"),
-                    None => "",
-                }
-                .to_owned(),
-            ),
-        ];
-        // A value starts 6 px after its label at the least (a long translation); the rows that share
-        // the column at 135 (all but Status) keep sharing one.
-        let after = |label: &str| 33.0 + winui::text_width(p, crate::i18n::t(label)).ceil() + 6.0;
-        let column = rows
-            .iter()
-            .filter(|r| r.2 == 135.0)
-            .map(|r| after(r.0))
-            .fold(135.0, f32::max);
-        for (label, base, vx, value) in rows {
-            // A site's page instead of the file (#701): its sizes and times say nothing, the
-            // reason takes their rows.
-            if explained && label != "Status" {
-                continue;
-            }
-            let vx = if vx == 135.0 {
-                column
-            } else {
-                vx.max(after(label))
-            };
-            text(
-                p,
-                o.x + 33.0,
-                o.y + base,
-                crate::i18n::t(label),
-                winui::TEXT(),
-            );
-            // Light mode shows the status value in pure blue (light-dialogs.md).
-            let vc = if label == "Status" {
-                crate::theme::colors().status_value
-            } else {
-                winui::TEXT()
-            };
-            if label == "Status" {
-                self.texts.keep(ui, (label, item.id));
-                select(ui, label, vx, base, &value, vc, false);
-                // A video before its first byte: turning beside what it does, so a wait reads
-                // as work under way.
-                if item.video_start().is_some() {
-                    let after = vx + winui::text_width(p, &value).ceil() + 12.0;
-                    let at = egui::Rect::from_center_size(
-                        egui::pos2(o.x + after.min(PAGE_TEXT_RIGHT - 6.0), o.y + base - 4.0),
-                        egui::vec2(10.0, 10.0),
-                    );
-                    winui::spinner(ui, winui::rect(at).center(), 5.0);
-                }
-            } else {
-                fit(ui, label, vx, base, &value, vc);
-                spoken(ui, label, base, &value);
-            }
-        }
-        if explained {
-            winui::paragraph(
-                p,
-                o.x + 33.0,
-                o.y + 80.0,
-                &crate::i18n::sentence_start(item.error.as_deref().unwrap_or_default()),
-                winui::TEXT(),
-                o.x + PAGE_TEXT_RIGHT,
-                16.0,
-            );
-        }
-        // Where its server is (#140): a file download's, and a video's whose streams MDM's engine
-        // downloads (#769; a gallery has no single server of MDM's own). As the running download
-        // sees it, else as its last run did.
-        let seen = snap
-            .and_then(|s| s.server.as_ref())
-            .map(crate::whereis::Seen::from)
-            .or_else(|| item.server.clone());
-        // A video yt-dlp downloads itself (#769): why, in that row.
-        if let Some(why) = item.video_helper() {
-            // It says what it is ("yt-dlp downloads it itself: ..."): no name of its own.
-            self.texts.keep(ui, ("helper", item.id));
-            select(
-                ui,
-                "helper",
-                33.0,
-                161.0,
-                &helper_line(&why),
-                winui::TEXT(),
-                false,
-            );
-        } else if item.gallery.is_none() && (item.video.is_none() || seen.is_some()) {
-            // i18n: label before where a download's server is (its country and round trip)
-            let label = crate::i18n::t("Server");
-            text(p, o.x + 33.0, o.y + 161.0, label, winui::TEXT());
-            crate::whereis::line(
-                ui,
-                o.x + column.max(33.0 + winui::text_width(p, label).ceil() + 6.0),
-                o.y + 161.0,
-                o.x + PAGE_TEXT_RIGHT,
-                seen.as_ref(),
-                &format!("progress-{}", item.id),
-            );
-        }
-        self.rename_row(ui, p, o, column, item);
-    }
-
     fn rename_row(&mut self, ui: &mut Ui, p: &egui::Painter, o: Pos2, column: f32, item: &Item) {
-        let top = 171.0;
-        let base = top + 13.0;
+        // Right below the last row there is: a torrent and a gallery have no Server row.
+        let no_server = item.gallery.is_some() && item.video_helper().is_none();
+        let base = row(if no_server { 7 } else { 8 });
+        let top = base - 13.0;
         // i18n: noun: label before the deferred new file or folder name in the progress window
         let rename_label = crate::i18n::t("Rename");
         // i18n: verb: button that saves the deferred rename in the progress window
@@ -1845,6 +1206,165 @@ fn rename_error_message(err: crate::deferred_rename::RenameError) -> &'static st
     }
 }
 
+impl Progress {
+    /// The status page's figures (its Status, File size, Downloaded, Transfer rate, Time left and
+    /// Resume capability rows: label and value), for the desktop's page and the phone's sheet;
+    /// and whether a failure's explanation takes the place of all but Status.
+    fn figures(
+        &self,
+        item: &Item,
+        snap: Option<&Snapshot>,
+        frac: Option<f64>,
+        phone: bool,
+    ) -> (Vec<(&'static str, String)>, bool) {
+        // The desktop's window writes sizes and speeds with three decimals and IDM's
+        // "( 75.66 % )"; a phone writes them as its list does ("40.00 MB", "30.27 MB · 75.7 %",
+        // "487 KB/s", "1 h 6 min"; #2481, #2466).
+        let size3 = if phone { model::size } else { size3 };
+        let web_page = item.got_web_page();
+        // A failure that takes a paragraph to explain: the reason under "Error", in the rows of
+        // the sizes and times, which say nothing then (a site's page, #701; an answer far smaller
+        // than the browser's file, #1460; a video's failed merge, what stays for Resume).
+        let explained = web_page || item.got_other_answer() || item.merge_failed();
+        // A video before its first byte: nothing measured yet, so no 0 to show for it.
+        let starting = item.video_start().is_some();
+        let status = match item.status {
+            // A live stream being recorded or saved shows no progress of its own: said first.
+            _ if let Some(live) = live_status(item.live_state()) => live.to_owned(),
+            // After the last byte: the file checked, a video's streams joined (#736), as the
+            // list says, not "Connecting...".
+            _ if let Some(finishing) = item.finishing(false) => finishing,
+            // A torrent its debrid service is downloading (#44).
+            Status::Downloading if item.at_service().is_some() => {
+                item.at_service().unwrap_or_default()
+            }
+            // A video before its first byte: what it does (its page read, its streams chosen),
+            // not "Connecting..." over figures that all say 0 (`Item::video_start`).
+            Status::Downloading if let Some(starting) = item.video_start() => starting.to_owned(),
+            Status::Downloading => {
+                // A video (yt-dlp) has no engine connections: data arriving is the sign.
+                let receiving = snap.is_some_and(|s| {
+                    s.connections
+                        .iter()
+                        .any(|c| matches!(c.status, ConnStatus::Receiving))
+                }) || (item.video.is_some() && item.rate() > 0.0);
+                // Every byte in and none on its way (#736): the last of it written out, the
+                // file named; nothing is connecting.
+                let completing = snap.is_some_and(|s| {
+                    s.state == mdm_engine::download::State::Completing
+                        || (s.size.is_some_and(|t| t > 0 && s.downloaded >= t)
+                            && !s
+                                .connections
+                                .iter()
+                                .any(|c| matches!(c.status, ConnStatus::Connecting)))
+                });
+                // Nothing arriving and the first connection failed and tries again (#2546,
+                // #2730): why, rather than "Connecting..." until the download ends.
+                let retrying = snap
+                    .filter(|_| !receiving && !completing)
+                    .and_then(|s| s.connections.first())
+                    .filter(|c| matches!(c.status, ConnStatus::Retrying(_)))
+                    .map(|c| conn_status(&c.status));
+                if let Some(retrying) = retrying {
+                    retrying
+                } else if completing {
+                    // i18n: a download's status: every byte is in, the file is being written out and given its name
+                    crate::i18n::t("Finishing...").to_owned()
+                } else if receiving {
+                    crate::i18n::t("Receiving data...").to_owned()
+                } else {
+                    crate::i18n::t("Connecting...").to_owned()
+                }
+            }
+            // i18n: a download's status (state it is in, not a command): finished
+            Status::Complete => crate::i18n::t("Complete").to_owned(),
+            // i18n: a download's status (state it is in, not a command): stopped for now
+            Status::Stopped => crate::i18n::t("Paused").to_owned(),
+            // i18n: a download's status (state it is in, not a command): waiting in a queue
+            Status::Queued => crate::i18n::t("Waiting").to_owned(),
+            // Failed for a reason that may pass, and about to start again by itself (#2694).
+            Status::Error if let Some(retrying) = item.retry_text(std::time::Instant::now()) => {
+                retrying
+            }
+            // The site's page instead of the file (#701): why, and what to do, under it.
+            Status::Error if explained => crate::i18n::t("Error").to_owned(),
+            Status::Error => crate::i18n::fmt(
+                // i18n: a download's status: it failed, with the reason
+                crate::i18n::t("Error: {error}"),
+                &[(
+                    "error",
+                    // i18n: the reason a download failed is not known
+                    item.error.as_deref().unwrap_or(crate::i18n::t("unknown")),
+                )],
+            ),
+        };
+        let rows = vec![
+            // i18n: noun: label before the download's state
+            (crate::i18n::mark("Status"), status),
+            (
+                crate::i18n::mark("File size"),
+                item.size.map_or(String::new(), size3),
+            ),
+            (
+                // i18n: label before the amount received so far
+                crate::i18n::mark("Downloaded"),
+                match frac {
+                    _ if starting && item.downloaded == 0 => String::new(),
+                    // No size: only how much has come, no 0 % that never moves.
+                    None => size3(item.downloaded),
+                    // A phone: its share without IDM's parentheses, two decimals under 10 %
+                    // ("14.70 MB · 0.98 %", #2466).
+                    Some(frac) if phone => format!(
+                        "{} · {}",
+                        crate::i18n::isolate(&size3(item.downloaded)),
+                        crate::i18n::percent(frac, if frac < 0.1 { 2 } else { 1 })
+                    ),
+                    Some(frac) if crate::i18n::code() == "en" => {
+                        format!("{} ( {:.2} % )", size3(item.downloaded), frac * 100.0) // not translated: English path (IDM's spacing)
+                    }
+                    Some(frac) => {
+                        share_in_brackets(&size3(item.downloaded), &crate::i18n::percent(frac, 2))
+                    }
+                },
+            ),
+            (
+                crate::i18n::mark("Transfer rate"),
+                // Every byte in (#736): nothing comes in while the file is checked or joined.
+                if item.status == Status::Downloading && !item.past_last_byte() && !starting {
+                    // The limit holding it back beside the speed (#1191). A phone writes the
+                    // speed as its list and notifications do ("487 KB/s").
+                    let _ = phone;
+                    let rate = model::rate(item.rate());
+                    match self.limit {
+                        Some(limit) => limit.after(&rate),
+                        None => rate,
+                    }
+                } else {
+                    String::new()
+                },
+            ),
+            (
+                crate::i18n::mark("Time left"),
+                // A phone writes it short ("1 h 6 min", #2466).
+                item.time_left(),
+            ),
+            (
+                // i18n: label: whether the server lets a stopped download continue (Yes / No)
+                crate::i18n::mark("Resume capability"),
+                match item.resumable {
+                    Some(true) => crate::i18n::t("Yes"),
+                    Some(false) => crate::i18n::t("No"),
+                    None => "",
+                }
+                .to_owned(),
+            ),
+        ];
+        (rows, explained)
+    }
+}
+
+/// The Files tab's table of a torrent's files, ticked or not: the progress window's (`shown`: 6
+/// rows) and the Files window's (torrentfiles.rs, taller). The row whose box was clicked.
 /// Zip preview's table of a ZIP's files (#1775, zippreview.rs), ticked or not: each one's name
 /// (its path in the archive), its packed size, its size and when it was last changed. The row
 /// whose box was clicked.
@@ -2070,26 +1590,28 @@ fn finishing_fraction(snap: Option<&Snapshot>) -> Option<f64> {
     s.finishing.map(|f| f.clamp(0.0, 1.0))
 }
 
-/// The columns a segment fills in the segment bar, from its start column's right to its end's
-/// left, `total` bytes across `width` columns: a finished segment reaches the next one's start
-/// column, so a finished download leaves no gap (#736). None when it fills none.
-fn segment_columns(start: u64, done: f64, total: u64, width: f64) -> Option<(f32, f32)> {
-    let col = |v: f64| (v / total as f64 * width).floor();
-    let first = col(start as f64);
-    let end = col((start as f64 + done).min(total as f64));
-    let last = (end - 1.0).min(width - 1.0);
-    (last > first).then_some(((first + 1.0) as f32, last as f32))
+/// The columns a segment fills in the segment bar, from its start marker's right (`marker`
+/// columns wide) to its end's left, `total` bytes across `width` columns: a finished segment
+/// reaches the next one's marker, so a finished download leaves no gap (#736). None when it fills
+/// none.
+fn segment_columns(
+    start: u64,
+    done: f64,
+    total: u64,
+    width: usize,
+    marker: usize,
+) -> Option<(usize, usize)> {
+    let col = |v: f64| (v / total as f64 * width as f64).floor() as usize;
+    let first = col(start as f64) + marker;
+    let end = col((start as f64 + done).min(total as f64)).min(width);
+    (end > first).then(|| (first, end - 1))
 }
 
-/// The custom-drawn segment bar (spec "Segment bar"): 13-row gradients, red start columns;
-/// `segments`: each one's start and bytes done, as drawn ([`Glide`]).
+/// The custom-drawn segment bar (spec "Segment bar"): a gradient, each connection's start marked
+/// in red; `segments`: each one's start and bytes done, as drawn ([`Glide`]).
 fn segment_bar(p: &egui::Painter, o: Pos2, item: &Item, segments: &[(u64, f64)]) {
+    let mut strip = Strip::new(p, o);
     let (x0, y0) = (o.x + 17.0, o.y + 249.0);
-    let border = crate::theme::colors().segment_border;
-    fill(p, x0, y0, x0 + 512.0, y0, border);
-    fill(p, x0, y0 + 14.0, x0 + 512.0, y0 + 14.0, border);
-    fill(p, x0, y0, x0, y0 + 14.0, border);
-    fill(p, x0 + 512.0, y0, x0 + 512.0, y0 + 14.0, border);
     for (x, y) in [
         (x0, y0),
         (x0 + 512.0, y0),
@@ -2098,33 +1620,17 @@ fn segment_bar(p: &egui::Painter, o: Pos2, item: &Item, segments: &[(u64, f64)])
     ] {
         px(p, x, y, crate::theme::colors().segment_corner);
     }
-    // Paint a run of columns [a, b] with one of the three row profiles.
-    let run = |a: f32, b: f32, which: usize| {
-        if b < a {
-            return;
+    if let Some(total) = item.size.filter(|t| *t > 0) {
+        let (cols, marker) = (strip.cols, strip.marker());
+        for &(start, done) in segments {
+            if let Some((a, b)) = segment_columns(start, done, total, cols, marker) {
+                strip.run(a, b, Part::Done);
+            }
+            let at = (start as f64 / total as f64 * cols as f64).floor() as usize;
+            strip.run(at, at + marker - 1, Part::Start);
         }
-        for (row, cols) in seg_rows().enumerate() {
-            let c = match which {
-                0 => cols.0,
-                1 => cols.1,
-                _ => cols.2,
-            };
-            fill(p, a, y0 + 1.0 + row as f32, b, y0 + 1.0 + row as f32, c);
-        }
-    };
-    let ix = o.x + 18.0;
-    run(ix, ix + 510.0, 0);
-    let Some(total) = item.size.filter(|t| *t > 0) else {
-        return;
-    };
-    let col = |v: f64| (v / total as f64 * 511.0).floor() as f32;
-    for &(start, done) in segments {
-        let sx = ix + col(start as f64);
-        if let Some((a, b)) = segment_columns(start, done, total, 511.0) {
-            run(ix + a, ix + b, 1);
-        }
-        run(sx, sx, 2);
     }
+    strip.paint(p);
 }
 
 /// What the Pause button does (`pause_button` says it): resume a stopped download, keep an
@@ -2827,24 +2333,128 @@ mod tests {
 
 #[cfg(test)]
 mod segment_tests {
-    use super::segment_columns;
+    use super::*;
+
+    /// A context with the window's own fonts.
+    fn lettered() -> egui::Context {
+        let ctx = egui::Context::default();
+        let mut defs = egui::FontDefinitions::default();
+        crate::winui::install_fonts(&mut defs, None);
+        ctx.set_fonts(defs);
+        ctx
+    }
+
+    fn receiving() -> Item {
+        let mut item = Item::new(
+            7,
+            "https://example.com/a.zip".parse().unwrap(),
+            std::path::PathBuf::from("a.zip"),
+            crate::model::Category::General,
+        );
+        item.size = Some(5110);
+        item.downloaded = 1000;
+        item.status = Status::Downloading;
+        item.resumable = Some(true);
+        item
+    }
+
+    /// #3646: the page's rows (the address to Rename) are one distance apart, in the screen's own
+    /// pixels, at every display scale.
+    #[test]
+    fn the_rows_are_evenly_spaced_at_every_scale() {
+        for scale in [1.0f32, 1.25, 1.5, 1.75, 2.0, 2.25] {
+            let ctx = lettered();
+            let item = receiving();
+            let mut p = Progress::new(7, true);
+            let shapes = crate::pixels::shapes_at(&ctx, scale, |ui| {
+                p.status_page(ui, Pos2::ZERO, &item, None, Some(0.2));
+            });
+            let labels = [
+                "Status",
+                "File size",
+                "Downloaded",
+                "Transfer rate",
+                "Time left",
+                "Resume capability",
+                "Server",
+                "Rename",
+            ];
+            let tops: Vec<i32> = labels
+                .iter()
+                .map(|label| {
+                    let at = shapes.iter().find_map(|s| match s {
+                        egui::Shape::Text(t) if t.galley.text() == *label => Some(t.pos.y),
+                        _ => None,
+                    });
+                    (at.unwrap_or_else(|| panic!("no {label}")) * scale).round() as i32
+                })
+                .collect();
+            let gaps: Vec<i32> = tops.windows(2).map(|w| w[1] - w[0]).collect();
+            assert!(gaps.iter().all(|g| *g == gaps[0]), "{scale}: {gaps:?}");
+        }
+    }
+
+    /// #3646: the connections bar is drawn in the screen's own pixels: a connection's fill ends
+    /// at the pixel its bytes reach, and the shading has a colour for each row of pixels. It runs
+    /// from the right in a right-to-left language.
+    #[test]
+    fn the_connections_bar_uses_every_pixel_of_the_screen() {
+        for (scale, rtl) in [1.0f32, 1.25, 1.5, 2.0]
+            .into_iter()
+            .flat_map(|s| [(s, false), (s, true)])
+        {
+            let _surface = winui::Surface::enter_if(rtl, 0.0, 548.0);
+            let ctx = lettered();
+            let item = receiving();
+            // One connection from the start, a little past a fifth of the file.
+            let done = 1013.0;
+            let shapes = crate::pixels::shapes_at(&ctx, scale, |ui| {
+                segment_bar(ui.painter(), Pos2::ZERO, &item, &[(0, done)]);
+            });
+            let drawn = crate::pixels::drawn(&shapes, scale);
+            let px = |v: f32| (v * scale).round() as i32;
+            let inside = winui::rect(Rect::from_min_max(pos2(18.0, 250.0), pos2(529.0, 263.0)));
+            let (top, bottom) = (px(inside.top()), px(inside.bottom()));
+            let row = top + (bottom - top) / 2;
+            // Its columns from the file's first byte to its last.
+            let mut along: Vec<i32> = (px(inside.left())..px(inside.right())).collect();
+            if rtl {
+                along.reverse();
+            }
+            let empty = drawn.get(&(along[along.len() - 1], row));
+            let end = along.iter().position(|x| drawn.get(&(*x, row)) == empty);
+            let reach = (done / 5110.0 * along.len() as f64).floor() as usize;
+            assert_eq!(end, Some(reach), "{scale}, rtl {rtl}: where the fill ends");
+            // The shading down a filled column: as many steps as rows of pixels.
+            let filled = along[reach - 1];
+            let column: Vec<Color32> = (top..bottom).map(|y| drawn[&(filled, y)]).collect();
+            let doubled = column.windows(2).filter(|w| w[0] == w[1]).count();
+            assert_eq!(doubled, 0, "{scale}: rows drawn twice in {column:?}");
+        }
+    }
 
     /// #736: two finished halves fill every column up to the next one's start, and the last one
     /// to the bar's end: no gap at 100 %.
     #[test]
     fn finished_segments_leave_no_gap() {
-        let (total, width) = (1000, 511.0);
-        assert_eq!(segment_columns(0, 500.0, total, width), Some((1.0, 254.0)));
+        let (total, width) = (1000, 511);
+        assert_eq!(segment_columns(0, 500.0, total, width, 1), Some((1, 254)));
         // The second one's start column is 255 (drawn red), its fill runs to the end.
         assert_eq!(
-            segment_columns(500, 500.0, total, width),
-            Some((256.0, 510.0))
+            segment_columns(500, 500.0, total, width, 1),
+            Some((256, 510))
         );
         // Under way: up to where it has come.
-        assert_eq!(segment_columns(0, 100.0, total, width), Some((1.0, 50.0)));
+        assert_eq!(segment_columns(0, 100.0, total, width, 1), Some((1, 50)));
         // Nothing yet, or less than a column: no fill.
-        assert_eq!(segment_columns(0, 0.0, total, width), None);
-        assert_eq!(segment_columns(500, 1.0, total, width), None);
+        assert_eq!(segment_columns(0, 0.0, total, width, 1), None);
+        assert_eq!(segment_columns(500, 1.0, total, width, 1), None);
+        // At 200 %: twice the columns, markers two wide, still no gap.
+        assert_eq!(segment_columns(0, 500.0, total, 1022, 2), Some((2, 510)));
+        assert_eq!(
+            segment_columns(500, 500.0, total, 1022, 2),
+            Some((513, 1021))
+        );
     }
 }
 
@@ -3008,5 +2618,620 @@ mod glide_tests {
             assert_eq!(glide_frame(10.0 * mb, None, 1.0, main), None);
             assert_eq!(glide_frame(10.0 * mb, Some(0), 1.0, main), None);
         }
+    }
+}
+
+const PAGE_TEXT_RIGHT: f32 = 520.0;
+
+/// "Hide tab" anchored at the bottom-right corner of the tab pane (`135 + RENAME_DROP`).
+fn hide_tab(ui: &mut Ui, o: Pos2) -> bool {
+    // A longer translation ("Registerkarte ausblenden") widens it to the left, into the free
+    // room right of the Remember caption (which ends before x 300).
+    let rc = winui::button_rect_for(
+        ui.painter(),
+        r(o, 401.0, 135.0 + RENAME_DROP, 96.0, 21.0),
+        "Hide tab",
+        190.0,
+    );
+    winui::button(ui, rc, "Hide tab", ButtonKind::Normal, false, None).clicked()
+}
+
+impl Progress {
+    /// Classic 3-D tabs over a raised page frame (spec "Tab strip"); with a tray, the "hide to
+    /// the notification area" button at the row's end. True when that button is pressed.
+    fn tabs(&mut self, ui: &mut Ui, o: Pos2) -> bool {
+        // The shared tab strip: one look in both themes, one Tab stop with
+        // the arrows, sized to the translated labels. It had two of its own (classic 3-D in dark).
+        let tabs: Vec<(Tab, &str)> = [
+            // i18n: tab title: how the download is going
+            (Tab::Status, crate::i18n::mark("Download status")),
+            // i18n: tab title: the tool that limits the download speed
+            (Tab::Limiter, crate::i18n::mark("Speed Limiter")),
+            // i18n: tab title: what happens when the download finishes
+            (Tab::Completion, crate::i18n::mark("Options on completion")),
+        ]
+        .into_iter()
+        .filter(|t| !self.hidden_tabs.contains(&t.0))
+        .collect();
+        let p = ui.painter().clone();
+        let english: Vec<&str> = tabs.iter().map(|t| t.1).collect();
+        // The hide button sits here where the system draws the title bar (Linux, macOS; on
+        // Windows it's in ours); the tabs end before it (long translations shorten first).
+        let tab_button = self.tray && !cfg!(windows);
+        let right = if tab_button { 500.0 } else { 525.0 };
+        let light: Vec<winui::LightTab> = winui::tab_row(&p, &english, 20.0, right, 2.0, 8.0)
+            .into_iter()
+            .zip(tabs.iter())
+            .map(|((x0, x1, _), (_, label))| winui::LightTab {
+                label,
+                sel: (x0 - 2.0, x1 + 2.0),
+                unsel: (x0, x1),
+            })
+            .collect();
+        let current = tabs.iter().position(|t| t.0 == self.tab).unwrap_or(0);
+        let drop = self.status_drop();
+        // The page: x 18..529, y 28..(171 + drop) (tabs_light's pane starts 20 px under its top).
+        if let Some(i) =
+            winui::tabs_light(ui, o, r(o, 18.0, 8.0, 514.0, 165.0 + drop), &light, current)
+            && tabs[i].0 != self.tab
+        {
+            self.tab = tabs[i].0;
+        }
+        self.tab_row_menu(ui, r(o, 18.0, 6.0, 514.0, 22.0));
+        // MDM's (#63): IDM puts this in its title bar, which here is the system's own (it takes
+        // no buttons of ours), so it sits at the tab row's end, over the page's corner.
+        tab_button
+            && winui::to_tray_button(
+                ui,
+                r(o, 507.0, 6.0, 22.0, 20.0),
+                "progress-hide",
+                // i18n: tooltip of a button in a download's progress window: hides the window to the notification area (system tray); the download goes on
+                crate::i18n::mark("Hide to the notification area"),
+            )
+            .clicked()
+    }
+
+    /// The tab row's right-click menu (#326): "Show hidden tabs" puts back the tabs hidden in
+    /// this window, greyed while none is. From the keyboard too, on the focused tab: Shift+F10
+    /// or the Menu key.
+    fn tab_row_menu(&mut self, ui: &Ui, row: egui::Rect) {
+        use crate::chrome::{MenuEntry, MenuKind, PopupResult};
+        let ctx = ui.ctx();
+        let key = egui::Id::unique(("progress-tab-menu", self.id));
+        let by_pointer = ui.input(|i| {
+            i.pointer
+                .secondary_clicked()
+                .then(|| i.pointer.interact_pos())
+                .flatten()
+                .filter(|p| row.contains(*p))
+        });
+        let by_keys = || {
+            let tab = ctx
+                .memory(|m| m.focused())
+                .and_then(|f| ctx.read_response(f))
+                .map(|r| r.rect)
+                .filter(|r| row.contains(r.center()))?;
+            ui.input_mut(|i| {
+                i.consume_key(egui::Modifiers::SHIFT, egui::Key::F10)
+                    || i.consume_key(egui::Modifiers::NONE, egui::Key::Menu)
+            })
+            // Under the tab, from its leading edge (a menu's top-right in right to left).
+            .then(|| {
+                if winui::rtl() {
+                    tab.right_bottom()
+                } else {
+                    tab.left_bottom()
+                }
+            })
+        };
+        if let Some(at) = by_pointer.or_else(by_keys) {
+            ctx.data_mut(|d| d.insert_temp(key, at));
+        }
+        let Some(at) = ctx.data(|d| d.get_temp::<Pos2>(key)) else {
+            return;
+        };
+        let entries = [MenuEntry::Item(
+            // i18n: right-click menu of a download window's tab row: bring back the tabs taken off with "Hide tab"
+            "&Show hidden tabs",
+            (),
+            !self.hidden_tabs.is_empty(),
+            false,
+        )];
+        let id = format!("progress-tab-menu-{}", self.id);
+        match crate::chrome::popup(ctx, MenuKind::Context, &id, at, &entries, &|_| None) {
+            PopupResult::Open | PopupResult::Neighbor(_) => return,
+            PopupResult::Chosen(()) => {
+                self.show_hidden_tabs();
+                ctx.request_repaint();
+            }
+            PopupResult::Dismissed => {}
+        }
+        ctx.data_mut(|d| d.remove::<Pos2>(key));
+    }
+
+    /// Puts every tab hidden with "Hide tab" back on the strip, in its own place.
+    fn show_hidden_tabs(&mut self) {
+        self.hidden_tabs.clear();
+    }
+
+    /// Takes `tab` off the strip (its "Hide tab" button, #326) and shows Download status, which
+    /// has no such button and so always stays.
+    fn hide(&mut self, tab: Tab) {
+        if tab != Tab::Status && !self.hidden_tabs.contains(&tab) {
+            self.hidden_tabs.push(tab);
+        }
+        self.tab = Tab::Status;
+    }
+
+    /// The Speed Limiter tab, live for this download. Returns true when "Hide tab" is pressed.
+    fn limiter_page(&mut self, ui: &mut Ui, o: Pos2, item: &Item) -> bool {
+        let p = ui.painter().clone();
+        if !self.limit_init {
+            if let Some(rate) = item.live.as_ref().and_then(|l| l.dl.speed_limit()) {
+                self.limiter = true;
+                self.limit_kb = (rate / 1024).max(1).to_string();
+            }
+            // A remembered limit: the box is ticked (and the limit shows even while stopped).
+            if let Some(rate) = item.own_limit {
+                self.limiter = true;
+                self.limit_kb = (rate / 1024).max(1).to_string();
+                self.remember = true;
+            }
+            self.limit_init = true;
+        }
+        text(
+            &p,
+            o.x + 33.0,
+            o.y + 51.0,
+            crate::i18n::t("Transfer rate"),
+            winui::TEXT(),
+        );
+        let rate = if item.status == Status::Downloading && !item.past_last_byte() {
+            model::rate(item.rate())
+        } else {
+            String::new()
+        };
+        text(&p, o.x + 136.0, o.y + 51.0, &rate, winui::TEXT());
+        let was_on = self.limiter;
+        winui::checkbox_until(
+            ui,
+            o + vec2(33.0, 64.0),
+            &mut self.limiter,
+            "Use Speed Limiter",
+            true,
+            None,
+        );
+        let label = if self.limiter {
+            winui::TEXT()
+        } else {
+            disabled()
+        };
+        winui::fit(
+            ui,
+            &p,
+            o.x + 33.0,
+            o.y + 92.0,
+            crate::i18n::t("Maximum download speed:"),
+            label,
+            // The right half holds a file's connections (#2687).
+            o.x + if self.conns.is_some() { 284.0 } else { 525.0 },
+            ("limit-label", self.id),
+        );
+        let rate_box = winui::edit_right(
+            ui,
+            r(o, 33.0, 100.0, 77.0, 23.0),
+            &mut self.limit_kb,
+            self.limiter,
+        );
+        self.limit_kb.retain(|c| c.is_ascii_digit());
+        // A typed rate applies once typed (focus leaves, Enter), not at each digit (typing 100
+        // would throttle to 1, then 10 KB/s on the way). A rate a screen reader or UI Automation
+        // sets (Set value) applies at once: there is no typing to wait for, and often no focus
+        // to leave, so it never applied.
+        let typed = rate_box.lost_focus()
+            || (rate_box.has_focus() && winui::enter_pressed(ui))
+            || winui::value_set_by_assistive(&rate_box);
+        // i18n: unit after an input box: kilobytes per second
+        text(
+            &p,
+            o.x + 118.0,
+            o.y + 114.0,
+            crate::i18n::t("KBytes/sec"),
+            label,
+        );
+        let remembered = self.remember;
+        let remember_box = winui::checkbox(ui, o + vec2(33.0, 134.0), &mut self.remember, "", true);
+        // Its caption is drawn apart (two lines, below): screen readers get it as its name.
+        let name = format!(
+            "{} {}",
+            crate::i18n::t("Remember Speed Limiter settings for this file"),
+            crate::i18n::t("on download stop/resume")
+        );
+        winui::expose(
+            &remember_box,
+            egui::Role::CheckBox,
+            &name,
+            true,
+            Some(self.remember),
+        );
+        // Its caption is two lines drawn below; a click on them ticks it too.
+        winui::caption_click(
+            ui,
+            r(o, 51.0, 127.0, 450.0, 27.0),
+            "remember-limit",
+            &mut self.remember,
+            true,
+        );
+        // An empty or zero rate isn't "unlimited" while the box is ticked: the limit stays
+        // as it was until a rate is typed.
+        let kb: u64 = self.limit_kb.parse().unwrap_or(0);
+        if (was_on != self.limiter || (self.limiter && typed) || remembered != self.remember)
+            && !(self.limiter && kb == 0)
+        {
+            let limit = self.limiter.then_some(kb * 1024);
+            self.pending_limit = Some((limit, self.remember));
+        }
+        text(
+            &p,
+            o.x + 51.0,
+            o.y + 137.0,
+            crate::i18n::t("Remember Speed Limiter settings for this file"),
+            winui::TEXT(),
+        );
+        text(
+            &p,
+            o.x + 51.0,
+            o.y + 150.0,
+            crate::i18n::t("on download stop/resume"),
+            winui::TEXT(),
+        );
+        self.connections_box(ui, &p, o);
+        hide_tab(ui, o)
+    }
+
+    /// A file's number of connections, right of its speed limit (#2687): changed, it applies at
+    /// once while the download runs (fewer close as soon as they have written what they
+    /// received, more open within what its server allows), and is kept for this file.
+    fn connections_box(&mut self, ui: &mut Ui, p: &egui::Painter, o: Pos2) {
+        let Some((now, limit)) = self.conns else {
+            return;
+        };
+        // Follows the download's number (set here, or elsewhere) until the user edits it.
+        let focus_id = egui::Id::unique(("progress-conns-focus", self.id));
+        let editing = ui.ctx().data(|d| d.get_temp::<bool>(focus_id)) == Some(true);
+        if self.conns_seen != Some(now) && !editing {
+            self.conns_text = now.to_string();
+            self.conns_seen = Some(now);
+        }
+        // i18n: a download's progress window, Speed Limiter tab: label above the number box of the download's connections, which applies at once while it downloads
+        let caption = crate::i18n::t("Number of connections:");
+        winui::fit(
+            ui,
+            p,
+            o.x + 290.0,
+            o.y + 92.0,
+            caption,
+            winui::TEXT(),
+            o.x + 525.0,
+            ("conns-label", self.id),
+        );
+        let before = self.conns_text.clone();
+        let spin = winui::spin_box(
+            ui,
+            r(o, 290.0, 100.0, 64.0, 23.0),
+            &mut self.conns_text,
+            1,
+            u64::from(limit),
+            true,
+            &format!("progress-conns-{}", self.id),
+        );
+        winui::name(&spin, caption);
+        // Asked before the context's data is written: asking inside its closure would wait for
+        // the lock the closure holds.
+        let focused = spin.has_focus();
+        ui.ctx().data_mut(|d| d.insert_temp(focus_id, focused));
+        // Typed: once typed (focus leaves, Enter), as the speed limit; the arrows (and a value a
+        // screen reader sets) at once.
+        let typed = spin.lost_focus()
+            || (focused && winui::enter_pressed(ui))
+            || winui::value_set_by_assistive(&spin)
+            || (!focused && self.conns_text != before);
+        if typed
+            && let Some(n) = wanted_connections(&self.conns_text, limit)
+            && n != now
+        {
+            self.pending_conns = Some(n);
+        }
+    }
+
+    /// Options on completion → "Show download complete dialog" for this file.
+    pub fn shows_complete(&self) -> bool {
+        self.show_complete
+    }
+
+    /// Options on completion's other settings, when they apply (the complete dialog is off).
+    pub fn when_done(&self) -> Option<crate::queue::WhenDone> {
+        (!self.show_complete).then(|| crate::queue::WhenDone {
+            hang_up: self.hang_up,
+            exit: self.exit,
+            turn_off: self
+                .turn_off_on
+                .then(|| crate::queue::TurnOff::ALL[self.turn_off]),
+            force: self.turn_off_on && self.force,
+        })
+    }
+
+    /// Returns true when "Hide tab" is pressed.
+    fn completion_page(&mut self, ui: &mut Ui, o: Pos2, item: &Item) -> bool {
+        let p = ui.painter().clone();
+        // The label as wide as its language makes it (half the row at most), then the path to
+        // the row's end, shortened in the middle so the file's name stays in sight (#62).
+        let (left, right) = (o.x + 33.0, o.x + 33.0 + 474.0);
+        let label = winui::fit(
+            ui,
+            &p,
+            left,
+            o.y + 45.0,
+            crate::i18n::t("Save To:"),
+            winui::TEXT(),
+            left + 237.0,
+            "save-to-label",
+        );
+        // From the label's width: its rect is mirrored in a right-to-left interface.
+        let at = (left + label.width() + 6.0).max(o.x + 90.0);
+        crate::fileicons::paint_at(
+            ui,
+            &p,
+            crate::fileicons::Kind::File(&item.file_name),
+            egui::pos2(at, o.y + 33.0),
+            16.0,
+        );
+        // Selected and copied (D2527).
+        winui::select_fit_middle(
+            ui,
+            at + crate::fileicons::INDENT,
+            o.y + 45.0,
+            &display_path(&item.dest),
+            winui::TEXT(),
+            right,
+            "save-to-path",
+        );
+        self.texts.keep(ui, "save-to-path");
+        winui::checkbox(
+            ui,
+            o + vec2(33.0, 55.0),
+            &mut self.show_complete,
+            "Show download complete dialog",
+            true,
+        );
+        winui::etched_h(&p, o.x + 33.0, o.y + 74.0, 474.0);
+        text(
+            &p,
+            o.x + 33.0,
+            o.y + 89.0,
+            crate::i18n::t(
+                "These settings are unavailable when \"Show download complete dialog\" is turned on",
+            ),
+            winui::TEXT(),
+        );
+        // Used when the complete dialog is off (it asks what to do itself).
+        let on = !self.show_complete;
+        // Dial-up is hung up through Windows' rasdial; macOS and Linux have no such command.
+        let hang_up = winui::checkbox(
+            ui,
+            o + vec2(33.0, 96.0),
+            &mut self.hang_up,
+            "Hang up modem when done",
+            on && cfg!(windows),
+        );
+        winui::why_disabled(hang_up, on && !cfg!(windows), NO_DIAL_UP);
+        winui::checkbox(
+            ui,
+            o + vec2(33.0, 114.0),
+            &mut self.exit,
+            "Exit VADM when done",
+            on,
+        );
+        winui::checkbox_until(
+            ui,
+            o + vec2(33.0, 132.0),
+            &mut self.turn_off_on,
+            "Turn off computer when done",
+            on,
+            Some(o.x + 267.0),
+        );
+        winui::checkbox(
+            ui,
+            o + vec2(52.0, 148.0),
+            &mut self.force,
+            "Force processes to terminate",
+            on && self.turn_off_on,
+        );
+        if let Some(i) = winui::combo_light(
+            ui,
+            r(o, 267.0, 134.0, 119.0, 21.0),
+            &crate::queue::TurnOff::LABELS,
+            self.turn_off,
+            on && self.turn_off_on,
+            "progress-turn-off",
+        ) {
+            self.turn_off = i;
+        }
+        hide_tab(ui, o)
+    }
+    fn status_page(
+        &mut self,
+        ui: &mut Ui,
+        o: Pos2,
+        item: &Item,
+        snap: Option<&Snapshot>,
+        frac: Option<f64>,
+    ) {
+        let p = ui.painter().clone();
+        let fit = |ui: &Ui, key: &str, x: f32, base: f32, s: &str, color| {
+            let (rect, cut) =
+                winui::text_fit(&p, o.x + x, o.y + base, s, color, o.x + PAGE_TEXT_RIGHT);
+            winui::copyable(ui, rect, key, s, cut);
+        };
+        let spoken = |ui: &Ui, label: &str, base: f32, value: &str| {
+            let name = spoken_name(crate::i18n::t(label), value);
+            let rc = winui::rect(egui::Rect::from_min_max(
+                egui::pos2(o.x + 33.0, o.y + base - 12.0),
+                egui::pos2(o.x + PAGE_TEXT_RIGHT, o.y + base + 4.0),
+            ));
+            let resp = ui.interact(
+                rc,
+                egui::Id::unique(("status-row", item.id, label)),
+                egui::Sense::focusable_noninteractive(),
+            );
+            winui::expose(&resp, egui::Role::Label, &name, true, None);
+        };
+        // The address, the status and why a helper downloads it can be selected and copied
+        // (D2527); the figures that change as it runs keep their whole-value Copy. Each a
+        // read-only text box to a screen reader, named (`name`) and saying its value: no
+        // `spoken` row of its own, which Tab would reach a second time.
+        let select = |ui: &mut Ui, key: &str, x: f32, base: f32, s: &str, color, ltr: bool| {
+            let name = match key {
+                "url" => Some(crate::i18n::t("Address")),
+                "helper" => None,
+                label => Some(crate::i18n::t(label)),
+            };
+            winui::select_fit_named(
+                ui,
+                o.x + x,
+                o.y + base,
+                s,
+                color,
+                o.x + PAGE_TEXT_RIGHT,
+                ltr,
+                name,
+                (key, item.id),
+            );
+        };
+        // Their carets and selections, forgotten with the window.
+        self.texts.keep(ui, ("url", item.id));
+        select(
+            ui,
+            "url",
+            33.0,
+            row(0),
+            // A video's stream, not its page (#795).
+            item.file_address().as_str(),
+            winui::TEXT(),
+            true,
+        );
+        let (figures, explained) = self.figures(item, snap, frac, false);
+        // Where each row sits on the page: its baseline and its value's column.
+        const AT: [(f32, f32); 6] = [
+            (row(1), 102.0),
+            (row(2), 135.0),
+            (row(3), 135.0),
+            (row(4), 135.0),
+            (row(5), 135.0),
+            (row(6), 135.0),
+        ];
+        let rows: Vec<(&str, f32, f32, String)> = figures
+            .into_iter()
+            .zip(AT)
+            .map(|((label, value), (base, vx))| (label, base, vx, value))
+            .collect();
+        // A value starts 6 px after its label at the least (a long translation); the rows that share
+        // the column at 135 (all but Status) keep sharing one.
+        let after = |label: &str| 33.0 + winui::text_width(&p, crate::i18n::t(label)).ceil() + 6.0;
+        let column = rows
+            .iter()
+            .filter(|r| r.2 == 135.0)
+            .map(|r| after(r.0))
+            .fold(135.0, f32::max);
+        for (label, base, vx, value) in rows {
+            // A site's page instead of the file (#701): its sizes and times say nothing, the
+            // reason takes their rows.
+            if explained && label != "Status" {
+                continue;
+            }
+            let vx = if vx == 135.0 {
+                column
+            } else {
+                vx.max(after(label))
+            };
+            text(
+                &p,
+                o.x + 33.0,
+                o.y + base,
+                crate::i18n::t(label),
+                winui::TEXT(),
+            );
+            // Light mode shows the status value in pure blue (light-dialogs.md).
+            let vc = if label == "Status" {
+                crate::theme::colors().status_value
+            } else {
+                winui::TEXT()
+            };
+            if label == "Status" {
+                self.texts.keep(ui, (label, item.id));
+                select(ui, label, vx, base, &value, vc, false);
+                // A video before its first byte: turning beside what it does, so a wait reads
+                // as work under way.
+                if item.video_start().is_some() {
+                    let after = vx + winui::text_width(&p, &value).ceil() + 12.0;
+                    let at = egui::Rect::from_center_size(
+                        egui::pos2(o.x + after.min(PAGE_TEXT_RIGHT - 6.0), o.y + base - 4.0),
+                        egui::vec2(10.0, 10.0),
+                    );
+                    winui::spinner(ui, winui::rect(at).center(), 5.0);
+                }
+            } else {
+                fit(ui, label, vx, base, &value, vc);
+                spoken(ui, label, base, &value);
+            }
+        }
+        if explained {
+            // Above the Server row: a longer reason is cut there, whole on hover.
+            winui::paragraph_until(
+                ui,
+                &p,
+                o.x + 33.0,
+                o.y + row(2),
+                &crate::i18n::sentence_start(item.error.as_deref().unwrap_or_default()),
+                winui::TEXT(),
+                o.x + PAGE_TEXT_RIGHT,
+                o.y + row(7) - 12.0,
+                16.0,
+            );
+        }
+        // Where its server is (#140): a file download's, and a video's whose streams MDM's engine
+        // downloads (#769; a gallery has no single server of MDM's own). As the running download
+        // sees it, else as its last run did.
+        let seen = snap
+            .and_then(|s| s.server.as_ref())
+            .map(crate::whereis::Seen::from)
+            .or_else(|| item.server.clone());
+        // A video yt-dlp downloads itself (#769): why, in that row.
+        if let Some(why) = item.video_helper() {
+            // It says what it is ("yt-dlp downloads it itself: ..."): no name of its own.
+            self.texts.keep(ui, ("helper", item.id));
+            select(
+                ui,
+                "helper",
+                33.0,
+                row(7),
+                &helper_line(&why),
+                winui::TEXT(),
+                false,
+            );
+        } else if item.gallery.is_none() && (item.video.is_none() || seen.is_some()) {
+            // i18n: label before where a download's server is (its country and round trip)
+            let label = crate::i18n::t("Server");
+            text(&p, o.x + 33.0, o.y + row(7), label, winui::TEXT());
+            crate::whereis::line(
+                ui,
+                o.x + column.max(33.0 + winui::text_width(&p, label).ceil() + 6.0),
+                o.y + row(7),
+                o.x + PAGE_TEXT_RIGHT,
+                seen.as_ref(),
+                &format!("progress-{}", item.id),
+            );
+        }
+        self.rename_row(ui, &p, o, column, item);
     }
 }

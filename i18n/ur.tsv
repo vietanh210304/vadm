@@ -66,6 +66,88 @@
 #. remote control page (on a phone): button that picks a .torrent file on the phone
 #, machine
 	.torrent file	.torrent فائل
+#. text in the settings
+#. Options → General → Keys: the Alt key (Option on a Mac), held while clicking a link to leave its download to the browser
+	Alt	Alt
+#. message or event log entry in the main window
+#. the notice shown as the user turns off MDM's icon in the notification area (system tray), while closing the window keeps MDM running
+	Closing the window keeps VADM running, without an icon. Start VADM again to bring the window back, or choose Tasks → Exit to quit.	Closing the window keeps VADM running, without an icon. Start VADM again to bring the window back, or choose Tasks → Exit to quit.
+#. text in the settings
+#. Options → General → Keys: the Ctrl key, held while clicking a link to leave its download to the browser
+	Ctrl	Ctrl
+#. text in the Options window
+#. Options → General → Keys, under the key list: Ctrl+click and Shift+click still open a new tab or window; with Ctrl or Shift chosen here, a download that starts stays with the browser
+	Ctrl+click and Shift+click still open a new tab or window; with Ctrl or Shift chosen, the download stays with the browser.	Ctrl+click and Shift+click still open a new tab or window; with Ctrl or Shift chosen, the download stays with the browser.
+#. text in the settings
+#. Options → General → Keys: the Delete key (Del on some keyboards), held while clicking a link to leave its download to the browser
+	Del/Delete	Del/Delete
+#. text in settingsnames.rs
+#. Import settings: download windows (progress, Download complete) open side by side in a corner of the screen, not over each other
+	Download windows: side by side in a corner	Download windows: side by side in a corner
+#. text in the Options window
+#. Options → General → Keys: the key named by {key} (Alt, Ctrl, Shift or Delete) is held while clicking a link to leave its download to the browser
+#. {key} = a key name such as "Alt" (keep the braces as they are)
+	Hold {key} while clicking a link to let the browser download it instead of VADM.	Hold {key} while clicking a link to let the browser download it instead of VADM.
+#. text in settingsnames.rs
+#. Import settings: Options → General → Keys: the key held while clicking a link to leave its download to the browser
+	Key held while clicking a link to leave it to the browser	Key held while clicking a link to leave it to the browser
+#. text in the Options window
+	Key to hold:	Key to hold:
+#. text in the Options window
+#. Options → Downloads → Edit..., macOS: under two greyed choices of how several download windows open
+	On macOS, they always open over each other.	On macOS, they always open over each other.
+#. text in the Options window
+#. Options → Downloads → Edit..., Linux: under two greyed choices of how several download windows open (Wayland is a display system's name)
+	On Wayland, your desktop decides where windows open.	On Wayland, your desktop decides where windows open.
+#. text in the Options window
+#. Options → Downloads → Edit...: several download windows open over each other, each a small step further down and to the side, like a fan of cards, so that every title bar can be seen
+	Over each other, a step apart	Over each other, a step apart
+#. text in the settings
+#. Options → General → Keys: the Shift key, held while clicking a link to leave its download to the browser
+	Shift	Shift
+#. text in the Options window
+#. Options → General → Keys, under the key list (Mac): Shift+click still opens a new window; with Shift chosen here, a download that starts stays with the browser
+	Shift+click still opens a new window; with Shift chosen, the download stays with the browser.	Shift+click still opens a new window; with Shift chosen, the download stays with the browser.
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: MDM has its icon in the notification area (system tray; the menu bar on macOS); unticked, MDM shows no icon there and goes on running without it
+	Show the icon in the notification area	Show the icon in the notification area
+#. text in the Options window
+#. Options → Downloads → Edit...: several download windows open one beside the other in the bottom corner of the screen, none over another
+	Side by side in a corner of the screen	Side by side in a corner of the screen
+#. text in the Options window
+#. tooltip of "Launch Mister Download Manager on startup" while "Show the icon in the notification area" is unticked: started with the computer, MDM's window stays hidden and there is no icon
+	Started with the computer, its window stays hidden. Start VADM again to show it	Started with the computer, its window stays hidden. Start VADM again to show it
+#. text in errors.rs
+#. why a download failed (#1460): the browser's own download of the link was a file of {size} (such as 117.65 MB), but when MDM asked the server for it, it sent only {sent} (such as 4.65 KB): an error or a notice, not the file. Some links work only once, or only in the browser. {key}: the key held while clicking the link (Alt by default), which leaves the download to the browser
+#. {size} = a file size such as "4.2 MB"; {key} = a key name such as "Alt" (keep the braces as they are)
+	the server sent only {sent} where the browser's file is {size} (a link that works once, or only in the browser): {key}+click the link to let the browser download it	the server sent only {sent} where the browser's file is {size} (a link that works once, or only in the browser): {key}+click the link to let the browser download it
+#. text in the Download video window
+#. why Download Now is greyed in Download video: "Thumbnail only" is chosen (the picture the site shows for the video), and the site has none
+	The site gives no thumbnail for this video	The site gives no thumbnail for this video
+#. text in errors.rs
+#. {key} = a key name such as "Alt" (keep the braces as they are)
+	this site lets only browsers through; {key}+click the link	this site lets only browsers through; {key}+click the link
+#. text in the Download video window
+#. a choice in the Download video window, after the "Audio only" ones: only the picture the site shows for the video (its thumbnail, its cover), saved as an image file (.jpg), without the video
+	Thumbnail only	Thumbnail only
+#. text in the Download video window
+#. why Part and Subtitles are greyed in Download video: "Thumbnail only" is chosen, which saves the video's picture and nothing else
+	Thumbnail only saves the picture, without the video	Thumbnail only saves the picture, without the video
+#. message or event log entry in the main window
+#. title of the notice shown as the user turns off MDM's icon in the notification area (system tray)
+	Tray icon off	Tray icon off
+#. text in the Options window
+#. tooltip of "Show the icon in the notification area", unticked: MDM runs with no icon; how its window comes back
+	Unchecked, VADM runs without an icon: start VADM again to bring back a closed window	Unchecked, VADM runs without an icon: start VADM again to bring back a closed window
+#. message or event log entry in the main window
+#. the notice shown as the user turns off MDM's icon in the notification area (system tray), while closing the window quits MDM
+	VADM no longer shows an icon in the notification area. If its window is hidden, start VADM again to bring it back.	VADM no longer shows an icon in the notification area. If its window is hidden, start VADM again to bring it back.
+#. text in the Options window
+#. Options → Downloads → Edit...: over two choices, how the progress and Download complete windows open when there are several: "Over each other" or "Side by side in a corner of the screen"
+	When several download windows are open	When several download windows are open
+#. message or event log entry in the main window
+#. tooltip of "No icon in the notification area"
+	Windows hasn't accepted VADM's icon for the notification area, so closing or minimizing the window leaves it on the taskbar. VADM keeps trying. If the icon doesn't come, restart Windows Explorer in Task Manager, or sign out of Windows and in again.	Windows hasn't accepted VADM's icon for the notification area, so closing or minimizing the window leaves it on the taskbar. VADM keeps trying. If the icon doesn't come, restart Windows Explorer in Task Manager, or sign out of Windows and in again.
 #. text in the Options window
 #. Options → Network adapter: an adapter with no address now (a VPN switched off, a cable out); {adapter} its name
 #, machine
@@ -236,6 +318,10 @@
 #. an error: the server's address is IPv6 (or IPv4) and the chosen network adapter has none of that kind; {ip} the address, {adapter} the adapter's name
 #, machine
 	{ip} can't be reached through {adapter}: it has no address of that kind (IPv4 or IPv6)	{ip} تک {adapter} کے ذریعے نہیں پہنچا جا سکتا: اس اڈاپٹر پر اس قسم کا کوئی پتہ موجود نہیں (IPv4 یا IPv6)
+#. text in the Link grabber window
+#. Link grabber, a link's status: the remedy from the failure's sentence, for a site whose bot check lets only browsers through; {key} is the key held while clicking the link (Alt by default)
+#. {key} = a key name such as "Alt" (keep the braces as they are)
+	{key}+click the link	{key}+click the link
 #. text in the Download video window
 #. in Download video's Sound list: a language's sound track that describes the picture for people who can't see it; {language} is the language's name
 #, machine
@@ -8700,6 +8786,9 @@ column	Last Try Date	آخری کوشش کی تاریخ
 #, machine
 column	Peers	پیرز
 #. column title in the download list in the download list
+#. column title: the short form of the word Number (never the negative No): it counts the rows shown, 1, 2, 3...; use your language's usual short form (German: Nr., Russian: №)
+column	No.	No.
+#. column title in the download list in the download list
 #. column title: one letter for Queue (the column is narrow)
 #, machine
 column	Q	قطار
@@ -8737,6 +8826,30 @@ column	Transfer rate	منتقلی کی شرح
 #. column title: what a torrent sends to peers, bytes per second
 #, machine
 column	Upload speed	اپ لوڈ کی رفتار
+#. text in the browser extension
+#. name of the Alt key (Option on a Mac) in the popup's hint; the app's Options → General → Keys chooses it
+#, machine
+extension	Alt	Alt
+#. text in the browser extension
+#. name of the Ctrl key in the popup's hint; the app's Options → General → Keys chooses it
+#, machine
+extension	Ctrl	Ctrl
+#. text in the browser extension
+#. name of the Delete key (Del on some keyboards) in the popup's hint; the app's Options → General → Keys chooses it
+#, machine
+extension	Del/Delete	Del/Delete
+#. text in the browser extension
+#. hint in the toolbar button's popup; $key$ is the keyboard key held while clicking a link (Alt by default, set in the app's Options → General → Keys)
+#. {key} = a key name such as "Alt" (keep the braces as they are)
+extension	Hold {key} while clicking a link to let the browser download it.	Hold {key} while clicking a link to let the browser download it.
+#. text in the browser extension
+#. name of the Shift key in the popup's hint; the app's Options → General → Keys chooses it
+#, machine
+extension	Shift	Shift
+#. text in the browser extension
+#. command in the menu of the download button over a video, shown when the site has a picture of the video (its thumbnail, its cover): saves only that picture (as a .jpg file), no video and no sound, without opening the app's window; also the short name of that download shown on the button afterwards
+#, machine
+extension	Thumbnail only	صرف تھمب نیل
 #. text in the browser extension
 #. tooltip of the number on the Downloads tab in the toolbar button's popup: how many downloads are running
 #. {count} = a number (keep the braces as they are)
@@ -11827,3 +11940,16 @@ unit	{n} Mbit/s	{n} میگا بٹ فی سیکنڈ
 #. command in the menu of the download button over a video, shown when the video has subtitles: downloads only the video's subtitles (as .srt files), no video and no sound, without opening the app's window; also the short name of that download shown on the button afterwards
 #, machine
 extension	Subtitles only	صرف ذیلی عنوانات
+	Chrome and Edge can start the helper program	Chrome and Edge can start the helper program
+	Chrome and Edge can't start the helper program	Chrome and Edge can't start the helper program
+	Chrome and Edge start it through Windows' Command Prompt, which the environment variable ComSpec names. Set ComSpec to {path}, then sign out of Windows and in again.	Chrome and Edge start it through Windows' Command Prompt, which the environment variable ComSpec names. Set ComSpec to {path}, then sign out of Windows and in again.
+	Chrome and Edge start it through Windows' Command Prompt; Firefox doesn't need it. Security software or a policy can stop that: allow vadm-nmhost.exe there, then restart the browser.	Chrome and Edge start it through Windows' Command Prompt; Firefox doesn't need it. Security software or a policy can stop that: allow vadm-nmhost.exe there, then restart the browser.
+	MDM was closed first, and the file may have changed since, so it was kept	MDM was closed first, and the file may have changed since, so it was kept
+	No files found at this address	No files found at this address
+	No icon in the notification area	No icon in the notification area
+	Reading the page...	Reading the page...
+	the file it saved has no picture, though the quality chosen ({quality}) is a video. The file stays in the folder ({files}); deleting the download with "Also delete the file from disk" removes it	the file it saved has no picture, though the quality chosen ({quality}) is a video. The file stays in the folder ({files}); deleting the download with "Also delete the file from disk" removes it
+	VADM's ffmpeg can't start, and VADM couldn't install it again: {error}. Resume tries once more	VADM's ffmpeg can't start, and VADM couldn't install it again: {error}. Resume tries once more
+	VADM's ffmpeg can't start, even installed again: a security program may be removing or blocking it. Allow this folder there, then press Resume after 10 minutes: {folder}	VADM's ffmpeg can't start, even installed again: a security program may be removing or blocking it. Allow this folder there, then press Resume after 10 minutes: {folder}
+	Windows hasn't accepted Mister Download Manager's icon for the notification area, so closing or minimizing the window leaves it on the taskbar. Mister Download Manager keeps trying. If the icon doesn't come, restart Windows Explorer in Task Manager, or sign out of Windows and in again.	Windows hasn't accepted Mister Download Manager's icon for the notification area, so closing or minimizing the window leaves it on the taskbar. Mister Download Manager keeps trying. If the icon doesn't come, restart Windows Explorer in Task Manager, or sign out of Windows and in again.
+menu	MDM crashed inside the graphics driver with it	MDM crashed inside the graphics driver with it
