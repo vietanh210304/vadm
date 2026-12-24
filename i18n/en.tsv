@@ -594,9 +594,9 @@
 	Also on a metered connection	Also on a metered connection
 #. checkbox in the Options window; text in settingsnames.rs
 	Also take files the browser would open (PDF, music, video)	Also take files the browser would open (PDF, music, video)
-#. text in the Link grabber window
-#. Link grabber, a link's status: the remedy from the failure's sentence, for a site whose bot check lets only browsers through. The sentence, with the same advice, is the cell's hover tip
-	Alt+click the link	Alt+click the link
+#. text in the settings
+#. Options → General → Keys: the Alt key (Option on a Mac), held while clicking a link to leave its download to the browser
+	Alt	Alt
 #. text in requestedit.rs
 #. Site rule: check box; on, MDM connects the way a browser does from the first request to these sites, instead of only after a site turned it away ("this site lets only browsers through")
 	Always connect the way a browser does	Always connect the way a browser does
@@ -1147,6 +1147,18 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Christmas Island	Christmas Island
+#. text in extension.rs
+#. a check of Test browser integration (Windows): Chrome and Edge can start MDM's small helper program (misterdownloadmanager-nmhost)
+	Chrome and Edge can start the helper program	Chrome and Edge can start the helper program
+#. text in extension.rs
+#. a check of Test browser integration (Windows): Chrome and Edge can't start MDM's small helper program (misterdownloadmanager-nmhost); what happened shows on the line under it
+	Chrome and Edge can't start the helper program	Chrome and Edge can't start the helper program
+#. text in extension.rs
+#. under "Chrome and Edge can't start the helper program" (Test browser integration, Windows): the environment variable ComSpec names another program than Windows' Command Prompt; {path} is what it should be. Command Prompt is Windows' own program: use Windows' name for it in this language
+	Chrome and Edge start it through Windows' Command Prompt, which the environment variable ComSpec names. Set ComSpec to {path}, then sign out of Windows and in again.	Chrome and Edge start it through Windows' Command Prompt, which the environment variable ComSpec names. Set ComSpec to {path}, then sign out of Windows and in again.
+#. text in extension.rs
+#. under "Chrome and Edge can't start the helper program" (Test browser integration, Windows). Command Prompt is Windows' own program: use Windows' name for it in this language
+	Chrome and Edge start it through Windows' Command Prompt; Firefox doesn't need it. Security software or a policy can stop that: allow vadm-nmhost.exe there, then restart the browser.	Chrome and Edge start it through Windows' Command Prompt; Firefox doesn't need it. Security software or a policy can stop that: allow vadm-nmhost.exe there, then restart the browser.
 #. button in the download list; button in the Options window
 #. verb: clears this filter
 	Clear	Clear
@@ -1181,6 +1193,9 @@
 	Close	Close
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Close a menu or dialog	Close a menu or dialog
+#. message or event log entry in the main window
+#. the notice shown as the user turns off MDM's icon in the notification area (system tray), while closing the window keeps MDM running
+	Closing the window keeps VADM running, without an icon. Start VADM again to bring the window back, or choose Tasks → Exit to quit.	Closing the window keeps VADM running, without an icon. Start VADM again to bring the window back, or choose Tasks → Exit to quit.
 #. text in a dialog box
 #. Certificate warning: the certificate's subject Common Name (CN)
 	CN: {cn}	CN: {cn}
@@ -1205,7 +1220,7 @@
 #. text in the Options window
 #. Options → Download panels → Button size: only the round button (the logo, the arrow, the close mark) over every video
 	Compact	Compact
-#. value in a column's filter list in the download list; text in the download list (sizes, speeds, status); text in a download's progress window; text in remote.rs
+#. item in the Categories tree in the download list; value in a column's filter list in the download list; text in the download list (sizes, speeds, status); text in a download's progress window; text in remote.rs
 #. a download's status (state it is in, not a command)
 #. a download's status (state it is in, not a command): finished
 	Complete	Complete
@@ -1351,6 +1366,12 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Croatia	Croatia
+#. text in the settings
+#. Options → General → Keys: the Ctrl key, held while clicking a link to leave its download to the browser
+	Ctrl	Ctrl
+#. text in the Options window
+#. Options → General → Keys, under the key list: Ctrl+click and Shift+click still open a new tab or window; with Ctrl or Shift chosen here, a download that starts stays with the browser
+	Ctrl+click and Shift+click still open a new tab or window; with Ctrl or Shift chosen, the download stays with the browser.	Ctrl+click and Shift+click still open a new tab or window; with Ctrl or Shift chosen, the download stays with the browser.
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Cuba	Cuba
@@ -1423,6 +1444,9 @@
 	Default download settings	Default download settings
 #. text in the Options window
 	Default max. conn. number	Default max. conn. number
+#. text in the settings
+#. Options → General → Keys: the Delete key (Del on some keyboards), held while clicking a link to leave its download to the browser
+	Del/Delete	Del/Delete
 #. text in the main window's messages (deleting downloads' files); button in a dialog box; button in the Options window
 #. button: deletes the category
 #. verb: delete the item
@@ -1617,9 +1641,6 @@
 #. Import settings: a download's progress window opens with its details (connections, segments) shown, as Show details / Hide details last left it
 	Download progress: show details	Download progress: show details
 #. text in settingsnames.rs
-#. Import settings: download windows (progress, Download complete) open stacked in a corner of the screen
-	Download progress: stack in a corner	Download progress: stack in a corner
-#. text in settingsnames.rs
 #. Import settings: a download's progress window opens minimized, on the taskbar
 	Download progress: start minimized	Download progress: start minimized
 #. text in the Options window
@@ -1641,6 +1662,9 @@
 #. text in helpers.rs
 #. the headline of the first start's helpers window
 	Download videos from YouTube and 1,000+ sites	Download videos from YouTube and 1,000+ sites
+#. text in settingsnames.rs
+#. Import settings: download windows (progress, Download complete) open side by side in a corner of the screen, not over each other
+	Download windows: side by side in a corner	Download windows: side by side in a corner
 #. text in the Scheduler window
 #. {files} is a number box (with up/down arrows), drawn where it stands in the translation
 	Download {files} files at the same time	Download {files} files at the same time
@@ -2330,7 +2354,9 @@
 #. Link grabber check box (IDM's "Hide HTML files"): links to web pages are not shown
 	Hide web pages	Hide web pages
 #. text in the Options window
-	Hold Alt while clicking a link to let the browser download it instead of VADM.	Hold Alt while clicking a link to let the browser download it instead of VADM.
+#. Options → General → Keys: the key named by {key} (Alt, Ctrl, Shift or Delete) is held while clicking a link to leave its download to the browser
+#. {key} = a key name such as "Alt" (keep the braces as they are)
+	Hold {key} while clicking a link to let the browser download it instead of VADM.	Hold {key} while clicking a link to let the browser download it instead of VADM.
 #. link (opens a web page) in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Home page	Home page
 #. text in countries.rs
@@ -2657,6 +2683,11 @@
 #. text in statswin.rs
 #. Statistics window: a note at its foot: the statistics are kept and shown on this computer only
 	Kept on this computer only.	Kept on this computer only.
+#. text in settingsnames.rs
+#. Import settings: Options → General → Keys: the key held while clicking a link to leave its download to the browser
+	Key held while clicking a link to leave it to the browser	Key held while clicking a link to leave it to the browser
+#. text in the Options window
+	Key to hold:	Key to hold:
 #. window title in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Keyboard shortcuts	Keyboard shortcuts
 #. window title in the Options window
@@ -2965,6 +2996,9 @@
 	MDM gets no answer from servers, and {program} may be blocking it.	MDM gets no answer from servers, and {program} may be blocking it.
 #. text in softgl.rs
 	MDM has no data folder	MDM has no data folder
+#. text in the main window's messages (deleting downloads' files)
+#. after "{file} could not be deleted from the disk: ": MDM was closed while it was still deleting, and at its next start can't be sure it is still the same file
+	MDM was closed first, and the file may have changed since, so it was kept	MDM was closed first, and the file may have changed since, so it was kept
 #. text in netcheck.rs
 #. the network notice's headline (#2545): {proxy} = the proxy set in MDM's Options (host:port)
 	MDM's connections go through the proxy {proxy} set in Options, which doesn't answer.	MDM's connections go through the proxy {proxy} set in Options, which doesn't answer.
@@ -3340,18 +3374,21 @@
 #. message or event log entry in the main window
 #. title in the empty download list when there are no downloads at all
 	No downloads yet	No downloads yet
+#. message or event log entry in the main window
+#. Add URL window, in red: "Add the page's files instead of the page" was ticked and the address had no files to list (or wasn't a web page); untick the box to download the address itself
+	No files found at this address	No files found at this address
 #. text in the Scheduler window
 #. Scheduler → Files in the queue: the title in the empty list
 	No files in this queue	No files in this queue
-#. message or event log entry in the main window
-#. message after Add URL was given a web page's address with "Add the page's files instead of the page" ticked, when no file was found (or the address wasn't a web page): the address is then added as a download as usual
-	No files were found on this page, or the address isn't a web page. The address itself is added instead.	No files were found on this page, or the address isn't a web page. The address itself is added instead.
 #. text in a dialog box
 	No folders yet	No folders yet
 #. text in softgl.rs
 #. the software renderer's window, offered once at a start where Windows' own software renderer (WARP, keep the name) draws MDM because no graphics card has a driver for it; llvmpipe (keep the name) is Mesa's software renderer; {size} = its download's size (e.g. 66.3 MB)
 #. {size} = a file size such as "4.2 MB" (keep the braces as they are)
 	No graphics card here has a driver MDM can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? MDM draws with it from its next start.	No graphics card here has a driver MDM can draw with, so Windows' software renderer (WARP) draws its windows and keeps the processor busy. Mesa's software renderer (llvmpipe) draws them with far less. Download it once ({size}, from Mesa's builds on GitHub)? MDM draws with it from its next start.
+#. message or event log entry in the main window
+#. the status strip under the list: Windows hasn't accepted MDM's icon for the notification area (system tray), so the window can't be hidden there
+	No icon in the notification area	No icon in the notification area
 #. tooltip (why a control is greyed) in langpick.rs
 #. tooltip of the greyed OK button in the language picker
 	No language matches the search	No language matches the search
@@ -3572,12 +3609,18 @@
 #. text in the Scheduler window
 #. the Scheduler, under "Wake the computer to run this queue" (macOS): scheduling a wake needs an administrator's password
 	On macOS, only an administrator can schedule a wake	On macOS, only an administrator can schedule a wake
+#. text in the Options window
+#. Options → Downloads → Edit..., macOS: under two greyed choices of how several download windows open
+	On macOS, they always open over each other.	On macOS, they always open over each other.
 #. text in remote.rs
 #. remote control page (on a phone): how to pair; "Options", "Remote" and "Pair a device" are MDM's dialog, tab and button
 	On the computer, open Options, then Remote, and click Pair a device. Enter the code it shows.	On the computer, open Options, then Remote, and click Pair a device. Enter the code it shows.
 #. text in the Options window
 #. Options → Remote → Pair a device: how to pair
 	On the phone, scan this code with the camera, or open the address and enter the code.	On the phone, scan this code with the camera, or open the address and enter the code.
+#. text in the Options window
+#. Options → Downloads → Edit..., Linux: under two greyed choices of how several download windows open (Wayland is a display system's name)
+	On Wayland, your desktop decides where windows open.	On Wayland, your desktop decides where windows open.
 #. text in the Options window
 #. Options → Sites Logins → Cookies for video sites, a Chrome-like browser chosen on Windows
 	On Windows, Chrome, Edge and Brave may lock their cookies. Firefox works.	On Windows, Chrome, Edge and Brave may lock their cookies. Firefox works.
@@ -3723,6 +3766,9 @@
 #. text in settingsio.rs
 #. Import settings: heading over the rest of the changes
 	Other settings	Other settings
+#. text in the Options window
+#. Options → Downloads → Edit...: several download windows open over each other, each a small step further down and to the side, like a fan of cards, so that every title bar can be seen
+	Over each other, a step apart	Over each other, a step apart
 #. text in the Link grabber window
 #. Link grabber: the box that edits the selected package
 	Package	Package
@@ -3996,6 +4042,10 @@
 #. text in crashui.rs
 #. crash report window: shown while the crash dump is being read
 	Reading the crash data…	Reading the crash data…
+#. text in a dialog box
+#. Add URL window: shown while the web page at the address is read for its files ("Add the page's files instead of the page" ticked)
+#. the trailing ... means it is still going on: keep it
+	Reading the page...	Reading the page...
 #. text in statswin.rs
 #. Statistics window: while the record is being read
 #. the trailing ... means it is still going on: keep it
@@ -4370,6 +4420,12 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Seychelles	Seychelles
+#. text in the settings
+#. Options → General → Keys: the Shift key, held while clicking a link to leave its download to the browser
+	Shift	Shift
+#. text in the Options window
+#. Options → General → Keys, under the key list (Mac): Shift+click still opens a new window; with Shift chosen here, a download that starts stays with the browser
+	Shift+click still opens a new window; with Shift chosen, the download stays with the browser.	Shift+click still opens a new window; with Shift chosen, the download stays with the browser.
 #. text in the Options window; text in settingsnames.rs
 #. Options → General: label for the global keyboard shortcut that shows or hides MDM's main window (#558)
 	Shortcut to show or hide window:	Shortcut to show or hide window:
@@ -4425,11 +4481,17 @@
 	Show queue selection panel on pressing "Download Later" button	Show queue selection panel on pressing "Download Later" button
 #. checkbox in the Options window; text in settingsnames.rs
 	Show start download dialog	Show start download dialog
+#. text in the Options window; text in settingsnames.rs
+#. checkbox, Options → General: MDM has its icon in the notification area (system tray; the menu bar on macOS); unticked, MDM shows no icon there and goes on running without it
+	Show the icon in the notification area	Show the icon in the notification area
 #. checkbox in the Options window; checkbox in the Scheduler window; text in settingsnames.rs
 	Show warning before stopping downloads	Show warning before stopping downloads
 #. text in the queues
 #. what the computer does when the queue is done (verb: shut down the computer)
 	Shut down	Shut down
+#. text in the Options window
+#. Options → Downloads → Edit...: several download windows open one beside the other in the bottom corner of the screen, none over another
+	Side by side in a corner of the screen	Side by side in a corner of the screen
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Sierra Leone	Sierra Leone
@@ -4635,9 +4697,6 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Sri Lanka	Sri Lanka
-#. checkbox in the Options window
-#. Options → Downloads → Edit...: progress and Download complete windows open one beside the other in the bottom corner of the screen, not over the main window
-	Stack download windows in a corner of the screen	Stack download windows in a corner of the screen
 #. text in the Link grabber window; text in remote.rs
 #. Link grabber button: download the ticked links now
 #. remote control page (on a phone): button: start a download or a queue
@@ -4685,6 +4744,9 @@
 #. text in the Options window
 #. tooltip of "Launch Mister Download Manager on startup": started with the computer, MDM's window stays hidden, its icon in the notification area (system tray)
 	Started with the computer, it waits in the notification area	Started with the computer, it waits in the notification area
+#. text in the Options window
+#. tooltip of "Launch Mister Download Manager on startup" while "Show the icon in the notification area" is unticked: started with the computer, MDM's window stays hidden and there is no icon
+	Started with the computer, its window stays hidden. Start VADM again to show it	Started with the computer, its window stays hidden. Start VADM again to show it
 #. message or event log entry in the main window
 #. {version} = a version number; {format} = a video format code (keep the braces as they are)
 	Started with yt-dlp {version} ({format})	Started with yt-dlp {version} ({format})
@@ -5111,6 +5173,9 @@
 #. text in partpack.rs
 #. Import unfinished download: another download of MDM is saving to the same place right now
 	The file is in use	The file is in use
+#. text in the download list (sizes, speeds, status)
+#. why a video download failed: the file it saved has no picture (only sound, or nothing to play), though the quality chosen is a video; {quality} = yt-dlp's format number and size, e.g. "2854 1920x1080"; {files} = the saved file's name, left in the download folder; "Also delete the file from disk" is the Delete box's choice
+	the file it saved has no picture, though the quality chosen ({quality}) is a video. The file stays in the folder ({files}); deleting the download with "Also delete the file from disk" removes it	the file it saved has no picture, though the quality chosen ({quality}) is a video. The file stays in the folder ({files}); deleting the download with "Also delete the file from disk" removes it
 #. text in the Checksum window
 #. {algorithm} = a checksum algorithm such as "SHA-256" (keep the braces as they are)
 	The file matches ({algorithm})	The file matches ({algorithm})
@@ -5258,9 +5323,9 @@
 #. text in errors.rs
 	the server sent an unexpected part of the file ({detail})	the server sent an unexpected part of the file ({detail})
 #. text in errors.rs
-#. why a download failed (#1460): the browser's own download of the link was a file of {size} (such as 117.65 MB), but when MDM asked the server for it, it sent only {sent} (such as 4.65 KB): an error or a notice, not the file. Some links work only once, or only in the browser. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
-#. {size} = a file size such as "4.2 MB" (keep the braces as they are)
-	the server sent only {sent} where the browser's file is {size} (a link that works once, or only in the browser): Alt+click the link to let the browser download it	the server sent only {sent} where the browser's file is {size} (a link that works once, or only in the browser): Alt+click the link to let the browser download it
+#. why a download failed (#1460): the browser's own download of the link was a file of {size} (such as 117.65 MB), but when MDM asked the server for it, it sent only {sent} (such as 4.65 KB): an error or a notice, not the file. Some links work only once, or only in the browser. {key}: the key held while clicking the link (Alt by default), which leaves the download to the browser
+#. {size} = a file size such as "4.2 MB"; {key} = a key name such as "Alt" (keep the braces as they are)
+	the server sent only {sent} where the browser's file is {size} (a link that works once, or only in the browser): {key}+click the link to let the browser download it	the server sent only {sent} where the browser's file is {size} (a link that works once, or only in the browser): {key}+click the link to let the browser download it
 #. text in errors.rs
 #. why a download failed (#2643): the server sent the file compressed for the way ({coding} is the compression's name, such as gzip, left as is) and what arrived doesn't uncompress: it was damaged or cut short on the way
 	the server sent the file compressed ({coding}) and it doesn't uncompress: it arrived damaged (download it again)	the server sent the file compressed ({coding}) and it doesn't uncompress: it arrived damaged (download it again)
@@ -5274,6 +5339,9 @@
 #. tooltip (why a control is greyed) in the Download video window
 #. why Part is greyed in Download video: the site doesn't say how long the video is (a live stream, for one)
 	The site doesn't say how long this video is	The site doesn't say how long this video is
+#. text in the Download video window
+#. why Download Now is greyed in Download video: "Thumbnail only" is chosen (the picture the site shows for the video), and the site has none
+	The site gives no thumbnail for this video	The site gives no thumbnail for this video
 #. text in stats.rs
 #. Statistics window, Reliability: a failure reason: the site sent a web page, a bot check or asked to wait
 	The site held it back	The site held it back
@@ -5578,8 +5646,8 @@
 #. Options → General: shown when the chosen global shortcut is already registered by another program (#558)
 	This shortcut is already in use	This shortcut is already in use
 #. text in errors.rs
-#. why a download failed: the site's bot check (Cloudflare) lets browsers through, not programs. Alt+click: the link clicked with the Alt key held, which leaves the download to the browser
-	this site lets only browsers through; Alt+click the link	this site lets only browsers through; Alt+click the link
+#. {key} = a key name such as "Alt" (keep the braces as they are)
+	this site lets only browsers through; {key}+click the link	this site lets only browsers through; {key}+click the link
 #. text in a download's progress window
 	This system has no dial-up connections to hang up	This system has no dial-up connections to hang up
 #. text in a dialog box
@@ -5622,6 +5690,12 @@
 #. text in a download's Properties window
 #. File Properties: a check box beside the login, ticked when the download goes through the user's debrid account; {service} the service, "Real-Debrid". Unticked: downloaded directly
 	Through {service}	Through {service}
+#. text in the Download video window
+#. a choice in the Download video window, after the "Audio only" ones: only the picture the site shows for the video (its thumbnail, its cover), saved as an image file (.jpg), without the video
+	Thumbnail only	Thumbnail only
+#. text in the Download video window
+#. why Part and Subtitles are greyed in Download video: "Thumbnail only" is chosen, which saves the video's picture and nothing else
+	Thumbnail only saves the picture, without the video	Thumbnail only saves the picture, without the video
 #. text in the Scheduler window
 	Thursday	Thursday
 #. text in the Scheduler window
@@ -5693,6 +5767,9 @@
 	Total size:	Total size:
 #. text in a download's progress window
 	Transfer rate	Transfer rate
+#. message or event log entry in the main window
+#. title of the notice shown as the user turns off MDM's icon in the notification area (system tray)
+	Tray icon off	Tray icon off
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Trinidad and Tobago	Trinidad and Tobago
@@ -5828,6 +5905,9 @@
 #. text in the Link grabber window
 #. Link grabber button (IDM's): untick every link
 	Uncheck all	Uncheck all
+#. text in the Options window
+#. tooltip of "Show the icon in the notification area", unticked: MDM runs with no icon; how its window comes back
+	Unchecked, VADM runs without an icon: start VADM again to bring back a closed window	Unchecked, VADM runs without an icon: start VADM again to bring back a closed window
 #. item in the Categories tree in the main window; text in remote.rs
 #. adjective: the downloads that are not complete yet
 #. remote control page (on a phone): tab: downloads not finished yet
@@ -6021,6 +6101,9 @@
 #. why the computer isn't going to sleep, in the system's list of programs that keep it awake; {queue} = the queue's name
 #. {queue} = a queue name such as "Main queue" (keep the braces as they are)
 	VADM is running the queue "{queue}"	VADM is running the queue "{queue}"
+#. message or event log entry in the main window
+#. the notice shown as the user turns off MDM's icon in the notification area (system tray), while closing the window quits MDM
+	VADM no longer shows an icon in the notification area. If its window is hidden, start VADM again to bring it back.	VADM no longer shows an icon in the notification area. If its window is hidden, start VADM again to bring it back.
 #. text in remote.rs
 #. remote control page (on a phone): no pairing code is shown in MDM; "Pair a device" is MDM's button
 	VADM shows no code now. Click Pair a device there first.	VADM shows no code now. Click Pair a device there first.
@@ -6036,6 +6119,13 @@
 #. text in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #. {version} = a version number (keep the braces as they are)
 	VADM {version} is available (released {date}).	VADM {version} is available (released {date}).
+#. text in the download list (sizes, speeds, status)
+#. why a video download failed: MDM's copy of ffmpeg stopped working and couldn't be installed again; {error} = why, in plain words; Resume = the button
+#. {error} = an error message (keep the braces as they are)
+	VADM's ffmpeg can't start, and VADM couldn't install it again: {error}. Resume tries once more	VADM's ffmpeg can't start, and VADM couldn't install it again: {error}. Resume tries once more
+#. text in the download list (sizes, speeds, status)
+#. why a video download failed: MDM's copy of ffmpeg stopped working, MDM installed it again, and it still doesn't start; {folder} = the folder ffmpeg is in, to allow in the security program (antivirus); Resume = the button. Keep it short: it has five lines
+	VADM's ffmpeg can't start, even installed again: a security program may be removing or blocking it. Allow this folder there, then press Resume after 10 minutes: {folder}	VADM's ffmpeg can't start, even installed again: a security program may be removing or blocking it. Allow this folder there, then press Resume after 10 minutes: {folder}
 #. text in errors.rs
 #. error installing ffmpeg: the list of builds MDM accepts couldn't be read; {detail} = the technical detail, in English
 	VADM's list of checked ffmpeg builds can't be read ({detail})	VADM's list of checked ffmpeg builds can't be read ({detail})
@@ -6215,6 +6305,9 @@
 	When a download finishes and nothing else is downloading, waiting in a running queue or waiting for a queue's start time, VADM exits	When a download finishes and nothing else is downloading, waiting in a running queue or waiting for a queue's start time, VADM exits
 #. text in the Options window
 	When it is off, downloads go on in the main window's list. Double-click one there to see its progress.	When it is off, downloads go on in the main window's list. Double-click one there to see its progress.
+#. text in the Options window
+#. Options → Downloads → Edit...: over two choices, how the progress and Download complete windows open when there are several: "Over each other" or "Side by side in a corner of the screen"
+	When several download windows are open	When several download windows are open
 #. text in settingsio.rs
 #. Import settings: what a changed setting does (the categories' folders)
 	Where downloads are saved	Where downloads are saved
@@ -6253,6 +6346,9 @@
 #. text in win32.rs
 #. after "{file} could not be deleted from the disk: ": the file was meant for the Recycle Bin, but Windows erased it instead (it can't be restored)
 	Windows deleted it for good instead of moving it to the Recycle Bin	Windows deleted it for good instead of moving it to the Recycle Bin
+#. message or event log entry in the main window
+#. tooltip of "No icon in the notification area"
+	Windows hasn't accepted VADM's icon for the notification area, so closing or minimizing the window leaves it on the taskbar. VADM keeps trying. If the icon doesn't come, restart Windows Explorer in Task Manager, or sign out of Windows and in again.	Windows hasn't accepted VADM's icon for the notification area, so closing or minimizing the window leaves it on the taskbar. VADM keeps trying. If the icon doesn't come, restart Windows Explorer in Task Manager, or sign out of Windows and in again.
 #. text in winupdate.rs
 #. Windows 7: Windows' own installer is installing the update (its window and the administrator prompt are Windows'); {kb} = its number
 	Windows is installing {kb}: follow its window.	Windows is installing {kb}: follow its window.
@@ -6590,6 +6686,10 @@
 #. Windows 7: the update couldn't be downloaded or installed; {error} = why
 #. {error} = an error message (keep the braces as they are)
 	{kb} wasn't installed: {error}	{kb} wasn't installed: {error}
+#. text in the Link grabber window
+#. Link grabber, a link's status: the remedy from the failure's sentence, for a site whose bot check lets only browsers through; {key} is the key held while clicking the link (Alt by default)
+#. {key} = a key name such as "Alt" (keep the braces as they are)
+	{key}+click the link	{key}+click the link
 #. text in the Download video window
 #. in Download video's Sound list: a language's sound track that describes the picture for people who can't see it; {language} is the language's name
 	{language}, audio description	{language}, audio description
@@ -6845,6 +6945,9 @@ column	File Name	File Name
 #. column title in the download list in the download list
 column	Last Try Date	Last Try Date
 #. column title in the download list in the download list
+#. column title: the short form of the word Number (never the negative No): it counts the rows shown, 1, 2, 3...; use your language's usual short form (German: Nr., Russian: №)
+column	No.	No.
+#. column title in the download list in the download list
 #. column title: one letter for Queue (the column is narrow)
 column	Q	Q
 #. column title in the main window; column title in a dialog box; column title in the download list
@@ -6889,6 +6992,9 @@ extension	All qualities and subtitles...	All qualities and subtitles...
 #. text in the browser extension
 #. button after popup_access in the toolbar button's popup: the browser then asks the user to let the extension read every web site (its access to their pages, cookies and downloads)
 extension	Allow on all sites	Allow on all sites
+#. text in the browser extension
+#. name of the Alt key (Option on a Mac) in the popup's hint; the app's Options → General → Keys chooses it
+extension	Alt	Alt
 #. text in the browser extension
 #. choice under Send downloads to: an MDM running on another computer of the network, such as a home server; keep the name VADM as it is
 extension	Another VADM (a server)	Another VADM (a server)
@@ -6967,6 +7073,12 @@ extension	Copy link	Copy link
 #. text in the browser extension
 #. in the menu under the download button over a video: finding the video's qualities failed; the app's own explanation follows on the next line
 extension	Could not look it up	Could not look it up
+#. text in the browser extension
+#. name of the Ctrl key in the popup's hint; the app's Options → General → Keys chooses it
+extension	Ctrl	Ctrl
+#. text in the browser extension
+#. name of the Delete key (Del on some keyboards) in the popup's hint; the app's Options → General → Keys chooses it
+extension	Del/Delete	Del/Delete
 #. text in the browser extension
 #. button of the question in the Downloads tab of the toolbar button's popup (the list of VADM's newest downloads): deletes the file; verb
 extension	Delete	Delete
@@ -7079,8 +7191,9 @@ extension	Hide on this video	Hide on this video
 #. Option in the toolbar button's popup: while a web page is in full screen, the Download video button over its videos stays hidden
 extension	Hide the download button in full screen	Hide the download button in full screen
 #. text in the browser extension
-#. hint in the toolbar button's popup; Alt is the keyboard key
-extension	Hold Alt while clicking a link to let the browser download it.	Hold Alt while clicking a link to let the browser download it.
+#. hint in the toolbar button's popup; $key$ is the keyboard key held while clicking a link (Alt by default, set in the app's Options → General → Keys)
+#. {key} = a key name such as "Alt" (keep the braces as they are)
+extension	Hold {key} while clicking a link to let the browser download it.	Hold {key} while clicking a link to let the browser download it.
 #. text in the browser extension
 #. link under a connection problem in the toolbar button's popup, to the help page's section for it
 extension	How to fix it	How to fix it
@@ -7348,6 +7461,9 @@ extension	Settings	Settings
 #. the trailing ... means it is still going on: keep it
 extension	Share...	Share...
 #. text in the browser extension
+#. name of the Shift key in the popup's hint; the app's Options → General → Keys chooses it
+extension	Shift	Shift
+#. text in the browser extension
 #. button on the download button over a video after a download was added: shows that download in the app's window; verb; very short
 #. name of the row of filters in the Downloads tab of the toolbar button's popup (the list of VADM's newest downloads) (All, Running, Done, Failed), read by screen readers; verb
 #. label read by screen readers for the row of chips (All, Video, Audio only) that filters the list of qualities in the menu of the download button over a video; a verb, short
@@ -7469,6 +7585,9 @@ extension	This system can't do that.	This system can't do that.
 #. text in the browser extension
 #. in the Downloads tab of the toolbar button's popup (the list of VADM's newest downloads) when the app is too old to list its downloads here
 extension	This version can't list its downloads here yet.	This version can't list its downloads here yet.
+#. text in the browser extension
+#. command in the menu of the download button over a video, shown when the site has a picture of the video (its thumbnail, its cover): saves only that picture (as a .jpg file), no video and no sound, without opening the app's window; also the short name of that download shown on the button afterwards
+extension	Thumbnail only	Thumbnail only
 #. text in the browser extension
 #. button on the download button over a video when it is off on this web site: turns it on again here; verb; very short
 extension	Turn on	Turn on
@@ -7784,6 +7903,7 @@ menu	&Stop Download	&Stop Download
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&System font	&System font
 #. menu command in the main window
+#. View menu: a check item: MDM's icon in the notification area (system tray) shows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Tray icon	&Tray icon
 #. menu command in the main window
@@ -8008,6 +8128,8 @@ menu	Luna	Luna
 #. the window menu (a right-click on the title bar)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	Ma&ximize	Ma&ximize
+#. menu command in the main window
+menu	MDM crashed inside the graphics driver with it	MDM crashed inside the graphics driver with it
 #. menu command in the main window
 #. View → Draw with: a graphics system's name (Apple's), usually kept as is
 menu	Metal	Metal
