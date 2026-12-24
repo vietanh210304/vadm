@@ -340,7 +340,7 @@ fn registering_needs_no_reg_exe() {
     let dir = PathBuf::from(env!("CARGO_TARGET_TMPDIR")).join(&unique);
     let _ = std::fs::remove_dir_all(&dir);
     std::fs::create_dir_all(&dir).unwrap();
-    let host = dir.join("misterdownloadmanager-nmhost.exe");
+    let host = dir.join("vadm-nmhost.exe");
     std::fs::copy(HOST, &host).unwrap();
     let refusing = real_reg().with_file_name("where.exe");
     std::fs::copy(&refusing, dir.join("reg.exe")).unwrap();
@@ -362,7 +362,7 @@ fn registering_needs_no_reg_exe() {
             ),
         )
     };
-    let entry = |key: &str| format!(r"HKCU\{test_key}\user\{key}\com.misterdownloadmanager.host");
+    let entry = |key: &str| format!(r"HKCU\{test_key}\user\{key}\com.vadm.host");
     let chrome = entry(r"Software\Google\Chrome\NativeMessagingHosts");
     let firefox = entry(r"Software\Mozilla\NativeMessagingHosts");
     let offer = format!(
@@ -387,7 +387,7 @@ fn registering_needs_no_reg_exe() {
     let _ = std::fs::remove_dir_all(&data);
 
     assert!(ok, "--register failed without reg.exe: {said}");
-    let manifest = dir.join("com.misterdownloadmanager.host.json");
+    let manifest = dir.join("com.vadm.host.json");
     assert!(
         found
             .0
@@ -399,7 +399,7 @@ fn registering_needs_no_reg_exe() {
         found
             .1
             .as_deref()
-            .is_some_and(|v| v.contains("com.misterdownloadmanager.host.firefox.json")),
+            .is_some_and(|v| v.contains("com.vadm.host.firefox.json")),
         "Firefox's entry: {found:?}"
     );
     assert!(
