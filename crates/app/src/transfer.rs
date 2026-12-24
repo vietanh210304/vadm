@@ -455,7 +455,7 @@ pub fn unwrapped(link: &str) -> Wrapped {
 }
 
 /// What makes two found addresses one download: the same address but for a `#fragment`.
-fn same_key(address: &str) -> String {
+pub(crate) fn same_key(address: &str) -> String {
     match url::Url::parse(address) {
         Ok(mut u) => {
             u.set_fragment(None);
