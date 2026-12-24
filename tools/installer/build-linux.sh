@@ -17,8 +17,9 @@ set -euo pipefail
 root="$(cd "$(dirname "$0")/../.." && pwd)"
 dist="$root/target/dist"
 bin="$root/target/release"
-version="$(sed -n 's/^version *= *"\([^"]*\)".*/\1/p' "$root/Cargo.toml" | head -1)"
-[ -n "$version" ] || { echo "no version in Cargo.toml" >&2; exit 1; }
+forms="$(python3 "$root/tools/release/version.py" shell)" || { echo "tools/release/version.py failed" >&2; exit 1; }
+eval "$forms"
+version="$version_display"
 # The processor as the files' names say it (arch), and as Debian (deb_arch), RPM and AppImage
 # (pkg_arch) do.
 case "$(uname -m)" in
@@ -121,7 +122,7 @@ rm -rf "$deb/usr/lib64"
 mkdir -p "$deb/DEBIAN"
 cat > "$deb/DEBIAN/control" <<EOF
 Package: vadm
-Version: $version
+Version: $version_deb
 Architecture: $deb_arch
 Maintainer: VADM <https://github.com/vietanh210304/vadm>
 Depends: libc6 (>= $glibc), libgtk-3-0, libgl1, libegl1, libxkbcommon0, libxkbcommon-x11-0, ca-certificates
@@ -139,7 +140,7 @@ rpm="$stage/rpm"
 mkdir -p "$rpm"/{BUILD,RPMS,SOURCES,SPECS,SRPMS}
 cat > "$rpm/SPECS/mdm.spec" <<EOF
 Name: vadm
-Version: $version
+Version: $version_rpm
 Release: 1
 Summary: Download manager
 License: GPL-3.0-or-later

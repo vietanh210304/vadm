@@ -2,10 +2,10 @@
 resolver = "3"
 members = ["crates/*"]
 # The fuzz targets are a workspace of their own (nightly, libFuzzer): see fuzz/Cargo.toml.
-exclude = ["fuzz"]
+exclude = ["fuzz", "third_party"]
 
 [workspace.package]
-version = "0.6.17"
+version = "0.6.18"
 edition = "2024"
 rust-version = "1.98"
 license = "GPL-3.0-or-later"
@@ -67,10 +67,13 @@ windows-sys = { version = "0.101.0", features = [
     "Win32_System_Com",
     "Win32_System_Console",
     "Win32_System_DataExchange",
+    "Win32_System_Diagnostics_Debug",
+    "Win32_System_Diagnostics_ToolHelp",
     "Win32_System_IO",
     "Win32_System_Ioctl",
     "Win32_System_LibraryLoader",
     "Win32_System_Memory",
+    "Win32_System_Pipes",
     "Win32_System_Power",
     "Win32_System_ProcessStatus",
     "Win32_System_Registry",
@@ -267,6 +270,10 @@ overflow-checks = false
 # the processor reads its few texels without copying the atlas (crate::pixels).
 # craft-libs can take the same commits to share one egui again.
 [patch.crates-io]
+# minidumper 0.11.0 (the crash monitor's server) as published, with one change (third_party/
+# minidumper, its Cargo.toml says which): it waits for the app's messages instead of waking every
+# 10 ms to look, about a hundred times a second for as long as MDM runs (#3542).
+minidumper = { path = "third_party/minidumper" }
 # Windows 7's build (docs/windows-7.md): windows-link, through which windows-rs (windows-core,
 # windows-result...) names each function's DLL, with one change that acts on Rust's win7 targets
 # only: what it links from Windows 8's combase.dll comes from ole32.dll, which Windows 7 has.
@@ -289,6 +296,14 @@ egui_glow = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5
 egui-wgpu = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48b8526aa2302d19bd5cb186f53" }
 egui_extras = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48b8526aa2302d19bd5cb186f53" }
 eframe = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48b8526aa2302d19bd5cb186f53" }
+# AccessKit's Windows adapter 0.35.2 from the owner's fork (branch mdm-windows-refused-events), with
+# one change: what Windows refuses is no longer a panic. A change UI Automation refuses is left
+# out and logged once, where it closed VADM on a Windows 7 with its first UI Automation while an
+# accessibility tool listened (#3656; AccessKit/accesskit#912), and a tool that asks where a
+# control is just as its window closes gets an error. Back to crates.io once a release does both.
+accesskit = { git = "https://github.com/anefzaoui/accesskit.git", rev = "720b909ce7082f12d83edd4841c18aef3c0790ef" }
+accesskit_consumer = { git = "https://github.com/anefzaoui/accesskit.git", rev = "720b909ce7082f12d83edd4841c18aef3c0790ef" }
+accesskit_windows = { git = "https://github.com/anefzaoui/accesskit.git", rev = "720b909ce7082f12d83edd4841c18aef3c0790ef" }
 # winit: storytold's craft fork at a517b38 with one change, from the owner's fork (branch
 # fix/windows-taskbar-created-reentrancy, proposed to storytold/winit's craft/0.30.13): on
 # Windows, `TaskbarCreated` no longer holds the window-state lock across Explorer's COM call,
