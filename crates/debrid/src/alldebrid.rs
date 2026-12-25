@@ -12,7 +12,7 @@
 use serde::Deserialize;
 use url::Url;
 
-use crate::{Fault, Http, ServiceKind};
+use crate::{Fault, Http, Keyed, ServiceKind};
 
 /// Where AllDebrid answers: `https://api.alldebrid.com/` (tests: the lab server's `/ad/`).
 pub const BASE: &str = "https://api.alldebrid.com/";
@@ -113,7 +113,7 @@ pub(crate) struct User {
 /// `GET v4/user`.
 pub(crate) async fn user(http: &Http, key: &str) -> Result<User, Fault> {
     let url = http.services.ad.join("v4/user").expect("relative");
-    call::<UserData>(http, http.get(&url).bearer_auth(key))
+    call::<UserData>(http, http.get(&url).bearer(key))
         .await
         .map(|d| d.user)
 }
@@ -146,8 +146,7 @@ pub(crate) async fn unlock(http: &Http, key: &str, link: &Url) -> Result<Unlock,
     let url = http.services.ad.join("v4/link/unlock").expect("relative");
     call(
         http,
-        http.post_form(&url, &[("link", link.as_str())])
-            .bearer_auth(key),
+        http.post_form(&url, &[("link", link.as_str())]).bearer(key),
     )
     .await
 }
@@ -166,8 +165,7 @@ pub(crate) async fn delayed(http: &Http, key: &str, id: i64) -> Result<Delayed, 
     let id = id.to_string();
     call(
         http,
-        http.post_form(&url, &[("id", id.as_str())])
-            .bearer_auth(key),
+        http.post_form(&url, &[("id", id.as_str())]).bearer(key),
     )
     .await
 }
