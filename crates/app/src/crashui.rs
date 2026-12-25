@@ -1092,7 +1092,7 @@ mod tests {
             "only the recovery is the window's"
         );
         let report = std::fs::read_to_string(crashes.join("later-crash.txt")).unwrap();
-        assert!(report.contains("MDM crashed"), "{report}");
+        assert!(report.contains("VADM crashed"), "{report}");
     }
 
     /// What is in the crashes folder once `events` came after a first report of `first`, and

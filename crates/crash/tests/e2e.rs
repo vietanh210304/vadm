@@ -291,7 +291,7 @@ fn freeze_then_crash(env: &[(&str, &str)]) {
     let freeze = of("Signature: freeze");
     assert!(freeze.contains("The window stopped responding"), "{freeze}");
     let crash = of("Signature: crash");
-    assert!(crash.contains("Description: MDM crashed"), "{crash}");
+    assert!(crash.contains("Description: VADM crashed"), "{crash}");
     assert!(
         signed(crash, "Signature: crash in crashy::crashy_crashes_here"),
         "{crash}"
