@@ -483,6 +483,27 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.19] - 2026-12-25
+
+### Synced Changes (Non-Torrent)
+
+- `65341ed3` Videos: a web page sent instead of a piece is asked for again, not joined in (#3708)
+- `9da6241e` Videos: sounds without a rate go by the number in their name (#3244) (#3715)
+- `16756290` Browser: the direct video button follows "Show start download dialog" (#3383) (#3416)
+- `2abdd441` Options → Save to: "Change folder on last selected" is each category's own (#3271) (#3709)
+- `c430e6b3` A graphics card's reset leaves MDM hidden or minimized as it was (#3716)
+- `6db20571` Refresh download address: a copy already found the same is the same file (#3717)
+- `4eb350b2` Video button: each of a page's players downloads its own video (#3244) (#3720)
+- `f7abdd0f` Browser add-on: the chosen bypass key, in the popup and on a new page (#3704)
+- `8185600a` Android: a rename on the phone could replace another file without asking (#3824)
+- `fdc28895` Headers with letters beyond ASCII are sent as they came with http 1.6.0 too (#3706)
+- `e4a4310c` Windows: a click counts where the pointer comes back, and windows don't wait for Explorer (#2728) (#3772)
+- `7ba29df9` Crash monitor: keep reporting after a dump the app lived through (#3407) (#3506)
+- `589218d1` Windows: smooth text has even spaces between its letters (#2729) (#3849)
+- `f3607da7` Subtitles of many videos: a file of addresses or a playlist, each in its own language (#3699)
+- `e2de6272` Archives: a good archive is no longer called damaged (#3448) (#3754)
+
+
 ## [0.6.18] - 2026-12-23
 
 ### Synced Changes (Non-Torrent)
