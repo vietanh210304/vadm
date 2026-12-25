@@ -5,7 +5,7 @@ members = ["crates/*"]
 exclude = ["fuzz", "third_party"]
 
 [workspace.package]
-version = "0.6.18"
+version = "0.6.19"
 edition = "2024"
 rust-version = "1.98"
 license = "GPL-3.0-or-later"
@@ -45,7 +45,7 @@ skrifa = { version = "0.44.0", default-features = false, features = ["std"] }
 # A font from the system for a script MDM's own font lists don't name (theme.rs, #1125): the
 # system's own choice (DirectWrite, CoreText) through fontique, in the same egui fork; the font
 # files are mapped, not read into memory.
-egui_system_font_provider = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48b8526aa2302d19bd5cb186f53" }
+egui_system_font_provider = { git = "https://github.com/anefzaoui/egui.git", rev = "655ec1514968daea0c53d622d451889841952bd8" }
 image = { version = "0.25.10", default-features = false, features = ["png"] }
 dirs = "7.0.0"
 # Gzipped assets/archives/test fixtures.
@@ -270,9 +270,10 @@ overflow-checks = false
 # the processor reads its few texels without copying the atlas (crate::pixels).
 # craft-libs can take the same commits to share one egui again.
 [patch.crates-io]
-# minidumper 0.11.0 (the crash monitor's server) as published, with one change (third_party/
+# minidumper 0.11.0 (the crash monitor's server) as published, with two changes (third_party/
 # minidumper, its Cargo.toml says which): it waits for the app's messages instead of waking every
-# 10 ms to look, about a hundred times a second for as long as MDM runs (#3542).
+# 10 ms to look, about a hundred times a second for as long as MDM runs (#3542), and it keeps the
+# app's connection after a dump MDM lived through (#3407).
 minidumper = { path = "third_party/minidumper" }
 # Windows 7's build (docs/windows-7.md): windows-link, through which windows-rs (windows-core,
 # windows-result...) names each function's DLL, with one change that acts on Rust's win7 targets
@@ -286,16 +287,16 @@ minidumper = { path = "third_party/minidumper" }
 # Linux and macOS too (where the macro expands as windows-link's own).
 windows-link = { git = "https://github.com/anefzaoui/windows-link.git", rev = "e2d5bea2b4d391d0a430a4fd69c07441c6535126" }
 windows-link-0101 = { git = "https://github.com/anefzaoui/windows-link.git", rev = "0897c4e949e92f18c1419238f69b33a4b3250190", package = "windows-link" }
-ecolor = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48b8526aa2302d19bd5cb186f53" }
-emath = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48b8526aa2302d19bd5cb186f53" }
-epaint = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48b8526aa2302d19bd5cb186f53" }
-epaint_default_fonts = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48b8526aa2302d19bd5cb186f53" }
-egui = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48b8526aa2302d19bd5cb186f53" }
-egui-winit = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48b8526aa2302d19bd5cb186f53" }
-egui_glow = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48b8526aa2302d19bd5cb186f53" }
-egui-wgpu = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48b8526aa2302d19bd5cb186f53" }
-egui_extras = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48b8526aa2302d19bd5cb186f53" }
-eframe = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48b8526aa2302d19bd5cb186f53" }
+ecolor = { git = "https://github.com/anefzaoui/egui.git", rev = "655ec1514968daea0c53d622d451889841952bd8" }
+emath = { git = "https://github.com/anefzaoui/egui.git", rev = "655ec1514968daea0c53d622d451889841952bd8" }
+epaint = { git = "https://github.com/anefzaoui/egui.git", rev = "655ec1514968daea0c53d622d451889841952bd8" }
+epaint_default_fonts = { git = "https://github.com/anefzaoui/egui.git", rev = "655ec1514968daea0c53d622d451889841952bd8" }
+egui = { git = "https://github.com/anefzaoui/egui.git", rev = "655ec1514968daea0c53d622d451889841952bd8" }
+egui-winit = { git = "https://github.com/anefzaoui/egui.git", rev = "655ec1514968daea0c53d622d451889841952bd8" }
+egui_glow = { git = "https://github.com/anefzaoui/egui.git", rev = "655ec1514968daea0c53d622d451889841952bd8" }
+egui-wgpu = { git = "https://github.com/anefzaoui/egui.git", rev = "655ec1514968daea0c53d622d451889841952bd8" }
+egui_extras = { git = "https://github.com/anefzaoui/egui.git", rev = "655ec1514968daea0c53d622d451889841952bd8" }
+eframe = { git = "https://github.com/anefzaoui/egui.git", rev = "655ec1514968daea0c53d622d451889841952bd8" }
 # AccessKit's Windows adapter 0.35.2 from the owner's fork (branch mdm-windows-refused-events), with
 # one change: what Windows refuses is no longer a panic. A change UI Automation refuses is left
 # out and logged once, where it closed VADM on a Windows 7 with its first UI Automation while an
@@ -304,12 +305,19 @@ eframe = { git = "https://github.com/anefzaoui/egui.git", rev = "719d7c0cdcc5f48
 accesskit = { git = "https://github.com/anefzaoui/accesskit.git", rev = "720b909ce7082f12d83edd4841c18aef3c0790ef" }
 accesskit_consumer = { git = "https://github.com/anefzaoui/accesskit.git", rev = "720b909ce7082f12d83edd4841c18aef3c0790ef" }
 accesskit_windows = { git = "https://github.com/anefzaoui/accesskit.git", rev = "720b909ce7082f12d83edd4841c18aef3c0790ef" }
-# winit: storytold's craft fork at a517b38 with one change, from the owner's fork (branch
-# fix/windows-taskbar-created-reentrancy, proposed to storytold/winit's craft/0.30.13): on
-# Windows, `TaskbarCreated` no longer holds the window-state lock across Explorer's COM call,
-# where a second `TaskbarCreated` re-entered and hung the window thread for good (#2728). Back to
-# storytold's commit once craft/0.30.13 has it.
-winit = { git = "https://github.com/anefzaoui/winit.git", rev = "1743232236b0f92a95b87f016f59385e64690e71" }
+# winit: storytold's craft fork at a517b38 with six changes, from the owner's fork (branch
+# mdm/windows-taskbar-pointer). On Windows, `TaskbarCreated` no longer holds the window-state lock
+# across Explorer's COM call, where a second `TaskbarCreated` re-entered and hung the window thread
+# for good (#2728; proposed to storytold/winit's craft/0.30.13), and the taskbar
+# is told about a window's button by a thread of its own: a new window waited for as long as
+# Explorer didn't answer (#2728). A pointer that comes back to the very point it left the window from
+# is told as moved again: a click there was dropped (#2728). On Wayland, `set_visible(false)`
+# takes the window off the screen (unmaps it) and `set_visible(true)` maps it again, where both did
+# nothing (#3615). On X11, `scale_factor()` follows a scale that changes while the window stays put
+# (rust-windowing/winit pull request 4852), and a late `Xft.dpi` in the X resources is noticed:
+# GNOME sets the scale only once the first X11 program starts XWayland (#3676). Back to storytold's
+# commit once craft/0.30.13 has them all.
+winit = { git = "https://github.com/anefzaoui/winit.git", rev = "fb07bfc82ec99593dbde89541297d293dbd1a87f" }
 # wgpu-hal 30.0.1 (the v30.0.1 release commit) with one change: a window's Direct3D 12 swap chain
 # is made with DXGI_SCALING_NONE instead of STRETCH, so while a dialog resizes, Windows shows the
 # last frame unscaled until one of the new size comes, instead of stretching it (#471, by

@@ -13,7 +13,7 @@ use std::collections::HashMap;
 use serde::Deserialize;
 use url::Url;
 
-use crate::{Fault, Http, ServiceKind};
+use crate::{Fault, Http, Keyed, ServiceKind};
 
 /// Where Premiumize answers (tests: the lab server's `/pm/api/`).
 pub const BASE: &str = "https://www.premiumize.me/api/";
@@ -88,7 +88,7 @@ pub(crate) struct Account {
 
 pub(crate) async fn account(http: &Http, key: &str) -> Result<Account, Fault> {
     let url = http.services.pm.join("account/info").expect("relative");
-    call(http, http.get(&url).bearer_auth(key)).await
+    call(http, http.get(&url).bearer(key)).await
 }
 
 #[derive(Debug, Deserialize)]
@@ -103,7 +103,7 @@ struct Services {
 /// aliases, and its own name when that is a domain).
 pub(crate) async fn domains(http: &Http, key: &str) -> Result<Vec<String>, Fault> {
     let url = http.services.pm.join("services/list").expect("relative");
-    let s: Services = call(http, http.get(&url).bearer_auth(key)).await?;
+    let s: Services = call(http, http.get(&url).bearer(key)).await?;
     Ok(domains_of(s))
 }
 
@@ -143,8 +143,7 @@ pub(crate) async fn direct(http: &Http, key: &str, link: &Url) -> Result<DirectD
         .expect("relative");
     call(
         http,
-        http.post_form(&url, &[("src", link.as_str())])
-            .bearer_auth(key),
+        http.post_form(&url, &[("src", link.as_str())]).bearer(key),
     )
     .await
 }

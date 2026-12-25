@@ -10,7 +10,7 @@
 ; Windows Credential Manager (vadm --forget-sign-ins).
 
 #ifndef AppVersion
-  #define AppVersion "0.6.18"
+  #define AppVersion "0.6.19"
 #endif
 #define AppName "VADM"
 #define AppExe "vadm.exe"
