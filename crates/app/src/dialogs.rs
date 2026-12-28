@@ -356,7 +356,7 @@ fn stack_rtl() -> bool {
     if let Some(rtl) = TEST_RTL.get() {
         return rtl;
     }
-    crate::i18n::rtl()
+    crate::direction::mirrored()
 }
 
 #[cfg(test)]
@@ -654,7 +654,11 @@ const CASCADE_STEP: f32 = 28.0;
 /// given by `dialog_window` before it is placed) times [`CASCADE_STEP`]; nothing for the first.
 fn cascade_offset(ctx: &egui::Context, key: egui::Id) -> egui::Vec2 {
     let k = ctx.data(|d| d.get_temp::<usize>(key.with("cascade")).unwrap_or(0)) as f32;
-    let along = if crate::i18n::rtl() { -1.0 } else { 1.0 };
+    let along = if crate::direction::mirrored() {
+        -1.0
+    } else {
+        1.0
+    };
     vec2(along * CASCADE_STEP * k, CASCADE_STEP * k)
 }
 
@@ -2488,6 +2492,9 @@ pub struct FileInfo {
     /// The download already running while the dialog shows (Options → Downloads → "Start
     /// downloading immediately while displaying Download File Info dialog").
     pub early: Option<u64>,
+    /// Save As when that download started: left so, Start asks for no other place, even when the
+    /// engine numbered the file (its name was taken by then).
+    pub early_dest: Option<PathBuf>,
     /// The folders downloads were saved to before, newest first (the Save As drop list).
     pub folders: Vec<String>,
     folders_open: bool,
@@ -2751,6 +2758,7 @@ impl FileInfo {
             typed: false,
             replacing: ReplaceGate::default(),
             early: None,
+            early_dest: None,
             folders: Vec::new(),
             folders_open: false,
             new_category: false,
@@ -2886,7 +2894,7 @@ impl FileInfo {
     /// `replace` (the dialog asked "Replace?" about that file and was answered Yes) the download
     /// replaces it as it completes, never before. Otherwise a name taken by the time the
     /// download starts is numbered then (`Item::number_at_start`), so nothing is overwritten.
-    fn set_saved(&mut self, path: &Path, replace: bool) {
+    pub(crate) fn set_saved(&mut self, path: &Path, replace: bool) {
         self.save_as = display_path(path);
         self.edited = true;
         // A look at the disk still under way for the name shown before would number this one
@@ -3452,7 +3460,7 @@ impl FileInfo {
                 // i18n: Download File Info: label before the file's name (its folder is in Save to, above)
                 lay.name_label.draw(&p, o, crate::i18n::t("File name"));
                 let name_rc = lay.name.translate(v);
-                let name_box = winui::edit(ui, name_rc, &mut self.split.name, true, false);
+                let name_box = winui::name_edit(ui, name_rc, &mut self.split.name, true);
                 let name_box = name_box.on_hover_text(whole.as_str());
                 // Opened, the keys are in File name (the name is what one changes here).
                 if !self.focused {
@@ -5033,13 +5041,13 @@ impl GroupDone {
                     );
                     for (k, f) in self.failed.iter().take(FAILED_SHOWN).enumerate() {
                         let line = if f.error.is_empty() {
-                            crate::i18n::isolate(&f.name)
+                            crate::i18n::file_name(&f.name)
                         } else {
                             crate::i18n::fmt(
                                 // i18n: one failed download in the summary of a group of downloads: {name} its file name, {error} why it failed
                                 crate::i18n::t("{name}: {error}"),
                                 &[
-                                    ("name", &crate::i18n::isolate(&f.name)),
+                                    ("name", &crate::i18n::file_name(&f.name)),
                                     ("error", &f.error),
                                 ],
                             )
@@ -5994,7 +6002,7 @@ it from VADM list of downloads?",
                             "Are you sure you want to delete \"{name}\" from VADM list of downloads?",
                         ),
                         // A file name keeps its own direction (an Arabic one reads right to left).
-                        &[("name", &crate::i18n::isolate(&name))],
+                        &[("name", &crate::i18n::file_name(&name))],
                     )
                 } else {
                     // Two or more (one download has its own sentences above); the singular form
@@ -6946,7 +6954,7 @@ fn opens_as(path: &Path) -> PathBuf {
 /// Why a download's file isn't where MDM saved it, when it was dragged out of Download complete
 /// (#869) or the list (#1210) to a place MDM couldn't learn.
 fn moved_away_text(path: &Path) -> String {
-    let name = crate::i18n::isolate(&path.file_name().unwrap_or_default().to_string_lossy());
+    let name = crate::i18n::file_name(&path.file_name().unwrap_or_default().to_string_lossy());
     crate::i18n::fmt(
         crate::i18n::t(
             "{file} was moved elsewhere by dragging it out of MDM, and MDM couldn't learn where. Look for it where you dropped it.",
@@ -6957,7 +6965,7 @@ fn moved_away_text(path: &Path) -> String {
 
 /// That a download's file isn't where MDM saved it any more.
 pub fn gone_text(path: &Path) -> String {
-    let name = crate::i18n::isolate(&path.file_name().unwrap_or_default().to_string_lossy());
+    let name = crate::i18n::file_name(&path.file_name().unwrap_or_default().to_string_lossy());
     crate::i18n::fmt(
         crate::i18n::t(
             "{file} is no longer where it was saved (moved or deleted). Redownload, in its right-click menu, gets it again.",
@@ -6975,7 +6983,7 @@ fn hand_over(
     moved_away: bool,
     hand: impl FnOnce(&Path) -> Result<(), String>,
 ) -> bool {
-    let name = crate::i18n::isolate(&path.file_name().unwrap_or_default().to_string_lossy());
+    let name = crate::i18n::file_name(&path.file_name().unwrap_or_default().to_string_lossy());
     let failed = if !path.exists() && moved_away {
         moved_away_text(path)
     } else if !path.exists() {
@@ -7075,7 +7083,7 @@ pub fn preview_stream(part: &Path, file: &Path, link: bool) {
 pub fn cannot_preview_video(file: &str, why: &mdm_tools::video::NoPreview) {
     use mdm_tools::streams::Helper;
     use mdm_tools::video::NoPreview;
-    let name = crate::i18n::isolate(file);
+    let name = crate::i18n::file_name(file);
     let reason = match why {
         NoPreview::NotYet => crate::i18n::fmt(
             crate::i18n::t("{file} isn't there: nothing of it is on the disk yet."),
@@ -7132,7 +7140,7 @@ fn preview_part(part: PathBuf, file: &Path, link: bool) {
         .unwrap_or_default();
     let file = file.to_owned();
     crate::launch::spawn("preview", move || {
-        let name = crate::i18n::isolate(&part.file_name().unwrap_or_default().to_string_lossy());
+        let name = crate::i18n::file_name(&part.file_name().unwrap_or_default().to_string_lossy());
         let failed = if !part.exists() {
             crate::i18n::fmt(
                 // i18n: Preview of a download with no data on the disk yet (or already finished)
@@ -7308,7 +7316,7 @@ impl Duplicate {
                 let name = if self.file {
                     crate::i18n::ltr(&self.name)
                 } else {
-                    crate::i18n::isolate(&self.name)
+                    crate::i18n::file_name(&self.name)
                 };
                 let (rect, cut) =
                     winui::text_fit(&p, o.x + 11.0, o.y + 39.0, &name, ink, o.x + 449.0);
@@ -9538,6 +9546,53 @@ mod tests {
                 in_box,
                 "{key:?} keeps the focus in the box"
             );
+        }
+    }
+
+    /// Set in the program [`add_url_is_mirrored_whole_in_right_to_left_languages`] starts.
+    const ADD_URL_CHILD: &str = "VADM_TEST_ADD_URL_MIRRORED";
+
+    /// In a right-to-left language OK and Cancel covered "Address" and the "Use authorization"
+    /// box: each box and button starts as far from the window's start edge as in English. In a
+    /// program of its own: the interface language is the whole program's, and other tests read
+    /// English.
+    #[test]
+    fn add_url_is_mirrored_whole_in_right_to_left_languages() {
+        if std::env::var_os(ADD_URL_CHILD).is_none() {
+            let out = std::process::Command::new(std::env::current_exe().unwrap())
+                .args([
+                    "dialogs::tests::add_url_is_mirrored_whole_in_right_to_left_languages",
+                    "--exact",
+                ])
+                .env(ADD_URL_CHILD, "1")
+                .output()
+                .unwrap();
+            let said = String::from_utf8_lossy(&out.stdout) + String::from_utf8_lossy(&out.stderr);
+            assert!(said.contains("1 passed"), "{said}");
+            return;
+        }
+        // How far each box and button starts from the window's start edge, and its width.
+        let places = |code: &str| {
+            crate::i18n::set_lang(Some(code));
+            // The rects `AddUrl::show` makes, inside its window's surface.
+            let _surface = winui::Surface::enter(0.0, 560.0);
+            let o = Pos2::ZERO;
+            [
+                r(o, 68.0, 11.0, 396.0, 21.0),
+                r(o, 11.0, 45.0, 453.0, 40.0),
+                r(o, 116.0, 55.0, 117.0, 23.0),
+                r(o, 342.0, 55.0, 113.0, 23.0),
+                r(o, 475.0, 12.0, 79.0, 19.0),
+                r(o, 475.0, 40.0, 79.0, 21.0),
+            ]
+            .map(|b| {
+                let end = 560.0 - b.right();
+                (if crate::i18n::rtl() { end } else { b.left() }, b.width())
+            })
+        };
+        let english = places("en");
+        for code in ["ar", "fa", "he", "ug", "ur"] {
+            assert_eq!(places(code), english, "{code}");
         }
     }
 
