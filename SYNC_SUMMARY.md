@@ -1,44 +1,65 @@
-# Sync summary — v0.6.19
+# Sync summary — v0.6.20
 
-Upstream MDM `4d684b80..ca27fb3a` (30 commits), frozen 2026-12-25. Marker advanced to `ca27fb3a`; nothing pending.
-Taken/adapted: 15 (adapted by hand: 10). Already present: 1. Skipped by scope: 14.
-Torrent/RSS/Android/phone/macOS/CI/docs/website/help/upstream release changes excluded; mixed commits adapted with those parts dropped (debrid magnet code, phone rename sheet, videophone, crash auto-send, accesskit_android/librqbit patch blocks). i18n en catalog regenerated; extension locales regenerated from catalogs.
+Upstream MDM `ca27fb3a..d891c222` (54 commits), frozen 2026-12-26. Marker advanced to `d891c222`; nothing pending.
+Taken/adapted: 40 (adapted by hand: 17). Already present: 0. Skipped by scope: 14.
+Torrent/RSS/Android/phone/macOS/CI/docs/website/help/upstream release changes excluded; mixed commits adapted with those parts dropped (phone sheets/pages, torrent toolbar button and watch settings, magnet bypass, .mdm.* names renamed to .vadm.*). i18n en catalog regenerated; extension locales regenerated from catalogs.
 
 ## Taken / adapted
 
-- `65341ed3` Videos: a web page sent instead of a piece is asked for again, not joined in (#3708)
-- `9da6241e` Videos: sounds without a rate go by the number in their name (#3244) (#3715)
-- `16756290` (adapted) Browser: the direct video button follows "Show start download dialog" (#3383) (#3416)
-- `2abdd441` (adapted) Options → Save to: "Change folder on last selected" is each category's own (#3271) (#3709)
-- `c430e6b3` (adapted) A graphics card's reset leaves MDM hidden or minimized as it was (#3716)
-- `6db20571` Refresh download address: a copy already found the same is the same file (#3717)
-- `4eb350b2` Video button: each of a page's players downloads its own video (#3244) (#3720)
-- `f7abdd0f` (adapted) Browser add-on: the chosen bypass key, in the popup and on a new page (#3704)
-- `8185600a` (adapted) Android: a rename on the phone could replace another file without asking (#3824)
-- `fdc28895` (adapted) Headers with letters beyond ASCII are sent as they came with http 1.6.0 too (#3706)
-- `e4a4310c` (adapted) Windows: a click counts where the pointer comes back, and windows don't wait for Explorer (#2728) (#3772)
-- `7ba29df9` (adapted) Crash monitor: keep reporting after a dump the app lived through (#3407) (#3506)
-- `589218d1` (adapted) Windows: smooth text has even spaces between its letters (#2729) (#3849)
-- `f3607da7` (adapted) Subtitles of many videos: a file of addresses or a playlist, each in its own language (#3699)
-- `e2de6272` Archives: a good archive is no longer called damaged (#3448) (#3754)
-
-## Already present
-
-- `c9f4a086` Tests: the app's tests compile again on main (#3724) — the `&runtime()` fix is already in the adapted 16756290 test.
+- `4ff0f1aa` (adapted) Android and Linux: a video look-up isn't stopped while it still works (#3776)
+- `e0a13880` (adapted) Windows: MDM starts itself and other programs whatever standard handles it was given (#3814)
+- `79a30c78` (adapted) Site rules: a choice about unprotected (http) addresses (#3692)
+- `854a4581` (adapted) Videos: a paused video deleted with its files leaves no pieces behind (#2731) (#3745)
+- `d44f516f` YouTube: "The page needs to be reloaded" is asked once more without the browser's cookies (#2973) (#3756)
+- `f7ea2c1b` (adapted) Download File Info: the download complete sound plays once, after Start (#3703)
+- `3d6557ba` (adapted) Download complete: a download's own tick decides, also when Options has it off (#3759)
+- `3140d4cc` Preview pane: it no longer jumps while the mouse moves (#3526) (#3761)
+- `1e0fe444` (adapted) YouTube: a look-up that gets nothing says what may be why and what to try (#2731) (#3811)
+- `91c0f275` A new download address is compared with what is already downloaded (#3733)
+- `f87586e4` A failed video, started again, leaves another program's file alone (#2731) (#3747)
+- `e43872e3` (adapted) Deleted files: what a full disk refused to record is recorded as the files go (#2728) (#3777)
+- `94c9abea` Number boxes: left empty, they show the number they had (#3796)
+- `37786f58` aria2 RPC: MDM's log says why a request was refused (#3823)
+- `1f4bb964` Every video of a page that holds several, such as a store page's trailers, not only the first (#3818)
+- `9c1508ca` (adapted) No "download complete" sound for an archive cancelled as its test ends (#3898)
+- `51462190` Tests: a stalled connection's test allows for a computer that stands still (#3900)
+- `ccecf3c3` Downloads go on over links that work only a few times, also when a refusal comes first (#3909)
+- `68b6ce95` Forms: the browser's final address gets the Referer a browser sends (#3298) (#3766)
+- `70b6526d` itch.io: downloads go on when their address expires (#2730) (#3778)
+- `69f458b7` (adapted) View, Toolbar: choose the toolbar's buttons, their order and their look (#3744)
+- `c3d3a114` (adapted) Arabic file names keep their extension after them in the list, Download File Info and messages (#2685) (#3765)
+- `4cb992c6` (adapted) Layout direction: left to right or right to left, whatever the language (#3746)
+- `97163ab1` The Categories' small icons sharp at every display scale, in every theme (#3748)
+- `7b2b3b03` The toolbar's, headers' and scroll bars' small arrows sharp at every display scale (#3769)
+- `67698be0` (adapted) Download video: its notes with a link show whole in every language (#2731) (#3780)
+- `00ec50f1` (adapted) i18n(vi): 31 machine-translated texts corrected (#3897)
+- `ffc56774` (adapted) Video helpers: a picked yt-dlp that is too old is refused, and one that may be out of date is named (#2731) (#3810)
+- `0157305c` Browser add-on: a page title cut inside an emoji no longer stops a download (#2731) (#3903)
+- `b2451a97` (adapted) Bypass key: a link inside a web component is left to the browser too (#3886)
+- `e76b9fba` Browser add-on: WebM, FLAC and Opus files the browser would play are taken like MP4 and MP3 (#3887)
+- `0f60d97e` Video button: a stream address in a script's string no longer ends in a backslash (#3888)
+- `88559ba8` aria2 RPC: a download sent with an option MDM doesn't know is added (#2730) (#3901)
+- `000cc5d7` (adapted) Add URL: OK and Cancel no longer cover the rest in right-to-left languages (#2729) (#3902)
+- `48bd545f` Command line and AI assistants: --private's help no longer says the download isn't saved (#3894)
+- `eb22eb4a` Videos: a long video whose addresses expire more than five times goes on to its end (#2731) (#3908)
+- `c6a5e5b2` Site rules: a rule or an exception for bücher.de applies to its downloads (#3892)
+- `3b774e0b` Zip preview: UTF-8 file names are read right when the ZIP doesn't mark them so (#2730) (#3906)
+- `380f73c1` Import and Link grabber: an address with an apostrophe is read whole (#3043) (#3907)
+- `d891c222` Add URL: a Tumblr video's own address is downloaded as a file, not sent to Download a gallery (#3893)
 
 ## Skipped by scope
 
-- `b95adbd8` Safari add-on: its scripts load whatever the Mac's language is (#3702) — Safari/macOS add-on only.
-- `f55273f7` Dependencies: Bump the actions group with 4 updates (#3594) — CI workflow dependency bump.
-- `0967c56f` Dependencies: Bump actions/deploy-pages from 4.0.5 to 5.0.1 (#3595) — CI workflow dependency bump.
-- `84d4ef75` A torrent's File Properties: no button covers Last try or Result (#3691) (#3721) — torrent File Properties only.
-- `b9de609b` Android: a page the phone leaves black is noticed and drawn without the graphics chip (#3705) — Android/phone browser.
-- `a4ec9239` macOS: Quick Look on Space for a finished download (#3682) — macOS-only Quick Look.
-- `b19a25e0` Tests: a torrent without peers is watched once its files are checked (#3868) — torrent tests.
-- `e8914825` Tests: the two torrent delete tests no longer take each other's message (#3861) — torrent delete tests.
-- `9e587cc4` CI: review catches for a patched crate the build doesn't use, and for headers made from text (#3740) — CI lint tooling.
-- `cda9d773` Tests: a torrent's blocks are counted once its first check is over (#3873) — torrent tests.
-- `83ad534d` CI: the phone browser's tests run too (#3828) — CI / phone browser tests.
-- `aaffbb18` Android 13 and older: a download over in a moment no longer closes the app (#3862) — Android.
-- `1f7bdadb` Magnet links: the log says how the wait for the details goes (#3722) — magnet/torrent lookup.
-- `ca27fb3a` Android: the first frame no longer waits for the video tools to be unpacked (#3775) — Android.
+- `0d79d875` Torrents: excluded file names apply to every torrent added without asking, and show (#3732) — torrent excluded file names.
+- `bbda41d1` Torrents: a Seeds column, seeds apart from other peers, and each peer's country (#2738) (#3734) — torrent Seeds column/peers.
+- `0e78fec1` Android browser: Home in its bottom bar, as in the app's (#2736) (#3799) — Android browser.
+- `08797ff5` Android: a download handed over by another app opens over an open sheet (#3774) — Android/phone sheet stacking.
+- `1676cbc1` Android: Settings know the block lists are there before the browser opens (#2736) (#3802) — Android block lists.
+- `c90350de` Torrents: add one from its info hash alone (#3792) — torrent info hash add.
+- `812a0536` List: the Source column says Magnet for a torrent added from a magnet link (#3807) — torrent Source column Magnet.
+- `0d4b7854` Torrents: the watched folder works out of sight, with settings of its own (#3735) — torrent watched folder.
+- `ec2d3777` Website and README: MDM is on Google Play (#3911) — website/README Google Play.
+- `6bbdab21` Tests: Android's emulator test waits until the screen has turned (#3913) — Android emulator test.
+- `d6f0ffb2` README: MDM for Android is on Google Play (#3914) — README Android Google Play.
+- `7a239bb4` Debrid torrents: stopping several at once no longer freezes every download (#2730) (#3905) — debrid torrents (no debrid/torrents.rs in VADM).
+- `571d7444` Torrents: a magnet link that also names another network's hash is looked up, not refused (#3891) — magnet/torrent hash lookup.
+- `a2db3f93` Torrents: one stopped while it is still starting really stops (#2732) (#3904) — torrent stop while starting.

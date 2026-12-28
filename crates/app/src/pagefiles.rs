@@ -79,6 +79,7 @@ pub fn files(links: &[Url], page: &Url, asked: &Url) -> Vec<Imported> {
                     url: u.to_string(),
                     name: Some(name),
                     referer: Some(page.to_string()),
+                    page: Some(asked.to_string()),
                     ..Default::default()
                 })
         })
