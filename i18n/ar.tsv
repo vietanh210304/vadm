@@ -1,6 +1,26 @@
 #. text in the settings
 #. Options → DNS: a server address typed isn't an IP address; {what} is what was typed
 	"{what}" isn't an IP address.	"{what}" ليس عنوان IP صالحا.
+#. text in settingsnames.rs
+#. Import settings: a site rule's box: its Cookie and Authorization headers go on to http addresses that a secure (https) page or link leads to
+#, machine
+	Cookie and Authorization on to unprotected (http) addresses	Cookie و Authorization إلى العناوين غير المحمية (http)
+#. text in requestedit.rs
+#, machine
+	Send Cookie and Authorization on to unprotected (http) addresses	تمرير Cookie و Authorization إلى العناوين غير المحمية (http)
+#. text in errors.rs
+#. why a download failed: the site refused it ({status}: 401 or 403) because MDM left out the Cookie and Authorization headers the user set for the site (Options → Connection → Site rules): a secure (https) page or link led to an address that is only http. {box}: the check box's own text, as in the Site rule window
+#, machine
+	the server answered {status}: a secure page or link led to this unprotected (http) address, so MDM didn't send it the site rule's Cookie and Authorization. To send them, tick "{box}" in Options → Connection → Site rules	أجاب الخادم {status}: أدّت صفحة آمنة أو رابط آمن إلى هذا العنوان غير المحمي (http)، لذلك لم يُرسل MDM إليه Cookie و Authorization الخاصين بقاعدة الموقع. لإرسالهما، حدّد «{box}» في الخيارات ← الاتصال ← قواعد المواقع
+#. text in requestedit.rs
+#. Site rule: under the check box "Send Cookie and Authorization on to unprotected (http) addresses"; Cookie and Authorization are header names and stay as they are
+#, machine
+	When a secure (https) page or link leads to an unprotected (http) address, this rule's Cookie and Authorization go there too, where others on your network could read them. An http address you add yourself always gets them.	عندما تؤدي صفحة آمنة (https) أو رابط آمن إلى عنوان غير محمي (http)، يُرسَل Cookie و Authorization الخاصان بهذه القاعدة إليه أيضًا، حيث يمكن لآخرين على شبكتك قراءتهما. أما عنوان http الذي تضيفه بنفسك فيتلقاهما دائمًا.
+#. text in settingsio.rs
+#. Import settings: a site rule ({site}) of the file has the check box {box} ticked; this computer's rule for the site has a sign-in the file doesn't, so the box is left unticked. {box}: the check box's own text, as in the Site rule window
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+#, machine
+	{site}: this computer's own sign-in is kept, so "{box}" stays off	{site}: يبقى تسجيل الدخول الخاص بهذا الكمبيوتر محفوظًا، لذلك يبقى «{box}» غير محدد
 #. text in the Options window
 #. tooltip of "Don't show pop-ups while a full-screen app or presentation is running"
 #, machine

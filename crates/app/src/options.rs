@@ -4273,14 +4273,29 @@ impl OptionsDialog {
         let tail_w = winui::text_width(&p, &tail).ceil();
         // The caption ends before the box, the box and its unit before the group's edge.
         let room_end = 394.0 - tail_w - 6.0 - BOX_W - 6.0;
-        let box_x = (winui::checkbox_caption_end(&p, 30.0, &lead).ceil() + 6.0).min(room_end + 6.0);
-        winui::checkbox_light_until(
+        let mut box_x =
+            (winui::checkbox_caption_end(&p, 30.0, &lead).ceil() + 6.0).min(room_end + 6.0);
+        let mut tail_x = box_x + BOX_W + 6.0;
+        // Where the sentence reads against the layout, its parts run its way after the check box.
+        let turned = crate::direction::turned(sentence).then(|| {
+            let from = 30.0 + 16.0;
+            let to = if tail.is_empty() {
+                box_x + BOX_W
+            } else {
+                tail_x + tail_w
+            };
+            box_x = crate::direction::turn(from, to, box_x, BOX_W);
+            tail_x = crate::direction::turn(from, to, tail_x, tail_w);
+            o.x + to
+        });
+        winui::checkbox_light_turned(
             ui,
             o + vec2(30.0, y),
             &mut self.s.test_archives,
             &lead,
             true,
             Some(o.x + room_end),
+            turned,
         );
         let on = self.s.test_archives;
         let gb = winui::spin_box(
@@ -4296,7 +4311,7 @@ impl OptionsDialog {
         if !tail.is_empty() {
             text(
                 &p,
-                o.x + box_x + BOX_W + 6.0,
+                o.x + tail_x,
                 o.y + y + 10.0,
                 &tail,
                 if on { LIGHT_TEXT() } else { LIGHT_DISABLED() },
@@ -5927,11 +5942,13 @@ impl OptionsDialog {
             };
             // Above the list it was opened from, with the keyboard (a question's window): opened
             // with it at once (`/show options:siterule`), the list could cover it.
+            let measure = ctx.layer_painter(egui::LayerId::background());
+            let height = crate::requestedit::rule_height(&measure);
             let rule_out = crate::dialogs::question(
                 ctx,
                 "opt-site-rule",
                 title,
-                [460.0, 390.0],
+                [460.0, height],
                 false,
                 LIGHT_BG(),
                 |ui, o| {
@@ -5998,6 +6015,7 @@ impl OptionsDialog {
                                     site,
                                     user_agent: e.user_agent.unwrap_or_default(),
                                     browser_like: e.browser_like,
+                                    http_too: e.http_too,
                                     headers: e.headers,
                                     proxy: e.proxy,
                                     proxy_user: e.proxy_login.0,
@@ -8215,9 +8233,10 @@ fn page_title_ending(
         .fold(0.0, f32::max);
     // Bold Tahoma's rows are 15 px apart; two lines share the one line's middle.
     let first = baseline - 7.5 * (lines.len() as f32 - 1.0);
-    for (i, line) in lines.iter().enumerate() {
+    let pens = winui::line_pens(p, &font, &lines.join(" "), lines, end - w);
+    for (i, (line, x)) in lines.iter().zip(pens).enumerate() {
         let y = (first + 15.0 * i as f32).round();
-        winui::text_font(p, font.clone(), end - w, y, line, LIGHT_TEXT());
+        winui::text_font(p, font.clone(), x, y, line, LIGHT_TEXT());
     }
 }
 
