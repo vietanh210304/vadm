@@ -483,6 +483,51 @@ Each release's notes on GitHub come from its section here (`## [X.Y.Z]`, see
 - A download started in the browser (a video's download button, a link, a magnet or .torrent) now opens only its dialog when the main window is hidden or minimized, instead of always bringing the full window up.
 
 
+## [0.6.20] - 2026-12-26
+
+### Synced Changes (Non-Torrent)
+
+- `4ff0f1aa` Android and Linux: a video look-up isn't stopped while it still works (#3776)
+- `e0a13880` Windows: MDM starts itself and other programs whatever standard handles it was given (#3814)
+- `79a30c78` Site rules: a choice about unprotected (http) addresses (#3692)
+- `854a4581` Videos: a paused video deleted with its files leaves no pieces behind (#2731) (#3745)
+- `d44f516f` YouTube: "The page needs to be reloaded" is asked once more without the browser's cookies (#2973) (#3756)
+- `f7ea2c1b` Download File Info: the download complete sound plays once, after Start (#3703)
+- `3d6557ba` Download complete: a download's own tick decides, also when Options has it off (#3759)
+- `3140d4cc` Preview pane: it no longer jumps while the mouse moves (#3526) (#3761)
+- `1e0fe444` YouTube: a look-up that gets nothing says what may be why and what to try (#2731) (#3811)
+- `91c0f275` A new download address is compared with what is already downloaded (#3733)
+- `f87586e4` A failed video, started again, leaves another program's file alone (#2731) (#3747)
+- `e43872e3` Deleted files: what a full disk refused to record is recorded as the files go (#2728) (#3777)
+- `94c9abea` Number boxes: left empty, they show the number they had (#3796)
+- `37786f58` aria2 RPC: MDM's log says why a request was refused (#3823)
+- `1f4bb964` Every video of a page that holds several, such as a store page's trailers, not only the first (#3818)
+- `9c1508ca` No "download complete" sound for an archive cancelled as its test ends (#3898)
+- `51462190` Tests: a stalled connection's test allows for a computer that stands still (#3900)
+- `ccecf3c3` Downloads go on over links that work only a few times, also when a refusal comes first (#3909)
+- `68b6ce95` Forms: the browser's final address gets the Referer a browser sends (#3298) (#3766)
+- `70b6526d` itch.io: downloads go on when their address expires (#2730) (#3778)
+- `69f458b7` View, Toolbar: choose the toolbar's buttons, their order and their look (#3744)
+- `c3d3a114` Arabic file names keep their extension after them in the list, Download File Info and messages (#2685) (#3765)
+- `4cb992c6` Layout direction: left to right or right to left, whatever the language (#3746)
+- `97163ab1` The Categories' small icons sharp at every display scale, in every theme (#3748)
+- `7b2b3b03` The toolbar's, headers' and scroll bars' small arrows sharp at every display scale (#3769)
+- `67698be0` Download video: its notes with a link show whole in every language (#2731) (#3780)
+- `00ec50f1` i18n(vi): 31 machine-translated texts corrected (#3897)
+- `ffc56774` Video helpers: a picked yt-dlp that is too old is refused, and one that may be out of date is named (#2731) (#3810)
+- `0157305c` Browser add-on: a page title cut inside an emoji no longer stops a download (#2731) (#3903)
+- `b2451a97` Bypass key: a link inside a web component is left to the browser too (#3886)
+- `e76b9fba` Browser add-on: WebM, FLAC and Opus files the browser would play are taken like MP4 and MP3 (#3887)
+- `0f60d97e` Video button: a stream address in a script's string no longer ends in a backslash (#3888)
+- `88559ba8` aria2 RPC: a download sent with an option MDM doesn't know is added (#2730) (#3901)
+- `000cc5d7` Add URL: OK and Cancel no longer cover the rest in right-to-left languages (#2729) (#3902)
+- `48bd545f` Command line and AI assistants: --private's help no longer says the download isn't saved (#3894)
+- `eb22eb4a` Videos: a long video whose addresses expire more than five times goes on to its end (#2731) (#3908)
+- `c6a5e5b2` Site rules: a rule or an exception for bücher.de applies to its downloads (#3892)
+- `3b774e0b` Zip preview: UTF-8 file names are read right when the ZIP doesn't mark them so (#2730) (#3906)
+- `380f73c1` Import and Link grabber: an address with an apostrophe is read whole (#3043) (#3907)
+- `d891c222` Add URL: a Tumblr video's own address is downloaded as a file, not sent to Download a gallery (#3893)
+
 ## [0.6.19] - 2026-12-25
 
 ### Synced Changes (Non-Torrent)
