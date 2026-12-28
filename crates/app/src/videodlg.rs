@@ -12,6 +12,7 @@ use mdm_tools::resolve::{Choice, Looked, SoundLanguage, SubChoice, Video};
 use mdm_tools::video::{ALL_UPLOADERS, Container, InfoSlot, ORIGINAL, Preloaded, Subs};
 
 use crate::dialogs::Outcome;
+use crate::helperstatus::NotOurs;
 use crate::model::Category;
 use crate::winui::{self, ButtonKind, r, text};
 
@@ -173,9 +174,11 @@ pub struct VideoDialog {
     /// (#3108, `mdm_tools::proc::runtime_missing_failure`): the runtime is offered with it.
     runtime_failed: bool,
     /// The error is yt-dlp's look-up failing with words that usually mean yt-dlp is out of date
-    /// (#2973, #2731, `mdm_tools::autoupdate::outdated`): when MDM ran the system's copy (which
-    /// MDM never updates automatically), MDM's own copy is offered with it.
+    /// (#2973, #2731, `mdm_tools::autoupdate::outdated`): when MDM ran the system's copy or one
+    /// the person picked (which MDM never updates), MDM's own copy is offered with it.
     outdated_failed: bool,
+    /// The yt-dlp in use is one the person picked (`helperstatus::Found::ytdlp_picked`).
+    ytdlp_picked: bool,
     focused: bool,
     /// Download Now (true) or Later, once chosen.
     start_now: Option<bool>,
@@ -256,6 +259,9 @@ const BUTTONS_Y: f32 = 389.0 + PART_ROWS;
 
 /// The window's least width on the desktop (it opens at it).
 const LEAST_W: f32 = 500.0;
+
+/// The most lines a note with a link takes over the choices: the list keeps five of its rows.
+const NOTE_LINES: usize = 5;
 
 /// The window's width: the desktop's, as wide as the user made it (#2848).
 fn width(ctx: &egui::Context) -> f32 {
@@ -387,6 +393,7 @@ impl VideoDialog {
             error: None,
             runtime_failed: false,
             outdated_failed: false,
+            ytdlp_picked: false,
             focused: false,
             start_now: None,
             auto_look: false,
@@ -955,12 +962,14 @@ impl VideoDialog {
             // #2973, #2731: the look-up failed with words meaning yt-dlp is out of date while
             // MDM ran the system's copy (which MDM never updates automatically); offer MDM's own
             // copy, which MDM keeps up to date, and look the page up again once it is in.
-            (Some(_), _) if self.outdated_note(ytdlp) && mdm_tools::ytdlp_asset().is_some() => {
+            (Some(_), _)
+                if self.outdated_note(ytdlp).is_some() && mdm_tools::ytdlp_asset().is_some() =>
+            {
                 Some((
                     Tool::YtDlp,
                     // i18n: button in Download video: install MDM's own yt-dlp instead of the system's copy
                     crate::i18n::mark("Use MDM's own copy"),
-                    outdated_system_ytdlp_note(),
+                    outdated_ytdlp_note(self.outdated_note(ytdlp).unwrap()),
                 ))
             }
             // #1448, #1470, #1570: YouTube said yt-dlp had no JavaScript runtime, and MDM has a
@@ -1011,15 +1020,17 @@ impl VideoDialog {
 
     /// #2973, #2731: a look-up that failed with words meaning yt-dlp is out of date while MDM
     /// ran the system's copy (which MDM never updates automatically).
-    fn outdated_note(&self, ytdlp: &Option<mdm_tools::Installed>) -> bool {
-        self.error.is_some()
-            && self.outdated_failed
-            && ytdlp.as_ref().is_some_and(mdm_tools::Installed::is_system)
+    fn outdated_note(&self, ytdlp: &Option<mdm_tools::Installed>) -> Option<NotOurs> {
+        if self.error.is_none() || !self.outdated_failed {
+            return None;
+        }
+        NotOurs::of(ytdlp.as_ref()?, self.ytdlp_picked)
     }
 
     /// A YouTube Look up that failed with YouTube's "The page needs to be reloaded" on an
     /// outdated system yt-dlp (`/show video-failed:outdated`, #2973).
-    pub fn show_sample_outdated_failure(&mut self) {
+    pub fn show_sample_outdated_failure(&mut self, picked: bool) {
+        self.ytdlp_picked = picked;
         self.page = "https://www.youtube.com/watch?v=aqz-KE-bpKQ".into();
         self.looked_up = self.page.clone();
         self.auto_look = false;
@@ -1234,6 +1245,7 @@ impl VideoDialog {
         let again = self.tools.is_none() && self.tools_seen.is_some();
         let merged = self.tools.as_ref().is_some_and(|t| t.2.is_some());
         self.tools = Some(tools_of(&status));
+        self.ytdlp_picked = status.found.ytdlp_picked;
         self.tools_seen = Some(status.ticket);
         if again || self.tools.as_ref().is_some_and(|t| t.2.is_some()) != merged {
             self.refresh_video();
@@ -1687,7 +1699,7 @@ impl VideoDialog {
         let net = crate::settings::own_net();
         rt.spawn(async move {
             let res = match tool {
-                Tool::YtDlp => mdm_tools::install_latest(&dir, &net, None).await,
+                Tool::YtDlp => mdm_tools::use_own(&dir, &net, None).await,
                 Tool::Ffmpeg => mdm_tools::ffmpeg::install_latest(&dir, &net, None).await,
                 Tool::JsRuntime => mdm_tools::jsruntime::install_latest(&dir, &net, None).await,
                 // Never installed here: its button starts winupdate.rs.
@@ -1811,6 +1823,11 @@ impl VideoDialog {
             .and(offer.as_ref())
             .filter(|(t, ..)| *t != Tool::WindowsUpdate)
             .map(|(_, _, msg)| *msg);
+        // A note with a link goes on under its button, over the window's width, on as many lines as
+        // its language needs: the list under it starts lower. A phone's button is taller than a
+        // line and its choices don't move: there, two lines beside the button.
+        let below = (o.x + width(ui.ctx()) - 11.0, NOTE_LINES);
+        let mut note_lines = 0;
         if let Some(t) = installing {
             crate::winui::spinner(ui, pos2(o.x + 18.0, line_y - 4.0), 6.0);
             let msg = match t {
@@ -1836,7 +1853,7 @@ impl VideoDialog {
             // The list draws its own (PlaylistView::middle).
         } else if runtime_note {
             let x = winui::note_mark(ui, &p, o.x + 11.0, line_y, Some(crate::icons::Mark::Fail));
-            if winui::note_with_link(
+            let (clicked, lines) = winui::note_with_link_below(
                 ui,
                 &p,
                 x,
@@ -1845,27 +1862,33 @@ impl VideoDialog {
                 js_runtime_note(),
                 winui::ERROR(),
                 o.x + status_right,
+                below,
                 // i18n: link after the note that YouTube needs a JavaScript runtime: opens the help page that says how to install Node.js or Deno
                 "How to install one",
                 "video-runtime",
-            ) {
+            );
+            note_lines = lines;
+            if clicked {
                 crate::help::open_page(JS_RUNTIME_HELP);
             }
-        } else if outdated_note {
+        } else if let Some(note) = outdated_note {
             let x = winui::note_mark(ui, &p, o.x + 11.0, line_y, Some(crate::icons::Mark::Fail));
-            if winui::note_with_link(
+            let (clicked, lines) = winui::note_with_link_below(
                 ui,
                 &p,
                 x,
                 line_y,
                 16.0,
-                outdated_system_ytdlp_note(),
+                outdated_ytdlp_note(note),
                 winui::ERROR(),
                 o.x + status_right,
-                // i18n: link after the note that a failed video look-up used the system's yt-dlp: opens the help page that explains how MDM updates its own helpers
+                below,
+                // i18n: link after the note that a failed video look-up used the system's yt-dlp, or one the person picked: opens the help page that explains how MDM updates its own helpers
                 "How to fix it",
                 "video-outdated",
-            ) {
+            );
+            note_lines = lines;
+            if clicked {
                 crate::help::open_page(HELPER_UPDATES_HELP);
             }
         } else if let Some(msg) = merge_note {
@@ -1956,7 +1979,9 @@ impl VideoDialog {
         let error_in_list = self.video.is_none()
             && self.list.is_none()
             && self.error.as_ref().is_some_and(|e| {
-                runtime_note || outdated_note || winui::text_width(&p, e) > (width(ui.ctx()) - 22.0)
+                runtime_note
+                    || outdated_note.is_some()
+                    || winui::text_width(&p, e) > (width(ui.ctx()) - 22.0)
             });
         if let Some(e) = self.error.as_ref().filter(|_| !error_in_list) {
             let x = winui::note_mark(
@@ -2013,7 +2038,15 @@ impl VideoDialog {
         } else {
             // The choices: the shared row list.
             // Taller by what the user gave the window (#2848).
-            let list = r(o, 11.0, 94.0, width(ui.ctx()) - 22.0, 150.0 + self.grown);
+            // Lower by a note's lines past its second, the list's end where it was.
+            let lower = 16.0 * note_lines.max(2) as f32 - 32.0;
+            let list = r(
+                o,
+                11.0,
+                94.0 + lower,
+                width(ui.ctx()) - 22.0,
+                150.0 + self.grown - lower,
+            );
             let mut picked = None;
             let choices = self.video.as_ref().map_or(&[][..], |(_, c)| c.as_slice());
             self.rows.selected = Some(self.chosen).filter(|c| *c < choices.len());
@@ -2562,6 +2595,8 @@ impl VideoDialog {
             // i18n: in Download video after "Only a part": {from} and {to} are boxes where times are typed (1:30, 1:02:03), drawn where they stand in the translation
             crate::i18n::t("from {from} to {to}");
         let after = winui::checkbox_caption_end(&p, o.x + bx, ONLY) + 6.0;
+        // Where the sentence's words end, for what follows it.
+        let mut words_end = after;
         let shade = if active {
             winui::TEXT()
         } else {
@@ -2583,6 +2618,7 @@ impl VideoDialog {
                 ("to", egui::vec2(64.0, 21.0)),
             ],
             |p, x, baseline, s| {
+                words_end = words_end.max(x + winui::text_width(p, s));
                 text(p, x, baseline, s, shade);
             },
         );
@@ -2621,7 +2657,8 @@ impl VideoDialog {
             winui::mx(boxes[1].min.x.min(boxes[0].min.x))
         } else {
             ends
-        };
+        }
+        .max(words_end);
         if let (true, Ok(Some(part))) = (active, self.part())
             && let Some(c) = self.video.as_ref().and_then(|(_, c)| c.get(self.chosen))
             && let Some(bytes) = part.estimate(c.size, duration)
@@ -3145,12 +3182,20 @@ pub(crate) fn js_runtime_note() -> &'static str {
     )
 }
 
-/// #2973, #2731: what a failed look-up says when MDM ran the system's yt-dlp (which MDM never
-/// updates automatically) and the failure looks like an outdated yt-dlp: in the Download video
-/// window, and in the browser's quality menu.
-pub(crate) fn outdated_system_ytdlp_note() -> &'static str {
-    // i18n: in Download video and the browser's video menu: the look-up failed with an error typical of an outdated yt-dlp, and MDM ran the computer's own copy (not MDM's auto-updated copy); yt-dlp is a program name
-    crate::i18n::t("Your system's yt-dlp may be out of date; MDM updates its own copy.")
+/// #2973, #2731: what a failed look-up says when MDM ran a yt-dlp it never updates (`which`) and
+/// the failure looks like an outdated yt-dlp: in the Download video window, and in the browser's
+/// quality menu.
+pub(crate) fn outdated_ytdlp_note(which: NotOurs) -> &'static str {
+    match which {
+        NotOurs::System => {
+            // i18n: in Download video and the browser's video menu: the look-up failed with an error typical of an outdated yt-dlp, and MDM ran the computer's own copy (not MDM's auto-updated copy); yt-dlp is a program name
+            crate::i18n::t("Your system's yt-dlp may be out of date; MDM updates its own copy.")
+        }
+        NotOurs::Picked => {
+            // i18n: in Download video and the browser's video menu: the look-up failed with an error typical of an outdated yt-dlp, and MDM ran the yt-dlp the person picked with "Use another program..." (not MDM's auto-updated copy); yt-dlp is a program name
+            crate::i18n::t("The yt-dlp you picked may be out of date; MDM updates its own copy.")
+        }
+    }
 }
 
 /// The title of the page the browser played video `v` on (`mdm_ipc::Command::video_title`,
@@ -3315,6 +3360,7 @@ pub(crate) fn look_up(
     let _settle = Settle(info);
     let reader = mdm_tools::streams::Engine {
         handle: rt.clone(),
+        named_over_https: false,
         opts: crate::settings::own_net(),
     };
     let (mut looked, kept, declared) =
@@ -3432,7 +3478,57 @@ pub(crate) fn request_error(e: &str, browser: &mdm_tools::proc::FromBrowser) -> 
     let store = (!browser.private && !sent)
         .then(mdm_tools::proc::browser_cookies)
         .flatten();
-    lookup_error(e, sent, store.as_ref())
+    explained(e, sent, browser.private, store.as_ref())
+}
+
+/// [`request_error`] with whose cookies the look-up had worked out: `sent` by the browser, for a
+/// `private` window, or read from `store`.
+fn explained(
+    e: &str,
+    sent: bool,
+    private: bool,
+    store: Option<&mdm_tools::proc::BrowserCookies>,
+) -> String {
+    // Cookies that couldn't be read have their own remedy (`lookup_error`).
+    let unread = store.is_some() && mdm_tools::proc::cookie_trouble(e);
+    if !unread && youtube_gave_nothing(e) {
+        // A page to reload is most likely an answer to the cookies: they are no remedy for it. A
+        // phone has no such setting; a private window's look-up never uses it.
+        let can_choose_cookies = !page_to_reload(e)
+            && !sent
+            && store.is_none()
+            && !private
+            && mdm_tools::cookiefile::chosen().is_none()
+            && !cfg!(target_os = "android");
+        let text = if can_choose_cookies {
+            // i18n: the Download video window: YouTube listed no format for the video, or asked for the page to be reloaded, and no browser cookies were used; {error} = yt-dlp's words
+            crate::i18n::t(
+                "YouTube didn't give this video. yt-dlp may be out of date (Helpers... → Check for updates), or a VPN or a network many people share may be why: look it up again without it, or choose your browser in Options → Sites Logins → Cookies for video sites. ({error})",
+            )
+        } else {
+            // i18n: the Download video window: YouTube listed no format for the video, or asked for the page to be reloaded, though it had the browser's cookies (or none may be used); {error} = yt-dlp's words
+            crate::i18n::t(
+                "YouTube didn't give this video. yt-dlp may be out of date (Helpers... → Check for updates), or a VPN or a network many people share may be why: look it up again without it, or later. ({error})",
+            )
+        };
+        return crate::i18n::fmt(text, &[("error", &plain_tool_error(e))]);
+    }
+    lookup_error(e, sent, store)
+}
+
+/// YouTube's "The page needs to be reloaded".
+fn page_to_reload(e: &str) -> bool {
+    e.to_ascii_lowercase().contains("page needs to be reloaded")
+}
+
+/// Whether `e` is YouTube giving nothing to choose from, or asking for the page to be reloaded,
+/// with no missing JavaScript runtime to explain it (#2731): what it does to a viewer it doubts,
+/// many of them behind a VPN. yt-dlp doesn't say why, so the message says "may".
+fn youtube_gave_nothing(e: &str) -> bool {
+    let lower = e.to_ascii_lowercase();
+    lower.contains("[youtube]")
+        && (lower.contains("requested format is not available") || page_to_reload(e))
+        && !mdm_tools::proc::runtime_missing_failure(e)
 }
 
 /// The size the server says for a plain file at `page`, asked as the browser would (its Referer,
@@ -3967,6 +4063,67 @@ mod tests {
             lookup_error("yt-dlp failed: Video unavailable", false, None),
             "yt-dlp failed: Video unavailable"
         );
+    }
+
+    /// #2731: YouTube giving no format, or asking for the page to be reloaded, with nothing MDM
+    /// knows to be missing: what may be why and what to try, yt-dlp's words kept; the cookies
+    /// setting named only for the first, and only to one it can help.
+    #[test]
+    fn youtube_giving_nothing_says_what_to_try() {
+        use mdm_tools::proc::FromBrowser;
+        let nothing = [
+            "yt-dlp failed: [youtube] x: Requested format is not available. Use --list-formats for a list of available formats",
+            "yt-dlp failed: [youtube] x: The page needs to be reloaded.",
+        ];
+        let had = FromBrowser {
+            cookies: Some("a=1".into()),
+            ..Default::default()
+        };
+        let private = FromBrowser {
+            private: true,
+            ..Default::default()
+        };
+        for e in nothing {
+            let none = request_error(e, &FromBrowser::default());
+            let old = none.find("yt-dlp may be out of date");
+            assert!(old.is_some() && old < none.find("VPN"), "{none}");
+            assert_eq!(
+                none.contains("Cookies for video sites"),
+                !page_to_reload(e),
+                "{none}"
+            );
+            assert!(none.contains(&plain_tool_error(e)), "{none}");
+            for browser in [&had, &private] {
+                let said = request_error(e, browser);
+                assert!(said.contains("VPN"), "{said}");
+                assert!(!said.contains("Cookies for video sites"), "{said}");
+                assert!(said.contains(&plain_tool_error(e)), "{said}");
+            }
+        }
+        // The chosen browser's cookies couldn't be read: that has its own remedy, kept.
+        let chrome = mdm_tools::proc::BrowserCookies::new("chrome", "").unwrap();
+        for e in nothing {
+            let locked = format!("{e} (cookies are not decrypted: v20)");
+            let said = explained(&locked, false, false, Some(&chrome));
+            assert_eq!(said, lookup_error(&locked, false, Some(&chrome)));
+            assert!(!said.contains("VPN"), "{said}");
+            if cfg!(windows) {
+                assert!(said.contains("Choose Firefox"), "{said}");
+            }
+            // Read well, they were no help: what else to try.
+            let read = explained(e, false, false, Some(&chrome));
+            assert!(read.contains("VPN"), "{read}");
+            assert!(!read.contains("Cookies for video sites"), "{read}");
+        }
+        // A JavaScript runtime missing has its own note, another site or refusal its own words.
+        for other in [
+            format!("{} ({})", nothing[0], mdm_tools::proc::NO_JS_RUNTIME),
+            "yt-dlp failed: [vimeo] x: Requested format is not available".to_owned(),
+            "yt-dlp failed: [youtube] x: Video unavailable".to_owned(),
+        ] {
+            let said = request_error(&other, &FromBrowser::default());
+            assert_eq!(said, plain_tool_error(&other));
+        }
     }
 
     /// #955: a certificate trusted neither by yt-dlp nor by the computer (asked again with its
@@ -4546,7 +4703,7 @@ mod tests {
         });
         let dir = Some(PathBuf::from("tools"));
         let mut d = VideoDialog::blank(PathBuf::from("."));
-        d.show_sample_outdated_failure();
+        d.show_sample_outdated_failure(false);
         assert!(
             d.tools
                 .as_ref()
@@ -4560,7 +4717,7 @@ mod tests {
             "yt-dlp's words stay: {error}"
         );
         assert!(
-            d.outdated_note(&system),
+            d.outdated_note(&system) == Some(NotOurs::System),
             "the outdated-system-ytdlp note shows with the error: {error}"
         );
         assert!(!d.runtime_note());
@@ -4573,19 +4730,33 @@ mod tests {
             );
         }
         // MDM's own copy (kept up to date by MDM): never shows the system-copy note.
-        assert!(!d.outdated_note(&own));
+        assert_eq!(d.outdated_note(&own), None);
         assert!(d.offer(&dir, &own, &None).map(|(tool, ..)| tool) != Some(Tool::YtDlp));
+        // One the person picked, which MDM doesn't update either: named, with the same way out.
+        d.ytdlp_picked = true;
+        assert_eq!(d.outdated_note(&own), Some(NotOurs::Picked));
+        if mdm_tools::ytdlp_asset().is_some() {
+            assert_eq!(
+                d.offer(&dir, &own, &None),
+                Some((
+                    Tool::YtDlp,
+                    "Use MDM's own copy",
+                    outdated_ytdlp_note(NotOurs::Picked)
+                ))
+            );
+        }
+        d.ytdlp_picked = false;
         // A missing JavaScript runtime takes precedence over the system-copy note.
         d.show_sample_failure(true);
         assert!(d.runtime_note());
-        assert!(!d.outdated_note(&system));
+        assert_eq!(d.outdated_note(&system), None);
         // A refusal a newer yt-dlp can't help (private video): neither note shows.
         d.look_up_failed("yt-dlp failed: [youtube] aqz-KE-bpKQ: Private video.");
-        assert!(!d.outdated_note(&system));
+        assert_eq!(d.outdated_note(&system), None);
         assert!(!d.runtime_note());
         // A new look-up result clears it.
-        d.show_sample_outdated_failure();
-        assert!(d.outdated_note(&system));
+        d.show_sample_outdated_failure(false);
+        assert_eq!(d.outdated_note(&system), Some(NotOurs::System));
         d.set_video_with_merge(
             mdm_tools::resolve::parse(
                 br#"{"title":"A talk","formats":[{"format_id":"18","ext":"mp4","height":360,"vcodec":"avc1","acodec":"mp4a"}]}"#,
@@ -4593,7 +4764,7 @@ mod tests {
             .unwrap(),
             false,
         );
-        assert!(!d.outdated_note(&system));
+        assert_eq!(d.outdated_note(&system), None);
     }
 
     #[test]

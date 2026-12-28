@@ -74,6 +74,12 @@ fn main() -> ExitCode {
             println!("fake_ytdlp: the thumbnail's checks ok");
             return ExitCode::SUCCESS;
         }
+        // `MDM_FAKE_ONLY=one_page`: only the videos of a page that is a list (#2731).
+        if std::env::var_os("MDM_FAKE_ONLY").is_some_and(|o| o == "one_page") {
+            one_page_checks(&me);
+            println!("fake_ytdlp: the checks of one page's videos ok");
+            return ExitCode::SUCCESS;
+        }
         private_cookie_checks(&me);
         proxy_checks(&me);
         held_output_checks(&me);
@@ -84,6 +90,7 @@ fn main() -> ExitCode {
         merge_checks(&me);
         container_checks(&me);
         list_checks(&me);
+        one_page_checks(&me);
         preloaded_checks(&me);
         engine_checks(&me);
         unmerged_checks(&me);
@@ -284,6 +291,13 @@ fn fake_ytdlp() -> ExitCode {
         );
         return ExitCode::FAILURE;
     }
+    if has("-J") && video.ends_with("v=reload00000") && has("--cookies") {
+        eprint!(
+            "{}",
+            include_str!("fixtures/ytdlp-refusals/page-reload.stderr")
+        );
+        return ExitCode::FAILURE;
+    }
     // #3370: `cloudflare` beside the fake: the page behind Cloudflare's bot check, which yt-dlp's
     // generic extractor gets past only impersonating a browser, in its own words.
     if has("-J")
@@ -298,6 +312,16 @@ fn fake_ytdlp() -> ExitCode {
     if has("-J") && video.ends_with("v=members0000") {
         eprint!("{}", include_str!("fixtures/ytdlp-refusals/members.stderr"));
         return ExitCode::FAILURE;
+    }
+    // #2731: a page that is itself a list (`page.json` with entries), listed: a line for each.
+    if has("-j") && has("--flat-playlist") {
+        let page = std::fs::read_to_string(home.join("page.json")).expect("a page of videos");
+        let page: serde_json::Value = serde_json::from_str(&page).expect("json");
+        for mut entry in page["entries"].as_array().expect("entries").clone() {
+            entry["playlist_webpage_url"] = entry["webpage_url"].clone();
+            println!("{entry}");
+        }
+        return ExitCode::SUCCESS;
     }
     if has("-J") {
         // Each look-up counted beside the fake: the quality menu's is taken instead (A2).
@@ -602,6 +626,16 @@ fn fake_ytdlp() -> ExitCode {
         eprintln!(
             "ERROR: [youtube] abc: Requested format is not available. Use --list-formats for a list of available formats"
         );
+        return ExitCode::FAILURE;
+    }
+    // The site refuses yt-dlp as well.
+    if mode == "refused" {
+        eprintln!("ERROR: unable to download video data: HTTP Error 403: Forbidden");
+        return ExitCode::FAILURE;
+    }
+    // yt-dlp fails for a reason of its own: the disk is full.
+    if mode == "full" {
+        eprintln!("ERROR: unable to write data: [Errno 28] No space left on device");
         return ExitCode::FAILURE;
     }
     // #94: a media server that resolved when looked up doesn't when downloading, once.
@@ -1022,6 +1056,7 @@ fn part_checks(me: &Path) {
     let lab = rt.block_on(LabServer::start(Config::default())).unwrap();
     let engine = |limit: Option<u64>| mdm_tools::streams::Engine {
         handle: rt.handle().clone(),
+        named_over_https: false,
         opts: mdm_engine::Options {
             max_connections: 4,
             retry_delay: Duration::from_millis(50),
@@ -1474,6 +1509,107 @@ fn fake_list(list: &str, whole: bool, items: Option<String>, quiet: bool) -> Exi
         }
     }
     ExitCode::SUCCESS
+}
+
+/// #2731: a page that is itself a list of videos, all with the page's own address (a Steam store
+/// page's trailers): listed, then the second and the third downloaded, each saves its own bytes;
+/// still its own once a new video at the top has moved them; and none once it is gone.
+fn one_page_checks(me: &Path) {
+    use mdm_labserver::{Config, LabServer, content};
+    use mdm_tools::playlist::Listing;
+    const SIZE: u64 = 1 << 20;
+    const PAGE_URL: &str = "https://store.example/app/105600/";
+    let rt = tokio::runtime::Runtime::new().unwrap();
+    let lab = rt.block_on(LabServer::start(Config::default())).unwrap();
+    // The videos `seeds`, in this order: their ids and titles count, as yt-dlp's for Steam.
+    let page = |seeds: &[u64]| {
+        let entries: Vec<_> = (1..)
+            .zip(seeds)
+            .map(|(place, seed)| {
+                serde_json::json!({
+                    "id": format!("105600-{place}"),
+                    "title": format!("A game video {place}"),
+                    "ext": "mp4",
+                    "webpage_url": PAGE_URL,
+                    "playlist_index": place,
+                    "thumbnail": format!("https://cdn.example/apps/{seed}/movie.jpg?t={place}"),
+                    "formats": [{"format_id": "18", "ext": "mp4", "protocol": "https",
+                        "filesize": SIZE, "vcodec": "avc1", "acodec": "mp4a", "height": 360,
+                        "url": lab.url(&format!("/gen/1M/v.mp4?seed={seed}"))}],
+                })
+            })
+            .collect();
+        serde_json::json!({"_type": "playlist", "title": "A game", "entries": entries}).to_string()
+    };
+    let tools = tempfile::tempdir().unwrap();
+    let exe = fake_in(me, tools.path());
+    let shows =
+        |seeds: &[u64]| std::fs::write(tools.path().join("page.json"), page(seeds)).unwrap();
+    let ends = Instant::now() + Duration::from_secs(120);
+    let download = |url: &str| {
+        let out = tempfile::tempdir().unwrap();
+        let engine = mdm_tools::streams::Engine {
+            handle: rt.handle().clone(),
+            opts: Default::default(),
+            named_over_https: false,
+        };
+        let job = VideoJob::start(
+            &exe,
+            url,
+            "18",
+            out.path(),
+            "Trailer",
+            None,
+            None,
+            None,
+            &Default::default(),
+            &Subs::default(),
+            Some(engine),
+        )
+        .expect("started");
+        loop {
+            let p = job.progress();
+            match &p.state {
+                State::Running => {}
+                State::Done(file) => return Ok(std::fs::read(file).unwrap()),
+                State::Failed(e) => return Err(e.clone()),
+                other => panic!("{other:?}"),
+            }
+            assert!(Instant::now() < ends, "still running: {:?}", log_of(&p));
+            // sleep-ok: a pause between polls, bounded by the deadline above.
+            std::thread::sleep(Duration::from_millis(50));
+        }
+    };
+    let bytes = |seed: u64| {
+        let mut b = vec![0; SIZE as usize];
+        content::fill(seed, 0, &mut b);
+        b
+    };
+
+    shows(&[1, 2, 3]);
+    let list = Listing::start(&exe, PAGE_URL, &Default::default(), 1, None).unwrap();
+    while !list.progress().done {
+        assert!(Instant::now() < ends, "still listing");
+        // sleep-ok: a pause between polls, bounded by the deadline above.
+        std::thread::sleep(Duration::from_millis(20));
+    }
+    let listed = list.entries_from(0);
+    assert_eq!(listed.len(), 3, "{:?}", list.progress());
+    // As listed, then with a new video at the top.
+    for seeds in [&[1, 2, 3][..], &[9, 1, 2, 3]] {
+        shows(seeds);
+        for seed in [2, 3] {
+            let saved = download(&listed[seed as usize - 1].url).expect("saved");
+            assert!(
+                saved == bytes(seed),
+                "video {seed} of {seeds:?} saved another's bytes"
+            );
+        }
+    }
+    // The second gone, the third in its place.
+    shows(&[1, 3]);
+    let e = download(&listed[1].url).expect_err("another video saved");
+    assert!(e.contains("Add the page again"), "{e}");
 }
 
 /// What the fake MP4s start with (not MPEG-TS): not counted as what they play.
@@ -2326,6 +2462,7 @@ fn thumbnail_only_checks(me: &Path) {
             },
             Some(mdm_tools::streams::Engine {
                 handle: rt.handle().clone(),
+                named_over_https: false,
                 opts: Default::default(),
             }),
         )
@@ -3107,6 +3244,7 @@ fn start_stage_checks(me: &Path) {
             preloaded,
             Some(mdm_tools::streams::Engine {
                 handle: rt.handle().clone(),
+                named_over_https: false,
                 opts: Default::default(),
             }),
             None,
@@ -3198,6 +3336,7 @@ fn engine_checks(me: &Path) {
     let lab = rt.block_on(LabServer::start(Config::default())).unwrap();
     let engine = |connections: u32| mdm_tools::streams::Engine {
         handle: rt.handle().clone(),
+        named_over_https: false,
         opts: mdm_engine::Options {
             max_connections: connections,
             retry_delay: Duration::from_millis(50),
@@ -3550,6 +3689,7 @@ impl TwoStreams {
             &Subs::default(),
             Some(mdm_tools::streams::Engine {
                 handle: rt.handle().clone(),
+                named_over_https: false,
                 opts: mdm_engine::Options {
                     retry_delay: Duration::from_millis(50),
                     ..Default::default()
@@ -3840,6 +3980,7 @@ fn recording_checks(me: &Path) {
     let rt = tokio::runtime::Runtime::new().unwrap();
     let engine = || mdm_tools::streams::Engine {
         handle: rt.handle().clone(),
+        named_over_https: false,
         opts: mdm_engine::Options::default(),
     };
     const LIVE: &str = r#"{"id": "live", "title": "Live", "is_live": true, "ext": "mp4",
@@ -4686,6 +4827,7 @@ fn live_ends_checks(me: &Path) {
     let rt = tokio::runtime::Runtime::new().unwrap();
     let engine = || mdm_tools::streams::Engine {
         handle: rt.handle().clone(),
+        named_over_https: false,
         opts: mdm_engine::Options::default(),
     };
     const LIVE: &str = r#"{"id": "live", "title": "Live", "is_live": true, "ext": "mp4",
@@ -5363,6 +5505,7 @@ fn long_name_checks(me: &Path) {
     let lab = rt.block_on(LabServer::start(Config::default())).unwrap();
     let engine = mdm_tools::streams::Engine {
         handle: rt.handle().clone(),
+        named_over_https: false,
         opts: mdm_engine::Options {
             max_connections: 2,
             retry_delay: Duration::from_millis(50),
@@ -5750,6 +5893,7 @@ fn bot_check_alone(me: &Path) {
         .unwrap();
     let engine = |connections: u32| mdm_tools::streams::Engine {
         handle: rt.handle().clone(),
+        named_over_https: false,
         opts: mdm_engine::Options {
             max_connections: connections,
             retry_delay: Duration::from_millis(50),
@@ -5776,8 +5920,9 @@ fn bot_check_checks(
         1 << 20,
         lab.url("/gen/1M/a.m4a?seed=2")
     );
-    let run_as = |video: String, cloudflare: bool| {
+    let run_with = |video: String, cloudflare: bool, mode: &str| {
         let (tools, out) = (tempfile::tempdir().unwrap(), tempfile::tempdir().unwrap());
+        std::fs::write(out.path().join("mode.txt"), mode).unwrap();
         std::fs::write(
             tools.path().join("page.json"),
             format!(
@@ -5815,7 +5960,7 @@ fn bot_check_checks(
         };
         // The folder holds the video only, the engine's or yt-dlp's after a hand-over: no
         // empty part file, no pieces' folder left behind (the fake's own notes aside).
-        let notes = ["format.txt", "loaded.txt", "tries.txt"];
+        let notes = ["format.txt", "loaded.txt", "mode.txt", "tries.txt"];
         if let State::Done(file) = &p.state {
             let mut held: Vec<String> = std::fs::read_dir(out.path())
                 .unwrap()
@@ -5829,6 +5974,7 @@ fn bot_check_checks(
         }
         p
     };
+    let run_as = |video: String, cloudflare: bool| run_with(video, cloudflare, "");
     let run = |video: String| run_as(video, false);
     let hls = |playlist: &str| {
         format!(
@@ -5908,6 +6054,49 @@ fn bot_check_checks(
     }
     // Refused that way too: yt-dlp's.
     handed_over(&run(dash("refuse=403")), "pieces refused both ways");
+
+    // The same with a site rule whose sign-in is kept back from these http addresses (the page is
+    // https): every way is still tried, yt-dlp's last. It gets through: the video. Refused too:
+    // the failure names the rule's box. Failing for a reason of its own: that reason.
+    mdm_tools::proc::set_site_rules(&[mdm_ipc::siterules::SiteRule {
+        site: "127.0.0.1".into(),
+        headers: vec![("Cookie".into(), "rule=1".into())],
+        ..Default::default()
+    }]);
+    for (what, programs, refused) in [
+        (
+            "a playlist, a rule",
+            hls("/hls/720p/index.m3u8?refuse_programs=403"),
+            hls("/hls/720p/index.m3u8?refuse=403"),
+        ),
+        (
+            "pieces, a rule",
+            dash("refuse_programs=403"),
+            dash("refuse=403"),
+        ),
+    ] {
+        let p = run(programs);
+        assert!(
+            matches!(p.state, State::Done(_)),
+            "{what}: {:?}: {:?}",
+            p.state,
+            log_of(&p)
+        );
+        assert_eq!(p.helper.is_none(), browser_like, "{what}: {:?}", p.helper);
+        handed_over(&run(refused.clone()), what);
+        for (mode, names_the_box) in [("refused", true), ("full", false)] {
+            let p = run_with(refused.clone(), false, mode);
+            let State::Failed(e) = &p.state else {
+                panic!("{what}, {mode}: {:?}: {:?}", p.state, log_of(&p));
+            };
+            assert_eq!(
+                e.contains("Send Cookie and Authorization on to unprotected (http) addresses"),
+                names_the_box,
+                "{what}, {mode}: {e}"
+            );
+        }
+    }
+    mdm_tools::proc::set_site_rules(&[]);
 
     // The page itself behind Cloudflare's check: yt-dlp's look-up says to impersonate a
     // browser, and the page is looked up once more so; the log says so.
@@ -6045,37 +6234,52 @@ fn signed_in_checks(
     );
     assert!(runs.iter().all(|r| r.ends_with(" with")), "{runs:?}");
 
-    // The download's own look-up refused by YouTube's bot check with the cookies: made without
-    // them, and the rest of that video's download goes without them too.
-    let (p, runs, saved) = run("https://www.youtube.com/watch?v=botcheck000", "public");
-    let log = log_of(&p);
-    assert!(matches!(p.state, State::Done(_)), "{:?}: {log:?}", p.state);
-    assert!(saved.as_deref() == Some(&want[..]));
-    assert_eq!(runs, ["J with", "J without", "O without", "D without"]);
-    assert_eq!(
-        log.last().map(String::as_str),
-        Some("Downloaded without the browser's cookies"),
-        "{log:?}"
-    );
+    // The download's own look-up refused with the cookies, by YouTube's bot check or by "The page
+    // needs to be reloaded" (#2973): made without them, and the rest of that video's download goes
+    // without them too.
+    for refused in ["botcheck000", "reload00000"] {
+        let page = format!("https://www.youtube.com/watch?v={refused}");
+        let (p, runs, saved) = run(&page, "public");
+        let log = log_of(&p);
+        assert!(
+            matches!(p.state, State::Done(_)),
+            "{refused}: {:?}: {log:?}",
+            p.state
+        );
+        assert!(saved.as_deref() == Some(&want[..]), "{refused}");
+        assert_eq!(
+            runs,
+            ["J with", "J without", "O without", "D without"],
+            "{refused}"
+        );
+        assert_eq!(
+            log.last().map(String::as_str),
+            Some("Downloaded without the browser's cookies"),
+            "{refused}: {log:?}"
+        );
+    }
 
     // Another site: as before.
     let (p, runs, _) = run("https://video.example/talk", "public");
     assert!(matches!(&p.state, State::Failed(_)), "{:?}", p.state);
     assert!(runs.iter().all(|r| r.ends_with(" with")), "{runs:?}");
 
-    // The look-up itself refused by YouTube's bot check with the cookies: made once more without
+    // The look-up itself refused the same two ways with the cookies: made once more without
     // them, and said so.
     let tools = tempfile::tempdir().unwrap();
     let exe = fake_in(me, tools.path());
-    let bot = "https://www.youtube.com/watch?v=botcheck000";
-    let (args, _file) = browser.args(bot).unwrap();
-    let ours: Vec<String> = ["-J".to_owned()].into_iter().chain(args).collect();
-    let out = mdm_tools::proc::look_up(&exe, &ours, bot, Duration::from_secs(30)).unwrap();
-    assert!(out.without_cookies, "the second look-up, without them");
-    assert!(matches!(
-        look_up(&exe, bot, &browser).unwrap(),
-        Looked::Video(_)
-    ));
+    for refused in ["botcheck000", "reload00000"] {
+        let page = format!("https://www.youtube.com/watch?v={refused}");
+        let (args, _file) = browser.args(&page).unwrap();
+        let ours: Vec<String> = ["-J".to_owned()].into_iter().chain(args).collect();
+        let out = mdm_tools::proc::look_up(&exe, &ours, &page, Duration::from_secs(30))
+            .unwrap_or_else(|e| panic!("{refused}: {e}"));
+        assert!(out.without_cookies, "{refused}: a second look-up");
+        assert!(matches!(
+            look_up(&exe, &page, &browser).unwrap(),
+            Looked::Video(_)
+        ));
+    }
     // A members' video: refused for want of the sign-in, so not made again without it.
     let members = "https://www.youtube.com/watch?v=members0000";
     std::fs::remove_file(tools.path().join("cookies.log")).unwrap();
@@ -6171,6 +6375,7 @@ fn live_checks(me: &Path) {
         &Subs::default(),
         Some(mdm_tools::streams::Engine {
             handle: rt.handle().clone(),
+            named_over_https: false,
             opts: Default::default(),
         }),
     )

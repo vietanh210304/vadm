@@ -2083,8 +2083,7 @@
 #, machine
 	Customize MDM Download panels in browsers	Tùy chỉnh bảng điều khiển tải xuống MDM trong trình duyệt
 #. text in the Options window
-#, machine
-	Customize MDM menu items in context menu of browsers	Tùy chỉnh các mục menu MDM trong menu ngữ cảnh của trình duyệt
+	Customize MDM menu items in context menu of browsers	Tùy chỉnh mục MDM trong menu chuột phải của trình duyệt
 #. text in countries.rs
 #. a country's name (where a download's server is)
 #, machine
@@ -4012,8 +4011,7 @@
 #, machine
 	Magnet link	Liên kết magnet
 #. message or event log entry in the main window
-#, machine
-	Main download queue	Hàng đợi tải xuống chính
+	Main download queue	Hàng đợi chính
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 #, machine
 	Make everything larger / smaller (View → Interface size)	Phóng to / thu nhỏ mọi thứ (Xem → Kích thước giao diện)
@@ -4671,8 +4669,7 @@
 	No download selected	Chưa chọn lượt tải xuống nào
 #. text in traypanel.rs
 #. the notification-area icon's panel (#1365) when no download is running
-#, machine
-	No downloads are running	Không có mục tải xuống nào đang chạy
+	No downloads are running	Không có mục nào đang tải
 #. message or event log entry in the main window
 #. title in the empty download list (this category or queue has no downloads)
 #, machine
@@ -5621,8 +5618,7 @@
 #, machine
 	Redownload downloads it again from the start.	Tải xuống lại sẽ tải xuống lại từ đầu.
 #. text in a download's Properties window
-#, machine
-	Referer:	Người giới thiệu:
+	Referer:	Trang nguồn:
 #. button in rssdlg.rs
 #. RSS feeds window: fetch the selected feed again now
 #, machine
@@ -6113,8 +6109,7 @@
 #, machine
 	Show all downloads	Hiển thị tất cả các bản tải xuống
 #. text in a download's progress window
-#, machine
-	Show details >>	Hiển thị chi tiết >>
+	Show details >>	Hiện chi tiết >>
 #. checkbox in the Options window; checkbox in a download's progress window
 #, machine
 	Show download complete dialog	Hiển thị hộp thoại hoàn tất tải xuống
@@ -6335,8 +6330,7 @@
 	Smooth text	Làm mịn chữ
 #. text in a dialog box
 #. button in the Download complete window: opens a menu of how long no Download complete window shows (30 minutes, 1 hour...)
-#, machine
-	Snooze	Tạm dừng
+	Snooze	Tạm ẩn
 #. text in softgl.rs
 #. the window's title: Mesa's software renderer, offered where no graphics card draws MDM's windows
 #, machine
@@ -6998,8 +6992,7 @@
 #, machine
 	the file name is too long: at most {limit} characters with the files saved while it downloads. Choose a shorter name ({path})	tên tệp quá dài: tối đa {limit} ký tự khi tính cả các tệp được lưu trong lúc tải xuống. Chọn tên ngắn hơn ({path})
 #. text in a dialog box
-#, machine
-	The file saved as	Tệp đã lưu dưới dạng
+	The file saved as	Đã lưu tại
 #. text in the download list (sizes, speeds, status)
 #, machine
 	The file types that are not listed in any other category	Các loại tệp không được liệt kê trong bất kỳ danh mục nào khác

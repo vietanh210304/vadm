@@ -988,11 +988,11 @@ pub fn show(
             // At the cell's right edge, vertically centred in the header.
             let cx = x1 - 9.0;
             let mid = ct + (header_h() / 2.0).floor() - 2.0;
-            for i in 0..4 {
-                let y = mid + if asc { i as f32 } else { 3.0 - i as f32 };
-                let half = i as f32;
-                fill(&p, cx - half, y, cx + half, y, SORT_ARROW());
-            }
+            let head = screen(Rect::from_min_size(
+                pos2(cx - 3.0, mid),
+                egui::vec2(7.0, 4.0),
+            ));
+            winui::arrow_head(&p, head.min, !asc, SORT_ARROW());
         } else if let Some(t) = tint {
             fill(&p, *x0, ct, x1 - 1.0, ct + header_h() - 1.0, t);
         }
@@ -1294,7 +1294,7 @@ pub fn show(
                         } else {
                             TEXT()
                         };
-                        crate::chrome::paint_image(
+                        winui::paint_icon(
                             ui,
                             &clip,
                             crate::icons::private_mark(ink),
@@ -1697,7 +1697,9 @@ fn widen_cjk_headers(
 
 fn cell_text(col: usize, s: &str) -> String {
     match col {
-        0 | 7 => crate::i18n::isolate(s),
+        // The name's extension after it as the window reads (#2685).
+        0 => crate::i18n::file_name(s),
+        7 => crate::i18n::isolate(s),
         // Dates, compact durations (02:35), and speeds read left to right.
         6 | ADDED | DURATION | AVG_SPEED => crate::i18n::ltr(s),
         _ => s.to_owned(),
@@ -2046,9 +2048,11 @@ mod tests {
         const FSI: char = '\u{2068}';
         const LRI: char = '\u{2066}';
         const PDI: char = '\u{2069}';
-        // A file name and a description: first-strong isolates, whatever their script.
-        assert_eq!(cell_text(0, "تقرير.pdf"), format!("{FSI}تقرير.pdf{PDI}"));
-        assert_eq!(cell_text(0, "report.zip"), format!("{FSI}report.zip{PDI}"));
+        // A file name in a left-to-right window: its extension on its right, whatever its script
+        // (a first-strong isolate drew "pdf." ahead of an Arabic name, #2685).
+        assert_eq!(cell_text(0, "تقرير.pdf"), format!("{LRI}تقرير.pdf{PDI}"));
+        assert_eq!(cell_text(0, "report.zip"), format!("{LRI}report.zip{PDI}"));
+        // A description: a first-strong isolate.
         assert_eq!(cell_text(7, "ملاحظة"), format!("{FSI}ملاحظة{PDI}"));
         // Dates read left to right.
         assert_eq!(
@@ -2066,7 +2070,36 @@ mod tests {
         // A cut keeps the "..." inside the isolate: the closing mark goes, the dots follow the
         // name, not the paragraph.
         let cut: String = cell_text(0, "abcdef").chars().take(4).collect::<String>() + "...";
-        assert_eq!(cut, format!("{FSI}abc..."));
+        assert_eq!(cut, format!("{LRI}abc..."));
+    }
+
+    /// A download's or a file's name goes on the screen through `i18n::file_name`, in every
+    /// window: `i18n::isolate` puts an Arabic name's extension ahead of it, as `mp4.` (#2685).
+    #[test]
+    fn file_names_are_shown_through_file_name() {
+        // Split, so this test's own lines aren't ones.
+        let isolate = ["iso", "late("].concat();
+        let mut found = Vec::new();
+        let mut dirs = vec![std::path::Path::new(env!("CARGO_MANIFEST_DIR")).join("src")];
+        while let Some(dir) = dirs.pop() {
+            for entry in std::fs::read_dir(dir).unwrap() {
+                let path = entry.unwrap().path();
+                if path.is_dir() {
+                    dirs.push(path);
+                    continue;
+                }
+                let Ok(src) = std::fs::read_to_string(&path) else {
+                    continue;
+                };
+                for (n, line) in src.lines().enumerate() {
+                    let code = line.split("//").next().unwrap_or_default();
+                    if code.contains(&isolate) && code.contains("file_name") {
+                        found.push(format!("{}:{}: {}", path.display(), n + 1, line.trim()));
+                    }
+                }
+            }
+        }
+        assert!(found.is_empty(), "shown through isolate: {found:#?}");
     }
 
     fn spans(st: &ListState) -> Vec<(usize, f32, f32)> {

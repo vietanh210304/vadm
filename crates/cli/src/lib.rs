@@ -449,7 +449,8 @@ enum Cmd {
         /// Silent: do not show the Download File Info dialog in the app.
         #[arg(short = 's', long = "silent")]
         silent: bool,
-        /// Private: do not save the download to the app's history or saved list.
+        /// Mark it as a private window's download: kept apart from normal windows' downloads, and
+        /// saved in the list unless Options' "Keep private-window downloads in the list" is off.
         #[arg(short = 'p', long = "private")]
         private: bool,
     },
@@ -1507,8 +1508,7 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
         }
         Cmd::VideoInfo { url, .. } => {
             let dir = mdm_tools::tools_dir().ok_or_else(|| anyhow::anyhow!("no data folder"))?;
-            let tool = mdm_tools::installed(&dir)
-                .ok_or_else(|| anyhow::anyhow!("yt-dlp is not installed (install-ytdlp)"))?;
+            let tool = ytdlp_in(&dir)?;
             // The page's own declared video when yt-dlp read it generically (#1076).
             let (looked, declared, _) = look_up_page(&tool.exe, &url, net_opts())?;
             let v = match looked {
@@ -1566,8 +1566,7 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
             url, from, count, ..
         } => {
             let dir = mdm_tools::tools_dir().ok_or_else(|| anyhow::anyhow!("no data folder"))?;
-            let tool = mdm_tools::installed(&dir)
-                .ok_or_else(|| anyhow::anyhow!("yt-dlp is not installed (install-ytdlp)"))?;
+            let tool = ytdlp_in(&dir)?;
             let to = count.map(|c| from.saturating_add(c).saturating_sub(1));
             let listing = mdm_tools::playlist::Listing::start(
                 &tool.exe,
@@ -1645,8 +1644,7 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
             let subs_only = mdm_tools::resolve::subtitles_only(&format);
             some_subs(subs_only, &subs)?;
             let dir = mdm_tools::tools_dir().ok_or_else(|| anyhow::anyhow!("no data folder"))?;
-            let tool = mdm_tools::installed(&dir)
-                .ok_or_else(|| anyhow::anyhow!("yt-dlp is not installed (install-ytdlp)"))?;
+            let tool = ytdlp_in(&dir)?;
             let ffmpeg = mdm_tools::ffmpeg::installed_or_bundled(&dir).map(|f| f.exe);
             let container = video_container(container, ffmpeg.is_some(), &format)?;
             let to = count.map(|c| from.saturating_add(c).saturating_sub(1));
@@ -1805,8 +1803,7 @@ async fn run(cmd: Cmd, json: bool, accounts: Option<&dyn Accounts>) -> anyhow::R
                 &subs,
             )?;
             let dir = mdm_tools::tools_dir().ok_or_else(|| anyhow::anyhow!("no data folder"))?;
-            let tool = mdm_tools::installed(&dir)
-                .ok_or_else(|| anyhow::anyhow!("yt-dlp is not installed (install-ytdlp)"))?;
+            let tool = ytdlp_in(&dir)?;
             if let Some(file) = from_file {
                 let urls = many::read_addresses(&file)?;
                 let ffmpeg = mdm_tools::ffmpeg::installed_or_bundled(&dir).map(|f| f.exe);
@@ -2509,6 +2506,7 @@ fn video_engine(connections: u32, page: &str) -> mdm_tools::streams::Engine {
     }
     mdm_tools::streams::Engine {
         handle: tokio::runtime::Handle::current(),
+        named_over_https: false,
         opts,
     }
 }
@@ -2520,6 +2518,30 @@ type LookedPage = (
     mdm_tools::proc::LookedUp,
 );
 
+/// The yt-dlp the video commands run. One of the person's too old for MDM is passed over (#2731),
+/// said plainly.
+fn ytdlp_in(dir: &std::path::Path) -> anyhow::Result<mdm_tools::Installed> {
+    use mdm_tools::chosen::{Helper, chosen, too_old};
+    let old = chosen(dir, Helper::YtDlp)
+        .filter(|mine| too_old(Helper::YtDlp, &mine.version))
+        .map(|old| {
+            format!(
+                "your yt-dlp {} ({}) is too old: MDM needs {} or newer",
+                old.version,
+                old.exe.display(),
+                mdm_tools::OLDEST_YTDLP
+            )
+        });
+    let tool = mdm_tools::installed(dir).ok_or_else(|| match &old {
+        Some(why) => anyhow::anyhow!("{why}; run install-ytdlp for MDM's own copy"),
+        None => anyhow::anyhow!("yt-dlp is not installed (install-ytdlp)"),
+    })?;
+    if let Some(why) = &old {
+        eprintln!("{why}: using {}", tool.exe.display());
+    }
+    Ok(tool)
+}
+
 /// yt-dlp's look-up of the page `url` as the app's Download video window makes it (#1076): the
 /// video the page declares its own when yt-dlp read it generically, the page read through
 /// `opts` (`mdm_tools::declared::look_up`). On this runtime's thread, which it holds meanwhile.
@@ -2530,6 +2552,7 @@ fn look_up_page(
 ) -> Result<LookedPage, mdm_tools::proc::ProcError> {
     let reader = mdm_tools::streams::Engine {
         handle: tokio::runtime::Handle::current(),
+        named_over_https: false,
         opts,
     };
     tokio::task::block_in_place(|| {
@@ -2825,7 +2848,11 @@ fn with_site_rules(
     }
     // The engine asks the rules for each address the download goes to; what the command line
     // gave comes first.
-    opts.rule_headers = mdm_tools::ruleheaders::rule_headers(&sites.rules);
+    opts.rule_headers = mdm_tools::ruleheaders::rule_headers(
+        &sites.rules,
+        // The page given with `--referer`, as the app counts a download's page.
+        mdm_tools::ruleheaders::over_https([headers.get(REFERER).and_then(|r| r.to_str().ok())]),
+    );
     if let Some(rules) = &mut opts.rule_headers {
         for name in headers.keys() {
             rules.keep_own(name.clone());

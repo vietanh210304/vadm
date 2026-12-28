@@ -845,6 +845,13 @@ pub struct Item {
     /// files there beside the window, before it starts (videoplace.rs); cleared then.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub number_at_start: bool,
+    /// What a video's last run left under its name: started again, it takes another name when a
+    /// file there isn't one of these (another program saved it since).
+    #[serde(
+        default,
+        skip_serializing_if = "mdm_tools::ownfiles::OwnFiles::is_unknown"
+    )]
+    pub(crate) own_files: mdm_tools::ownfiles::OwnFiles,
     /// The file the user chose to replace with this download (#1088: Download File Info's Save
     /// dialog asked "Replace?" and was answered Yes). While the download's place is that file
     /// ([`Item::replaces`]), the engine replaces it as the download completes, never before
@@ -1122,7 +1129,7 @@ fn merge_failure(error: &str, kept: &[PathBuf]) -> String {
     let files = kept
         .iter()
         .filter_map(|f| f.file_name())
-        .map(|n| crate::i18n::isolate(&n.to_string_lossy()))
+        .map(|n| crate::i18n::file_name(&n.to_string_lossy()))
         .collect::<Vec<_>>()
         .join(", ");
     crate::i18n::fmt(
@@ -1164,7 +1171,7 @@ fn no_picture(quality: &str, kept: &[PathBuf]) -> String {
     let files = kept
         .iter()
         .filter_map(|f| f.file_name())
-        .map(|n| crate::i18n::isolate(&n.to_string_lossy()))
+        .map(|n| crate::i18n::file_name(&n.to_string_lossy()))
         .collect::<Vec<_>>()
         .join(", ");
     crate::i18n::fmt(
@@ -1190,7 +1197,7 @@ fn without_queries(text: &str) -> String {
         out.push_str(&rest[..at]);
         let addr = &rest[at..];
         let end = addr
-            .find(|c: char| c.is_whitespace() || matches!(c, ')' | '"' | '\'' | '>' | ']'))
+            .find(|c: char| c.is_whitespace() || matches!(c, ')' | '"' | '>' | ']'))
             .unwrap_or(addr.len());
         let (url, after) = addr.split_at(end);
         match url.find(['?', '#']) {
@@ -1206,6 +1213,18 @@ fn without_queries(text: &str) -> String {
     out
 }
 
+/// The engine's own error when `why`, a video's failure in the tools' English, is a stream refused
+/// without a site rule's sign-in.
+fn kept_back(why: &str) -> Option<mdm_engine::Error> {
+    [
+        reqwest::StatusCode::UNAUTHORIZED,
+        reqwest::StatusCode::FORBIDDEN,
+    ]
+    .into_iter()
+    .map(mdm_engine::Error::RuleKeptBack)
+    .find(|e| why.ends_with(&e.to_string()))
+}
+
 /// A helper's progress (yt-dlp's, gallery-dl's) as the engine's view: one segment when its size
 /// is known, one connection (theirs: neither opens more), its notes as events. A video whose
 /// streams MDM's engine downloads (#769) shows the engine's own: the streams' segments one after
@@ -1215,6 +1234,8 @@ fn tool_snapshot(p: mdm_tools::video::Progress, url: &Url) -> mdm_engine::Snapsh
     use mdm_tools::video::State as V;
     // Its streams being chosen from the page in hand (read below, before `p.state` is taken).
     let choosing = p.stage() == mdm_tools::video::Stage::Starting;
+    // Refused for want of a site rule's sign-in: told in the interface language.
+    let mut failure = None;
     let (state, file, error) = match p.state {
         // Every stream in, their file being joined (#736).
         V::Running if p.merging.is_some() => (State::Merging, None, None),
@@ -1236,6 +1257,7 @@ fn tool_snapshot(p: mdm_tools::video::Progress, url: &Url) -> mdm_engine::Snapsh
                 Some(trouble) => ffmpeg_trouble(trouble),
                 None => why,
             };
+            failure = kept_back(&why);
             (State::Failed, None, Some(why))
         }
         V::Stopped => (State::Cancelled, None, None),
@@ -1287,7 +1309,7 @@ fn tool_snapshot(p: mdm_tools::video::Progress, url: &Url) -> mdm_engine::Snapsh
         segments,
         connections: own.into_iter().chain(engine.connections).collect(),
         error,
-        failure: None,
+        failure,
         events: p
             .events
             .iter()
@@ -1960,6 +1982,8 @@ impl Item {
         c.preexisting_folder = self.preexisting_folder;
         c.written_files.clone_from(&self.written_files);
         c.number_at_start = self.number_at_start;
+        c.own_files = self.own_files.clone();
+        c.replace_file.clone_from(&self.replace_file);
         c.state_here.clone_from(&self.state_here);
         c.live_copy = self.live.is_some() || self.live_copy;
         c
@@ -1995,6 +2019,7 @@ impl Item {
             browser_file_name: None,
             name_from_url: false,
             number_at_start: false,
+            own_files: Default::default(),
             replace_file: None,
             not_replaced: None,
             package: None,
@@ -3469,8 +3494,8 @@ mod tests {
             "error sending request for url (https://cdn.example/v/1.m3u8?…): 414"
         );
         assert_eq!(
-            super::without_queries("http://a.example/x#frag and https://b.example/y"),
-            "http://a.example/x?… and https://b.example/y"
+            super::without_queries("http://a.example/Don't#frag and https://b.example/y"),
+            "http://a.example/Don't?… and https://b.example/y"
         );
         assert_eq!(
             super::without_queries("HTTP Error 414: URI Too Long"),

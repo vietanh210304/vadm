@@ -52,11 +52,45 @@ const VIDEO_COOKIES: &[(&str, &str)] = &[
     ("file", crate::i18n::mark("From a file")),
 ];
 
+/// View → Layout direction, as `crate::direction::Layout` saves it.
+const LAYOUT_DIRECTIONS: &[(&str, &str)] = &[
+    ("auto", crate::i18n::mark("Automatic")),
+    ("ltr", crate::i18n::mark("Left to right")),
+    ("rtl", crate::i18n::mark("Right to left")),
+];
+
 const ON_OFF_ALLOWED: &[(&str, &str)] = &[
     // i18n: Import settings: a site Click'n'Load may send links from
     ("true", crate::i18n::mark("Allowed")),
     // i18n: Import settings: a site Click'n'Load may not send links from
     ("false", crate::i18n::mark("Blocked")),
+];
+
+/// View → Toolbar (toolbar.rs).
+const TOOLBAR: &[(&str, &str, How)] = &[
+    // i18n: Import settings: Toolbar: whether the toolbar shows (On / Off)
+    ("shown", crate::i18n::mark("Shown"), How::Plain),
+    // i18n: Import settings: Toolbar: small icons rather than large ones (On / Off)
+    ("small", crate::i18n::mark("Small icons"), How::Plain),
+    (
+        "text",
+        // i18n: Import settings: Toolbar: where a button's text is (Under the icons, Beside the icons, No text)
+        crate::i18n::mark("Button text"),
+        How::Words(
+            &[
+                ("under", crate::i18n::mark("Under the icons")),
+                ("beside", crate::i18n::mark("Beside the icons")),
+                ("none", crate::i18n::mark("No text")),
+            ],
+            false,
+        ),
+    ),
+    (
+        "buttons",
+        // i18n: Import settings: Toolbar: the buttons it shows, by name
+        crate::i18n::mark("Buttons"),
+        How::With(crate::toolbar::in_words),
+    ),
 ];
 
 const PROXY_MODES: &[(&str, &str)] = &[
@@ -143,6 +177,12 @@ const SITE_RULE: &[(&str, &str, How)] = &[
         "headers",
         crate::i18n::mark("Headers"),
         How::Pair(&How::Plain, &How::Plain),
+    ),
+    (
+        "http_too",
+        // i18n: Import settings: a site rule's box: its Cookie and Authorization headers go on to http addresses that a secure (https) page or link leads to
+        crate::i18n::mark("Cookie and Authorization on to unprotected (http) addresses"),
+        How::Plain,
     ),
     (
         "proxy",
@@ -380,6 +420,12 @@ pub const NAMES: &[(&str, &str, How)] = &[
         How::Plain,
     ),
     (
+        "toolbar",
+        // i18n: Import settings: the main window's toolbar (View → Toolbar): its buttons and their look
+        crate::i18n::mark("Toolbar"),
+        How::Fields(TOOLBAR),
+    ),
+    (
         "dark_mode_support",
         crate::i18n::mark("Dark Mode support"),
         How::Plain,
@@ -436,6 +482,11 @@ pub const NAMES: &[(&str, &str, How)] = &[
         "language",
         crate::i18n::mark("Language"),
         How::With(language),
+    ),
+    (
+        "layout_direction",
+        crate::i18n::mark("Layout direction"),
+        How::Words(LAYOUT_DIRECTIONS, false),
     ),
     (
         "clipboard_autostart",

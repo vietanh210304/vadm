@@ -201,6 +201,7 @@ impl Link {
         self.page
             && self.state == LinkState::Online
             && self.found.referer.is_none()
+            && self.found.page.is_none()
             && !self.found.from_page
             && self.read.is_none()
             && !self.known
@@ -1253,7 +1254,7 @@ impl Grabber {
                 .links
                 .iter()
                 .map(|l| match c {
-                    0 => crate::i18n::isolate(&l.shown_name()),
+                    0 => crate::i18n::file_name(&l.shown_name()),
                     1 => l.size.map(crate::dialogs::dialog_size).unwrap_or_default(),
                     _ => state_text(&l.state),
                 })
@@ -1452,7 +1453,7 @@ impl Grabber {
                                 16.0,
                             );
                             let left = glyph.x + 19.0 + crate::fileicons::INDENT;
-                            let name = crate::i18n::isolate(&l.shown_name());
+                            let name = crate::i18n::file_name(&l.shown_name());
                             winui::fit(
                                 ui,
                                 clip,
@@ -2031,6 +2032,7 @@ pub fn package_read(
             // And the package is named after the folder, not its page's address (an ID).
             package: drive.then(|| p.name.clone()),
             referer: Some(page.clone()),
+            page: from.page.clone(),
             // The browser's Google sign-in, for a folder shared with the account only: its
             // files are Drive's too.
             cookies: if drive { from.cookies.clone() } else { None },

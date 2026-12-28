@@ -245,7 +245,7 @@
 #. text in settingsnames.rs
 #. Import settings: a text setting that is empty
 	(empty)	(empty)
-#. text in settingsnames.rs
+#. text in settingsnames.rs; text in the Customize toolbar window
 #. Import settings: a list setting that holds nothing (no folders, no sites)
 	(none)	(none)
 #. text in settingsnames.rs
@@ -382,8 +382,9 @@
 #. text in the Options window
 #. tab title: the user's debrid service accounts (Real-Debrid…)
 	Accounts	Accounts
-#. text in remote.rs
+#. text in remote.rs; text in the Customize toolbar window
 #. remote control page (on a phone): button: add the download
+#. button, Customize toolbar: puts the button chosen in the left list on the toolbar
 	Add	Add
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Add a download (Add URL)	Add a download (Add URL)
@@ -749,7 +750,7 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Austria	Austria
-#. checkbox in the Options window; text in the Options window; text in settingsnames.rs
+#. text in direction.rs; checkbox in the Options window; text in the Options window; text in settingsnames.rs
 #. Options → Download panels → Button size: the round button in a feed and over a small video, the button with its words over a big one (the default)
 #. checkbox: the User-Agent is the default browser's, which MDM finds itself
 	Automatic	Automatic
@@ -770,6 +771,9 @@
 #. text in settingsnames.rs
 #. Import settings: the local automation API (status queries over MDM's command channel)
 	Automation API	Automation API
+#. text in the Customize toolbar window
+#. Customize toolbar: over the list of the buttons that are not on the toolbar
+	Available buttons	Available buttons
 #. text in statswin.rs
 #. Statistics window, Where from: the column of a site's average speed
 	Average speed	Average speed
@@ -815,6 +819,9 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Bermuda	Bermuda
+#. text in settingsnames.rs; text in the Customize toolbar window
+#. Customize toolbar: where a button's text is
+	Beside the icons	Beside the icons
 #. text in playlistdlg.rs
 #. a quality in Download video for a whole playlist: each video's best
 	Best quality	Best quality
@@ -904,6 +911,15 @@
 #. text in the Options window; text in settingsnames.rs
 #. Options → Download panels: the size of the download button over videos, chosen under it (Automatic / Full / Compact)
 	Button size:	Button size:
+#. text in settingsnames.rs
+#. Import settings: Toolbar: where a button's text is (Under the icons, Beside the icons, No text)
+	Button text	Button text
+#. text in settingsnames.rs
+#. Import settings: Toolbar: the buttons it shows, by name
+	Buttons	Buttons
+#. text in the Customize toolbar window
+#. Customize toolbar: over the list of the buttons the toolbar shows, in their order
+	Buttons on the toolbar	Buttons on the toolbar
 #. message or event log entry in the main window
 	by batch download	by batch download
 #. text in statswin.rs
@@ -932,7 +948,7 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Canada	Canada
-#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; button in extracting archives (a download's log, the Archive password window); button in the Find window; button in gallerydlg.rs; text in the Link grabber window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; button in a download's progress window; button in the Refresh download address window; text in remote.rs; button in the Scheduler window; button in softgl.rs; button in traypanel.rs; button in the Download video window; text in zippreview.rs
+#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; button in extracting archives (a download's log, the Archive password window); button in the Find window; button in gallerydlg.rs; text in the Link grabber window; text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; button in the Options window; button in a download's progress window; button in the Refresh download address window; text in remote.rs; button in the Scheduler window; button in softgl.rs; button in the Customize toolbar window; button in traypanel.rs; button in the Download video window; text in zippreview.rs
 #. button: stop downloading the update
 	Cancel	Cancel
 #. text in partpack.rs
@@ -1294,6 +1310,9 @@
 #. a country's name (where a download's server is)
 	Cook Islands	Cook Islands
 #. text in settingsnames.rs
+#. Import settings: a site rule's box: its Cookie and Authorization headers go on to http addresses that a secure (https) page or link leads to
+	Cookie and Authorization on to unprotected (http) addresses	Cookie and Authorization on to unprotected (http) addresses
+#. text in settingsnames.rs
 #. Import settings: Options → Sites Logins → Cookies for video sites: the cookie file chosen
 	Cookie file for video sites	Cookie file for video sites
 #. text in the Options window
@@ -1382,6 +1401,9 @@
 	Customize "Download progress" dialog	Customize "Download progress" dialog
 #. text in the Options window
 	Customize keys to prevent or force downloading with VADM	Customize keys to prevent or force downloading with VADM
+#. window title in the Customize toolbar window
+#. title of the window where the main toolbar's buttons are chosen and put in order
+	Customize toolbar	Customize toolbar
 #. text in the Options window
 	Customize VADM Download panels in browsers	Customize VADM Download panels in browsers
 #. text in the Options window
@@ -2378,10 +2400,10 @@
 #. text in the Scheduler window
 #. link after why the computer can't be woken (Linux, macOS): opens the guide's page that shows how an administrator can allow it
 	How to allow it	How to allow it
-#. button in the Options window; text in the Download video window; text in videolookup.rs
+#. button in the Options window; text in the Download video window; text in videolookup.rs; text in standard windows
 #. button in Test browser integration: open the help page's section for the problem
-#. link after the note that a failed video look-up used the system's yt-dlp: opens the help page that explains how MDM updates its own helpers
-#. link in the browser's video menu, after the note that a failed look-up used the system's yt-dlp: opens the help page that explains how MDM updates its own helpers
+#. link after the note that a failed video look-up used the system's yt-dlp, or one the person picked: opens the help page that explains how MDM updates its own helpers
+#. link in the browser's video menu, after the note that a failed look-up used the system's yt-dlp, or one the person picked: opens the help page that explains how MDM updates its own helpers
 	How to fix it	How to fix it
 #. text in the Download video window; text in videolookup.rs
 #. link after the note that YouTube needs a JavaScript runtime: opens the help page that says how to install Node.js or Deno
@@ -2399,6 +2421,9 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Iceland	Iceland
+#. text in the Customize toolbar window
+#. Customize toolbar: before the choice Large / Small, the size of the toolbar's icons
+	Icons:	Icons:
 #. text in the Options window; text in settingsnames.rs
 	If a duplicate download link is added:	If a duplicate download link is added:
 #. text in the Options window
@@ -2723,6 +2748,9 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Laos	Laos
+#. text in the Customize toolbar window
+#. Customize toolbar: the size of the toolbar's icons
+	Large	Large
 #. text in statswin.rs
 #. Statistics window, Reliability → Records: the largest file finished
 	Largest file:	Largest file:
@@ -2751,9 +2779,14 @@
 	Launch Mister Download Manager on startup	Launch Mister Download Manager on startup
 #. text in the Options window
 	Launch VADM on startup	Launch VADM on startup
+#. text in settingsnames.rs
+	Layout direction	Layout direction
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Lebanon	Lebanon
+#. text in direction.rs; text in settingsnames.rs
+#. a choice of the layout's direction: menus, lists and buttons start at the left, as in English
+	Left to right	Left to right
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Lesotho	Lesotho
@@ -3146,6 +3179,9 @@
 #. text in remote.rs
 #. remote control page (on a phone): its menu's button
 	More	More
+#. text in the main window (menus, toolbar, Categories pane)
+#. the toolbar's "»" button in a narrow window: a menu of the buttons that don't fit
+	More buttons	More buttons
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Morocco	Morocco
@@ -3168,7 +3204,7 @@
 	Move a page up / down	Move a page up / down
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Move between the toolbar, the categories and the download list	Move between the toolbar, the categories and the download list
-#. text in a dialog box; text in the Scheduler window
+#. text in a dialog box; text in the Scheduler window; text in the Customize toolbar window
 #. button in the Columns dialog: move the selected column one place towards the end of the list
 	Move down	Move down
 #. text in a dialog box
@@ -3180,7 +3216,7 @@
 	Move to folder	Move to folder
 #. message or event log entry in the main window
 	Move to queue	Move to queue
-#. text in a dialog box; text in the Scheduler window
+#. text in a dialog box; text in the Scheduler window; text in the Customize toolbar window
 #. button in the Columns dialog: move the selected column one place towards the start of the list
 #. tooltip of an icon button in the Scheduler's list of files
 	Move up	Move up
@@ -3433,6 +3469,9 @@
 #. text in the Options window
 #. Options → Accounts: no system keyring/keychain answered (none runs, e.g. a desktop without one), so the sign-ins stay in MDM's settings folder, which only the user's account may read
 	No system keyring answered, so sign-ins and passwords are kept in VADM's settings, which only you can read.	No system keyring answered, so sign-ins and passwords are kept in VADM's settings, which only you can read.
+#. text in settingsnames.rs; text in the Customize toolbar window
+#. Customize toolbar: the buttons show their icon alone
+	No text	No text
 #. text in the Download video window
 #. the Download video window: yt-dlp found no video on the page
 	No video found on this page. Play the video, then use the Download video button over it.	No video found on this page. Play the video, then use the Download video button over it.
@@ -3591,7 +3630,7 @@
 #. text in the Link grabber window
 #. Link grabber, a link's status: the server hasn't the file; {status} is the HTTP code (404)
 	Offline ({status})	Offline ({status})
-#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in extracting archives (a download's log, the Archive password window); text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; text in moved.rs; button in the Options window; button in a download's Properties window; button in the Scheduler window; button in softgl.rs; text in zippreview.rs
+#. button in the Batch download window; button in categories.rs; text in the Checksum window; button in a dialog box; text in extracting archives (a download's log, the Archive password window); text in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in the Help menu's windows (About, updates, shortcuts, Tell a friend); button in langpick.rs; text in moved.rs; button in the Options window; button in a download's Properties window; button in the Scheduler window; button in softgl.rs; button in the Customize toolbar window; text in zippreview.rs
 	OK	OK
 #. text in countries.rs
 #. a country's name (where a download's server is)
@@ -4130,9 +4169,10 @@
 #. text in settingsnames.rs
 #. Import settings: Options → Remote: the remote control's port
 	Remote control port	Remote control port
-#. button in the Options window; text in remote.rs
+#. button in the Options window; text in remote.rs; text in the Customize toolbar window
 #. verb: remove the item
 #. remote control page (on a phone): button: remove a download from the list
+#. button, Customize toolbar: takes the button chosen in the right list off the toolbar
 	Remove	Remove
 #. text in the Scheduler window
 	Remove from the queue	Remove from the queue
@@ -4155,7 +4195,7 @@
 #. text in requestedit.rs
 #. Site rule / a download's Connection settings: label above the box of request headers, one a line ("X-Token: abc")
 	Request headers, one a line (Name: value):	Request headers, one a line (Name: value):
-#. text in a dialog box
+#. text in a dialog box; text in the Customize toolbar window
 #. button in the Columns dialog: put the columns back as they first were (order, widths, all shown)
 	Reset	Reset
 #. text in statswin.rs
@@ -4199,6 +4239,9 @@
 #. a connection's state: it failed and tries again, with the reason
 #. {error} = an error message (keep the braces as they are)
 	Retrying: {error}	Retrying: {error}
+#. text in direction.rs; text in settingsnames.rs
+#. a choice of the layout's direction: menus, lists and buttons start at the right, as in Arabic
+	Right to left	Right to left
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Romania	Romania
@@ -4352,6 +4395,8 @@
 	Select the first / last download	Select the first / last download
 #. what a keyboard shortcut does in the Help menu's windows (About, updates, shortcuts, Tell a friend)
 	Select the previous / next download	Select the previous / next download
+#. text in requestedit.rs
+	Send Cookie and Authorization on to unprotected (http) addresses	Send Cookie and Authorization on to unprotected (http) addresses
 #. text in the Options window
 #. Options → Remote → Send to devices: what the window does; "Remote" and "Pair a device" are MDM's page and button on the other device
 	Send downloads to a phone or another computer with MDM on this network. On it, turn on Remote and click Pair a device, then type its code here.	Send downloads to a phone or another computer with MDM on this network. On it, turn on Remote and click Pair a device, then type its code here.
@@ -4489,6 +4534,9 @@
 	Show the icon in the notification area	Show the icon in the notification area
 #. checkbox in the Options window; checkbox in the Scheduler window; text in settingsnames.rs
 	Show warning before stopping downloads	Show warning before stopping downloads
+#. text in settingsnames.rs
+#. Import settings: Toolbar: whether the toolbar shows (On / Off)
+	Shown	Shown
 #. text in the queues
 #. what the computer does when the queue is done (verb: shut down the computer)
 	Shut down	Shut down
@@ -4612,6 +4660,12 @@
 #. text in countries.rs
 #. a country's name (where a download's server is)
 	Slovenia	Slovenia
+#. text in the Customize toolbar window
+#. Customize toolbar: the size of the toolbar's icons
+	Small	Small
+#. text in settingsnames.rs
+#. Import settings: Toolbar: small icons rather than large ones (On / Off)
+	Small icons	Small icons
 #. text in settingsnames.rs
 #. Import settings: Options → File types: files smaller than this stay with the browser
 	Smallest file taken over	Smallest file taken over
@@ -4946,6 +5000,9 @@
 #. text in settingsnames.rs
 #. Import settings: View → Font: the interface's text size, a percentage
 	Text size	Text size
+#. text in the Customize toolbar window
+#. Customize toolbar: before the choice of where a toolbar button's text is
+	Text:	Text:
 #. text in the Scheduler window
 #. Thursday, as short as a calendar's column head (two letters in English)
 	Th	Th
@@ -5310,6 +5367,9 @@
 #. text in errors.rs
 	the server answered {status}	the server answered {status}
 #. text in errors.rs
+#. why a download failed: the site refused it ({status}: 401 or 403) because MDM left out the Cookie and Authorization headers the user set for the site (Options → Connection → Site rules): a secure (https) page or link led to an address that is only http. {box}: the check box's own text, as in the Site rule window
+	the server answered {status}: a secure page or link led to this unprotected (http) address, so MDM didn't send it the site rule's Cookie and Authorization. To send them, tick "{box}" in Options → Connection → Site rules	the server answered {status}: a secure page or link led to this unprotected (http) address, so MDM didn't send it the site rule's Cookie and Authorization. To send them, tick "{box}" in Options → Connection → Site rules
+#. text in errors.rs
 	the server can't send parts of the file, so it can't be resumed	the server can't send parts of the file, so it can't be resumed
 #. text in errors.rs
 #. Zip preview (#1775): the server doesn't send parts of a file (HTTP ranges), so MDM can't fetch only some files from inside a ZIP; the whole archive still downloads
@@ -5452,6 +5512,9 @@
 #. text in a dialog box
 #. button: download every video of the playlist the pasted link names
 	The whole playlist	The whole playlist
+#. text in the Download video window
+#. in Download video and the browser's video menu: the look-up failed with an error typical of an outdated yt-dlp, and MDM ran the yt-dlp the person picked with "Use another program..." (not MDM's auto-updated copy); yt-dlp is a program name
+	The yt-dlp you picked may be out of date; MDM updates its own copy.	The yt-dlp you picked may be out of date; MDM updates its own copy.
 #. text in errors.rs
 #. why a file can't be taken out of a ZIP on its server (#1775): the ZIP was replaced on the server after its files were listed; Zip preview is the window that lists them
 	the ZIP changed on the server since its files were listed: open its Zip preview again	the ZIP changed on the server since its files were listed: open its Zip preview again
@@ -5757,6 +5820,9 @@
 	Tonga	Tonga
 #. text in errors.rs
 	too many redirects	too many redirects
+#. text in settingsnames.rs
+#. Import settings: the main window's toolbar (View → Toolbar): its buttons and their look
+	Toolbar	Toolbar
 #. text in statswin.rs
 #. Statistics window, Where from: the sites MDM downloaded the most data from (host names only)
 	Top sites	Top sites
@@ -5911,6 +5977,9 @@
 #. text in the Options window
 #. tooltip of "Show the icon in the notification area", unticked: MDM runs with no icon; how its window comes back
 	Unchecked, VADM runs without an icon: start VADM again to bring back a closed window	Unchecked, VADM runs without an icon: start VADM again to bring back a closed window
+#. text in settingsnames.rs; text in the Customize toolbar window
+#. Customize toolbar: where a button's text is
+	Under the icons	Under the icons
 #. item in the Categories tree in the main window; text in remote.rs
 #. adjective: the downloads that are not complete yet
 #. remote control page (on a phone): tab: downloads not finished yet
@@ -6306,6 +6375,9 @@
 #. text in the Options window
 #. tooltip of "Exit VADM when all downloads finish"
 	When a download finishes and nothing else is downloading, waiting in a running queue or waiting for a queue's start time, VADM exits	When a download finishes and nothing else is downloading, waiting in a running queue or waiting for a queue's start time, VADM exits
+#. text in requestedit.rs
+#. Site rule: under the check box "Send Cookie and Authorization on to unprotected (http) addresses"; Cookie and Authorization are header names and stay as they are
+	When a secure (https) page or link leads to an unprotected (http) address, this rule's Cookie and Authorization go there too, where others on your network could read them. An http address you add yourself always gets them.	When a secure (https) page or link leads to an unprotected (http) address, this rule's Cookie and Authorization go there too, where others on your network could read them. An http address you add yourself always gets them.
 #. text in the Options window
 	When it is off, downloads go on in the main window's list. Double-click one there to see its progress.	When it is off, downloads go on in the main window's list. Double-click one there to see its progress.
 #. text in the Options window
@@ -6428,7 +6500,7 @@
 #. a download's error: the signed-in Google account may not download this Drive file
 	your Google account has no access to this file, or its owner turned off downloading	your Google account has no access to this file, or its owner turned off downloading
 #. text in helpers.rs
-#. Video helpers: the person's own gallery-dl is too old and not used; {version} = its version, {oldest} = the oldest MDM can use
+#. Video helpers: the person's own program (yt-dlp or gallery-dl) is too old and not used; {version} = its version, {oldest} = the oldest MDM can use
 #. {version} = a version number (keep the braces as they are)
 	Your own program ({version}) is too old: VADM needs {oldest} or newer	Your own program ({version}) is too old: VADM needs {oldest} or newer
 #. text in helpers.rs
@@ -6441,6 +6513,14 @@
 #. text in helpers.rs
 #. Video helpers: {path} = the system's yt-dlp, ffmpeg or gallery-dl
 	Your system's: {path}	Your system's: {path}
+#. text in the Download video window
+#. the Download video window: YouTube listed no format for the video, or asked for the page to be reloaded, and no browser cookies were used; {error} = yt-dlp's words
+#. {error} = an error message (keep the braces as they are)
+	YouTube didn't give this video. yt-dlp may be out of date (Helpers... → Check for updates), or a VPN or a network many people share may be why: look it up again without it, or choose your browser in Options → Sites Logins → Cookies for video sites. ({error})	YouTube didn't give this video. yt-dlp may be out of date (Helpers... → Check for updates), or a VPN or a network many people share may be why: look it up again without it, or choose your browser in Options → Sites Logins → Cookies for video sites. ({error})
+#. text in the Download video window
+#. the Download video window: YouTube listed no format for the video, or asked for the page to be reloaded, though it had the browser's cookies (or none may be used); {error} = yt-dlp's words
+#. {error} = an error message (keep the braces as they are)
+	YouTube didn't give this video. yt-dlp may be out of date (Helpers... → Check for updates), or a VPN or a network many people share may be why: look it up again without it, or later. ({error})	YouTube didn't give this video. yt-dlp may be out of date (Helpers... → Check for updates), or a VPN or a network many people share may be why: look it up again without it, or later. ({error})
 #. text in helpers.rs
 	YouTube makes yt-dlp run a piece of JavaScript before it lists its videos, and this computer has nothing to run it with. Node.js does.	YouTube makes yt-dlp run a piece of JavaScript before it lists its videos, and this computer has nothing to run it with. Node.js does.
 #. text in the Download video window
@@ -6903,6 +6983,10 @@
 #. Link grabber, a Hugging Face repository's or GitHub release's status: the site's ({site}) answer wasn't what it sends (changed, cut, or not its own)
 #. {site} = a web site's name such as "example.com" (keep the braces as they are)
 	{site}'s list of files couldn't be read.	{site}'s list of files couldn't be read.
+#. text in settingsio.rs
+#. Import settings: a site rule ({site}) of the file has the check box {box} ticked; this computer's rule for the site has a sign-in the file doesn't, so the box is left unticked. {box}: the check box's own text, as in the Site rule window
+#. {site} = a web site's name such as "example.com" (keep the braces as they are)
+	{site}: this computer's own sign-in is kept, so "{box}" stays off	{site}: this computer's own sign-in is kept, so "{box}" stays off
 #. text in a download's Properties window
 #. {size} = a file size such as "4.2 MB"; {bytes} = a number of bytes (keep the braces as they are)
 	{size} ({bytes} Bytes)	{size} ({bytes} Bytes)
@@ -7795,6 +7879,7 @@ menu	&About VADM	&About VADM
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Add new download	&Add new download
 #. menu command in the main window
+#. View → Layout direction: menus, lists and buttons run as the interface language is written (right to left in Arabic, Hebrew, Persian...). Also Window system → Automatic
 #. View → Window system: MDM chooses the window system itself at each start
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Automatic	&Automatic
@@ -7818,6 +7903,11 @@ menu	&Columns...	&Columns...
 #. menu command in standard windows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Copy	&Copy
+#. menu command in the main window
+#. View → Toolbar: opens the window that chooses the toolbar's buttons and their order
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+#. the trailing ... means it opens a window: keep it
+menu	&Customize...	&Customize...
 #. menu command in standard windows
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Delete	&Delete
@@ -7856,10 +7946,22 @@ menu	&Keyboard shortcuts	&Keyboard shortcuts
 #. the trailing ... means it opens a window: keep it
 menu	&Language...	&Language...
 #. menu command in the main window
+#. View → Toolbar: the size of the toolbar's icons
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Large icons	&Large icons
+#. menu command in the main window
+#. View → Layout direction: menus, lists and buttons start at the left, as in English, whatever the language
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Left to right	&Left to right
+#. menu command in the main window
 #. Tasks menu: open Link grabber (links in packages, to tick before adding)
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 #. the trailing ... means it opens a window: keep it
 menu	&Link grabber...	&Link grabber...
+#. menu command in the main window
+#. View → Toolbar: the buttons show their icon alone
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&No text	&No text
 #. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Options	&Options
@@ -7885,12 +7987,20 @@ menu	&Reset columns	&Reset columns
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Restore	&Restore
 #. menu command in the main window
+#. View → Layout direction: menus, lists and buttons start at the right, as in Arabic, whatever the language
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Right to left	&Right to left
+#. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Scheduler and queues	&Scheduler and queues
 #. menu command in a download's progress window
 #. right-click menu of a download window's tab row: bring back the tabs taken off with "Hide tab"
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	&Show hidden tabs	&Show hidden tabs
+#. menu command in the main window
+#. View → Toolbar: a check item: the toolbar shows in the main window
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	&Show toolbar	&Show toolbar
 #. menu command in the main window
 #. View → Text: letters drawn smooth, as Windows' modern apps draw them, anti-aliased at any size
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
@@ -8125,6 +8235,10 @@ menu	Its first frame didn't show within 10 seconds	Its first frame didn't show w
 #. View → Draw with: a greyed note under "… didn't start here"; why: MDM crashed or was closed while starting with it
 menu	Its last start ended before its first frame	Its last start ended before its first frame
 #. menu command in the main window
+#. View menu: submenu choosing which side the windows' menus, lists and buttons start at (left to right or right to left); the text itself doesn't change
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Layout &direction	Layout &direction
+#. menu command in the main window
 #. View → Theme: a style theme's name (Windows XP's look), a name: keep "Luna" as written
 menu	Luna	Luna
 #. menu command in the main window
@@ -8239,6 +8353,10 @@ menu	S&cheduler	S&cheduler
 #. the trailing ... means it opens a window: keep it
 menu	S&ettings...	S&ettings...
 #. menu command in the main window
+#. View → Toolbar: the size of the toolbar's icons
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	S&mall icons	S&mall icons
+#. menu command in the main window
 #. & marks the keyboard shortcut letter: keep one & before a letter of the translation
 menu	S&top queue	S&top queue
 #. menu command in the main window
@@ -8305,6 +8423,14 @@ menu	Tell a &friend	Tell a &friend
 #. menu command in the main window
 #. verb: read the downloaded archive (zip, 7z, rar) back and check that none of its files is damaged
 menu	Test archive	Test archive
+#. menu command in the main window
+#. View → Toolbar: each button's text is beside its icon
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Text &beside the icons	Text &beside the icons
+#. menu command in the main window
+#. View → Toolbar: each button's text is under its icon
+#. & marks the keyboard shortcut letter: keep one & before a letter of the translation
+menu	Text &under the icons	Text &under the icons
 #. menu command in the main window
 #. View → Draw with: a greyed note under "… didn't start here"; why: the graphics card stopped working twice (a driver update or reset)
 menu	The graphics card was lost twice in 10 minutes	The graphics card was lost twice in 10 minutes
