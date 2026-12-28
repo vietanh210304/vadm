@@ -264,6 +264,9 @@ pub struct Settings {
     /// Its frame's width, dragged with its splitter.
     pub preview_width: u32,
     pub view: Option<crate::app::View>,
+    /// View → Toolbar (#2741): its buttons, their order and their look (toolbar.rs).
+    #[serde(deserialize_with = "crate::toolbar::or_standard")]
+    pub toolbar: crate::toolbar::Layout,
     /// View → Dark Mode support (IDM 6.37): follow Windows' dark app mode; off = always light.
     pub dark_mode_support: bool,
     /// View → Always dark (#60): dark whatever the system says (a desktop that reports no
@@ -315,6 +318,9 @@ pub struct Settings {
     pub launch_on_startup: bool,
     /// View → Language: a catalog's code (`ar`, `pt-br`…); `None` follows Windows.
     pub language: Option<String>,
+    /// View → Layout direction (#2741): windows laid out as the language is written, or always
+    /// left to right or right to left.
+    pub layout_direction: crate::direction::Layout,
     /// The language has been chosen once (in the installer's wizard or the first start's
     /// picker); until then the first start asks (langpick.rs).
     pub language_asked: bool,
@@ -827,6 +833,7 @@ impl Default for Settings {
             show_categories: true,
             branches: [true, false, false, false],
             preview_pane: false,
+            toolbar: Default::default(),
             preview_width: crate::preview::DEFAULT_WIDTH,
             view: None,
             dark_mode_support: true,
@@ -845,6 +852,7 @@ impl Default for Settings {
             limits_warn: true,
             launch_on_startup: false,
             language: None,
+            layout_direction: Default::default(),
             language_asked: false,
             helpers_asked: false,
             category_folders_initialized: false,

@@ -1097,6 +1097,12 @@ impl About {
 // Keyboard shortcuts
 
 /// Every shortcut the main window answers (keep in step with `app.rs` and `list.rs`).
+/// Every shortcut in Help's list, for the key-label test in chrome.rs.
+#[cfg(test)]
+pub fn shortcut_keys() -> impl Iterator<Item = &'static str> {
+    SHORTCUTS.iter().map(|s| s.0)
+}
+
 const SHORTCUTS: [(&str, &str); 30] = [
     ("Ctrl+N", "Add a download (Add URL)"),
     (
