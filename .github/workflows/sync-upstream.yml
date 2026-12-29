@@ -8,6 +8,11 @@ on:
 permissions:
   contents: read
 
+# Never let two sync runs race each other.
+concurrency:
+  group: sync-upstream
+  cancel-in-progress: false
+
 env:
   CARGO_TERM_COLOR: always
 
@@ -26,7 +31,28 @@ jobs:
         with:
           fetch-depth: 0
 
+      # If a sync PR is already open, its pending list is still unresolved
+      # and the marker is held before it. Opening another PR with the same
+      # list only creates duplicates (#13-#16, #22/#23, #25/#26, #28/#29). Skip until that PR lands;
+      # the next run after it closes recounts to the then-current HEAD.
+      - name: Skip if a sync PR is already open
+        id: guard
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          OPEN=$(gh pr list --repo "${{ github.repository }}" --state open \
+            --json number,title,headRefName \
+            --jq '[.[] | select(.headRefName | startswith("sync/upstream-") or startswith("muse/sync-"))] | length')
+          echo "open_sync_prs=$OPEN"
+          if [ "$OPEN" != "0" ]; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "::notice::A sync PR is already open; skipping to avoid a duplicate."
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Fetch upstream MDM
+        if: steps.guard.outputs.skip != 'true'
         run: |
           git config user.name "vadm-sync-bot"
           git config user.email "vadm-sync-bot@users.noreply.github.com"
@@ -35,6 +61,7 @@ jobs:
 
       - name: Filter and cherry-pick non-torrent commits
         id: sync
+        if: steps.guard.outputs.skip != 'true'
         run: |
           BASE_VER=$(python3 -c 'import re,pathlib; print(re.search(r"(?m)^version\s*=\s*\"([^\"]+)\"", pathlib.Path("Cargo.toml").read_text()).group(1))')
           echo "base_version=$BASE_VER" >> "$GITHUB_OUTPUT"
