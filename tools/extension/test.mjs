@@ -8603,6 +8603,7 @@ const MP4 = (() => {
   assert.deepEqual(on(ctx.actionsOf({ ...d, exists: false }, { local: true, share: true })), ["again", "copyLink", "folder", "remove"]);
   assert.deepEqual(on(ctx.actionsOf({ ...d, status: "Error", redownload: false }, { local: false })), ["copyLink", "remove", "resume"]);
   assert.ok(!ctx.actionsOf({ ...d, url: "javascript:alert(1)" }).copyLink, "only a web, FTP or magnet address is copied");
+  for (const s of ["ftp", "ftps", "ftpes"]) assert.ok(ctx.actionsOf({ ...d, url: `${s}://ftp.example.org/a.zip` }).copyLink, s);
   // A long name keeps its start and its extension.
   const fits = (n) => (text) => Array.from(text).length <= n;
   const long = "HushGram-automated-release-workflow (4).zip";
@@ -8612,6 +8613,9 @@ const MP4 = (() => {
   assert.ok(ctx.middleCut("abcdefghijklmnopqrstuvwxyz", fits(10)).length <= 10);
   // Sizes and speeds in the browser's language.
   assert.equal(ctx.sizeText(1536, "en-US"), "1.5 kB");
+  // Never 1,024 of a unit: what would round to it is 1 of the next.
+  assert.deepEqual([ctx.sizeText(MB - 1, "en-US"), ctx.sizeText(2 ** 30 - 1, "en-US"), ctx.speedText(MB - 1, "en-US")], ["1 MB", "1 GB", "1 MB/s"]);
+  assert.equal(ctx.sizeText(1023.9 * 1024, "en-US"), "1,023.9 kB");
   assert.equal(ctx.speedText(3 * MB, "de"), "3 MB/s");
   assert.equal(ctx.clockText(3725), "1:02:05");
   assert.equal(ctx.actWhyText("missing"), "Its file is no longer where it was saved (moved or deleted).");
